@@ -96,9 +96,22 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   useEffect(() => {
     const el = anchor.current;
     if (!el) return;
-    const io = new IntersectionObserver((xs) => setStuck(!xs[0].isIntersecting && xs[0].boundingClientRect.top < 0));
-    io.observe(el);
-    return () => io.disconnect();
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      setStuck(el.getBoundingClientRect().top < 0);
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
   // set by a filter change while stuck; the jump runs after the new results render, so the shorter list and
   // the browser's scroll anchoring can't move it
@@ -216,7 +229,7 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   return (
     <div>
       <div ref={anchor} aria-hidden="true" />
-      <div data-stuck={stuck} className="sticky top-[49px] z-20 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur transition-shadow data-[stuck=true]:shadow-[0_1px_0_var(--color-hair-2)] sm:-mx-6 sm:px-6 lg:top-0">
+      <div data-stuck={stuck} className="sticky top-[49px] z-20 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur border-b border-transparent transition-colors data-[stuck=true]:border-hair-2 sm:-mx-6 sm:px-6 lg:top-0">
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
         <label className="field-pill flex h-9 items-center gap-2 rounded-full bg-chip px-3.5 lg:w-[320px]">
           <Icon name="search" size={15} className="shrink-0 text-mute" />
