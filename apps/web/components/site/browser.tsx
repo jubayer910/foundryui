@@ -88,6 +88,25 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   const [limit, setLimit] = useState(PAGE);
   const input = useRef<HTMLInputElement>(null);
   const more = useRef<HTMLDivElement>(null);
+  // The search, filters and category row stick to the top while the grid scrolls. `anchor` marks where the bar
+  // sits in the page: once it has scrolled past, the bar is stuck (hairline on) and a new filter jumps back to the
+  // top of the grid so the fresh results start from the first card.
+  const anchor = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const el = anchor.current;
+    if (!el) return;
+    const io = new IntersectionObserver((xs) => setStuck(!xs[0].isIntersecting && xs[0].boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  // set by a filter change while stuck; the jump runs after the new results render, so the shorter list and
+  // the browser's scroll anchoring can't move it
+  const jump = useRef(false);
+  const toGrid = () => {
+    const el = anchor.current;
+    if (el && el.getBoundingClientRect().top < 0) jump.current = true;
+  };
 
   // the page is prerendered once (static HTML), so a filtered link is applied after load:
   // ?q= search, ?c= category, ?s= system, ?plan= free|pro, ?format= code|figma, ?sort= code|az
@@ -169,6 +188,15 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   const count = (c: string) => (c === "all" ? base.length : base.filter((e) => e.category === c).length);
   const cats = ["all", ...categories.filter((c) => base.some((e) => e.category === c))];
 
+  useEffect(() => {
+    const el = anchor.current;
+    if (!jump.current || !el) return;
+    jump.current = false;
+    // below lg the mobile bar (h-12 + hairline) is sticky above us
+    const offset = window.matchMedia("(min-width: 1024px)").matches ? 0 : 49;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "instant" });
+  }, [shown, limit]);
+
   // load the next page when the sentinel scrolls into view, for the first few pages only;
   // after that the "Show more" button takes over so the sections below the grid stay reachable
   useEffect(() => {
@@ -182,21 +210,24 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   const reset = (fn: () => void) => () => {
     fn();
     setLimit(PAGE);
+    toGrid();
   };
 
   return (
     <div>
+      <div ref={anchor} aria-hidden="true" />
+      <div data-stuck={stuck} className="sticky top-[49px] z-20 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur transition-shadow data-[stuck=true]:shadow-[0_1px_0_var(--color-hair-2)] sm:-mx-6 sm:px-6 lg:top-0">
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
         <label className="field-pill flex h-9 items-center gap-2 rounded-full bg-chip px-3.5 lg:w-[320px]">
           <Icon name="search" size={15} className="shrink-0 text-mute" />
-          <input ref={input} type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }} placeholder="Search, e.g. invoice table, add funds" className="min-w-0 flex-1 bg-transparent text-[13px] placeholder:text-mute" aria-label="Search components" />
+          <input ref={input} type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); toGrid(); }} placeholder="Search, e.g. invoice table, add funds" className="min-w-0 flex-1 bg-transparent text-[13px] placeholder:text-mute" aria-label="Search components" />
           <kbd className="rounded-[4px] bg-white px-1.5 text-[11px] text-mute max-lg:hidden" aria-hidden="true">/</kbd>
         </label>
-        <div className="flex flex-wrap items-center gap-1.5 lg:ml-auto lg:flex-nowrap">
-          <PillSelect label="Design system" value={sys} onChange={(v) => { setSys(v); setLimit(PAGE); }} options={[["all", "All systems"], ...systems.map((x): [string, string] => [x.slug, x.name])]} />
-          <PillSelect label="Plan" value={plan} onChange={(v) => { setPlan(v as typeof plan); setLimit(PAGE); }} options={[["all", "Free and Pro"], ["free", "Free"], ["pro", "Pro"]]} />
-          <PillSelect label="Format" value={kind} onChange={(v) => { setKind(v as typeof kind); setLimit(PAGE); }} options={[["all", "Code and Figma"], ["code", "With code"], ["figma", "Figma only (code coming)"]]} />
-          <PillSelect label="Sort" value={sort} onChange={(v) => setSort(v as Sort)} options={[["featured", "Featured"], ["code", "Code first"], ["az", "A to Z"]]} />
+        <div className="flex items-center gap-1.5 [scrollbar-width:none] max-lg:-mx-4 max-lg:overflow-x-auto max-lg:px-4 max-sm:[&>*]:shrink-0 sm:max-lg:-mx-6 sm:max-lg:px-6 lg:ml-auto [&>*]:shrink-0">
+          <PillSelect label="Design system" value={sys} onChange={(v) => { setSys(v); setLimit(PAGE); toGrid(); }} options={[["all", "All systems"], ...systems.map((x): [string, string] => [x.slug, x.name])]} />
+          <PillSelect label="Plan" value={plan} onChange={(v) => { setPlan(v as typeof plan); setLimit(PAGE); toGrid(); }} options={[["all", "Free and Pro"], ["free", "Free"], ["pro", "Pro"]]} />
+          <PillSelect label="Format" value={kind} onChange={(v) => { setKind(v as typeof kind); setLimit(PAGE); toGrid(); }} options={[["all", "Code and Figma"], ["code", "With code"], ["figma", "Figma only (code coming)"]]} />
+          <PillSelect label="Sort" value={sort} onChange={(v) => { setSort(v as Sort); toGrid(); }} options={[["featured", "Featured"], ["code", "Code first"], ["az", "A to Z"]]} />
         </div>
       </div>
 
@@ -210,10 +241,11 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           ))}
         </Scroller>
       )}
+      </div>
 
       {shown.length ? (
         <>
-          <div className="mt-4 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <div className="mt-2 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {shown.slice(0, limit).map((e) => (
               <ItemCard key={e.slug} item={e} />
             ))}
@@ -227,7 +259,7 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           )}
         </>
       ) : (
-        <div className="mt-4 rounded-[8px] bg-tile px-6 py-16 text-center">
+        <div className="mt-2 rounded-[8px] bg-tile px-6 py-16 text-center">
           <p className="text-[14px] font-medium">{q.trim() ? <>Nothing matches “{q.trim()}” yet</> : "Nothing matches these filters yet"}</p>
           <p className="mt-1 text-[13px] text-mute">Try a broader word such as chart, table or modal, or switch to all systems.</p>
           <button onClick={() => { setQ(""); setCat("all"); setSys("all"); setKind("all"); setPlan("all"); setLimit(PAGE); }} className="btn-line mt-4">
