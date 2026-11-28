@@ -23,7 +23,10 @@ type Json = Record<string, unknown>;
 
 /** Server-rendered JSON-LD script. `<` is escaped so content can never close the tag. */
 export function JsonLd({ data }: { data: Json | Json[] }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+  // Several nodes go out as one @graph, not a bare top-level array: some parsers (and Clarity's page scan) read
+  // data["@context"] and fail on an array.
+  const doc = Array.isArray(data) ? { "@context": "https://schema.org", "@graph": data.map((n) => Object.fromEntries(Object.entries(n).filter(([k]) => k !== "@context"))) } : data;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(doc).replace(/</g, "\\u003c") }} />;
 }
 
 export const ORG_ID = SITE + "/#organization";
@@ -35,11 +38,14 @@ export function organizationLd(): Json {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE_NAME,
-    alternateName: "Foundry UI",
-    sameAs: ["https://x.com/ingotui"],
+    // Spellings people search for, plus the old name. Google's AI Overview mixed "Ingot UI" up with a Minecraft
+    // resource pack of the same name (Nov 2026); sameAs and a precise description tell it which entity this is.
+    alternateName: ["IngotUI", "ingotui", "Ingot UI design systems", "Foundry UI"],
+    sameAs: ["https://x.com/ingotui", "https://github.com/jubayer910/foundryui", "https://www.npmjs.com/package/ingotui", "https://www.figma.com/community/file/1707021146274870386/loopo-free-dashboard-ui-kit-figma-react-code"],
     url: SITE + "/",
     logo: abs("/logo.png"),
-    description: "Dashboard design systems for founders: React components checked against Figma, Figma libraries, icons and an MCP server for AI coding agents.",
+    description: "Ingot UI is a web design library of dashboard UI components for SaaS products: nine dashboard design systems with React and Tailwind CSS code checked against Figma, Figma libraries, icons and an MCP server for AI coding agents such as Claude Code and Cursor.",
+    knowsAbout: ["Dashboard UI design", "Design systems", "React components", "Tailwind CSS", "Figma UI kits", "Model Context Protocol (MCP)"],
   };
 }
 
@@ -49,6 +55,7 @@ export function websiteLd(): Json {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: SITE_NAME,
+    alternateName: ["IngotUI", "ingotui.com"],
     url: SITE + "/",
     publisher: { "@id": ORG_ID },
     inLanguage: "en",
