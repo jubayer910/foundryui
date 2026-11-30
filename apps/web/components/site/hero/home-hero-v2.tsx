@@ -36,8 +36,8 @@ export function HomeHeroV2() {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-1.5">
-          <Link href="/sign-up" className="hero-btn hero-btn-ink" {...ed("home.hero.cta")}>
-            Start for free
+          <Link href="/templates" className="hero-btn hero-btn-ink" {...ed("home.hero.cta")}>
+            Get 15 free templates
           </Link>
           <HeroDealButton fallbackPrice={DEFAULT_SETTINGS.prices.lifetimeDeal} />
         </div>

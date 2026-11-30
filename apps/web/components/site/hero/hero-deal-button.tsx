@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * Secondary hero CTA. The home page is prerendered, so the live deal price comes from /api/site (admin-controlled).
  * While the Lifetime deal runs it goes straight to checkout (POST /api/checkout, option lifetime), the same as the
  * Lifetime button on /pricing: signed-out visitors land on the Creem checkout, no sign-up first.
- * With no deal it links to pricing.
+ * With no deal it opens the component library.
  */
 export function HeroDealButton({ fallbackPrice }: { fallbackPrice: number }) {
   const [deal, setDeal] = useState<{ price: number } | null | undefined>(undefined);
@@ -23,8 +23,8 @@ export function HeroDealButton({ fallbackPrice }: { fallbackPrice: number }) {
   const price = deal === undefined ? fallbackPrice : deal?.price;
   if (!price) {
     return (
-      <Link href="/pricing" className="hero-btn hero-btn-line">
-        See pricing
+      <Link href="/components" className="hero-btn hero-btn-line">
+        Browse components
       </Link>
     );
   }
