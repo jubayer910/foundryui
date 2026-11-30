@@ -7,6 +7,8 @@ import { JsonLd, ORG_ID, abs, breadcrumbLd, fmt, pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/page-head";
 import { Icon } from "@/registry/components/icons";
 import { CARD, PRODUCT_TYPES, cardSrc, fitFor, lc, shotAlt, shotSrc } from "./fit";
+import { NewMark } from "@/components/site/new-mark";
+import { NEW_SYSTEMS } from "@/lib/new-systems";
 
 export const metadata: Metadata = pageMeta({
   title: "Dashboard templates for React and Figma: 9 systems",
@@ -82,6 +84,7 @@ export default function SystemsPage() {
                   <div className="flex items-center gap-2">
                     <span className="size-3 shrink-0 rounded-[3px]" style={{ background: s.accent }} aria-hidden="true" />
                     <h3 className="text-[14px] font-medium">{s.name}</h3>
+                    {NEW_SYSTEMS[s.slug] && <NewMark until={NEW_SYSTEMS[s.slug]} />}
                     <span className={"rounded-full px-2 py-0.5 text-[11px] " + (live ? "bg-ink text-white" : "bg-chip text-mute")}>{live ? "Code + Figma" : "Figma ready, code soon"}</span>
                     <span className="ml-auto text-[12px] text-mute">{s.tier === "free" ? "Free" : "Pro"}</span>
                   </div>

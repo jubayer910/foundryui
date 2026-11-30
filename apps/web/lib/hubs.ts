@@ -34,7 +34,7 @@ export const HUBS: Hub[] = [
     intro: "Sign in, sign up and password reset pages, plus wallet, credit card, payment method and add card widgets, in all nine systems. Each system has its own layouts, built from its own components.",
     card: "Sign in pages, wallets and card widgets.",
     slugs: AUTH_SLUGS,
-    newUntil: "2026-11-29T00:00:00Z",
+    newUntil: "2026-12-31T00:00:00Z",
     uses: ["Sign in, sign up and password reset", "Billing, wallets and credits", "Saved cards and checkout"],
     faq: [
       { q: "Are the sign in pages full screens?", a: "Yes. Sign in, sign up and forgot password are complete pages at desktop size, with the reset link sent card as its own component." },

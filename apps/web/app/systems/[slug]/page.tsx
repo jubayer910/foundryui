@@ -14,6 +14,8 @@ import { postsFor } from "@/lib/blog";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, clip, fmt, pageMeta } from "@/lib/seo";
 import { SystemShowcase } from "@/components/showcase/system-showcase";
 import { fitFor, lc, shotSrc } from "../fit";
+import { NewMark } from "@/components/site/new-mark";
+import { NEW_SYSTEMS } from "@/lib/new-systems";
 
 export function generateStaticParams() {
   return systems.map((s) => ({ slug: s.slug }));
@@ -93,7 +95,7 @@ export default async function SystemPage({ params }: PageProps<"/systems/[slug]"
           <div className="mt-3 flex items-center gap-2.5">
             <span className="size-8 rounded-[8px]" style={{ background: s.accent }} aria-hidden="true" />
             <div>
-              <h1 className="text-[20px] font-medium tracking-[-0.02em]">{s.name} <span className="sr-only">dashboard design system</span></h1>
+              <h1 className="flex items-center text-[20px] font-medium tracking-[-0.02em]">{s.name} <span className="sr-only">dashboard design system</span>{NEW_SYSTEMS[s.slug] && <NewMark until={NEW_SYSTEMS[s.slug]} />}</h1>
               <p className="text-[12px] text-mute">{s.tagline}</p>
             </div>
           </div>
