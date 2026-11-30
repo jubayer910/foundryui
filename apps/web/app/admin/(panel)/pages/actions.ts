@@ -37,6 +37,7 @@ export async function undoContentEdit(id: number): Promise<SaveResult> {
 }
 
 export async function recentContentEdits(limit = 30) {
+  await requireStaff("content");
   const db = await getDb();
   const rows = await db.select().from(schema.auditLog).where(eq(schema.auditLog.action, "content.edit")).orderBy(desc(schema.auditLog.id)).limit(limit);
   return rows.map((r) => {
