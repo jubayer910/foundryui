@@ -367,8 +367,8 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
   const after = usd(pb.settings.prices.lifetimeAfter);
   const running = !closed && pb.dealActive;
   return (
-    <div id="lifetime" className="relative flex scroll-mt-6 flex-col rounded-[8px] bg-ink p-5 text-white shadow-[0_0_0_1px_var(--color-ink),0_12px_32px_rgb(0_0_0/0.18)]">
-      <IlloTile scene="ingots" label="Lifetime plan" dark className="-mx-2 -mt-2 mb-5 h-[120px]" />
+    <div id="lifetime" className="card relative flex scroll-mt-6 flex-col p-5 shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+      <IlloTile scene="ingots" label="Lifetime plan" className="-mx-2 -mt-2 mb-5 h-[120px]" />
       <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
         <h2 id="lifetime-h" className="text-[13px] font-medium">
           Lifetime
@@ -379,7 +379,7 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
               Black Friday deal
             </span>
           )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-ink">
+          <span className="inline-flex items-center gap-1 rounded-full bg-ink px-2 py-0.5 text-[11px] font-medium text-white">
             <Icon name="sparkle" size={12} />
             Recommended
           </span>
@@ -387,12 +387,12 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
       </div>
       <p className="mt-4 flex items-baseline gap-1.5">
         <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(pb.lifetime!)}</span>
-        {running && <span className="text-[15px] text-white/45 tabular-nums line-through">{after}</span>}
-        <span className="text-[13px] text-white/60">once</span>
+        {running && <span className="text-[15px] text-faint tabular-nums line-through">{after}</span>}
+        <span className="text-[13px] text-mute">once</span>
       </p>
-      <p className="text-[12px] text-white/60">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
+      <p className="text-[12px] text-mute">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
       {!closed && !running && pb.settings.prices.proYearly > 0 && (
-        <p className="mt-1 text-[12px] text-white/80">{`The price of ${(pb.settings.prices.lifetimeAfter / pb.settings.prices.proYearly).toFixed(1).replace(/\.0$/, "")} years of Pro. Yours forever.`}</p>
+        <p className="mt-1 text-[12px] text-ink-2">{`The price of ${(pb.settings.prices.lifetimeAfter / pb.settings.prices.proYearly).toFixed(1).replace(/\.0$/, "")} years of Pro. Yours forever.`}</p>
       )}
       {running && deal.showTimer && deal.endsAt ? <LifetimeCountdown endsAt={deal.endsAt} /> : null}
       {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
@@ -407,11 +407,11 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
       </ul>
       <form action="/api/checkout" method="post" className="mt-6">
         <input type="hidden" name="option" value="lifetime" />
-        <button type="submit" disabled={closed} className="btn-line w-full !bg-white !text-ink hover:!bg-white/90 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="submit" disabled={closed} className="btn-ink w-full disabled:cursor-not-allowed disabled:opacity-50">
           {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(pb.lifetime!) : "Get Lifetime"}
         </button>
       </form>
-      {deal.enabled && <p className="mt-2 text-[11px] leading-snug text-white/55">{dealRule(pb)}</p>}
+      {deal.enabled && <p className="mt-2 text-[11px] leading-snug text-mute">{dealRule(pb)}</p>}
     </div>
   );
 }

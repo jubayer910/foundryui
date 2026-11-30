@@ -7,7 +7,7 @@ import { DealCountdown } from "@/components/site/deal-countdown";
 export function LifetimeCountdown({ endsAt }: { endsAt: string }) {
   const router = useRouter();
   return (
-    <p className="mt-3 flex items-center gap-1.5 rounded-[6px] bg-white/10 px-2.5 py-1.5 text-[12px]">
+    <p className="mt-3 flex items-center gap-1.5 rounded-[6px] bg-tile px-2.5 py-1.5 text-[12px]">
       <CIcon name="clock" size={14} className="shrink-0" />
       <DealCountdown endsAt={endsAt} prefix="Deal ends in" className="font-medium" onEnd={() => setTimeout(() => router.refresh(), 400)} />
     </p>
