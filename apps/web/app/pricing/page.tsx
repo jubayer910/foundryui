@@ -12,6 +12,7 @@ import iconStats from "@/lib/icon-stats.json";
 import { PricingNotice } from "./notice";
 import { BillingToggle } from "./billing-toggle";
 import { LifetimeCountdown } from "./countdown";
+import { Payback } from "./payback";
 import { ed } from "@/lib/content/edit";
 
 /** Spots left and admin price changes show within a minute. */
@@ -142,6 +143,7 @@ export default async function PricingPage() {
     lifetime: { name: "Lifetime", price: lifeClosed ? "the launch price" : usd(pb.lifetime!) + " once" },
   };
   const maxSave = yearlySaving(pb);
+  const lifeNow = pb.lifetime ?? pb.settings.prices.lifetimeAfter;
 
   return (
     <div className="max-w-[1180px]">
@@ -241,6 +243,67 @@ export default async function PricingPage() {
       </section>
       <p className="mt-3 text-[12px] text-mute">Tax is added at checkout where it applies. Payments through Creem.</p>
 
+      <section className="mt-12" aria-labelledby="worth-h">
+        <h2 id="worth-h" className="text-[13px] font-medium" {...ed("pricing.worth.h")}>
+          What the same thing costs elsewhere
+        </h2>
+        <p className="mt-1 text-[13px] text-mute" {...ed("pricing.worth.p")}>
+          Most kits sell Figma and code separately, or keep the AI tooling for a pricier plan. Ingot has React, Figma and the MCP in one price.
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          {[
+            { name: "Ingot UI Lifetime", logo: "/icon.svg", price: usd(lifeNow), note: "React + Figma + MCP, all " + systems.length + " systems, every future update", ours: true },
+            { name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$478", note: "Figma kit $129 + React kit $349, bought separately", href: "https://www.untitledui.com/pricing" },
+            { name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One-person license", href: "https://shadcnstudio.com/pricing" },
+          ].map((c) => (
+            <div key={c.name} className={"card flex flex-col p-4 " + (c.ours ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "")}>
+              <div className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.logo} alt="" width={20} height={20} className="size-5 shrink-0 rounded-[5px] object-contain" />
+                <span className="text-[13px] font-medium">{c.name}</span>
+              </div>
+              <p className="mt-3 text-[24px] font-medium tracking-[-0.02em] tabular-nums">{c.price}</p>
+              <p className="mt-1 flex-1 text-[12.5px] leading-snug text-mute">{c.note}</p>
+              {c.href && (
+                <a href={c.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 text-[11.5px] text-faint underline underline-offset-2 hover:text-ink">
+                  Their pricing page
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[11.5px] text-faint">One-person, pay-once prices as listed on each site in November 2026. They may change; check their pages.</p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="free-worth-h">
+        <h2 id="free-worth-h" className="text-[13px] font-medium" {...ed("pricing.free.h")}>
+          Free is a real product, not a trial
+        </h2>
+        <div className="card mt-3 flex flex-wrap items-center gap-4 p-5">
+          <div className="min-w-[240px] flex-1">
+            <p className="text-[13px] leading-relaxed text-ink-2">
+              {`A full design system (Loopo), ${fmt(free)} components in React code, 15 complete dashboard templates and ${fmt(iconStats.line)} icons. No card needed.`}
+            </p>
+            <p className="mt-1 text-[12px] text-mute">For comparison, a Figma kit alone is $129 at Untitled UI.</p>
+          </div>
+          <Link href="/templates" className="btn-line">
+            See the free templates
+          </Link>
+        </div>
+      </section>
+
+      <section className="mt-12" aria-labelledby="payback-h">
+        <h2 id="payback-h" className="text-[13px] font-medium" {...ed("pricing.payback.h")}>
+          What Lifetime pays back
+        </h2>
+        <p className="mt-1 text-[13px] text-mute" {...ed("pricing.payback.p")}>
+          Every screen you don't design and code from scratch is time back. Put in your own numbers.
+        </p>
+        <div className="mt-3">
+          <Payback price={lifeNow} />
+        </div>
+      </section>
+
       <section className="mt-12" aria-labelledby="compare-h">
         <h2 id="compare-h" className="text-[13px] font-medium" {...ed("pricing.compare.h")}>
           Compare plans
@@ -331,6 +394,9 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
         <span className="text-[13px] text-white/60">once</span>
       </p>
       <p className="text-[12px] text-white/60">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
+      {!closed && !running && pb.settings.prices.proYearly > 0 && (
+        <p className="mt-1 text-[12px] text-white/80">{`The price of ${(pb.settings.prices.lifetimeAfter / pb.settings.prices.proYearly).toFixed(1).replace(/\.0$/, "")} years of Pro. Yours forever.`}</p>
+      )}
       {running && deal.showTimer && deal.endsAt ? <LifetimeCountdown endsAt={deal.endsAt} /> : null}
       {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
 
