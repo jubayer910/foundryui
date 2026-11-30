@@ -13,6 +13,8 @@ import { PricingNotice } from "./notice";
 import { BillingToggle } from "./billing-toggle";
 import { LifetimeCountdown } from "./countdown";
 import { Payback } from "./payback";
+import { TEMPLATES } from "@/components/site/templates/data";
+import { getFigmaItem } from "@/lib/library";
 import { ed } from "@/lib/content/edit";
 
 /** Spots left and admin price changes show within a minute. */
@@ -69,7 +71,7 @@ function cards(pb: PriceBook): Card[] {
       fits: "A solo founder shipping a product without a designer.",
       monthly: m({ option: "proMonthly", price: usd(pb.proMonthly), per: "a month", note: "1 person. Cancel any time.", cta: "Get Pro monthly" }, PRO_Y),
       yearly: PRO_Y,
-      points: ["All " + systems.length + " design systems", "Every component in code and Figma (" + fmt(FIGMA_TOTAL) + " in Figma today)", "Full Figma kit per system", "Unlimited MCP and CLI", "New components every week"],
+      points: ["All " + systems.length + " design systems", "Every component in code and Figma", "Full Figma kit per system", "Unlimited MCP and CLI", "New components every week"],
     },
   ];
 }
@@ -95,7 +97,7 @@ function faq(pb: PriceBook): [string, string][] {
     ["Can I use the Free plan for commercial work?", "No. Free is for personal, learning and non-commercial projects. Commercial use, such as a paid SaaS, client work or a product you sell, needs Pro or Lifetime. Buying for a team? Write to us and we will set up a deal that covers it."],
     ["Which icons come with Free?", "All " + fmt(iconStats.line) + " icons in the stroke styles (rounded and sharp). Solid, bulk, duotone and twotone come with Pro and Lifetime, " + fmt(iconStats.total) + " icons in all " + iconStats.styles + " styles."],
     ["What happens to my code if I stop paying?", "Everything you already copied stays yours to ship. You just can’t copy new Pro items."],
-    ["Who handles the payment?", "Creem, our Merchant of Record. It charges your card (or Apple Pay and Google Pay where offered), handles sales tax and VAT, and emails your receipt. You don’t need an account to pay. Your plan switches on within seconds: if you have an ingotui.com account with the same email it is upgraded, otherwise we email you a link to create one and the plan is on when you sign up. Prices are in USD; tax is added at checkout where it applies."],
+    ["Who handles the payment?", "Creem, our Merchant of Record. It takes cards, Apple Pay and Google Pay, handles tax and emails your receipt. Your plan switches on within seconds on the account with the same email."],
   );
   return out;
 }
@@ -144,6 +146,10 @@ export default async function PricingPage() {
   };
   const maxSave = yearlySaving(pb);
   const lifeNow = pb.lifetime ?? pb.settings.prices.lifetimeAfter;
+  const freeShots = TEMPLATES.flatMap((t) => {
+    const thumb = getFigmaItem(t.slug)?.thumb;
+    return thumb ? [{ slug: t.slug, title: t.title, thumb }] : [];
+  }).slice(0, 4);
 
   return (
     <div className="max-w-[1180px]">
@@ -163,7 +169,7 @@ export default async function PricingPage() {
           faqLd(questions.map(([q, a]) => ({ q, a }))),
         ]}
       />
-      <PageHead edit="pricing" title="Pricing" sub="Start free, go Pro for one founder, or pay once with Lifetime. Buying for a team? Talk to us." />
+      <PageHead edit="pricing" title="Pricing" sub="Start free. Go Pro, or pay once with Lifetime." />
       <Suspense fallback={null}>
         <PricingNotice labels={labels} />
       </Suspense>
@@ -192,11 +198,6 @@ export default async function PricingPage() {
                 </div>
               ))}
 
-              <p className="mt-4 rounded-[6px] bg-tile px-3 py-2 text-[12px] leading-snug">
-                <span className="font-medium">Fits: </span>
-                <span className="text-ink-2">{c.fits}</span>
-              </p>
-
               <ul className="mt-5 flex flex-1 flex-col gap-2">
                 {c.points.map((pt) => (
                   <li key={pt} className="flex items-start gap-2 text-[13px]">
@@ -224,7 +225,7 @@ export default async function PricingPage() {
           <LifetimeCard pb={pb} />
         </div>
       </div>
-      <p className="mt-3 text-[12px] text-mute"><Link href="/refund" className="underline underline-offset-2 hover:text-ink">7-day refund</Link> on every paid plan. Prices in USD; tax is added at checkout where it applies. Payments through Creem, our Merchant of Record; your plan switches on automatically. <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</Link></p>
+      <p className="mt-3 text-[12px] text-mute"><Link href="/refund" className="underline underline-offset-2 hover:text-ink">7-day refund</Link>. Prices in USD, tax added at checkout. <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</Link></p>
 
       <section id="team" aria-labelledby="team-h" className="card mt-3 flex scroll-mt-6 flex-wrap items-center gap-4 p-5">
         <IlloTile scene="founders" label="Team plan" className="hidden h-[88px] w-[120px] shrink-0 sm:block" />
@@ -233,7 +234,7 @@ export default async function PricingPage() {
             Buying for a team?
           </h2>
           <p className="mt-1 text-[13px] text-mute" {...ed("pricing.team.p")}>
-            Tell us how many people need access and we will send you an offer. Each person gets their own login, API keys and MCP, on one bill. Agencies and larger companies too: client-work terms, custom invoices or SSO.
+            Tell us how many people. One bill, a login for each.
           </p>
         </div>
         <Link href="/support?topic=team" className="btn-ink">
@@ -241,20 +242,16 @@ export default async function PricingPage() {
           Talk to us
         </Link>
       </section>
-      <p className="mt-3 text-[12px] text-mute">Tax is added at checkout where it applies. Payments through Creem.</p>
 
       <section className="mt-12" aria-labelledby="worth-h">
         <h2 id="worth-h" className="text-[13px] font-medium" {...ed("pricing.worth.h")}>
           What the same thing costs elsewhere
         </h2>
-        <p className="mt-1 text-[13px] text-mute" {...ed("pricing.worth.p")}>
-          Most kits sell Figma and code separately, or keep the AI tooling for a pricier plan. Ingot has React, Figma and the MCP in one price.
-        </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {[
-            { name: "Ingot UI Lifetime", logo: "/icon.svg", price: usd(lifeNow), note: "React + Figma + MCP, all " + systems.length + " systems, every future update", ours: true },
-            { name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$478", note: "Figma kit $129 + React kit $349, bought separately", href: "https://www.untitledui.com/pricing" },
-            { name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One-person license", href: "https://shadcnstudio.com/pricing" },
+            { name: "Ingot UI Lifetime", logo: "/icon.svg", price: usd(lifeNow), note: "React + Figma + MCP", ours: true },
+            { name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$478", note: "Figma $129 + React $349", href: "https://www.untitledui.com/pricing" },
+            { name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One license", href: "https://shadcnstudio.com/pricing" },
           ].map((c) => (
             <div key={c.name} className={"card flex flex-col p-4 " + (c.ours ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "")}>
               <div className="flex items-center gap-2">
@@ -266,29 +263,32 @@ export default async function PricingPage() {
               <p className="mt-1 flex-1 text-[12.5px] leading-snug text-mute">{c.note}</p>
               {c.href && (
                 <a href={c.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 text-[11.5px] text-faint underline underline-offset-2 hover:text-ink">
-                  Their pricing page
+                  Source
                 </a>
               )}
             </div>
           ))}
         </div>
-        <p className="mt-2 text-[11.5px] text-faint">One-person, pay-once prices as listed on each site in November 2026. They may change; check their pages.</p>
+        <p className="mt-2 text-[11.5px] text-faint">One person, pay once. Listed prices, November 2026.</p>
       </section>
 
       <section className="mt-12" aria-labelledby="free-worth-h">
-        <h2 id="free-worth-h" className="text-[13px] font-medium" {...ed("pricing.free.h")}>
-          Free is a real product, not a trial
-        </h2>
-        <div className="card mt-3 flex flex-wrap items-center gap-4 p-5">
-          <div className="min-w-[240px] flex-1">
-            <p className="text-[13px] leading-relaxed text-ink-2">
-              {`A full design system (Loopo), ${fmt(free)} components in React code, 15 complete dashboard templates and ${fmt(iconStats.line)} icons. No card needed.`}
-            </p>
-            <p className="mt-1 text-[12px] text-mute">For comparison, a Figma kit alone is $129 at Untitled UI.</p>
-          </div>
-          <Link href="/templates" className="btn-line">
-            See the free templates
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="free-worth-h" className="text-[13px] font-medium" {...ed("pricing.free.h")}>
+            15 dashboard templates, free
+          </h2>
+          <Link href="/templates" className="text-[13px] font-medium underline underline-offset-2 hover:text-mute">
+            See all
           </Link>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {freeShots.map((t) => (
+            <Link key={t.slug} href={"/components/" + t.slug} className="card group overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={t.thumb} alt={t.title + " dashboard template"} loading="lazy" className="aspect-[16/10] w-full bg-tile object-cover object-top transition-opacity group-hover:opacity-90" />
+              <p className="border-t border-hair px-3 py-2 text-[12.5px] font-medium">{t.title}</p>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -296,9 +296,6 @@ export default async function PricingPage() {
         <h2 id="payback-h" className="text-[13px] font-medium" {...ed("pricing.payback.h")}>
           What Lifetime pays back
         </h2>
-        <p className="mt-1 text-[13px] text-mute" {...ed("pricing.payback.p")}>
-          Every screen you don't design and code from scratch is time back. Put in your own numbers.
-        </p>
         <div className="mt-3">
           <Payback price={lifeNow} />
         </div>
@@ -399,11 +396,6 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
       )}
       {running && deal.showTimer && deal.endsAt ? <LifetimeCountdown endsAt={deal.endsAt} /> : null}
       {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
-
-      <p className="mt-4 rounded-[6px] bg-white/10 px-3 py-2 text-[12px] leading-snug">
-        <span className="font-medium">Fits: </span>
-        <span className="text-white/75">A founder who would rather pay once than every year.</span>
-      </p>
 
       <ul className="mt-5 flex flex-1 flex-col gap-2">
         {["Everything in Pro, forever", "All " + systems.length + " systems, plus every future one", "Every future update, no renewals", "Unlimited MCP and CLI", "Dark mode when it ships"].map((pt) => (
