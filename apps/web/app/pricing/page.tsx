@@ -121,14 +121,18 @@ const TABLE = (pb: PriceBook): [string, string, string, string][] => [
 
 /** Ingot vs two kits, from their own pricing pages (Nov 2026). "+" = they list it (with a check), else muted text. */
 const VERSUS: [string, string, string, string][] = [
-  ["Price for everything", "$99 once", "$537 in three purchases", "$249"],
-  ["React code", "Yes", "+Separate, $349", "+Yes"],
-  ["Figma file matched to the code", "One to one, every component", "+Separate, $129", "Not listed"],
-  ["Icons", fmt(iconStats.line) + " icons, " + iconStats.styles + " styles each", "+4,600+, separate $59", "Not listed"],
-  ["Charts", fmt(entries.filter((e) => e.category === "Charts").length) + " dashboard charts", "+Line and bar charts", "Not listed"],
-  ["Complete design systems", systems.length + ", each with its own look", "+1", "+Theme generator"],
-  ["MCP for AI agents", "Yes, builds in code and Figma", "Not listed", "+Yes"],
-  ["Paste into Figma from the site", "Real layers, on most components", "Not listed", "Not listed"],
+  ["React code", "every component", "+separate $349", "+included"],
+  ["Figma", "matched one to one", "+separate $129", "not listed"],
+  ["Icons", fmt(iconStats.line) + ", " + iconStats.styles + " styles", "+4,600+, separate $59", "not listed"],
+  ["Charts", fmt(entries.filter((e) => e.category === "Charts").length) + " dashboard charts", "+line and bar", "not listed"],
+  ["Design systems", String(systems.length), "+1", "+theme generator"],
+  ["MCP for AI agents", "code and Figma", "not listed", "+included"],
+  ["Paste into Figma", "real layers, most components", "not listed", "not listed"],
+];
+const VS = [
+  { name: "Ingot UI Lifetime", logo: "/icon.svg", price: "", note: "One payment, everything", href: "" },
+  { name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$537", note: "Three separate purchases", href: "https://www.untitledui.com/pricing" },
+  { name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One license", href: "https://shadcnstudio.com/pricing" },
 ];
 
 /** Shown only for the billing period that is switched on. Monthly is the no-JS default. */
@@ -260,65 +264,39 @@ export default async function PricingPage() {
           What the same thing costs elsewhere
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {[
-            { name: "Ingot UI Lifetime", logo: "/icon.svg", price: usd(lifeNow), note: "React + Figma + MCP", ours: true },
-            { name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$537", note: "Figma $129 + React $349 + Icons $59", href: "https://www.untitledui.com/pricing" },
-            { name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One license", href: "https://shadcnstudio.com/pricing" },
-          ].map((c) => (
-            <div key={c.name} className={"card flex flex-col p-4 " + (c.ours ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "")}>
+          {VS.map((c, ci) => (
+            <div key={c.name} className={"card flex flex-col p-4 " + (ci === 0 ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "")}>
               <div className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.logo} alt="" width={20} height={20} className="size-5 shrink-0 rounded-[5px] object-contain" />
                 <span className="text-[13px] font-medium">{c.name}</span>
               </div>
-              <p className="mt-3 text-[24px] font-medium tracking-[-0.02em] tabular-nums">{c.price}</p>
-              <p className="mt-1 flex-1 text-[12.5px] leading-snug text-mute">{c.note}</p>
+              <p className="mt-3 text-[24px] font-medium tracking-[-0.02em] tabular-nums">{ci === 0 ? usd(lifeNow) : c.price}</p>
+              <p className="text-[12px] text-mute">{c.note}</p>
+              <ul className="mt-4 flex flex-1 flex-col gap-2 border-t border-hair pt-4">
+                {VERSUS.map((r) => {
+                  const v = r[ci + 1];
+                  const has = ci === 0 || v.startsWith("+");
+                  return (
+                    <li key={r[0]} className={"flex items-start gap-2 text-[12.5px] leading-snug " + (has ? (ci === 0 ? "text-ink" : "text-ink-2") : "text-faint")}>
+                      <Icon name={has ? "check" : "x"} size={14} className={"mt-0.5 shrink-0 " + (has ? (ci === 0 ? "" : "text-mute") : "")} />
+                      <span>
+                        <span className={has && ci === 0 ? "font-medium" : ""}>{r[0]}</span>
+                        {(ci === 0 ? v : has ? v.slice(1) : "") && <span className="text-mute">{": " + (ci === 0 ? v : v.slice(1))}</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
               {c.href && (
-                <a href={c.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 text-[11.5px] text-faint underline underline-offset-2 hover:text-ink">
+                <a href={c.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-3 text-[11.5px] text-faint underline underline-offset-2 hover:text-ink">
                   Source
                 </a>
               )}
             </div>
           ))}
         </div>
-        <div className="card mt-3 overflow-x-auto">
-          <table className="w-full min-w-[640px] text-[13px]">
-            <thead>
-              <tr className="text-left">
-                <th scope="col" className="px-4 py-2.5 font-normal"><span className="sr-only">What you get</span></th>
-                <th scope="col" className="bg-tile px-4 py-2.5 font-medium">Ingot UI</th>
-                <th scope="col" className="px-4 py-2.5 font-medium text-mute">Untitled UI</th>
-                <th scope="col" className="px-4 py-2.5 font-medium text-mute">shadcn/studio</th>
-              </tr>
-            </thead>
-            <tbody>
-              {VERSUS.map(([row, ours, uui, ss]) => (
-                <tr key={row} className="border-t border-hair">
-                  <th scope="row" className="px-4 py-2.5 text-left font-normal text-mute">{row}</th>
-                  <td className="bg-tile px-4 py-2.5">
-                    <span className="flex items-start gap-1.5 font-medium">
-                      <Icon name="check" size={15} className="mt-0.5 shrink-0" />
-                      {ours}
-                    </span>
-                  </td>
-                  {[uui, ss].map((c, i) => (
-                    <td key={i} className={"px-4 py-2.5 " + (c.startsWith("+") ? "text-ink-2" : "text-faint")}>
-                      {c.startsWith("+") ? (
-                        <span className="flex items-start gap-1.5">
-                          <Icon name="check" size={15} className="mt-0.5 shrink-0 text-mute" />
-                          {c.slice(1)}
-                        </span>
-                      ) : (
-                        c
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-2 text-[11.5px] text-faint">One person, pay once. From each pricing page, November 2026. Not listed means their pricing page doesn&rsquo;t mention it.</p>
+        <p className="mt-2 text-[11.5px] text-faint">One person, pay once. From each pricing page, November 2026. A cross means their pricing page doesn&rsquo;t list it.</p>
       </section>
 
       <section className="mt-12" aria-labelledby="free-worth-h">
