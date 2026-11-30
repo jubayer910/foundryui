@@ -4,7 +4,7 @@ import { saveAnnouncement, type AnnouncementState } from "@/app/admin/(panel)/an
 import { input, saveBar } from "@/components/admin/ui";
 import { CIco } from "./icons";
 
-type Props = { initial: { enabled: boolean; text: string; href: string }; deal: { left: number; total: number } | null };
+type Props = { initial: { enabled: boolean; text: string; href: string; more?: { text: string; href: string }[] }; deal: { left: number; total: number } | null };
 
 /** The bar exactly as components/site/announcement-bar.tsx draws it (that file is owned by the deal workstream). */
 function BarPreview({ text, href, deal }: { text: string; href: string; deal: Props["deal"] }) {
@@ -26,6 +26,7 @@ export function AnnouncementForm({ initial, deal }: Props) {
   const [enabled, setEnabled] = useState(initial.enabled);
   const [text, setText] = useState(initial.text);
   const [href, setHref] = useState(initial.href);
+  const [more, setMore] = useState((initial.more ?? []).map((m) => (m.href ? m.text + " | " + m.href : m.text)).join("\n"));
   const err = (f: string) => (state.err && state.field === f ? state.err : null);
   const ring = (f: string) => (err(f) ? " !shadow-[inset_0_0_0_1px_#c0392b]" : "");
 
@@ -79,6 +80,11 @@ export function AnnouncementForm({ initial, deal }: Props) {
           <span className="text-[12px] text-mute">Link</span>
           <input name="href" value={href} onChange={(e) => setHref(e.target.value)} placeholder="/pricing" className={input + " font-fu-mono text-[12px]" + ring("href")} spellCheck={false} />
           <span className="text-[12px] text-faint">{err("href") ? <span className="text-[#9b1c1c]">{err("href")}</span> : "Empty: the bar is plain text. A page on the site (/pricing) or a full https:// address."}</span>
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-[12px] text-mute">More messages, shown in turn every 5 seconds</span>
+          <textarea name="more" value={more} onChange={(e) => setMore(e.target.value)} rows={3} placeholder={"New: 3 more design systems | /systems"} className={input + " !h-auto py-2"} spellCheck={false} />
+          <span className="text-[12px] text-faint">One per line, up to 5. Add a link after a | if you want one.</span>
         </label>
         <div className={"flex flex-wrap items-center gap-3 border-t border-hair pt-3 " + saveBar}>
           <p role="status" aria-live="polite" className={"mr-auto flex items-center gap-1.5 text-[13px] " + (state.err ? "text-[#9b1c1c]" : "text-mute")}>

@@ -35,7 +35,8 @@ export type Settings = {
     showTimer: boolean;
   };
   support: { email: string; contactEmail: string; notify: boolean };
-  announcement: { enabled: boolean; text: string; href: string };
+  /** `more`: extra messages the bar rotates to every 5 seconds (admin → Announcement). */
+  announcement: { enabled: boolean; text: string; href: string; more: { text: string; href: string }[] };
   /** Sidebar sign-up card for signed-out visitors (admin → Announcement). Text is the owner's; avatars are image URLs
    *  or, when empty, the first letter of the newest members' names. */
   signupCard: { enabled: boolean; title: string; note: string; button: string; avatars: string[] };
@@ -53,7 +54,7 @@ export const DEFAULT_SETTINGS: Settings = {
   creem: { products: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "" }, preferContra: false },
   deal: { enabled: true, spotsTotal: 100, after: "price", endsAt: "", showSpots: true, showTimer: true },
   support: { email: "support@ingotui.com", contactEmail: "support@ingotui.com", notify: true },
-  announcement: { enabled: true, text: "Launch deal: Lifetime for $49 instead of $99, every future update included", href: "/pricing" },
+  announcement: { enabled: true, text: "Launch deal: Lifetime for $49 instead of $99, every future update included", href: "/pricing", more: [] },
   signupCard: { enabled: true, title: "", note: "", button: "Sign up", avatars: [] },
   refLinks: [],
   adminEmails: [],

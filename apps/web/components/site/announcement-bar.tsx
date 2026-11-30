@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CIcon } from "./chrome-icon";
 import { DealCountdown, msLeft } from "./deal-countdown";
 
 export type SiteDeal = { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean };
-type Site = { announcement: { text: string; href: string | null } | null; deal: SiteDeal | null };
+type Msg = { text: string; href: string | null };
+type Site = { announcement: (Msg & { more?: Msg[] }) | null; deal: SiteDeal | null };
 
 /** Admin-controlled bar above the page. Reads /api/site so prerendered pages stay static. Dismissal is remembered per text. */
 export function AnnouncementBar() {
@@ -21,7 +22,7 @@ export function AnnouncementBar() {
         if (!alive || !d?.announcement) return;
         let dismissed = false;
         try {
-          dismissed = localStorage.getItem("ingot:bar") === d.announcement.text;
+          dismissed = localStorage.getItem("ingot:bar") === barKey(d.announcement);
         } catch {}
         // A cached response can trail the end date by a few seconds: never show a deal that is already over.
         if (d.deal?.endsAt && msLeft(d.deal.endsAt) <= 0) {
@@ -53,14 +54,34 @@ export function AnnouncementBar() {
     return () => clearTimeout(t);
   }, [endsAt, onEnd]);
 
+  // Rotate through the messages every 5 seconds; pause while hovered or focused (WCAG 2.2.2).
+  const msgs: Msg[] = site?.announcement ? [site.announcement, ...(site.announcement.more ?? [])] : [];
+  const [i, setI] = useState(0);
+  const paused = useRef(false);
+  useEffect(() => {
+    if (msgs.length < 2) return;
+    const t = setInterval(() => {
+      if (!paused.current) setI((x) => (x + 1) % msgs.length);
+    }, 5000);
+    return () => clearInterval(t);
+  }, [msgs.length]);
+
   if (!site?.announcement || hidden) return null;
-  return <BarView text={site.announcement.text} href={site.announcement.href} deal={site.deal} ended={ended} onDismiss={() => {
-    try {
-      localStorage.setItem("ingot:bar", site.announcement!.text);
-    } catch {}
-    setHidden(true);
-  }} />;
+  const m = msgs[i % msgs.length];
+  return (
+    <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
+      <BarView key={i} text={m.text} href={m.href} deal={i === 0 ? site.deal : null} ended={i === 0 && ended} onDismiss={() => {
+        try {
+          localStorage.setItem("ingot:bar", barKey(site.announcement!));
+        } catch {}
+        setHidden(true);
+      }} />
+    </div>
+  );
 }
+
+/** Dismissal is remembered for this exact set of messages; any change shows the bar again. */
+const barKey = (a: Msg & { more?: Msg[] }) => [a.text, ...(a.more ?? []).map((x) => x.text)].join("\n");
 
 /** The bar itself, shared with the admin live preview. */
 export function BarView({ text, href, deal, ended, onDismiss, preview }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean }) {
@@ -93,7 +114,7 @@ export function BarView({ text, href, deal, ended, onDismiss, preview }: { text:
       )}
     </>
   );
-  const wrap = "inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-0.5";
+  const wrap = "inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-0.5 motion-safe:animate-[bar-in_300ms_ease-out]";
   return (
     <div className={"relative bg-ink px-9 py-2 text-center text-[12px] leading-snug text-white" + (preview ? " rounded-[8px]" : "")}>
       {href && !preview ? (

@@ -12,7 +12,7 @@ export async function GET() {
   return Response.json(
     {
       signupCard: c.enabled ? { title: c.title, note: c.note, button: c.button || "Sign up", avatars: c.avatars.slice(0, 5) } : null,
-      announcement: a.enabled && a.text ? { text: a.text, href: a.href || null } : null,
+      announcement: a.enabled && a.text ? { text: a.text, href: a.href || null, more: (a.more ?? []).filter((m) => m.text).map((m) => ({ text: m.text, href: m.href || null })) } : null,
       // Only while the deal is really on sale (enabled, spots left, before the end date).
       deal: book.dealActive
         ? { price: book.settings.prices.lifetimeDeal, left: d.left, total: d.total, endsAt: d.endsAt, showSpots: d.showSpots, showTimer: d.showTimer }

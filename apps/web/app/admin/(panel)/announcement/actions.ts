@@ -14,8 +14,13 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
   if (enabled && !text) return { field: "text", err: "Write the bar text or turn the bar off.", at: Date.now() };
   if (text.length > 140) return { field: "text", err: "Keep it under 140 characters.", at: Date.now() };
   if (href && (!/^(\/(?!\/)|https:\/\/)/.test(href) || /\s/.test(href))) return { field: "href", err: "Start the link with / (a page on the site) or https://.", at: Date.now() };
+  // more messages: one per line, "text | /link" (link optional)
+  const more = String(f.get("more") ?? "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 5).map((l) => {
+    const [t, h = ""] = l.split("|").map((x) => x.trim());
+    return { text: t.replace(/\s+/g, " ").slice(0, 140), href: /^(\/(?!\/)|https:\/\/)\S*$/.test(h) ? h.slice(0, 300) : "" };
+  }).filter((m) => m.text);
   const before = (await getSettings()).announcement;
-  const after = { enabled, text, href };
+  const after = { enabled, text, href, more };
   await setSetting("announcement", after);
   await audit(me.email, "settings.announcement", "announcement", { before, after });
   revalidatePath("/admin/announcement");
