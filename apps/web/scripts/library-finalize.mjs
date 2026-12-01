@@ -126,7 +126,16 @@ function addSurface(code, sys, slug) {
   if (/\bbackground(Color)?:/.test(rootStyle)) return null; // already a finished surface
   // a group of cards (KPI strips, card rows): its children are the surfaces, so another card around them would nest
   const kids = code.slice(start, end).split("\n").filter((l) => /^ {6}<\w/.test(l));
-  const cardKids = kids.filter((l) => /\bbackground(Color)?:/.test(l) && /borderRadius:/.test(l)).length;
+  const num = (st, k) => parseFloat(st.match(new RegExp("\\b" + k + ': "([\\d.]+)px"'))?.[1] ?? "0");
+  const W = num(rootStyle, "width") || it.w, H = num(rootStyle, "height") || it.h;
+  // only children big enough to be cards count (chart bars and dots also have a fill and a radius)
+  const cardKids = kids.filter((l) => {
+    if (!/\bbackground(Color)?:/.test(l) || !/borderRadius:/.test(l)) return false;
+    const st = l.match(/style=\{\{(.*?)\}\}/)?.[1] ?? "";
+    const w = num(st, "width"), h = num(st, "height");
+    const fill = /flex: "1 1 0"|alignSelf: "stretch"/.test(st);
+    return (w >= W * 0.2 || fill) && (h >= H * 0.35 || /alignSelf: "stretch"/.test(st) || (fill && h === 0)) && (h === 0 || h >= 40);
+  }).length;
   if (cardKids >= 2) return null;
   const { padding, ...look } = card;
   const style = JSON.stringify({ display: "inline-block", verticalAlign: "top", ...look, padding: padding + "px" }).replace(/"(\w+)":/g, "$1: ").replace(/,(?=\w+: )/g, ", ").replace(/^\{/, "{ ").replace(/\}$/, " }");
