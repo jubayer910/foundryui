@@ -1,3 +1,4 @@
+import { ed, edv } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import { JsonLd, breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/page-head";
@@ -35,12 +36,12 @@ export default async function SupportPage() {
 
       <div className="mt-5 grid items-stretch gap-3 md:grid-cols-[1fr_300px]">
         <div className="card flex flex-col justify-center p-5 sm:p-6">
-          <h2 className="text-[15px] font-medium tracking-[-0.01em]">What do you need help with?</h2>
+          <h2 className="text-[15px] font-medium tracking-[-0.01em]" {...ed("support.what-do-you-need-help")}>What do you need help with?</h2>
           <SupportSearch />
           <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-[13px] text-mute">
             <Icon name="mail" size={15} className="shrink-0" />
             Prefer email? Write to
-            <a href={"mailto:" + email} className="font-medium text-ink underline underline-offset-2">{email}</a>
+            <a href={"mailto:" + email} className="font-medium text-ink underline underline-offset-2" {...edv("support", email)}>{email}</a>
           </p>
         </div>
         <IlloTile scene="mail" label="A letter going into an inbox" className="hidden h-full min-h-[200px] md:block" />
@@ -50,17 +51,17 @@ export default async function SupportPage() {
         <nav aria-label="Topics" className="mt-8 flex flex-wrap gap-1.5">
           {groups.map(([c, list]) => (
             <a key={c} href={"#" + catId(c)} className="pill">
-              {c} <span className="text-mute">{list.length}</span>
+              {c} <span className="text-mute" {...edv("support", list.length)}>{list.length}</span>
             </a>
           ))}
-          <a href="#contact" className="pill">Contact us</a>
+          <a href="#contact" className="pill" {...ed("support.contact-us")}>Contact us</a>
         </nav>
       )}
 
       <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-2">
         {groups.map(([c, list]) => (
           <section key={c} id={catId(c)} className="scroll-mt-6" aria-labelledby={catId(c) + "-h"}>
-            <h2 id={catId(c) + "-h"} className="text-[13px] font-medium">{c}</h2>
+            <h2 id={catId(c) + "-h"} className="text-[13px] font-medium" {...edv("support", c)}>{c}</h2>
             <div className="mt-2 border-t border-hair">
               {list.map((a) => (
                 <details key={a.slug} id={a.slug} className="group scroll-mt-6 border-b border-hair">
@@ -74,15 +75,15 @@ export default async function SupportPage() {
             </div>
           </section>
         ))}
-        {groups.length === 0 && <p className="text-[13px] text-mute">Answers are loading slowly right now. Write to us below and we will help directly.</p>}
+        {groups.length === 0 && <p className="text-[13px] text-mute" {...ed("support.answers-are-loading-slowly-right")}>Answers are loading slowly right now. Write to us below and we will help directly.</p>}
       </div>
 
       <section id="contact" className="mt-14 scroll-mt-6 grid gap-6 md:grid-cols-[1fr_1.4fr]" aria-labelledby="contact-h">
         <div>
-          <h2 id="contact-h" className="text-[15px] font-medium tracking-[-0.01em]">Still stuck? Send us a message</h2>
-          <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-mute">It becomes a ticket with an id, and we reply to your email, usually within a day. For billing questions, use the email you paid with.</p>
+          <h2 id="contact-h" className="text-[15px] font-medium tracking-[-0.01em]" {...ed("support.still-stuck-send-us-a")}>Still stuck? Send us a message</h2>
+          <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-mute" {...ed("support.it-becomes-a-ticket-with")}>It becomes a ticket with an id, and we reply to your email, usually within a day. For billing questions, use the email you paid with.</p>
           <p className="mt-4 text-[13px] text-mute">
-            Or email <a href={"mailto:" + email} className="font-medium text-ink underline underline-offset-2">{email}</a>
+            Or email <a href={"mailto:" + email} className="font-medium text-ink underline underline-offset-2" {...edv("support", email)}>{email}</a>
           </p>
         </div>
         <div className="card p-5">

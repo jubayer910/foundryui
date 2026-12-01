@@ -1,3 +1,4 @@
+import { ed, edv } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/site/page-head";
@@ -51,7 +52,7 @@ export default function ThemePage() {
         ]}
       />
       <PageHead edit="theme" title="Dashboard theme generator" sub="Make an Ingot system look like your product, not like every other AI-built app." />
-      <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-mute">
+      <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-mute" {...ed("theme.pick-your-brand-colour-greys")}>
         Pick your brand colour, greys, corners, font and density. The preview below is built from real Ingot components, so what you see is what your app gets. Every text colour is checked to WCAG AA, then you export the tokens or hand them to your agent. Free, no account.
       </p>
 
@@ -64,12 +65,12 @@ export default function ThemePage() {
           <CIcon name="plug" size={18} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-medium">Let your agent build with this theme</p>
+          <p className="text-[13px] font-medium" {...ed("theme.let-your-agent-build-with")}>Let your agent build with this theme</p>
           <p className="text-[13px] text-mute">Connect the Ingot UI MCP server and your agent writes screens from {fmt(STATS.coded)} checked components in your colours. The free plan includes the Loopo system and 50 MCP calls a day.</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <Link href="/sign-up" className="btn-ink">Create a free account</Link>
-          <Link href="/mcp" className="btn-line">Connect your agent</Link>
+          <Link href="/sign-up" className="btn-ink" {...ed("theme.create-a-free-account")}>Create a free account</Link>
+          <Link href="/mcp" className="btn-line" {...ed("theme.connect-your-agent")}>Connect your agent</Link>
         </div>
       </aside>
 
@@ -77,12 +78,12 @@ export default function ThemePage() {
         <aside className="hidden lg:block">
           <nav className="sticky top-5 flex flex-col text-[13px]" aria-label="On this page">
             {[["what", "What it does"], ["use", "Use the export"], ["checks", "How it checks"], ["faq", "FAQ"]].map(([id, l]) => (
-              <a key={id} href={"#" + id} className="rounded-[6px] px-2 py-1 leading-snug text-mute hover:bg-tile hover:text-ink">{l}</a>
+              <a key={id} href={"#" + id} className="rounded-[6px] px-2 py-1 leading-snug text-mute hover:bg-tile hover:text-ink" {...edv("theme", l)}>{l}</a>
             ))}
           </nav>
         </aside>
         <article className="min-w-0 max-w-2xl">
-          <h2 id="what" className={H}>What it does</h2>
+          <h2 id="what" className={H} {...ed("theme.what-it-does")}>What it does</h2>
           <p className={P}>
             Most apps built with an AI agent share one look: the same grey cards, the same blue button, the same radius. Ingot UI already gives your agent {systems.length} complete dashboard systems instead of improvised markup. This tool takes one of them and makes it yours. From a brand colour and four choices it writes the whole <code className="font-fu-mono text-[12px]">--fu-*</code> token set the components read:
           </p>
@@ -99,7 +100,7 @@ export default function ThemePage() {
             ))}
           </ul>
 
-          <h2 id="use" className={H}>How to use the export</h2>
+          <h2 id="use" className={H} {...ed("theme.how-to-use-the-export")}>How to use the export</h2>
           <ol className="mt-3 flex flex-col gap-3">
             {[
               ["CSS variables.", "Save the file as styles/ingot/<name>.css and import it after your base Ingot token file. Its values win, and it is also scoped to data-system=\"<name>\" if you want it on one area only."],
@@ -109,38 +110,38 @@ export default function ThemePage() {
             ].map(([h, b], i) => (
               <li key={h} className="flex gap-3 text-[14px] leading-relaxed text-ink-2">
                 <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-chip text-[12px] font-medium text-ink tabular-nums">{i + 1}</span>
-                <span><strong className="font-medium text-ink">{h}</strong> {b}</span>
+                <span><strong className="font-medium text-ink" {...edv("theme", h)}>{h}</strong> {b}</span>
               </li>
             ))}
           </ol>
           <p className={P}>
-            Every file starts with a link back to your settings, and the address bar always holds a shareable link to the current theme. New to the setup? The <Link href="/docs" className={A}>docs</Link> cover installing tokens by hand, and the <Link href="/mcp" className={A}>MCP page</Link> shows how to connect Claude Code, Cursor, Codex or VS Code.
+            Every file starts with a link back to your settings, and the address bar always holds a shareable link to the current theme. New to the setup? The <Link href="/docs" className={A} {...ed("theme.docs")}>docs</Link> cover installing tokens by hand, and the <Link href="/mcp" className={A} {...ed("theme.mcp-page")}>MCP page</Link> shows how to connect Claude Code, Cursor, Codex or VS Code.
           </p>
 
-          <h2 id="checks" className={H}>How it checks your theme</h2>
-          <p className={P}>
+          <h2 id="checks" className={H} {...ed("theme.how-it-checks-your-theme")}>How it checks your theme</h2>
+          <p className={P} {...ed("theme.the-contrast-panel-shows-the")}>
             The contrast panel shows the real ratio for each pairing a dashboard uses: button text on the accent, accent text on white and on its tint, headings, body and muted text on the page and surface, and accent shapes on white. Text must reach 4.5:1 and shapes 3:1 (WCAG 2.2 AA). When a value would fail, the generator moves only its lightness, keeping hue and saturation, until it passes, and tells you what it changed. The chart colours can be previewed through protanopia, deuteranopia and tritanopia simulations.
           </p>
           <p className={P}>
-            Read more about how token-based theming works in the guide to <Link href="/blog/dashboard-design-system-tailwind-tokens" className={A}>dashboard design system tokens</Link>, or start from a finished look on the <Link href="/systems" className={A}>systems page</Link>.
+            Read more about how token-based theming works in the guide to <Link href="/blog/dashboard-design-system-tailwind-tokens" className={A} {...ed("theme.dashboard-design-system-tokens")}>dashboard design system tokens</Link>, or start from a finished look on the <Link href="/systems" className={A} {...ed("theme.systems-page")}>systems page</Link>.
           </p>
 
-          <h2 id="faq" className={H}>FAQ</h2>
+          <h2 id="faq" className={H} {...ed("theme.faq")}>FAQ</h2>
           <div className="mt-3 border-t border-hair">
             {FAQ.map((f) => (
               <details key={f.q} className="group border-b border-hair py-3">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-medium text-ink [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[14px] font-medium">{f.q}</h3>
+                  <h3 className="text-[14px] font-medium" {...edv("theme", f.q)}>{f.q}</h3>
                   <Icon name="chevron-down" size={14} className="shrink-0 text-mute transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{f.a}</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-ink-2" {...edv("theme", f.a)}>{f.a}</p>
               </details>
             ))}
           </div>
 
           <p className="mt-10 flex flex-wrap gap-1.5">
-            <Link href="/systems/loopo" className="btn-ink">Browse the free Loopo system</Link>
-            <Link href="/pricing" className="btn-line">See plans</Link>
+            <Link href="/systems/loopo" className="btn-ink" {...ed("theme.browse-the-free-loopo-system")}>Browse the free Loopo system</Link>
+            <Link href="/pricing" className="btn-line" {...ed("theme.see-plans")}>See plans</Link>
           </p>
         </article>
       </div>

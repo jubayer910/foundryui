@@ -1,3 +1,4 @@
+import { ed, edv } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { pageMeta } from "@/lib/seo";
@@ -22,8 +23,8 @@ export default async function ChangelogPage() {
   return (
     <div className="max-w-3xl">
       <PageHead edit="changelog" title="Changelog" sub="What shipped, newest first.">
-        <a href="/changelog/rss.xml" className="pill">RSS</a>
-        <a href="/roadmap" className="pill">Roadmap</a>
+        <a href="/changelog/rss.xml" className="pill" {...ed("changelog.rss")}>RSS</a>
+        <a href="/roadmap" className="pill" {...ed("changelog.roadmap")}>Roadmap</a>
       </PageHead>
       {(failed || !log.length) && (
         <p className="mt-6 border-t border-hair pt-5 text-[13px] text-mute">{failed ? "The changelog can't be loaded right now. Try again in a minute." : "Nothing here yet."}</p>
@@ -35,7 +36,7 @@ export default async function ChangelogPage() {
             <IlloTile scene={e.scene} label={e.title} className="mt-2 hidden h-[110px] sm:block" />
           </div>
           <div>
-          <h2 className="text-[14px] font-medium">{e.title}</h2>
+          <h2 className="text-[14px] font-medium" {...edv("changelog", e.title)}>{e.title}</h2>
           <ul className="mt-2 flex flex-col gap-1.5 text-[13px] text-mute">
             {e.items.map((b, i) => (
               <li key={i} className="flex items-start gap-2">

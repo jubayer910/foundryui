@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ed } from "@/lib/content/edit";
+import { ed, edv } from "@/lib/content/edit";
 import { StreakArt, type ArtShape } from "./streak-art";
 import { StreakIngot } from "./streak-ingot";
 
@@ -15,7 +15,8 @@ import { StreakIngot } from "./streak-ingot";
  */
 export function PageHero({ title, sub, art, eyebrow, edit, aside, width, children }: { title: string; sub?: ReactNode; art: ArtShape | "ingot"; eyebrow?: ReactNode; edit?: string; aside?: ReactNode; width?: number; children?: ReactNode }) {
   // "pricing" edits pricing.head.title; a dotted base like "mcp.hero" edits mcp.hero.title
-  const e = (k: string) => (edit ? ed(edit.includes(".") ? `${edit}.${k}` : `${edit}.head.${k}`) : {});
+  // pages without an edit key still get editable text, keyed by the default words
+  const e = (k: string) => (edit ? ed(edit.includes(".") ? `${edit}.${k}` : `${edit}.head.${k}`) : edv("hero", k === "title" ? title : sub));
   const artCls = "-z-10 !overflow-visible" + (aside ? " max-lg:hidden" : "");
   // full width of the page even inside a max-width wrapper: 100cqw is the main column (site-main is a container)
   return (

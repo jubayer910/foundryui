@@ -22,8 +22,11 @@ export async function withContent(req: Request, env: { KV: unknown }, res: Respo
   const desc = map[seoKey(path, "description")];
   let rw = new HTMLRewriter().on("[data-edit]", {
     element(el) {
-      const v = map![el.getAttribute("data-edit") || ""];
+      const k = el.getAttribute("data-edit") || "";
+      const v = map![k];
       if (v !== undefined) el.setInnerContent(v);
+      // the eye button in admin → Pages: hidden, not removed, so React still finds the element when it hydrates
+      if (map!["hide:" + k]) el.setAttribute("hidden", "");
     },
   });
   if (title) {

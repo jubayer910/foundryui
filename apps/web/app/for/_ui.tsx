@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Rich } from "@/components/site/blog/rich";
-import { ed } from "@/lib/content/edit";
+import { ed, edv } from "@/lib/content/edit";
 
 /** Shared, server-only building blocks for the /for and /compare landing pages. */
 
@@ -15,7 +15,7 @@ export function Crumbs({ trail }: { trail: [string, string][] }) {
         {trail.map(([name, href], i) => (
           <li key={href} className="flex items-center gap-1">
             {i > 0 && <span aria-hidden="true">/</span>}
-            {i === trail.length - 1 ? <span aria-current="page" className="text-ink">{name}</span> : <Link href={href} className="hover:text-ink">{name}</Link>}
+            {i === trail.length - 1 ? <span aria-current="page" className="text-ink" {...edv("shared", name)}>{name}</span> : <Link href={href} className="hover:text-ink" {...edv("shared", name)}>{name}</Link>}
           </li>
         ))}
       </ol>
@@ -28,8 +28,8 @@ export function Section({ id, title, sub, children, className = "mt-14", edit }:
   return (
     <section aria-labelledby={id} className={className}>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <h2 id={id} className={H2} {...e("h")}>{title}</h2>
-        {sub && <p className="page-sub" {...e("sub")}>{sub}</p>}
+        <h2 id={id} className={H2} {...e("h")} {...edv("shared", title)}>{title}</h2>
+        {sub && <p className="page-sub" {...e("sub")} {...edv("shared", sub)}>{sub}</p>}
       </div>
       {children}
     </section>
@@ -42,7 +42,7 @@ export function Faq({ id = "faq", title = "Questions", faq }: { id?: string; tit
       <div className="mt-3 max-w-3xl border-t border-hair">
         {faq.map((f) => (
           <div key={f.q} className="border-b border-hair py-3">
-            <h3 className="text-[13px] font-medium">{f.q}</h3>
+            <h3 className="text-[13px] font-medium" {...edv("shared", f.q)}>{f.q}</h3>
             <p className="mt-1 text-[13px] leading-relaxed text-mute"><Rich x={f.a} /></p>
           </div>
         ))}
@@ -58,7 +58,7 @@ export function Steps({ steps }: { steps: [string, ReactNode][] }) {
       {steps.map(([h, b], i) => (
         <li key={h} className="flex gap-3 text-[14px] leading-relaxed text-ink-2">
           <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-chip text-[12px] font-medium text-ink tabular-nums">{i + 1}</span>
-          <span><strong className="font-medium text-ink">{h}</strong> {b}</span>
+          <span><strong className="font-medium text-ink" {...edv("shared", h)}>{h}</strong> {b}</span>
         </li>
       ))}
     </ol>
@@ -72,8 +72,8 @@ export function LinkCards({ links }: { links: { href: string; title: string; not
       {links.map((l) => (
         <li key={l.href}>
           <Link href={l.href} className="card block h-full p-4 transition-colors hover:bg-tile">
-            <span className="block text-[13px] font-medium leading-snug">{l.title}</span>
-            {l.note && <span className="mt-1 block text-[12.5px] leading-snug text-mute">{l.note}</span>}
+            <span className="block text-[13px] font-medium leading-snug" {...edv("shared", l.title)}>{l.title}</span>
+            {l.note && <span className="mt-1 block text-[12.5px] leading-snug text-mute" {...edv("shared", l.note)}>{l.note}</span>}
           </Link>
         </li>
       ))}
@@ -86,7 +86,7 @@ export function PillLinks({ links, label }: { links: { href: string; label: stri
   return (
     <ul aria-label={label} className="mt-3 flex flex-wrap gap-1.5">
       {links.map((l) => (
-        <li key={l.href}><Link href={l.href} className="pill">{l.label}</Link></li>
+        <li key={l.href}><Link href={l.href} className="pill" {...edv("shared", l.label)}>{l.label}</Link></li>
       ))}
     </ul>
   );

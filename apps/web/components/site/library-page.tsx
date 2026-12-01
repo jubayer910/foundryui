@@ -13,7 +13,7 @@ import { ProofStrip, HOME_PROOF } from "./proof-strip";
 import { posts, readingTime } from "@/lib/blog";
 import { clientEntries } from "@/lib/seo-entries";
 import { HUBS } from "@/lib/hubs";
-import { ed } from "@/lib/content/edit";
+import { ed, edv } from "@/lib/content/edit";
 
 /**
  * Guides that already rank on Google (Search Console, Nov 2026) and get a link from the home page, which carries
@@ -69,8 +69,8 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
               <Link key={m.href} href={m.href} className="card group flex items-center gap-3 p-2 transition-colors hover:bg-tile">
                 <IlloTile scene={m.scene} label="" className="h-[76px] w-[104px] shrink-0" />
                 <span className="min-w-0 pr-2">
-                  <span className="block text-[13px] font-medium">{m.h}</span>
-                  <span className="mt-1 block text-[12.5px] leading-snug text-mute">{m.b}</span>
+                  <span className="block text-[13px] font-medium" {...edv("home", m.h)}>{m.h}</span>
+                  <span className="mt-1 block text-[12.5px] leading-snug text-mute" {...edv("home", m.b)}>{m.b}</span>
                 </span>
               </Link>
             );
@@ -82,10 +82,10 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
 
       {intro && (
         <nav className="mt-10" aria-labelledby="home-categories">
-          <h2 id="home-categories" className="text-[13px] font-medium">Browse by category</h2>
+          <h2 id="home-categories" className="text-[13px] font-medium" {...ed("home.browse-by-category")}>Browse by category</h2>
           <ul className="mt-3 flex flex-wrap gap-1.5">
             {[...HUBS.map((h) => ({ href: "/categories/" + h.slug, name: h.h1 })), { href: "/charts", name: "Charts" }].map((l) => (
-              <li key={l.href}><Link href={l.href} className="pill">{l.name}</Link></li>
+              <li key={l.href}><Link href={l.href} className="pill" {...edv("home", l.name)}>{l.name}</Link></li>
             ))}
           </ul>
         </nav>
@@ -94,9 +94,9 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
       {intro && posts.length > 0 && (
         <section className="mt-10" aria-labelledby="home-resources">
           <div className="flex items-baseline gap-2">
-            <h2 id="home-resources" className="text-[13px] font-medium">Resources</h2>
-            <p className="text-[13px] text-mute max-sm:hidden">Guides for founders building dashboards.</p>
-            <Link href="/blog" className="ml-auto shrink-0 text-[13px] text-mute hover:text-ink">All guides</Link>
+            <h2 id="home-resources" className="text-[13px] font-medium" {...ed("home.resources")}>Resources</h2>
+            <p className="text-[13px] text-mute max-sm:hidden" {...ed("home.guides-for-founders-building-dashboards")}>Guides for founders building dashboards.</p>
+            <Link href="/blog" className="ml-auto shrink-0 text-[13px] text-mute hover:text-ink" {...ed("home.all-guides")}>All guides</Link>
           </div>
           <ul className="mt-3 grid gap-3 md:grid-cols-3">
             {posts.slice(0, 3).map((p) => (
@@ -105,7 +105,7 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
                   <PostCover slug={p.slug} category={p.category} title={p.title} size="small" />
                   <span className="px-2 pb-2 pt-3">
                     <span className="block text-[12px] text-mute">{p.category}, {readingTime(p)} min read</span>
-                    <span className="mt-1 block text-[13px] font-medium leading-snug">{p.title}</span>
+                    <span className="mt-1 block text-[13px] font-medium leading-snug" {...edv("home", p.title)}>{p.title}</span>
                   </span>
                 </Link>
               </li>

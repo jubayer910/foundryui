@@ -17,8 +17,10 @@ export function ContentPatch() {
     const apply = (map: ContentMap) => {
       if (!alive) return;
       for (const el of document.querySelectorAll<HTMLElement>("[data-edit]")) {
-        const v = map[el.dataset.edit || ""];
+        const k = el.dataset.edit || "";
+        const v = map[k];
         if (v !== undefined && el.textContent !== v) el.textContent = v;
+        if (map["hide:" + k]) el.hidden = true;
       }
       const t = map[seoKey(normPath(path || "/"), "title")];
       if (t && document.title !== t) document.title = t;

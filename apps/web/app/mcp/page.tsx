@@ -8,7 +8,7 @@ import { CopyBlock } from "@/components/site/copy-block";
 import { ConnectAgent } from "@/components/site/connect-agent";
 import { CLIENTS, configText, mcpUrlFor } from "@/components/site/connect-agent-config";
 import { ClientLogo } from "@/components/site/client-logo";
-import { ed } from "@/lib/content/edit";
+import { ed, edv } from "@/lib/content/edit";
 
 export const metadata: Metadata = pageMeta({
   title: "MCP server for UI components: Claude Code, Cursor, Codex",
@@ -94,19 +94,19 @@ export default function McpPage() {
         sub={`Connect your AI agent once. It gets ${fmt(STATS.coded)} React components checked against Figma, the design tokens and an audit, so the screens it writes look like one product, not a template.`}
       >
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <a href="#connect" className="hero-btn hero-btn-ink !h-10">Connect your agent</a>
-          <a href="#tools" className="hero-btn hero-btn-line !h-10">See what it can do</a>
-          <span className="text-[12px] text-mute">Free account · 50 calls a day · no card</span>
+          <a href="#connect" className="hero-btn hero-btn-ink !h-10" {...ed("mcp.connect-your-agent")}>Connect your agent</a>
+          <a href="#tools" className="hero-btn hero-btn-line !h-10" {...ed("mcp.see-what-it-can-do")}>See what it can do</a>
+          <span className="text-[12px] text-mute" {...ed("mcp.free-account-50-calls-a")}>Free account · 50 calls a day · no card</span>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="text-[12px] text-mute">Works with</span>
+          <span className="text-[12px] text-mute" {...ed("mcp.works-with")}>Works with</span>
           {CLIENTS.map((c) => (
             <a key={c.id} href={"?client=" + c.id + "#connect"} className="flex items-center gap-1.5 text-[13px] font-medium text-ink-2 hover:text-ink">
               <ClientLogo id={c.id} size={18} />
               {c.name}
             </a>
           ))}
-          <span className="text-[12px] text-mute">and any MCP client</span>
+          <span className="text-[12px] text-mute" {...ed("mcp.and-any-mcp-client")}>and any MCP client</span>
         </div>
       </PageHero>
 
@@ -115,10 +115,10 @@ export default function McpPage() {
         <aside className="hidden lg:block">
           <IlloTile scene="plug" label="An AI agent plugged into the Ingot UI library" className="h-[170px]" />
           <ul className="mt-4 flex flex-col gap-3 text-[13px] text-ink-2">
-            <li><span className="font-medium text-ink">Free to start.</span> 50 calls a day on a free account. <Link href="/pricing" className="underline underline-offset-2">Pro</Link> is unlimited.</li>
-            <li><span className="font-medium text-ink">No key to paste.</span> Your agent signs in through the browser. It only reads the library; revoke it any time in <Link href="/account?tab=keys" className="underline underline-offset-2">Account</Link>.</li>
-            <li><span className="font-medium text-ink">Remembers the system.</span> init_project writes rules files, so every new session stays on your design system.</li>
-            <li><span className="font-medium text-ink">No agent?</span> The <a href="#cli" className="underline underline-offset-2">CLI</a> adds the same components.</li>
+            <li><span className="font-medium text-ink" {...ed("mcp.free-to-start")}>Free to start.</span> 50 calls a day on a free account. <Link href="/pricing" className="underline underline-offset-2" {...ed("mcp.pro")}>Pro</Link> is unlimited.</li>
+            <li><span className="font-medium text-ink" {...ed("mcp.no-key-to-paste")}>No key to paste.</span> Your agent signs in through the browser. It only reads the library; revoke it any time in <Link href="/account?tab=keys" className="underline underline-offset-2" {...ed("mcp.account")}>Account</Link>.</li>
+            <li><span className="font-medium text-ink" {...ed("mcp.remembers-the-system")}>Remembers the system.</span> init_project writes rules files, so every new session stays on your design system.</li>
+            <li><span className="font-medium text-ink" {...ed("mcp.no-agent")}>No agent?</span> The <a href="#cli" className="underline underline-offset-2" {...ed("mcp.cli")}>CLI</a> adds the same components.</li>
           </ul>
         </aside>
       </div>
@@ -127,12 +127,12 @@ export default function McpPage() {
         <h2 id="tools-h" className={H2}>
           What your agent can do <span className="font-normal text-mute">{TOOLS.length} tools</span>
         </h2>
-        <p className="mt-1 text-[13px] text-mute">You never call these yourself. Ask in plain words and the agent picks the right one.</p>
+        <p className="mt-1 text-[13px] text-mute" {...ed("mcp.you-never-call-these-yourself")}>You never call these yourself. Ask in plain words and the agent picks the right one.</p>
         <div className="mt-3 grid gap-px overflow-hidden rounded-[10px] border border-hair bg-hair sm:grid-cols-2">
           {TOOLS.map(([n, d]) => (
             <div key={n} className="bg-white px-4 py-3">
               <code className="font-fu-mono text-[12px]">{n}</code>
-              <p className="mt-0.5 text-[13px] text-mute">{d}</p>
+              <p className="mt-0.5 text-[13px] text-mute" {...edv("mcp", d)}>{d}</p>
             </div>
           ))}
           {TOOLS.length % 2 === 1 && <div className="bg-white max-sm:hidden" aria-hidden="true" />}
@@ -149,7 +149,7 @@ export default function McpPage() {
         </div>
         <p className="mt-2 text-[12px] text-mute">Where it goes: {CLIENTS.map((c) => c.name + " → " + configText(c.id, MCP_URL, "").label).join(", ")}.</p>
         <p className="mt-4 text-[13px] text-mute">
-          With an API key instead: send <code className="font-fu-mono text-[12px]">Authorization: Bearer</code> and a key from <Link href="/account?tab=keys" className="underline underline-offset-2">Account</Link>. Replace YOUR_API_KEY below.
+          With an API key instead: send <code className="font-fu-mono text-[12px]">Authorization: Bearer</code> and a key from <Link href="/account?tab=keys" className="underline underline-offset-2" {...ed("mcp.account-2")}>Account</Link>. Replace YOUR_API_KEY below.
         </p>
         <div className="mt-3">
           <CopyBlock blocks={CLIENTS.map((c) => ({ label: c.name, icon: <ClientLogo id={c.id} size={13} />, code: configText(c.id, MCP_URL, "YOUR_API_KEY").code }))} />
@@ -165,7 +165,7 @@ export default function McpPage() {
       </section>
 
       <section className="mt-14 max-w-[760px]" aria-labelledby="faq-h">
-        <h2 id="faq-h" className={H2}>Questions</h2>
+        <h2 id="faq-h" className={H2} {...ed("mcp.questions")}>Questions</h2>
         <div className="mt-3 flex flex-col gap-2">
           {FAQ.map((f, i) => (
             <details key={f.q} open={i === 0} className="group rounded-[10px] bg-tile px-4 py-3 open:pb-4">
@@ -173,7 +173,7 @@ export default function McpPage() {
                 {f.q}
                 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0 text-mute transition-transform group-open:rotate-180"><path d="M6 9l6 6l6 -6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </summary>
-              <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{f.a}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink-2" {...edv("mcp", f.a)}>{f.a}</p>
             </details>
           ))}
         </div>
@@ -181,15 +181,15 @@ export default function McpPage() {
 
       <section className="card mt-14 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
         <div className="flex-1">
-          <h2 className="text-[16px] font-medium tracking-[-0.01em]">Give your agent a design system</h2>
-          <p className="mt-1 text-[13px] text-mute">One minute to connect. Every screen after that is built from components that match.</p>
+          <h2 className="text-[16px] font-medium tracking-[-0.01em]" {...ed("mcp.give-your-agent-a-design")}>Give your agent a design system</h2>
+          <p className="mt-1 text-[13px] text-mute" {...ed("mcp.one-minute-to-connect-every")}>One minute to connect. Every screen after that is built from components that match.</p>
         </div>
         <div className="flex items-center gap-1.5">
           {CLIENTS.map((c) => (
             <ClientLogo key={c.id} id={c.id} size={20} />
           ))}
         </div>
-        <a href="#connect" className="btn-ink">Connect your agent</a>
+        <a href="#connect" className="btn-ink" {...ed("mcp.connect-your-agent-2")}>Connect your agent</a>
       </section>
     </div>
   );

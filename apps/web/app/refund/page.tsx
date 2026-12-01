@@ -1,3 +1,4 @@
+import { ed } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, List, LP } from "@/components/site/legal-page";
@@ -12,14 +13,14 @@ export default function RefundPage() {
       title="Refund Policy"
       sub="7 days on every paid plan, no questions asked."
       sections={[
-        { id: "promise", h: "Our promise", body: <p className={LP}>If Ingot UI is not right for you, you can get your money back within 7 days of paying, on every paid plan: Pro monthly, Pro yearly and Lifetime. You don’t need to give a reason.</p> },
+        { id: "promise", h: "Our promise", body: <p className={LP} {...ed("refund.if-ingot-ui-is-not")}>If Ingot UI is not right for you, you can get your money back within 7 days of paying, on every paid plan: Pro monthly, Pro yearly and Lifetime. You don’t need to give a reason.</p> },
         {
           id: "how",
           h: "How to ask for a refund",
           body: (
             <List
               items={[
-                <>Write to <a href="mailto:support@ingotui.com" className="font-medium text-ink underline underline-offset-2">support@ingotui.com</a> from the email you paid with, or reply to your receipt email. Include the order number if you have it.</>,
+                <>Write to <a href="mailto:support@ingotui.com" className="font-medium text-ink underline underline-offset-2" {...ed("refund.support-ingotui-com")}>support@ingotui.com</a> from the email you paid with, or reply to your receipt email. Include the order number if you have it.</>,
                 "We refund the full amount to the original payment method, usually within 2 business days. Your bank may take 5 to 10 business days to show it.",
                 "Payments are processed by Creem, our Merchant of Record, so the refund goes back through Creem to the card or wallet you paid with.",
               ]}
@@ -30,7 +31,7 @@ export default function RefundPage() {
           id: "subscriptions",
           h: "Cancelling a subscription",
           body: (
-            <p className={LP}>
+            <p className={LP} {...ed("refund.you-can-cancel-pro-or")}>
               You can cancel Pro or Team any time from Manage billing in your Account, which opens the Creem customer portal, or write to support@ingotui.com and we cancel it for you. Cancelling stops the next renewal; Pro stays active until the end of the period you paid for. Renewal payments after the first 7 days are not refunded automatically, but write to us if you were charged by mistake and we will look at it.
             </p>
           ),

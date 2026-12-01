@@ -1,3 +1,4 @@
+import { ed, edv } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
 import { publicBuyers } from "@/lib/buyer-wall";
@@ -46,7 +47,7 @@ export default async function WallOfLove() {
       {/* Lifetime buyers who chose to be shown (Account → Show me as a Lifetime buyer); hidden until someone opts in */}
       {buyers.length > 0 && (
         <section className="mt-12" aria-labelledby="buyers-h">
-          <h2 id="buyers-h" className="text-[13px] font-medium">Lifetime buyers</h2>
+          <h2 id="buyers-h" className="text-[13px] font-medium" {...ed("wall-of-love.lifetime-buyers")}>Lifetime buyers</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {buyers.map((b) => (
               <li key={b.userId} className="card flex items-center gap-2 py-1.5 pl-1.5 pr-3">
@@ -57,8 +58,8 @@ export default async function WallOfLove() {
                   <span className="flex size-7 items-center justify-center rounded-full bg-ink text-[11px] font-medium text-white">{b.name.slice(0, 1).toUpperCase()}</span>
                 )}
                 <span className="text-[13px] leading-tight">
-                  <span className="font-medium">{b.name}</span>
-                  {b.role && <span className="block text-[12px] text-mute">{b.role}</span>}
+                  <span className="font-medium" {...edv("wall-of-love", b.name)}>{b.name}</span>
+                  {b.role && <span className="block text-[12px] text-mute" {...edv("wall-of-love", b.role)}>{b.role}</span>}
                 </span>
               </li>
             ))}

@@ -1,3 +1,4 @@
+import { ed, edv } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
@@ -196,14 +197,14 @@ function Mark({ cell }: { cell: Cell }) {
           <Icon name={cell.v === "yes" ? "check" : cell.v === "no" ? "x" : "mail"} size={13} strokeWidth={2} />
         </span>
         {cell.v === "ask" ? (
-          <a href={MAILTO} className="underline underline-offset-2 hover:no-underline">
+          <a href={MAILTO} className="underline underline-offset-2 hover:no-underline" {...edv("license", label)}>
             {label}
           </a>
         ) : (
           label
         )}
       </span>
-      {cell.note && <span className="pl-[26px] text-[12px] leading-snug text-mute">{cell.note}</span>}
+      {cell.note && <span className="pl-[26px] text-[12px] leading-snug text-mute" {...edv("license", cell.note)}>{cell.note}</span>}
     </span>
   );
 }
@@ -233,7 +234,7 @@ export default function LicensePage() {
       <PageHead edit="license" title="License" sub="What you can build with Ingot UI, in plain English." />
 
       <section aria-labelledby="short" className="card mt-5 p-5 sm:p-6">
-        <h2 id="short" className="text-[15px] font-medium">The short version</h2>
+        <h2 id="short" className="text-[15px] font-medium" {...ed("license.the-short-version")}>The short version</h2>
         <ul className="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
           {[
             ["check", "With Pro, Lifetime or a team deal: unlimited commercial projects, your SaaS, paid products and client work."],
@@ -260,15 +261,15 @@ export default function LicensePage() {
         <aside className="hidden lg:block">
           <nav className="sticky top-5 mt-12 flex flex-col text-[13px]" aria-label="On this page">
             {[["matrix", "What each plan covers"], ["questions", "Questions"], ["terms", "Full licence terms"]].map(([id, l]) => (
-              <a key={id} href={"#" + id} className="rounded-[6px] px-2 py-1 leading-snug text-mute hover:bg-tile hover:text-ink">{l}</a>
+              <a key={id} href={"#" + id} className="rounded-[6px] px-2 py-1 leading-snug text-mute hover:bg-tile hover:text-ink" {...edv("license", l)}>{l}</a>
             ))}
           </nav>
         </aside>
 
         <div className="min-w-0">
-          <h2 id="matrix" className={H}>What each plan covers</h2>
+          <h2 id="matrix" className={H} {...ed("license.what-each-plan-covers")}>What each plan covers</h2>
           <p className={P + " max-w-2xl"}>
-            Find your use case, read across. Prices and seats are on <Link href="/pricing" className={A}>pricing</Link>. The Team plan gives each seat the Pro terms.
+            Find your use case, read across. Prices and seats are on <Link href="/pricing" className={A} {...ed("license.pricing")}>pricing</Link>. The Team plan gives each seat the Pro terms.
           </p>
 
           {/* Table from md up */}
@@ -277,11 +278,11 @@ export default function LicensePage() {
               <caption className="sr-only">Licence by use case and plan</caption>
               <thead>
                 <tr className="text-left">
-                  <th scope="col" className="w-[34%] px-4 py-3 font-normal text-mute">Use case</th>
+                  <th scope="col" className="w-[34%] px-4 py-3 font-normal text-mute" {...ed("license.use-case")}>Use case</th>
                   {PLANS.map((p) => (
                     <th key={p.key} scope="col" className="px-4 py-3 align-bottom font-medium">
                       {p.name}
-                      <span className="block text-[12px] font-normal text-mute">{p.sub}</span>
+                      <span className="block text-[12px] font-normal text-mute" {...edv("license", p.sub)}>{p.sub}</span>
                     </th>
                   ))}
                 </tr>
@@ -291,7 +292,7 @@ export default function LicensePage() {
                   <tr key={r.use} className="border-t border-hair align-top">
                     <th scope="row" className="px-4 py-3.5 text-left font-medium">
                       {r.use}
-                      <span className="mt-0.5 block text-[12px] font-normal leading-snug text-mute">{r.detail}</span>
+                      <span className="mt-0.5 block text-[12px] font-normal leading-snug text-mute" {...edv("license", r.detail)}>{r.detail}</span>
                     </th>
                     {PLANS.map((p) => (
                       <td key={p.key} className="px-4 py-3.5">
@@ -308,12 +309,12 @@ export default function LicensePage() {
           <ul className="mt-4 flex flex-col gap-3 md:hidden">
             {ROWS.map((r) => (
               <li key={r.use} className="card p-4">
-                <h3 className="text-[14px] font-medium">{r.use}</h3>
-                <p className="mt-0.5 text-[12px] leading-snug text-mute">{r.detail}</p>
+                <h3 className="text-[14px] font-medium" {...edv("license", r.use)}>{r.use}</h3>
+                <p className="mt-0.5 text-[12px] leading-snug text-mute" {...edv("license", r.detail)}>{r.detail}</p>
                 <dl className="mt-3 flex flex-col gap-2.5 border-t border-hair pt-3 text-[13px]">
                   {PLANS.map((p) => (
                     <div key={p.key} className="grid grid-cols-[104px_1fr] gap-3">
-                      <dt className="text-mute">{p.name}</dt>
+                      <dt className="text-mute" {...edv("license", p.name)}>{p.name}</dt>
                       <dd>
                         <Mark cell={r[p.key]} />
                       </dd>
@@ -324,26 +325,26 @@ export default function LicensePage() {
             ))}
           </ul>
 
-          <h2 id="questions" className={H}>Questions</h2>
+          <h2 id="questions" className={H} {...ed("license.questions")}>Questions</h2>
           <div className="mt-3 max-w-2xl border-t border-hair">
             {FAQ.map(([q, a]) => (
               <details key={q} className="group border-b border-hair">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 text-[14px] font-medium">
-                  <h3 className="font-medium">{q}</h3>
+                  <h3 className="font-medium" {...edv("license", q)}>{q}</h3>
                   <Icon name="plus" size={14} className="shrink-0 text-mute transition-transform group-open:rotate-45 motion-reduce:transition-none" />
                 </summary>
-                <p className="pb-3 pr-8 text-[14px] leading-relaxed text-ink-2">{a}</p>
+                <p className="pb-3 pr-8 text-[14px] leading-relaxed text-ink-2" {...edv("license", a)}>{a}</p>
               </details>
             ))}
           </div>
           <p className="mt-4 flex items-center gap-2 text-[14px]">
             <Icon name="mail" size={16} className="shrink-0" />
             <span>
-              Questions? Write to <a href={MAILTO} className={A}>{SUPPORT}</a>. A person replies.
+              Questions? Write to <a href={MAILTO} className={A} {...edv("license", SUPPORT)}>{SUPPORT}</a>. A person replies.
             </span>
           </p>
 
-          <h2 id="terms" className={H}>Full licence terms</h2>
+          <h2 id="terms" className={H} {...ed("license.full-licence-terms")}>Full licence terms</h2>
           <p className="mt-1 text-[13px] text-mute">
             Version {VERSION}, effective <time dateTime={EFFECTIVE_ISO}>{EFFECTIVE}</time>. This is the binding text; the summary, table and answers above explain it.
           </p>
@@ -358,7 +359,7 @@ export default function LicensePage() {
                   {t.body.map((b, j) => (
                     <li key={j} className="flex gap-2 text-[14px] leading-relaxed text-ink-2">
                       <span className="shrink-0 tabular-nums text-mute">{i + 1}.{j + 1}</span>
-                      <span>{b}</span>
+                      <span {...edv("license", b)}>{b}</span>
                     </li>
                   ))}
                 </ol>
@@ -366,7 +367,7 @@ export default function LicensePage() {
             ))}
           </ol>
           <p className="mt-10 max-w-2xl text-[13px] leading-relaxed text-mute">
-            Related: <Link href="/pricing" className={A}>Pricing</Link>, <Link href="/docs" className={A}>Docs</Link>, <Link href="/mcp" className={A}>MCP and CLI</Link>, <Link href="/support" className={A}>Support</Link>.
+            Related: <Link href="/pricing" className={A} {...ed("license.pricing-2")}>Pricing</Link>, <Link href="/docs" className={A} {...ed("license.docs")}>Docs</Link>, <Link href="/mcp" className={A} {...ed("license.mcp-and-cli")}>MCP and CLI</Link>, <Link href="/support" className={A} {...ed("license.support")}>Support</Link>.
           </p>
         </div>
       </div>

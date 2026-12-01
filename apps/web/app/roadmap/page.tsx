@@ -1,3 +1,4 @@
+import { ed, edv } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta, JsonLd, breadcrumbLd } from "@/lib/seo";
@@ -43,18 +44,18 @@ export default function RoadmapPage() {
             return (
               <section key={col.id} aria-labelledby={"col-" + col.id} className="min-w-0">
                 <div className="flex items-baseline gap-2 px-1">
-                  <h2 id={"col-" + col.id} className="text-[14px] font-medium">
+                  <h2 id={"col-" + col.id} className="text-[14px] font-medium" {...edv("roadmap", col.title)}>
                     {col.title}
                   </h2>
-                  <span className="text-[12px] tabular-nums text-faint">{list.length}</span>
-                  <p className="ml-auto text-[12px] text-mute">{col.sub}</p>
+                  <span className="text-[12px] tabular-nums text-faint" {...edv("roadmap", list.length)}>{list.length}</span>
+                  <p className="ml-auto text-[12px] text-mute" {...edv("roadmap", col.sub)}>{col.sub}</p>
                 </div>
                 <ul className="mt-2 flex flex-col gap-2">
                   {list.map((it) => (
                     <li key={it.id} id={it.id} className="card flex items-start gap-3 p-3">
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[13px] font-medium leading-snug">{it.title}</h3>
-                        <p className="mt-1 text-[13px] leading-relaxed text-mute">{it.body}</p>
+                        <h3 className="text-[13px] font-medium leading-snug" {...edv("roadmap", it.title)}>{it.title}</h3>
+                        <p className="mt-1 text-[13px] leading-relaxed text-mute" {...edv("roadmap", it.body)}>{it.body}</p>
                       </div>
                       <VoteButton id={it.id} title={it.title} />
                     </li>
@@ -68,11 +69,11 @@ export default function RoadmapPage() {
 
       <section aria-labelledby="missing-t" className="card mt-10 flex flex-wrap items-center gap-3 p-4">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
-          <h2 id="missing-t" className="text-[14px] font-medium">Not on the list?</h2>
-          <p className="mt-1 text-[13px] text-mute">Tell us what your product needs. Requests that many founders share move onto this roadmap.</p>
+          <h2 id="missing-t" className="text-[14px] font-medium" {...ed("roadmap.not-on-the-list")}>Not on the list?</h2>
+          <p className="mt-1 text-[13px] text-mute" {...ed("roadmap.tell-us-what-your-product")}>Tell us what your product needs. Requests that many founders share move onto this roadmap.</p>
         </div>
-        <Link href="/support" className="btn-ink">Suggest something</Link>
-        <Link href="/changelog" className="btn-line">See what shipped</Link>
+        <Link href="/support" className="btn-ink" {...ed("roadmap.suggest-something")}>Suggest something</Link>
+        <Link href="/changelog" className="btn-line" {...ed("roadmap.see-what-shipped")}>See what shipped</Link>
       </section>
     </div>
   );

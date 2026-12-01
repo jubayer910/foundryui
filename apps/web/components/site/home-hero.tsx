@@ -1,3 +1,4 @@
+import { ed, edv } from "@/lib/content/edit";
 import Link from "next/link";
 import { items, systems, FIGMA_LIBRARY_COUNT } from "@/lib/catalog";
 import { CODED_TOTAL, codeCount } from "@/lib/library";
@@ -36,8 +37,8 @@ export function HomeHero() {
   return (
     <section aria-labelledby="home-title" className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,520px)]">
       <div className="min-w-0">
-        <p className="eyebrow">Dashboard UI kit for React and Figma</p>
-        <h1 id="home-title" className="mt-2 max-w-[18ch] text-balance text-[30px] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[36px]">
+        <p className="eyebrow" {...ed("home.showcase.dashboard-ui-kit-for-react")}>Dashboard UI kit for React and Figma</p>
+        <h1 id="home-title" className="mt-2 max-w-[18ch] text-balance text-[30px] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[36px]" {...ed("home.showcase.dashboard-components-your-ai-agent")}>
           Dashboard components your AI agent builds with
         </h1>
         <p className="mt-3 max-w-[56ch] text-pretty text-[14px] leading-relaxed text-ink-2">
@@ -53,12 +54,12 @@ export function HomeHero() {
             Browse the free system
           </Link>
         </div>
-        <p className="mt-2.5 text-[12px] text-mute">Loopo is free. Five copies of any Pro component free, no account needed.</p>
+        <p className="mt-2.5 text-[12px] text-mute" {...ed("home.showcase.loopo-is-free-five-copies")}>Loopo is free. Five copies of any Pro component free, no account needed.</p>
         <dl className="mt-5 grid max-w-[640px] grid-cols-2 gap-x-4 gap-y-3 border-t border-hair pt-4 sm:flex sm:flex-wrap sm:gap-x-8">
           {facts.map((f) => (
             <div key={f.l} className="flex min-w-0 flex-col-reverse justify-end">
-              <dt className="mt-1 text-[12px] leading-snug text-mute sm:whitespace-nowrap">{f.l}</dt>
-              <dd className="text-[18px] font-medium leading-none tracking-[-0.02em] tabular-nums">{f.v}</dd>
+              <dt className="mt-1 text-[12px] leading-snug text-mute sm:whitespace-nowrap" {...edv("home.showcase", f.l)}>{f.l}</dt>
+              <dd className="text-[18px] font-medium leading-none tracking-[-0.02em] tabular-nums" {...edv("home.showcase", f.v)}>{f.v}</dd>
             </div>
           ))}
         </dl>
@@ -91,11 +92,11 @@ export function ShowcaseBand() {
     <details className="card group mt-5 [&_summary::-webkit-details-marker]:hidden">
       <summary className="relative flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 rounded-[8px] px-4 py-3 hover:bg-tile">
         <CIcon name="terminal" size={16} className="shrink-0" />
-        <h2 className="text-[13px] font-medium max-md:pr-6">What your agent builds with Ingot UI</h2>
+        <h2 className="text-[13px] font-medium max-md:pr-6" {...ed("home.showcase.what-your-agent-builds-with")}>What your agent builds with Ingot UI</h2>
         <span className="text-[13px] text-mute max-md:basis-full max-md:pl-7">One prompt, one finished dashboard, in each of the {list.length} systems.</span>
         <span className="ml-auto inline-flex items-center gap-1.5 text-[13px] text-ink max-md:absolute max-md:right-4 max-md:top-3.5">
-          <span className="group-open:hidden max-md:sr-only">See the prompts and screens</span>
-          <span className="hidden group-open:inline max-md:sr-only">Hide</span>
+          <span className="group-open:hidden max-md:sr-only" {...ed("home.showcase.see-the-prompts-and-screens")}>See the prompts and screens</span>
+          <span className="hidden group-open:inline max-md:sr-only" {...ed("home.showcase.hide")}>Hide</span>
           <CIcon name="arrow" size={14} className="rotate-[135deg] transition-transform group-open:-rotate-45 motion-reduce:transition-none" />
         </span>
       </summary>

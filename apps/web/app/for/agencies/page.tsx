@@ -6,7 +6,7 @@ import { getPost } from "@/lib/blog";
 import { IlloTile } from "@/components/site/illo";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, faqLd, fmt, pageMeta } from "@/lib/seo";
 import { Crumbs, Faq, LinkCards, PillLinks, Section } from "../_ui";
-import { ed } from "@/lib/content/edit";
+import { ed, edv } from "@/lib/content/edit";
 
 const PATH = "/for/agencies";
 
@@ -56,8 +56,8 @@ export default function ForAgencies() {
             {`Start each client on one of ${systems.length} complete dashboard systems, rebrand it with tokens, and ship React code that matches the Figma file your client signed off.`}
           </p>
           <div className="mt-5 flex flex-wrap gap-1.5">
-            <Link href="/license" className="btn-ink">Read the licence</Link>
-            <Link href="/pricing" className="btn-line">See team pricing</Link>
+            <Link href="/license" className="btn-ink" {...ed("agencies.read-the-licence")}>Read the licence</Link>
+            <Link href="/pricing" className="btn-line" {...ed("agencies.see-team-pricing")}>See team pricing</Link>
           </div>
         </div>
         <IlloTile scene="six" label="Nine design systems, one per client look" className="h-[200px] sm:h-[240px]" />
@@ -66,15 +66,15 @@ export default function ForAgencies() {
       <Section edit="agencies" id="why" title="Why agencies use Ingot UI">
         <div className="mt-3 grid gap-3 md:grid-cols-3">
           {[
-            ["tokens", "Rebrand with tokens", <>Every system is a set of <code className={mono}>--fu-*</code> CSS variables. Swap colour, radius and type in one file and the whole product follows. <Link href="/docs#tokens" className={A}>How tokens work</Link>.</>],
+            ["tokens", "Rebrand with tokens", <>Every system is a set of <code className={mono}>--fu-*</code> CSS variables. Swap colour, radius and type in one file and the whole product follows. <Link href="/docs#tokens" className={A} {...ed("agencies.how-tokens-work")}>How tokens work</Link>.</>],
             ["figmalayer", "Figma and code that match", <>{fmt(figma)} components in Figma, {fmt(code)} with React code checked against the Figma original. What the client approves is what you ship.</>],
-            ["hub", "Your team's agents stay on brand", <>Connect the <Link href="/mcp" className={A}>MCP server</Link> per project. <code className={mono}>init_project</code> writes a rules file so every developer's agent builds on the same system.</>],
+            ["hub", "Your team's agents stay on brand", <>Connect the <Link href="/mcp" className={A} {...ed("agencies.mcp-server")}>MCP server</Link> per project. <code className={mono}>init_project</code> writes a rules file so every developer's agent builds on the same system.</>],
           ].map(([scene, h, b]) => (
             <div key={h as string} className="card overflow-hidden">
               <IlloTile scene={scene as string} label={h as string} className="h-[120px] rounded-none" />
               <div className="p-4">
-                <h3 className="text-[13px] font-medium">{h}</h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-mute">{b}</p>
+                <h3 className="text-[13px] font-medium" {...edv("agencies", h)}>{h}</h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-mute" {...edv("agencies", b)}>{b}</p>
               </div>
             </div>
           ))}
@@ -84,12 +84,12 @@ export default function ForAgencies() {
       <Section edit="agencies" id="licence-and-seats" title="Licence and team seats">
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <Link href="/license" className="card block p-4 transition-colors hover:bg-tile">
-            <h3 className="text-[13px] font-medium">Client work licence</h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-mute">Client work needs Pro, Lifetime or a team deal. What is covered for client work, teams and agencies, in plain English.</p>
+            <h3 className="text-[13px] font-medium" {...ed("agencies.client-work-licence")}>Client work licence</h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-mute" {...ed("agencies.client-work-needs-pro-lifetime")}>Client work needs Pro, Lifetime or a team deal. What is covered for client work, teams and agencies, in plain English.</p>
           </Link>
           <Link href="/pricing" className="card block p-4 transition-colors hover:bg-tile">
-            <h3 className="text-[13px] font-medium">Team plan</h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-mute">Seats for your designers and developers. What each plan includes and costs is on the pricing page.</p>
+            <h3 className="text-[13px] font-medium" {...ed("agencies.team-plan")}>Team plan</h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-mute" {...ed("agencies.seats-for-your-designers-and")}>Seats for your designers and developers. What each plan includes and costs is on the pricing page.</p>
           </Link>
         </div>
       </Section>

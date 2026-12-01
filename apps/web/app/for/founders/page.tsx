@@ -10,7 +10,7 @@ import { ShowcaseSwitcher, type SwitcherSystem } from "@/components/site/showcas
 import { IlloTile } from "@/components/site/illo";
 import { JsonLd, ORG_ID, STATS, abs, breadcrumbLd, faqLd, fmt, pageMeta } from "@/lib/seo";
 import { Crumbs, Faq, LinkCards, P, PillLinks, Section, Steps } from "../_ui";
-import { ed } from "@/lib/content/edit";
+import { ed, edv } from "@/lib/content/edit";
 
 const PATH = "/for/founders";
 
@@ -68,10 +68,10 @@ export default function ForFounders() {
             {`Pick one of ${systems.length} complete dashboard design systems, connect your AI coding agent, and it builds your screens with real components and tokens instead of improvising. Or copy the components yourself, in React or Figma.`}
           </p>
           <div className="mt-5 flex flex-wrap gap-1.5">
-            <Link href="/mcp" className="btn-ink">Connect your agent</Link>
-            <Link href="/systems/loopo" className="btn-line">Try the free system</Link>
+            <Link href="/mcp" className="btn-ink" {...ed("founders.connect-your-agent")}>Connect your agent</Link>
+            <Link href="/systems/loopo" className="btn-line" {...ed("founders.try-the-free-system")}>Try the free system</Link>
           </div>
-          <p className="mt-3 text-[12px] text-mute">Free to start. No card needed.</p>
+          <p className="mt-3 text-[12px] text-mute" {...ed("founders.free-to-start-no-card")}>Free to start. No card needed.</p>
         </div>
         <IlloTile scene="founders" label="A founder's product built from one design system" className="h-[200px] sm:h-[260px]" />
       </header>
@@ -79,15 +79,15 @@ export default function ForFounders() {
       <Section edit="founders" id="problem" title="Why AI-built dashboards all look the same">
         <div className="mt-3 grid gap-3 md:grid-cols-3">
           {[
-            ["exploded", "Same defaults everywhere", <>Coding agents reach for the same starter components and colours, so many new products share one look. Our guide explains <Link href="/blog/ai-generated-dashboard-design" className={A}>why AI dashboards look generic</Link>.</>],
+            ["exploded", "Same defaults everywhere", <>Coding agents reach for the same starter components and colours, so many new products share one look. Our guide explains <Link href="/blog/ai-generated-dashboard-design" className={A} {...ed("founders.why-ai-dashboards-look-generic")}>why AI dashboards look generic</Link>.</>],
             ["lost", "No designer to set the rules", <>Without a system to follow, each screen drifts: a different card radius here, a new grey there. Fixing near-misses by hand eats the time you saved.</>],
             ["screen", "Weeks to the first real screen", <>Designing an overview, tables, drawers and settings that work together is the slow part. Most founders want to ship the product, not the kit.</>],
           ].map(([scene, h, b]) => (
             <div key={h as string} className="card overflow-hidden">
               <IlloTile scene={scene as string} label={h as string} className="h-[130px] rounded-none" />
               <div className="p-4">
-                <h3 className="text-[13px] font-medium">{h}</h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-mute">{b}</p>
+                <h3 className="text-[13px] font-medium" {...edv("founders", h)}>{h}</h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-mute" {...edv("founders", b)}>{b}</p>
               </div>
             </div>
           ))}
@@ -99,9 +99,9 @@ export default function ForFounders() {
           <Steps
             steps={[
               ["Pick a system.", <>Each of the <Link href="/systems" className={A}>{systems.length} systems</Link> comes from a real product, with its own tokens, components, charts and page templates. Loopo is free.</>],
-              ["Connect your agent.", <>Add the <Link href="/mcp" className={A}>MCP server</Link> to Claude Code, Cursor, VS Code or Codex. <code className="rounded-[4px] bg-tile px-1 font-fu-mono text-[0.88em]">init_project</code> writes the tokens and a rules file so every session stays on the system.</>],
+              ["Connect your agent.", <>Add the <Link href="/mcp" className={A} {...ed("founders.mcp-server")}>MCP server</Link> to Claude Code, Cursor, VS Code or Codex. <code className="rounded-[4px] bg-tile px-1 font-fu-mono text-[0.88em]">init_project</code> writes the tokens and a rules file so every session stays on the system.</>],
               ["Describe the screen.", <>Your agent calls <code className="rounded-[4px] bg-tile px-1 font-fu-mono text-[0.88em]">scaffold_screen</code> and <code className="rounded-[4px] bg-tile px-1 font-fu-mono text-[0.88em]">add_components</code>, then <code className="rounded-[4px] bg-tile px-1 font-fu-mono text-[0.88em]">audit_ui</code> flags any off-system colour or spacing.</>],
-              ["Or copy it yourself.", <>Every component page has the React and Tailwind code and a “Copy to Figma” button. Start from <Link href="/categories/page-templates" className={A}>page templates</Link> or <Link href="/categories/kpi-cards" className={A}>KPI cards</Link>.</>],
+              ["Or copy it yourself.", <>Every component page has the React and Tailwind code and a “Copy to Figma” button. Start from <Link href="/categories/page-templates" className={A} {...ed("founders.page-templates")}>page templates</Link> or <Link href="/categories/kpi-cards" className={A} {...ed("founders.kpi-cards")}>KPI cards</Link>.</>],
             ]}
           />
           <IlloTile scene="agent" label="An AI agent building screens from the design system" className="h-[220px]" />
@@ -123,13 +123,13 @@ export default function ForFounders() {
             [fmt(screens), "source product screens"],
           ].map(([n, l]) => (
             <div key={l} className="card p-4">
-              <dt className="text-[12px] text-mute">{l}</dt>
-              <dd className="mt-1 text-[22px] font-medium tabular-nums tracking-tight">{n}</dd>
+              <dt className="text-[12px] text-mute" {...edv("founders", l)}>{l}</dt>
+              <dd className="mt-1 text-[22px] font-medium tabular-nums tracking-tight" {...edv("founders", n)}>{n}</dd>
             </div>
           ))}
         </dl>
         <p className={P + " max-w-2xl"}>
-          Code is published only after its render is compared with the Figma original; the coded showcase screens above match at up to {best}%. How it is checked is on the <Link href="/about" className={A}>about page</Link>.
+          Code is published only after its render is compared with the Figma original; the coded showcase screens above match at up to {best}%. How it is checked is on the <Link href="/about" className={A} {...ed("founders.about-page")}>about page</Link>.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {systems.map((s) => {
@@ -140,10 +140,10 @@ export default function ForFounders() {
                   <span aria-hidden="true" className="mt-0.5 size-5 shrink-0 rounded-[5px]" style={{ background: s.accent }} />
                   <span className="min-w-0">
                     <span className="flex items-baseline gap-2">
-                      <span className="text-[13px] font-medium">{s.name}</span>
-                      {s.tier === "free" && <span className="rounded-full bg-chip px-2 py-px text-[11px]">Free</span>}
+                      <span className="text-[13px] font-medium" {...edv("founders", s.name)}>{s.name}</span>
+                      {s.tier === "free" && <span className="rounded-full bg-chip px-2 py-px text-[11px]" {...ed("founders.free")}>Free</span>}
                     </span>
-                    <span className="mt-0.5 block text-[12.5px] text-mute">{s.tagline}</span>
+                    <span className="mt-0.5 block text-[12.5px] text-mute" {...edv("founders", s.tagline)}>{s.tagline}</span>
                     <span className="mt-1 block text-[12px] tabular-nums text-mute">{fmt(figmaCount(s.slug))} components, {fmt(coded)} in code</span>
                   </span>
                 </Link>
@@ -156,17 +156,17 @@ export default function ForFounders() {
       <Section edit="founders" id="pricing" title="Pricing">
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <div className="card p-4">
-            <h3 className="text-[13px] font-medium">Free</h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-mute">For personal and non-commercial projects: the Loopo system, the free components in code, 15 dashboard templates, the stroke icons and the MCP server with a daily call limit.</p>
+            <h3 className="text-[13px] font-medium" {...ed("founders.free-2")}>Free</h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-mute" {...ed("founders.for-personal-and-non-commercial")}>For personal and non-commercial projects: the Loopo system, the free components in code, 15 dashboard templates, the stroke icons and the MCP server with a daily call limit.</p>
           </div>
           <div className="card p-4">
-            <h3 className="text-[13px] font-medium">Pro</h3>
+            <h3 className="text-[13px] font-medium" {...ed("founders.pro")}>Pro</h3>
             <p className="mt-1 text-[13px] leading-relaxed text-mute">All {systems.length} systems, every component in React and Figma, every icon style, unlimited MCP and commercial use. Pay monthly, yearly or once.</p>
           </div>
         </div>
         <p className="mt-3 flex flex-wrap items-center gap-1.5">
-          <Link href="/pricing" className="btn-ink">See current prices</Link>
-          <Link href="/license" className="btn-line">Read the licence</Link>
+          <Link href="/pricing" className="btn-ink" {...ed("founders.see-current-prices")}>See current prices</Link>
+          <Link href="/license" className="btn-line" {...ed("founders.read-the-licence")}>Read the licence</Link>
         </p>
       </Section>
 
@@ -191,9 +191,9 @@ export default function ForFounders() {
       </Section>
 
       <div className="mt-14 card flex flex-wrap items-center gap-3 p-5">
-        <p className="w-full text-[14px] font-medium sm:w-auto sm:min-w-0 sm:flex-1">Start with the free Loopo system and your agent.</p>
-        <Link href="/mcp" className="btn-ink">Connect your agent</Link>
-        <Link href="/systems" className="btn-line">See all systems</Link>
+        <p className="w-full text-[14px] font-medium sm:w-auto sm:min-w-0 sm:flex-1" {...ed("founders.start-with-the-free-loopo")}>Start with the free Loopo system and your agent.</p>
+        <Link href="/mcp" className="btn-ink" {...ed("founders.connect-your-agent-2")}>Connect your agent</Link>
+        <Link href="/systems" className="btn-line" {...ed("founders.see-all-systems")}>See all systems</Link>
       </div>
     </div>
   );

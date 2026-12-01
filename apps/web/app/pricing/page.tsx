@@ -19,7 +19,7 @@ import { LifetimeCountdown } from "./countdown";
 import { Payback } from "./payback";
 import { TEMPLATES } from "@/components/site/templates/data";
 import { entries, getFigmaItem } from "@/lib/library";
-import { ed } from "@/lib/content/edit";
+import { ed, edv } from "@/lib/content/edit";
 
 /** Spots left and admin price changes show within a minute. */
 // Dynamic on purpose: the static-assets page cache never revalidates, and prices + real deal spots come from D1.
@@ -206,8 +206,8 @@ export default async function PricingPage() {
 
       <div id="plans" data-billing={pb.monthly ? "monthly" : "yearly"} className="group/plans mt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {pb.monthly ? <BillingToggle save={maxSave} /> : <p className="text-[13px] text-ink-2">Billed yearly. Cancel any time.</p>}
-          <p className="text-[12px] text-mute">Prices in USD. 7-day refund on every paid plan.</p>
+          {pb.monthly ? <BillingToggle save={maxSave} /> : <p className="text-[13px] text-ink-2" {...ed("pricing.billed-yearly-cancel-any-time")}>Billed yearly. Cancel any time.</p>}
+          <p className="text-[12px] text-mute" {...ed("pricing.prices-in-usd-7-day")}>Prices in USD. 7-day refund on every paid plan.</p>
         </div>
 
         <div className="mt-3 grid gap-3 md:grid-cols-3">
@@ -215,16 +215,16 @@ export default async function PricingPage() {
             <div key={c.key} id={c.key} className="card flex scroll-mt-6 flex-col p-5">
               <IlloTile scene={c.scene} label={c.name + " plan"} className="-mx-2 -mt-2 mb-5 h-[120px]" />
               <div className="flex min-h-[22px] items-center justify-between gap-2">
-                <h2 className="text-[13px] font-medium">{c.name}</h2>
-                {c.yearly.badge && <span className={"rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium " + (c.monthly === c.yearly ? "" : Y)}>{c.yearly.badge}</span>}
+                <h2 className="text-[13px] font-medium" {...edv("pricing", c.name)}>{c.name}</h2>
+                {c.yearly.badge && <span className={"rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium " + (c.monthly === c.yearly ? "" : Y)} {...edv("pricing", c.yearly.badge)}>{c.yearly.badge}</span>}
               </div>
               {[c.monthly, c.yearly].map((p, i) => (
                 <div key={i} className={c.monthly === c.yearly ? (i ? "hidden" : "") : i ? Y : M}>
                   <p className="mt-4 flex items-baseline gap-1.5">
-                    <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{p.price}</span>
-                    <span className="text-[13px] text-mute">{p.per}</span>
+                    <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums" {...edv("pricing", p.price)}>{p.price}</span>
+                    <span className="text-[13px] text-mute" {...edv("pricing", p.per)}>{p.per}</span>
                   </p>
-                  <p className="text-[12px] text-mute">{p.note}</p>
+                  <p className="text-[12px] text-mute" {...edv("pricing", p.note)}>{p.note}</p>
                 </div>
               ))}
 
@@ -238,14 +238,14 @@ export default async function PricingPage() {
               </ul>
               <PlanSlot card={c.key === "free" ? "free" : "pro"}>
                 {c.key === "free" ? (
-                  <Link href="/sign-up" className="btn-line mt-6 w-full">
+                  <Link href="/sign-up" className="btn-line mt-6 w-full" {...edv("pricing", c.monthly.cta)}>
                     {c.monthly.cta}
                   </Link>
                 ) : (
                   (c.monthly === c.yearly ? [c.yearly] : [c.monthly, c.yearly]).map((p, i, all) => (
                     <form key={p.option} action="/api/checkout" method="post" className={"mt-6 " + (all.length === 1 ? "" : i ? Y : M)}>
                       <input type="hidden" name="option" value={p.option!} />
-                      <button type="submit" className="btn-line w-full">
+                      <button type="submit" className="btn-line w-full" {...edv("pricing", p.cta)}>
                         {p.cta}
                       </button>
                     </form>
@@ -259,17 +259,17 @@ export default async function PricingPage() {
       </div>
       {/* the three worries before paying, answered right under the buttons */}
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-2" aria-label="Buying with confidence">
-        <li className="flex items-center gap-1.5"><Icon name="wallet" size={14} className="text-mute" /><Link href="/refund" className="hover:text-ink">7-day refund, no questions asked</Link></li>
+        <li className="flex items-center gap-1.5"><Icon name="wallet" size={14} className="text-mute" /><Link href="/refund" className="hover:text-ink" {...ed("pricing.7-day-refund-no-questions")}>7-day refund, no questions asked</Link></li>
         <li className="flex items-center gap-1.5"><Icon name="lock" size={14} className="text-mute" />Secure checkout by Creem</li>
         <li className="flex items-center gap-1.5"><Icon name="download" size={14} className="text-mute" />Access the moment you pay</li>
       </ul>
-      <p className="mt-1.5 text-[12px] text-mute">Prices in USD, tax added at checkout. <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</Link></p>
+      <p className="mt-1.5 text-[12px] text-mute">Prices in USD, tax added at checkout. <Link href="/terms" className="underline underline-offset-2 hover:text-ink" {...ed("pricing.terms")}>Terms</Link></p>
 
       {/* what buyers and users said, word for word, right after the prices */}
       <section className="mt-10" aria-labelledby="said-h">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 id="said-h" className="text-[13px] font-medium">What builders say</h2>
-          <Link href="/wall-of-love" className="text-[13px] text-mute hover:text-ink">Wall of love</Link>
+          <h2 id="said-h" className="text-[13px] font-medium" {...ed("pricing.what-builders-say")}>What builders say</h2>
+          <Link href="/wall-of-love" className="text-[13px] text-mute hover:text-ink" {...ed("pricing.wall-of-love")}>Wall of love</Link>
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
           {strip.map((p) => (
@@ -288,10 +288,10 @@ export default async function PricingPage() {
               <div className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.logo} alt="" width={20} height={20} className="size-5 shrink-0 rounded-[5px] object-contain" />
-                <span className="text-[13px] font-medium">{c.name}</span>
+                <span className="text-[13px] font-medium" {...edv("pricing", c.name)}>{c.name}</span>
               </div>
               <p className="mt-3 text-[24px] font-medium tracking-[-0.02em] tabular-nums">{ci === 0 ? usd(lifeNow) : c.price}</p>
-              <p className="text-[12px] text-mute">{c.note}</p>
+              <p className="text-[12px] text-mute" {...edv("pricing", c.note)}>{c.note}</p>
               <ul className="mt-4 flex flex-1 flex-col gap-2 border-t border-hair pt-4">
                 {VERSUS.map((r) => {
                   const v = r[ci + 1];
@@ -300,7 +300,7 @@ export default async function PricingPage() {
                     <li key={r[0]} className={"flex items-start gap-2 text-[12.5px] leading-snug " + (has ? (ci === 0 ? "text-ink" : "text-ink-2") : "text-faint")}>
                       <Icon name={has ? "check" : "x"} size={14} className={"mt-0.5 shrink-0 " + (has ? (ci === 0 ? "" : "text-mute") : "")} />
                       <span>
-                        <span className={has && ci === 0 ? "font-medium" : ""}>{r[0]}</span>
+                        <span className={has && ci === 0 ? "font-medium" : ""} {...edv("pricing", r[0])}>{r[0]}</span>
                         {(ci === 0 ? v : has ? v.slice(1) : "") && <span className="text-mute">{": " + (ci === 0 ? v : v.slice(1))}</span>}
                       </span>
                     </li>
@@ -308,14 +308,14 @@ export default async function PricingPage() {
                 })}
               </ul>
               {c.href && (
-                <a href={c.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-3 text-[11.5px] text-faint underline underline-offset-2 hover:text-ink">
+                <a href={c.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-3 text-[11.5px] text-faint underline underline-offset-2 hover:text-ink" {...ed("pricing.source")}>
                   Source
                 </a>
               )}
             </div>
           ))}
         </div>
-        <p className="mt-2 text-[11.5px] text-faint">One person, pay once. From each pricing page, November 2026. A cross means their pricing page doesn&rsquo;t list it.</p>
+        <p className="mt-2 text-[11.5px] text-faint" {...ed("pricing.one-person-pay-once-from")}>One person, pay once. From each pricing page, November 2026. A cross means their pricing page doesn&rsquo;t list it.</p>
       </section>
 
       <section id="team" aria-labelledby="team-h" className="card mt-12 flex scroll-mt-6 flex-wrap items-center gap-4 p-5">
@@ -339,7 +339,7 @@ export default async function PricingPage() {
           <h2 id="free-worth-h" className="text-[13px] font-medium" {...ed("pricing.free.h")}>
             15 dashboard templates, free
           </h2>
-          <Link href="/templates" className="text-[13px] font-medium underline underline-offset-2 hover:text-mute">
+          <Link href="/templates" className="text-[13px] font-medium underline underline-offset-2 hover:text-mute" {...ed("pricing.see-all")}>
             See all
           </Link>
         </div>
@@ -348,7 +348,7 @@ export default async function PricingPage() {
             <Link key={t.slug} href={"/components/" + t.slug} className="card group overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={t.thumb} alt={t.title + " dashboard template"} loading="lazy" className="aspect-[16/10] w-full bg-tile object-cover object-top transition-opacity group-hover:opacity-90" />
-              <p className="border-t border-hair px-3 py-2 text-[12.5px] font-medium">{t.title}</p>
+              <p className="border-t border-hair px-3 py-2 text-[12.5px] font-medium" {...edv("pricing", t.title)}>{t.title}</p>
             </Link>
           ))}
         </div>
@@ -372,10 +372,10 @@ export default async function PricingPage() {
             <thead>
               <tr className="text-left text-mute">
                 <th className="px-4 py-2.5 font-normal" scope="col">
-                  <span className="sr-only">Feature</span>
+                  <span className="sr-only" {...ed("pricing.feature")}>Feature</span>
                 </th>
                 {["Free", "Pro", "Lifetime"].map((h) => (
-                  <th key={h} scope="col" className="px-4 py-2.5 font-medium text-ink">
+                  <th key={h} scope="col" className="px-4 py-2.5 font-medium text-ink" {...edv("pricing", h)}>
                     {h}
                   </th>
                 ))}
@@ -384,12 +384,12 @@ export default async function PricingPage() {
             <tbody>
               {TABLE(pb).map((r) => (
                 <tr key={r[0]} className="border-t border-hair">
-                  <th scope="row" className="px-4 py-2.5 text-left font-normal text-mute">
+                  <th scope="row" className="px-4 py-2.5 text-left font-normal text-mute" {...edv("pricing", r[0])}>
                     {r[0]}
                   </th>
                   {r.slice(1).map((c, i) => (
                     <td key={i} className="px-4 py-2.5">
-                      {c || <span className="text-faint">Not included</span>}
+                      {c || <span className="text-faint" {...ed("pricing.not-included")}>Not included</span>}
                     </td>
                   ))}
                 </tr>
@@ -415,7 +415,7 @@ export default async function PricingPage() {
           ))}
         </div>
         <p className="mt-4 text-[13px] text-mute">
-          More questions? <Link href="/docs" className="font-medium text-ink underline underline-offset-2">Read the docs</Link> or <Link href="/support" className="font-medium text-ink underline underline-offset-2">ask support</Link>.
+          More questions? <Link href="/docs" className="font-medium text-ink underline underline-offset-2" {...ed("pricing.read-the-docs")}>Read the docs</Link> or <Link href="/support" className="font-medium text-ink underline underline-offset-2" {...ed("pricing.ask-support")}>ask support</Link>.
         </p>
       </section>
     </div>
@@ -432,7 +432,7 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
     <div id="lifetime" className="card relative flex scroll-mt-6 flex-col p-5 shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
       <IlloTile scene="ingots" label="Lifetime plan" className="-mx-2 -mt-2 mb-5 h-[120px]" />
       <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
-        <h2 id="lifetime-h" className="text-[13px] font-medium">
+        <h2 id="lifetime-h" className="text-[13px] font-medium" {...ed("pricing.lifetime")}>
           Lifetime
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -449,8 +449,8 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
       </div>
       <p className="mt-4 flex items-baseline gap-1.5">
         <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(pb.lifetime!)}</span>
-        {running && <span className="text-[15px] text-faint tabular-nums line-through">{after}</span>}
-        <span className="text-[13px] text-mute">once</span>
+        {running && <span className="text-[15px] text-faint tabular-nums line-through" {...edv("pricing", after)}>{after}</span>}
+        <span className="text-[13px] text-mute" {...ed("pricing.once")}>once</span>
       </p>
       <p className="text-[12px] text-mute">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
       {!closed && !running && pb.settings.prices.proYearly > 0 && (

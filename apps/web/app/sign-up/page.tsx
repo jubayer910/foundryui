@@ -36,7 +36,7 @@ export default async function SignUp({ searchParams }: PageProps<"/sign-up">) {
         <IlloTile scene="stack" label="The Loopo system, layer by layer" className="mt-8 hidden h-[170px] md:block" />
         <p className="mt-6 text-[13px] text-mute">
           Want to look around first?{" "}
-          <Link href="/templates" className="font-medium text-ink underline underline-offset-2">
+          <Link href="/templates" className="font-medium text-ink underline underline-offset-2" {...ed("sign-up.browse-free-templates")}>
             Browse free templates
           </Link>
           , no account needed.
@@ -44,14 +44,14 @@ export default async function SignUp({ searchParams }: PageProps<"/sign-up">) {
       </div>
       <div className="order-1 md:order-2">
         <h1 className="page-title mb-1 md:hidden">{agent ? "Connect your AI agent" : "Create your free account"}</h1>
-        <p className="page-sub mb-5 md:hidden">Takes 20 seconds. No card, no password.</p>
+        <p className="page-sub mb-5 md:hidden" {...ed("sign-up.takes-20-seconds-no-card")}>Takes 20 seconds. No card, no password.</p>
         {sp.error === "social" && (
-          <p role="alert" className="mb-4 rounded-[8px] bg-[#fdecea] px-3 py-2 text-[13px] text-[#a3261a]">
+          <p role="alert" className="mb-4 rounded-[8px] bg-[#fdecea] px-3 py-2 text-[13px] text-[#a3261a]" {...ed("sign-up.that-sign-in-was-cancelled")}>
             That sign-in was cancelled or failed. Try again, or use your email.
           </p>
         )}
         <AuthPanel intent="sign-up" next={after} providers={providers} siteKey={siteKey} email={typeof sp.email === "string" ? sp.email.slice(0, 200) : undefined} />
-        <p className="mt-5 text-center text-[13px] text-mute">
+        <p className="mt-5 text-center text-[13px] text-mute" {...ed("sign-up.already-have-an-account-use")}>
           Already have an account? Use the same email, the code logs you in.
         </p>
       </div>

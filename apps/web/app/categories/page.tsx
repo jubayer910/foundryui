@@ -1,3 +1,4 @@
+import { edv } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/hero/page-hero";
 import Link from "next/link";
@@ -38,7 +39,7 @@ export default function Categories() {
                   </span>
                   <span className="shrink-0 text-[12px] tabular-nums text-mute">{fmt(r.list.length)}, {fmt(r.list.filter(hasCode).length)} with code</span>
                 </span>
-                <span className="mt-1 text-[13px] leading-snug text-mute">{r.intro}</span>
+                <span className="mt-1 text-[13px] leading-snug text-mute" {...edv("categories", r.intro)}>{r.intro}</span>
               </span>
             </Link>
           </li>
