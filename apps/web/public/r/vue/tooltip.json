@@ -1,0 +1,16 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Hover tooltip with delay, scale-in motion and the system overlay shadow.",
+  "framework": "vue",
+  "dependencies": [
+    "reka-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "target": "components/ingot/Tooltip.vue",
+      "content": "<script setup lang=\"ts\">\nimport { TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from \"reka-ui\";\n\n/** The trigger is the default slot; the tip is `content` or the #content slot. */\nwithDefaults(defineProps<{ content?: string; side?: \"top\" | \"bottom\" | \"left\" | \"right\" }>(), { side: \"top\" });\n</script>\n\n<template>\n  <TooltipProvider :delay-duration=\"250\">\n    <TooltipRoot>\n      <TooltipTrigger as-child><slot /></TooltipTrigger>\n      <TooltipPortal>\n        <TooltipContent\n          :side=\"side\"\n          :side-offset=\"8\"\n          class=\"z-50 origin-[var(--reka-tooltip-content-transform-origin)] rounded-fu-sm border border-fu-line bg-fu-surface px-2.5 py-1.5 text-xs font-medium text-fu-ink shadow-fu-overlay transition-[opacity,transform] duration-150 starting:scale-95 starting:opacity-0\"\n        >\n          <slot name=\"content\">{{ content }}</slot>\n        </TooltipContent>\n      </TooltipPortal>\n    </TooltipRoot>\n  </TooltipProvider>\n</template>\n"
+    }
+  ]
+}

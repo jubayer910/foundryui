@@ -1,0 +1,17 @@
+{
+  "name": "search-field",
+  "title": "Search field",
+  "description": "Top-bar search with icon and keyboard shortcut hint.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json",
+    "https://ingotui.com/r/vue/icons.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/SearchField.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, useAttrs } from \"vue\";\nimport Icon from \"./Icon.vue\";\nimport { cx } from \"./cx\";\n\ndefineOptions({ inheritAttrs: false });\nwithDefaults(defineProps<{ shortcut?: string; placeholder?: string }>(), { shortcut: \"⌘K\", placeholder: \"Search\" });\nconst model = defineModel<string>();\nconst attrs = useAttrs();\nconst inputAttrs = computed(() => {\n  const { class: _c, style: _s, ...rest } = attrs;\n  return rest;\n});\n</script>\n\n<template>\n  <label\n    :class=\"\n      cx(\n        'flex h-9 w-full max-w-72 items-center gap-2 rounded-fu-sm border border-fu-line-strong bg-fu-surface pl-2.5 pr-1.5 text-sm transition-[border-color] focus-within:border-fu-accent',\n        attrs.class as string,\n      )\n    \"\n    :style=\"attrs.style as string\"\n  >\n    <Icon name=\"search\" :size=\"16\" class=\"shrink-0 text-fu-muted\" />\n    <input v-model=\"model\" type=\"search\" :placeholder=\"placeholder\" class=\"w-full min-w-0 bg-transparent text-fu-ink outline-none placeholder:text-fu-faint\" v-bind=\"inputAttrs\" />\n    <kbd v-if=\"shortcut\" class=\"rounded-fu-xs border border-fu-line bg-fu-sunken px-1.5 py-0.5 font-fu-mono text-[11px] text-fu-muted\">{{ shortcut }}</kbd>\n  </label>\n</template>\n"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ export function Switch({ label, defaultChecked, onCheckedChange }: SwitchProps) 
       <Sw.Root
         defaultChecked={defaultChecked}
         onCheckedChange={(v) => onCheckedChange?.(v)}
-        className="relative h-5 w-9 rounded-full bg-fu-line-strong transition-colors duration-200 data-[checked]:bg-fu-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fu-accent"
+        className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-fu-line-strong transition-colors duration-200 data-[checked]:bg-fu-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fu-accent"
       >
         <Sw.Thumb className="block size-4 translate-x-0.5 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.2)] transition-transform duration-200 ease-out data-[checked]:translate-x-[18px]" />
       </Sw.Root>

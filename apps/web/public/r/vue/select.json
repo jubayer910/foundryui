@@ -1,0 +1,19 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "Accessible select built on Base UI with animated popup and check indicator.",
+  "framework": "vue",
+  "dependencies": [
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json",
+    "https://ingotui.com/r/vue/icons.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/Select.vue",
+      "content": "<script setup lang=\"ts\">\nimport { SelectContent, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectPortal, SelectRoot, SelectTrigger, SelectValue, SelectViewport } from \"reka-ui\";\nimport Icon from \"./Icon.vue\";\n\nexport interface SelectOption { value: string; label: string }\n\nconst props = defineProps<{ options: SelectOption[]; defaultValue?: string; ariaLabel?: string }>();\n/** v-model is optional: without it the select keeps its own value (defaultValue, else the first option). */\nconst model = defineModel<string>();\n</script>\n\n<!-- Accessible select built on Reka UI with a scale-in popup and check indicator. -->\n<template>\n  <SelectRoot v-model=\"model\" :default-value=\"props.defaultValue ?? props.options[0]?.value\">\n    <SelectTrigger\n      :aria-label=\"ariaLabel\"\n      class=\"group inline-flex h-8 items-center gap-1.5 rounded-fu-sm border border-fu-line-strong bg-fu-surface pl-2.5 pr-2 text-[13px] font-medium text-fu-ink outline-none transition-colors hover:bg-fu-hover data-[state=open]:bg-fu-hover focus-visible:outline-2 focus-visible:outline-fu-accent\"\n    >\n      <SelectValue />\n      <SelectIcon class=\"text-fu-muted transition-transform duration-150 group-data-[state=open]:rotate-180\">\n        <Icon name=\"chevron-down\" :size=\"14\" />\n      </SelectIcon>\n    </SelectTrigger>\n    <SelectPortal>\n      <SelectContent\n        position=\"popper\"\n        align=\"center\"\n        :side-offset=\"6\"\n        class=\"z-50 min-w-[var(--reka-select-trigger-width)] origin-[var(--reka-select-content-transform-origin)] rounded-fu-md border border-fu-line bg-fu-surface p-1 shadow-fu-overlay outline-none transition-[opacity,transform] duration-150 starting:scale-[0.97] starting:opacity-0\"\n      >\n        <SelectViewport>\n          <SelectItem\n            v-for=\"o in options\"\n            :key=\"o.value\"\n            :value=\"o.value\"\n            class=\"flex cursor-default select-none items-center justify-between gap-6 rounded-fu-xs px-2.5 py-2 text-[13px] text-fu-body outline-none data-[highlighted]:bg-fu-hover data-[highlighted]:text-fu-ink\"\n          >\n            <SelectItemText>{{ o.label }}</SelectItemText>\n            <SelectItemIndicator class=\"text-fu-accent-text\">\n              <Icon name=\"check\" :size=\"14\" />\n            </SelectItemIndicator>\n          </SelectItem>\n        </SelectViewport>\n      </SelectContent>\n    </SelectPortal>\n  </SelectRoot>\n</template>\n"
+    }
+  ]
+}

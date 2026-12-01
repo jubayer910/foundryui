@@ -1,0 +1,30 @@
+{
+  "name": "chart-kit",
+  "title": "Chart kit",
+  "description": "Shared bar finish (gradient, inside stroke, highlight, hatch), grid lines, tooltip card and seeded data.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "target": "components/ingot/chart-kit.ts",
+      "content": "/**\n * Ingot chart kit for Vue: the bar \"finish\" every chart shares:\n * vertical gradient (top ~13% lighter), barely-visible inside stroke, 1px top highlight,\n * tiny drop shadow, optional 45° hatch for tint / forecast bars.\n * Components: ChartDefs.vue, Bar.vue, GridLines.vue, TipCard.vue.\n */\nimport { useId } from \"vue\";\n\nexport function mix(hex: string, amount: number, to = \"#ffffff\") {\n  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));\n  const a = p(hex);\n  const b = p(to);\n  return \"#\" + a.map((v, i) => Math.round(v + (b[i] - v) * amount).toString(16).padStart(2, \"0\")).join(\"\");\n}\n\nexport function useChartIds() {\n  const id = (useId() ?? \"c\").replace(/[^a-zA-Z0-9]/g, \"\");\n  return { grad: (k: string) => \"g\" + id + k, hatch: \"h\" + id, shadow: \"s\" + id, area: (k: string) => \"a\" + id + k };\n}\nexport type ChartIds = ReturnType<typeof useChartIds>;\n\n/** Deterministic pseudo-random walk so demo data looks real (dense, irregular). */\nexport function seededSeries(seed: number, n: number, start: number, drift: number, vol: number) {\n  let s = seed;\n  let v = start;\n  const out: number[] = [];\n  for (let i = 0; i < n; i++) {\n    s = (s * 9301 + 49297) % 233280;\n    const r = s / 233280 - 0.5;\n    v = Math.max(start * 0.2, v + drift + r * vol);\n    out.push(Math.round(v));\n  }\n  return out;\n}\n"
+    },
+    {
+      "target": "components/ingot/ChartDefs.vue",
+      "content": "<script setup lang=\"ts\">\nimport { mix, type ChartIds } from \"./chart-kit\";\n\ndefineProps<{ ids: ChartIds; colors: Record<string, string> }>();\n</script>\n\n<template>\n  <defs>\n    <linearGradient v-for=\"(c, k) in colors\" :key=\"k\" :id=\"ids.grad(String(k))\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\">\n      <stop offset=\"0\" :stop-color=\"mix(c, 0.13)\" />\n      <stop offset=\"1\" :stop-color=\"c\" />\n    </linearGradient>\n    <linearGradient v-for=\"(c, k) in colors\" :key=\"'a' + k\" :id=\"ids.area(String(k))\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\">\n      <stop offset=\"0\" :stop-color=\"c\" stop-opacity=\"0.16\" />\n      <stop offset=\"1\" :stop-color=\"c\" stop-opacity=\"0\" />\n    </linearGradient>\n    <pattern :id=\"ids.hatch\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n      <rect width=\"1.3\" height=\"5\" fill=\"#fff\" opacity=\"0.6\" />\n    </pattern>\n    <filter :id=\"ids.shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"160%\">\n      <feDropShadow dx=\"0\" dy=\"1\" stdDeviation=\"0.7\" flood-color=\"#0d0d12\" flood-opacity=\"0.09\" />\n    </filter>\n  </defs>\n</template>\n"
+    },
+    {
+      "target": "components/ingot/Bar.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\";\nimport { mix, type ChartIds } from \"./chart-kit\";\n\nconst props = withDefaults(\n  defineProps<{ x: number; y: number; w: number; h: number; r?: number; color: string; ids: ChartIds; gradKey: string; tint?: boolean; hatch?: boolean; opacity?: number }>(),\n  { r: 4, opacity: 1 },\n);\nconst rr = computed(() => Math.min(props.r, props.w / 2, props.h / 2));\nconst stroke = computed(() => (props.tint ? mix(props.color, 0.05, \"#000000\") : mix(props.color, 0.22, \"#000000\")));\n</script>\n\n<!-- One finished bar / capsule / segment. -->\n<template>\n  <g v-if=\"h > 0 && w > 0\" :filter=\"'url(#' + ids.shadow + ')'\" :opacity=\"opacity\">\n    <rect :x=\"x\" :y=\"y\" :width=\"w\" :height=\"h\" :rx=\"rr\" :fill=\"tint ? mix(color, 0.78) : 'url(#' + ids.grad(gradKey) + ')'\" />\n    <rect v-if=\"hatch\" :x=\"x\" :y=\"y\" :width=\"w\" :height=\"h\" :rx=\"rr\" :fill=\"'url(#' + ids.hatch + ')'\" />\n    <rect :x=\"x + 0.5\" :y=\"y + 0.5\" :width=\"w - 1\" :height=\"h - 1\" :rx=\"Math.max(rr - 0.5, 0)\" fill=\"none\" :stroke=\"stroke\" :stroke-opacity=\"tint ? 0.2 : 0.38\" />\n    <line v-if=\"h > 3 && w > 2 * rr\" :x1=\"x + rr\" :x2=\"x + w - rr\" :y1=\"y + 1.5\" :y2=\"y + 1.5\" stroke=\"#fff\" :stroke-opacity=\"tint ? 0.55 : 0.3\" />\n  </g>\n</template>\n"
+    },
+    {
+      "target": "components/ingot/GridLines.vue",
+      "content": "<script setup lang=\"ts\">\nwithDefaults(defineProps<{ width: number; height: number; rows: number; left?: number }>(), { left: 0 });\n</script>\n\n<template>\n  <g>\n    <line\n      v-for=\"i in rows + 1\"\n      :key=\"i\"\n      :x1=\"left\"\n      :x2=\"width\"\n      :y1=\"(height / rows) * (i - 1)\"\n      :y2=\"(height / rows) * (i - 1)\"\n      :stroke=\"i - 1 === rows ? '#e2e2e5' : '#ececee'\"\n      :stroke-dasharray=\"i - 1 === rows ? undefined : '3 3'\"\n    />\n  </g>\n</template>\n"
+    },
+    {
+      "target": "components/ingot/TipCard.vue",
+      "content": "<script setup lang=\"ts\">\ndefineProps<{ title: string; rows: { label: string; value: string; color: string }[] }>();\n</script>\n\n<!-- Tooltip card used by the charts. Extra classes (position) fall through to the root. -->\n<template>\n  <div class=\"pointer-events-none min-w-40 rounded-[10px] border border-[#e4e4e6] bg-white px-3 py-2.5 shadow-[0_8px_20px_-4px_rgb(13_13_18/0.08),0_1px_2px_rgb(13_13_18/0.05)]\">\n    <p class=\"text-[11px] text-fu-muted\">{{ title }}</p>\n    <div class=\"mt-1.5 flex flex-col gap-1\">\n      <div v-for=\"r in rows\" :key=\"r.label\" class=\"flex items-center gap-2 text-xs\">\n        <span class=\"size-2 rounded-[3px]\" :style=\"{ background: r.color }\" />\n        <span class=\"flex-1 text-fu-muted\">{{ r.label }}</span>\n        <span class=\"font-medium tabular-nums text-fu-ink\">{{ r.value }}</span>\n      </div>\n    </div>\n  </div>\n</template>\n"
+    }
+  ]
+}

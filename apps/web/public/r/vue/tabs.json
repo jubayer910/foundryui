@@ -1,0 +1,16 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Underline tabs with an animated indicator, built on Base UI.",
+  "framework": "vue",
+  "dependencies": [
+    "reka-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "target": "components/ingot/Tabs.vue",
+      "content": "<script setup lang=\"ts\">\nimport { TabsContent, TabsIndicator, TabsList, TabsRoot, TabsTrigger } from \"reka-ui\";\n\n/** Each item's panel is the slot named after its value, e.g. <template #overview>…</template>; `content` is the plain-text fallback. */\nconst props = defineProps<{ items: { value: string; label: string; content?: string }[]; defaultValue?: string }>();\n</script>\n\n<template>\n  <TabsRoot :default-value=\"props.defaultValue ?? props.items[0]?.value\">\n    <TabsList class=\"relative flex gap-5 border-b border-fu-line\">\n      <TabsTrigger\n        v-for=\"i in items\"\n        :key=\"i.value\"\n        :value=\"i.value\"\n        class=\"h-9 text-[13px] font-medium text-fu-muted outline-none transition-colors hover:text-fu-body data-[active]:text-fu-ink focus-visible:text-fu-ink\"\n      >\n        {{ i.label }}\n      </TabsTrigger>\n      <TabsIndicator class=\"absolute bottom-[-1px] left-0 h-0.5 w-[var(--reka-tabs-indicator-size)] translate-x-[var(--reka-tabs-indicator-position)] rounded-full bg-fu-ink transition-[transform,width] duration-200 ease-out\" />\n    </TabsList>\n    <TabsContent v-for=\"i in items\" :key=\"i.value\" :value=\"i.value\" class=\"pt-4 text-sm text-fu-body outline-none\">\n      <slot :name=\"i.value\">{{ i.content }}</slot>\n    </TabsContent>\n  </TabsRoot>\n</template>\n"
+    }
+  ]
+}

@@ -53,10 +53,11 @@ if (existsSync(SRC)) {
     for (const f of readdirSync(dir)) {
       // <slug>.txt = React code, <slug>.figma.html = Figma clipboard payload (captured from Figma desktop)
       // <slug>.steps.json = Figma build steps for the MCP tool get_figma_design (scripts/figma-steps-export.mjs)
-      const figma = f.endsWith(".figma.html"), steps = f.endsWith(".steps.json");
+      // <slug>.vue.txt = Vue port (scripts/vue/build-vue.mjs), key "vue:<slug>"
+      const figma = f.endsWith(".figma.html"), steps = f.endsWith(".steps.json"), vue = f.endsWith(".vue.txt");
       if (!figma && !steps && !f.endsWith(".txt")) continue;
-      const slug = figma ? f.slice(0, -".figma.html".length) : steps ? f.slice(0, -".steps.json".length) : f.slice(0, -4);
-      const key = figma ? "figma:" + slug : steps ? "steps:" + slug : slug;
+      const slug = figma ? f.slice(0, -".figma.html".length) : steps ? f.slice(0, -".steps.json".length) : vue ? f.slice(0, -".vue.txt".length) : f.slice(0, -4);
+      const key = figma ? "figma:" + slug : steps ? "steps:" + slug : vue ? "vue:" + slug : slug;
       map[key] = tokenOf(key);
       copyNewer(join(dir, f), join(OUT, map[key] + extOf(key)));
     }

@@ -2,19 +2,27 @@
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LivePreview } from "./live-preview";
+import { FrameworkSwitch, useFramework } from "./framework-switch";
+import { VueVote } from "./vue-vote";
 
 /**
  * Preview and code for a component generated from Figma, laid out like the hand-built workbench:
  * Preview / Code tabs and a stage that fills the column.
  * The preview is the real code's output and reacts to the pointer (hover, tooltips, tabs).
  */
-export function GeneratedStage({ slug, src, w, h, thumb, alt, hasCode, interactive, surface }: { slug: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties }) {
+export function GeneratedStage({ slug, src, w, h, thumb, alt, hasCode, interactive, surface, hasVue = false }: { slug: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties; hasVue?: boolean }) {
+  const [fw, setFw] = useFramework(hasVue);
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [code, setCode] = useState<string | null>(null);
   const [locked, setLocked] = useState<null | "login_required" | "upgrade_required">(null);
+  const [codeFw, setCodeFw] = useState(fw);
+  if (codeFw !== fw) {
+    setCodeFw(fw);
+    setCode(null);
+  }
   useEffect(() => {
     if (tab !== "code" || code !== null || locked) return;
-    fetch("/api/code?slug=" + encodeURIComponent(slug))
+    fetch("/api/code?slug=" + encodeURIComponent(slug) + (fw === "vue" ? "&framework=vue" : ""))
       .then((r) => r.json() as Promise<{ codeUrl?: string; locked?: boolean; reason?: "login_required" | "upgrade_required" }>)
       .then(async (d) => {
         if (d.locked) return setLocked(d.reason ?? "upgrade_required");
@@ -22,7 +30,7 @@ export function GeneratedStage({ slug, src, w, h, thumb, alt, hasCode, interacti
         setCode(await (await fetch(d.codeUrl)).text());
       })
       .catch(() => setCode("// Couldn’t load the code."));
-  }, [tab, code, locked, slug]);
+  }, [tab, code, locked, slug, fw]);
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
@@ -32,6 +40,8 @@ export function GeneratedStage({ slug, src, w, h, thumb, alt, hasCode, interacti
             {t}
           </button>
         ))}
+        {hasVue && tab === "code" && !locked && <FrameworkSwitch value={fw} onChange={setFw} className="ml-auto" />}
+        {!hasVue && hasCode && <VueVote slug={slug} className="ml-auto" />}
       </div>
       <div className="flex min-h-[520px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? surface : undefined}>
         {tab === "preview" ? (

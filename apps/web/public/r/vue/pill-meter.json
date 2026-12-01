@@ -1,0 +1,16 @@
+{
+  "name": "pill-meter",
+  "title": "Pill meter",
+  "description": "Capacity or quota as tall gradient pills with a tint remainder.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/chart-kit.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/PillMeter.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\";\nimport { mix } from \"./chart-kit\";\n\nconst props = withDefaults(defineProps<{ value: number; max?: number; pills?: number; color?: string; label?: string }>(), {\n  max: 100,\n  pills: 24,\n  color: \"#fd4b23\",\n  label: \"Execution capacity\",\n});\nconst on = computed(() => Math.round((props.value / props.max) * props.pills));\n</script>\n\n<!-- Capacity / quota as tall pills: filled pills carry the gradient, the remainder is a 16% tint. -->\n<template>\n  <div class=\"w-full\">\n    <div class=\"mb-2 flex items-baseline justify-between\">\n      <span class=\"text-[13px] text-fu-muted\">{{ label }}</span>\n      <span class=\"text-sm font-medium tabular-nums text-fu-ink\">{{ value }}<span class=\"text-fu-faint\"> / {{ max }}</span></span>\n    </div>\n    <div class=\"flex h-7 gap-[3px]\" role=\"meter\" :aria-valuenow=\"value\" :aria-valuemin=\"0\" :aria-valuemax=\"max\" :aria-label=\"label\">\n      <span\n        v-for=\"i in pills\"\n        :key=\"i\"\n        class=\"flex-1 rounded-full\"\n        :style=\"\n          i - 1 < on\n            ? { background: 'linear-gradient(' + mix(color, 0.13) + ',' + color + ')', boxShadow: 'inset 0 0 0 1px ' + mix(color, 0.22, '#000000') + '55, inset 0 1px 0 #ffffff4d' }\n            : { background: mix(color, 0.84) }\n        \"\n      />\n    </div>\n  </div>\n</template>\n"
+    }
+  ]
+}

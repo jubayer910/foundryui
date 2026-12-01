@@ -1,0 +1,16 @@
+{
+  "name": "segmented-control",
+  "title": "Segmented control",
+  "description": "Sliding segmented control for period switches (Daily / Weekly / Monthly).",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/SegmentedControl.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, ref } from \"vue\";\nimport { cx } from \"./cx\";\n\nconst props = defineProps<{ options: string[]; defaultValue?: string }>();\nconst emit = defineEmits<{ change: [value: string] }>();\nconst value = ref(props.defaultValue ?? props.options[0]);\nconst index = computed(() => Math.max(0, props.options.indexOf(value.value)));\nfunction pick(o: string) {\n  value.value = o;\n  emit(\"change\", o);\n}\n</script>\n\n<template>\n  <div role=\"radiogroup\" class=\"relative inline-grid h-8 rounded-fu-sm bg-fu-hover p-0.5\" :style=\"{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }\">\n    <span\n      aria-hidden=\"true\"\n      class=\"absolute inset-y-0.5 left-0.5 rounded-[calc(var(--fu-radius-sm)-2px)] border border-fu-line bg-fu-surface shadow-fu-card transition-transform duration-200 ease-out\"\n      :style=\"{ width: `calc((100% - 4px) / ${options.length})`, transform: `translateX(${index * 100}%)` }\"\n    />\n    <button\n      v-for=\"o in options\"\n      :key=\"o\"\n      role=\"radio\"\n      :aria-checked=\"o === value\"\n      :class=\"cx('relative z-10 px-3 text-[13px] font-medium transition-colors', o === value ? 'text-fu-ink' : 'text-fu-muted hover:text-fu-body')\"\n      @click=\"pick(o)\"\n    >\n      {{ o }}\n    </button>\n  </div>\n</template>\n"
+    }
+  ]
+}

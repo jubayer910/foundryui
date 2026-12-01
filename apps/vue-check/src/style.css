@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "../../web/registry/tokens/theme.css";
+@import "../../web/registry/tokens/loopo.css";
+@source "../../web/registry";
+@source "../../web/registry-vue";
+@source "../.gen";
+
+html, body { margin: 0; background: #ffffff; }
+body { font-family: var(--fu-font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* registry demos sit in the same frame as the site's preview (components/site/preview.tsx) */
+#stage.registry { width: 880px; min-height: 288px; display: flex; align-items: center; justify-content: center; padding: 40px; background: var(--fu-surface); box-sizing: border-box; }
+#stage.gen { display: inline-block; padding: 32px; }

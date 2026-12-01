@@ -1,0 +1,17 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Text field with label, hint, error state, leading icon and accent focus ring.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json",
+    "https://ingotui.com/r/vue/icons.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/Input.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, useAttrs } from \"vue\";\nimport Icon from \"./Icon.vue\";\nimport type { IconName } from \"./icons\";\nimport { cx } from \"./cx\";\n\ndefineOptions({ inheritAttrs: false });\nconst props = defineProps<{ label?: string; hint?: string; error?: string; leadingIcon?: IconName; id?: string }>();\nconst model = defineModel<string>();\nconst attrs = useAttrs();\nconst inputId = computed(() => props.id ?? (props.label ? `in-${props.label.toLowerCase().replace(/\\s+/g, \"-\")}` : undefined));\n// class/style go on the wrapper, everything else (placeholder, type, value…) on the <input>\nconst inputAttrs = computed(() => {\n  const { class: _c, style: _s, ...rest } = attrs;\n  return rest;\n});\n</script>\n\n<template>\n  <div :class=\"cx('flex flex-col gap-1.5', attrs.class as string)\" :style=\"attrs.style as string\">\n    <label v-if=\"label\" :for=\"inputId\" class=\"text-[13px] font-medium text-fu-ink\">{{ label }}</label>\n    <div\n      :class=\"\n        cx(\n          'flex h-9 items-center gap-2 rounded-fu-sm border bg-fu-surface px-2.5 transition-[border-color,box-shadow] duration-150 focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--fu-accent)_14%,transparent)]',\n          error ? 'border-fu-negative' : 'border-fu-line-strong focus-within:border-fu-accent',\n        )\n      \"\n    >\n      <Icon v-if=\"leadingIcon\" :name=\"leadingIcon\" :size=\"16\" class=\"shrink-0 text-fu-muted\" />\n      <input\n        :id=\"inputId\"\n        v-model=\"model\"\n        class=\"h-full w-full min-w-0 bg-transparent text-sm text-fu-ink outline-none placeholder:text-fu-faint\"\n        :aria-invalid=\"error ? true : undefined\"\n        v-bind=\"inputAttrs\"\n      />\n      <slot name=\"trailing\" />\n    </div>\n    <p v-if=\"error || hint\" :class=\"cx('text-xs', error ? 'text-fu-negative-text' : 'text-fu-muted')\">{{ error ?? hint }}</p>\n  </div>\n</template>\n"
+    }
+  ]
+}

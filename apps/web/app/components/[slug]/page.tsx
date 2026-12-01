@@ -12,6 +12,7 @@ import { entries, figmaQA, getFigmaItem } from "@/lib/library";
 import { getSystem } from "@/lib/catalog";
 import { postsFor } from "@/lib/blog";
 import { categoryHref } from "@/lib/hubs";
+import { hasVue, vueFiles } from "@/lib/vue";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, clip, isPart, pageMeta } from "@/lib/seo";
 
 /** Keyword-first component title that fits Google's ~60 characters (the brand suffix is added only when it fits). */
@@ -118,15 +119,16 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
   }
   const entry = entries.find((e) => e.slug === slug)!;
   const files = it.tier === "free" ? resolveFiles(slug).map(({ path, content }) => ({ path, content })) : [{ path: it.files[0], content: "// Pro component. Upgrade to view and copy the source." }];
+  const vue = it.tier === "free" && hasVue(slug) ? vueFiles(slug) : undefined;
   const related = entries.filter((e) => e.category === entry.category && e.slug !== slug).slice(0, 4);
   const rows: [string, string][] = [
     ["System", "Loopo"],
     ["Category", entry.category],
     ["Plan", it.tier === "free" ? "Free" : "Pro"],
-    ["Includes", "React, Figma, PNG, SVG, JPEG"],
+    ["Includes", vue ? "React, Vue, Figma, PNG, SVG, JPEG" : "React, Figma, PNG, SVG, JPEG"],
     ["npm", it.dependencies.join(", ") || "None"],
     ["Uses", it.registryDependencies.join(", ") || "Nothing else"],
-    ["Stack", "React 19, Tailwind v4"],
+    ["Stack", vue ? "React 19 or Vue 3, Tailwind v4" : "React 19, Tailwind v4"],
   ];
   const facts = (
     <div>
@@ -154,7 +156,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
     <div className="max-w-[1400px]">
       <JsonLd data={componentLd({ slug, name: it.name, description: it.description, system: "loopo", category: entry.category, coded: true, free: it.tier === "free" })} />
       <Suspense fallback={<div className="h-[560px] rounded-[8px] bg-tile" />}>
-        <Workbench slug={slug} name={it.name} files={files} installCmd={"npx ingotui add " + slug} facts={facts} prompt={prompt} />
+        <Workbench slug={slug} name={it.name} files={files} vueFiles={vue} installCmd={"npx ingotui add " + slug} facts={facts} prompt={prompt} />
       </Suspense>
       <A11yNotes slug={slug} category={entry.category} handBuilt />
 

@@ -1,0 +1,16 @@
+{
+  "name": "delta-chip",
+  "title": "Delta chip",
+  "description": "Soft trend pill with a filled triangle for KPI changes.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/DeltaChip.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed } from \"vue\";\nimport { cx } from \"./cx\";\n\nconst props = withDefaults(defineProps<{ value: number; suffix?: string }>(), { suffix: \"%\" });\nconst up = computed(() => props.value >= 0);\n</script>\n\n<!-- Soft 10% pill with a filled triangle. Positive = up/green, negative = down/red. -->\n<template>\n  <span\n    :class=\"\n      cx(\n        'inline-flex h-5 items-center gap-1 rounded-full px-1.5 text-[11px] font-medium tabular-nums',\n        up ? 'bg-fu-positive-soft text-fu-positive-text' : 'bg-fu-negative-soft text-fu-negative-text',\n      )\n    \"\n  >\n    <svg width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\" :class=\"up ? '' : 'rotate-180'\">\n      <path d=\"M4 1.2 L7.2 6.4 H0.8 Z\" fill=\"currentColor\" />\n    </svg>\n    {{ Math.abs(value).toFixed(1) }}{{ suffix }}\n  </span>\n</template>\n"
+    }
+  ]
+}

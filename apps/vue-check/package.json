@@ -1,0 +1,23 @@
+{
+  "name": "ingot-vue-check",
+  "private": true,
+  "type": "module",
+  "description": "Side-by-side visual check: every Vue port against its React original (same CSS, same fonts, pixel diff).",
+  "scripts": {
+    "dev": "vite --port 5199 --strictPort",
+    "check": "node scripts/compare.mjs"
+  },
+  "dependencies": {
+    "reka-ui": "2.6.1",
+    "vue": "3.5.22"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.14",
+    "@vitejs/plugin-vue": "6.0.1",
+    "pixelmatch": "7.1.0",
+    "pngjs": "7.0.0",
+    "puppeteer-core": "24.23.0",
+    "tailwindcss": "4.1.14",
+    "vite": "7.1.9"
+  }
+}

@@ -13,6 +13,8 @@ import library from "./library.generated.json";
 import codePaths from "./code-paths.generated.json";
 // Figma build runtime + steps per slug (written by apps/web/scripts/figma-steps-export.mjs)
 import figmaBuild from "./figma-runtime.generated.json";
+// Vue versions that matched their React original (written by apps/web/scripts/vue/build-vue.mjs)
+import vueData from "./vue.generated.json";
 
 interface Env {
   DB: D1Database;
@@ -46,6 +48,38 @@ function libScore(l: Lib, q: string) {
 }
 async function libCode(env: Env, l: Lib) {
   const token = (codePaths as Record<string, string>)[l.slug];
+  if (!token) return null;
+  const r = await env.SITE.fetch(env.SITE_URL + "/c/" + token + ".txt");
+  return r.ok ? r.text() : null;
+}
+/** Vue versions (pilot): hand-ported registry items carry their files here; generated ones sit behind "vue:<slug>" tokens. */
+type VueReg = { files: { target: string; content: string }[]; dependencies: string[]; registryDependencies: string[] };
+const VUE_REG = vueData.registry as Record<string, VueReg>;
+const VUE_GEN = new Set(vueData.generated as string[]);
+const hasVue = (s: string) => s in VUE_REG || VUE_GEN.has(s);
+const noVue = (s: string) => "No Vue version of " + s + " yet. Vue covers " + (Object.keys(VUE_REG).length + VUE_GEN.size) + " components so far (the Loopo set and the most-used ones); use framework 'react', or vote for it at " + site0 + "/components/" + s + ".";
+const site0 = "https://ingotui.com";
+function vueRegFiles(slug: string, seen = new Set<string>()): { path: string; content: string }[] {
+  if (seen.has(slug)) return [];
+  seen.add(slug);
+  const it = VUE_REG[slug];
+  if (!it) return [];
+  return [...it.registryDependencies.flatMap((d) => vueRegFiles(d, seen)), ...it.files.map((f) => ({ path: f.target, content: f.content }))];
+}
+const vueInstall = (slugs: string[]) => {
+  const all = new Set<string>();
+  const walk = (s: string) => {
+    if (all.has(s)) return;
+    all.add(s);
+    VUE_REG[s]?.registryDependencies.forEach(walk);
+  };
+  slugs.forEach(walk);
+  const deps = [...new Set([...all].flatMap((s) => VUE_REG[s]?.dependencies ?? []))];
+  return deps.length ? "npm install " + deps.join(" ") : null;
+};
+const vueLibTarget = (l: Lib) => "components/ingot/" + l.system + "/" + pascal(l.name) + ".vue";
+async function vueLibCode(env: Env, l: Lib) {
+  const token = (codePaths as Record<string, string>)["vue:" + l.slug];
   if (!token) return null;
   const r = await env.SITE.fetch(env.SITE_URL + "/c/" + token + ".txt");
   return r.ok ? r.text() : null;
@@ -276,18 +310,28 @@ function buildServer(env: Env, user: User) {
       if (!it) {
         const l = getLib(slug);
         if (!l) return text("Unknown component: " + slug);
-        return json({ ...l, tier: libTier(l), figmaMatch: l.score + "%", url: site + "/components/" + slug, file: libTarget(l), note: "Self-contained file: React + Tailwind v4, Ingot icons inlined, no extra packages." });
+        return json({ ...l, tier: libTier(l), figmaMatch: l.score + "%", url: site + "/components/" + slug, file: libTarget(l), frameworks: hasVue(slug) ? ["react", "vue"] : ["react"], note: "Self-contained file: React + Tailwind v4, Ingot icons inlined, no extra packages." });
       }
       const { code: _code, ...meta } = it;
-      return json({ ...meta, url: site + "/components/" + slug, install: "npx ingotui add " + slug, files: it.files.map(target) });
+      return json({ ...meta, url: site + "/components/" + slug, install: "npx ingotui add " + slug, files: it.files.map(target), frameworks: hasVue(slug) ? ["react", "vue"] : ["react"] });
     }),
   );
 
   server.registerTool(
     "get_component_code",
-    { description: "All source files a component needs (registry dependencies included), with the target path to write each file to.", inputSchema: { slug: z.string() } },
-    guard("get_component_code", async ({ slug }: { slug: string }) => {
+    { description: "All source files a component needs (registry dependencies included), with the target path to write each file to. framework: 'vue' returns the Vue 3 version (<script setup>, TypeScript, Tailwind v4) where one exists.", inputSchema: { slug: z.string(), framework: z.enum(["react", "vue"]).default("react").describe("react (default) or vue") } },
+    guard("get_component_code", async ({ slug, framework }: { slug: string; framework?: "react" | "vue" }) => {
       const it = getItem(slug);
+      if (framework === "vue") {
+        const l = !it ? getLib(slug) : undefined;
+        if (!it && !l) return text("Unknown component: " + slug);
+        if (!hasVue(slug)) return text(noVue(slug));
+        if (it && locked(it)) return text(it.name + " is a Pro component. Pro or Lifetime unlocks it: " + site + "/pricing");
+        if (l && libTier(l) === "pro" && !isPaid(user.plan)) return text(l.name + " is in a Pro system. Pro, Team or Lifetime unlocks it: " + site + "/pricing");
+        if (it) return json({ files: vueRegFiles(slug), install: vueInstall([slug]) });
+        const code = await vueLibCode(env, l!);
+        return code ? json([{ path: vueLibTarget(l!), content: code }]) : text("Could not load " + slug + " right now. Try again.");
+      }
       if (!it) {
         const l = getLib(slug);
         if (!l) return text("Unknown component: " + slug);
@@ -334,9 +378,24 @@ function buildServer(env: Env, user: User) {
 
   server.registerTool(
     "add_components",
-    { description: "Everything needed to add several components: deduped files with target paths plus the npm install command. Write every file, then run the command.", inputSchema: { slugs: z.array(z.string()).min(1) } },
-    guard("add_components", async ({ slugs }: { slugs: string[] }) => {
+    { description: "Everything needed to add several components: deduped files with target paths plus the npm install command. Write every file, then run the command. framework: 'vue' adds the Vue 3 versions; components without one are listed under noVue.", inputSchema: { slugs: z.array(z.string()).min(1), framework: z.enum(["react", "vue"]).default("react").describe("react (default) or vue") } },
+    guard("add_components", async ({ slugs, framework }: { slugs: string[]; framework?: "react" | "vue" }) => {
       const seen = new Set<string>();
+      if (framework === "vue") {
+        const missing = slugs.filter((s) => !getItem(s) && !getLib(s));
+        const noVue = slugs.filter((s) => !missing.includes(s) && !hasVue(s));
+        const ok = slugs.filter((s) => hasVue(s));
+        const blocked = ok.filter((s) => {
+          const it = getItem(s), l = getLib(s);
+          return it ? locked(it) : !!l && libTier(l) === "pro" && !isPaid(user.plan);
+        });
+        const reg = ok.filter((s) => getItem(s) && !blocked.includes(s));
+        const regFiles = reg.flatMap((s) => vueRegFiles(s, seen));
+        const libFiles = (await Promise.all(ok.filter((s) => !getItem(s) && !blocked.includes(s)).map(async (s) => ({ l: getLib(s)!, code: await vueLibCode(env, getLib(s)!) }))))
+          .filter((x) => x.code)
+          .map((x) => ({ path: vueLibTarget(x.l), content: x.code as string }));
+        return json({ framework: "vue", files: [...regFiles, ...libFiles], install: vueInstall(reg), missing, blocked, noVue, ...(noVue.length ? { note: "No Vue version yet for " + noVue.join(", ") + ". Use framework 'react' for those, or vote for them at " + site + "/components/<slug>." } : {}) });
+      }
       const libs = slugs.map(getLib).filter((l): l is Lib => !!l && !getItem(l.slug));
       const missing = slugs.filter((s) => !getItem(s) && !getLib(s));
       const blocked = [

@@ -1,0 +1,42 @@
+{
+  "$comment": "Vue pilot. registry: hand-ported Loopo items (React file -> Vue files, npm deps). generated: library slugs converted by scripts/vue/jsx-to-vue.mjs. Only items that pass the side-by-side pixel check (qa.json, apps/vue-check) are published.",
+  "registry": {
+    "tokens": { "files": ["tokens/theme.css", "tokens/loopo.css"], "same": true },
+    "cx": { "files": ["components/cx.ts"] },
+    "icons": { "files": ["components/icons.ts", "components/Icon.vue"] },
+    "chart-kit": { "files": ["components/chart-kit.ts", "components/ChartDefs.vue", "components/Bar.vue", "components/GridLines.vue", "components/TipCard.vue"] },
+    "button": { "files": ["components/Button.vue"] },
+    "icon-button": { "files": ["components/IconButton.vue"] },
+    "badge": { "files": ["components/Badge.vue"] },
+    "delta-chip": { "files": ["components/DeltaChip.vue"] },
+    "input": { "files": ["components/Input.vue"] },
+    "search-field": { "files": ["components/SearchField.vue"] },
+    "select": { "files": ["components/Select.vue"], "dependencies": ["reka-ui"] },
+    "segmented-control": { "files": ["components/SegmentedControl.vue"] },
+    "tabs": { "files": ["components/Tabs.vue"], "dependencies": ["reka-ui"] },
+    "switch": { "files": ["components/Switch.vue"], "dependencies": ["reka-ui"] },
+    "checkbox": { "files": ["components/Checkbox.vue"], "dependencies": ["reka-ui"] },
+    "avatar-group": { "files": ["components/AvatarGroup.vue"] },
+    "tooltip": { "files": ["components/Tooltip.vue"], "dependencies": ["reka-ui"] },
+    "dropdown-menu": { "files": ["components/DropdownMenu.vue"], "dependencies": ["reka-ui"] },
+    "dialog": { "files": ["components/Dialog.vue"], "dependencies": ["reka-ui"] },
+    "capsule-bars": { "files": ["components/CapsuleBars.vue"] },
+    "stacked-blocks": { "files": ["components/StackedBlocks.vue"] },
+    "line-highlight": { "files": ["components/LineHighlight.vue"] },
+    "donut": { "files": ["components/Donut.vue"] },
+    "pill-meter": { "files": ["components/PillMeter.vue"] },
+    "hatch-track-list": { "files": ["components/HatchTrackList.vue"] },
+    "kpi-card": { "files": ["components/KpiCard.vue"] },
+    "ranked-list": { "files": ["components/RankedList.vue"] },
+    "data-table": { "files": ["components/DataTable.vue"] },
+    "empty-state": { "files": ["components/EmptyState.vue"] },
+    "sidebar-nav": { "files": ["components/SidebarNav.vue"] }
+  },
+  "generated": [
+    "loopo-revenue-comparison-card-18944176",
+    "loopo-transaction-value-trend-jan-18744332",
+    "loopo-revenue-chart-18944540",
+    "loopo-contact-status-card-18963710",
+    "loopo-people-table-18946573"
+  ]
+}

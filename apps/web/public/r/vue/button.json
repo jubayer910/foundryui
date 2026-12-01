@@ -1,0 +1,16 @@
+{
+  "name": "button",
+  "title": "Button",
+  "description": "Pill button in primary (graphite gradient), accent, secondary, ghost and danger variants, three sizes.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/Button.vue",
+      "content": "<script setup lang=\"ts\">\nimport { cx } from \"./cx\";\n\ntype Variant = \"primary\" | \"accent\" | \"secondary\" | \"ghost\" | \"danger\";\ntype Size = \"sm\" | \"md\" | \"lg\";\n\nwithDefaults(defineProps<{ variant?: Variant; size?: Size }>(), { variant: \"primary\", size: \"md\" });\n\nconst base =\n  \"inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium tracking-[-0.01em] transition-[background,box-shadow,transform,color] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fu-accent\";\n\nconst variants: Record<Variant, string> = {\n  primary: \"text-white shadow-fu-button [background:var(--fu-primary-grad)] hover:brightness-110\",\n  accent: \"text-fu-accent-ink shadow-fu-button [background:var(--fu-accent-grad)] hover:brightness-105\",\n  secondary: \"border border-fu-line-strong bg-fu-surface text-fu-ink hover:bg-fu-hover\",\n  ghost: \"text-fu-body hover:bg-fu-hover\",\n  danger: \"bg-fu-negative text-white hover:brightness-105\",\n};\n\nconst sizes: Record<Size, string> = {\n  sm: \"h-8 px-3 text-[13px]\",\n  md: \"h-9 px-4 text-sm\",\n  lg: \"h-11 px-5 text-[15px]\",\n};\n</script>\n\n<!-- Pill button. Slots: leading, default, trailing. Native button attributes (type, disabled, @click) pass through. -->\n<template>\n  <button :class=\"cx(base, variants[variant], sizes[size])\">\n    <slot name=\"leading\" />\n    <slot />\n    <slot name=\"trailing\" />\n  </button>\n</template>\n"
+    }
+  ]
+}

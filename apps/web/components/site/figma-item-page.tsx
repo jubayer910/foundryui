@@ -19,6 +19,7 @@ import { InstallLine } from "./install-line";
 import { mcpUrlFor } from "./connect-agent-config";
 import { SITE_URL } from "@/lib/catalog";
 import figmaSteps from "@/lib/figma-steps.generated.json";
+import { hasVue } from "@/lib/vue";
 
 /** Page for a component that lives in a system's Figma library (code still in progress). */
 export function FigmaItemPage({ item }: { item: FigmaItem }) {
@@ -33,7 +34,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
     ["Size", item.w + " × " + item.h],
     ["From screen", item.source.replace(/^\d+\.\d+ · /, "") || "Product screens"],
     ["Figma", "In the " + (sys?.name ?? "") + " Figma kit"],
-    ["Code", qa ? "React (TSX), checked" : "In progress"],
+    ["Code", qa ? (hasVue(item.slug) ? "React (TSX) + Vue, checked" : "React (TSX), checked") : "In progress"],
   ];
   // Related items walk the category list from this item onwards (wrapping round), so every component is linked from
   // the ones just before it. Taking the first four of the category made all pages link to the same four and left the
@@ -71,7 +72,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
             ))}
           </dl>
           <div className="flex flex-col gap-1.5">
-            {qa && <FigmaCodePanel slug={item.slug} score={qa.score} compact />}
+            {qa && <FigmaCodePanel slug={item.slug} score={qa.score} compact hasVue={free && hasVue(item.slug)} />}
             {figmaPath(item.slug) && <FigmaCopy slug={item.slug} label={item.name} variant="wide" next={"/components/" + item.slug} />}
             <SaveButton slug={item.slug} quiet={!!qa} />
             {!free && <PlanCta pro href={"/pricing?from=" + item.slug} label="Unlock with Pro" />}
@@ -90,6 +91,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
           hasCode={!!qa}
           interactive={!!specs?.interactive}
           surface={surfaceStyle(item.system)}
+          hasVue={hasVue(item.slug)}
         />
       </div>
       {specs && <ComponentSpecs s={specs} name={item.name} w={item.w} h={item.h} system={sys?.name ?? item.system} />}

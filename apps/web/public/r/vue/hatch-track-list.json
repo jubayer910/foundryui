@@ -1,0 +1,16 @@
+{
+  "name": "hatch-track-list",
+  "title": "Hatch track list",
+  "description": "Share-of-total rows: gradient fill over a hatched pale track.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/chart-kit.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/HatchTrackList.vue",
+      "content": "<script lang=\"ts\">\nexport interface HatchTrackRow {\n  label: string;\n  value: number;\n  meta?: string;\n}\n\nconst DEFAULT: HatchTrackRow[] = [\n  { label: \"Stripe\", value: 64, meta: \"$42,180\" },\n  { label: \"PayPal\", value: 21, meta: \"$13,840\" },\n  { label: \"Bank transfer\", value: 11, meta: \"$7,260\" },\n  { label: \"Crypto\", value: 4, meta: \"$2,640\" },\n];\n</script>\n\n<script setup lang=\"ts\">\nimport { computed } from \"vue\";\nimport { mix } from \"./chart-kit\";\n\nconst props = withDefaults(defineProps<{ rows?: HatchTrackRow[]; color?: string }>(), { rows: () => DEFAULT, color: \"#fd4b23\" });\nconst hatch = computed(() => \"repeating-linear-gradient(135deg, \" + mix(props.color, 0.86) + \" 0 1.3px, \" + mix(props.color, 0.94) + \" 1.3px 5px)\");\n</script>\n\n<!-- Share of total in a list: gradient fill on a hatched pale track, value at the end. -->\n<template>\n  <ul class=\"flex w-full flex-col gap-4\">\n    <li v-for=\"r in rows\" :key=\"r.label\" class=\"flex flex-col gap-1.5\">\n      <div class=\"flex items-baseline justify-between text-[13px]\">\n        <span class=\"text-fu-body\">{{ r.label }}</span>\n        <span class=\"tabular-nums text-fu-muted\"><span v-if=\"r.meta\" class=\"mr-2 font-medium text-fu-ink\">{{ r.meta }}</span>{{ r.value }}%</span>\n      </div>\n      <div class=\"h-2 rounded-full\" :style=\"{ background: hatch }\">\n        <div\n          class=\"h-full rounded-full\"\n          :style=\"{ width: r.value + '%', background: 'linear-gradient(90deg,' + mix(color, 0.13) + ',' + color + ')', boxShadow: 'inset 0 0 0 1px ' + mix(color, 0.22, '#000000') + '40' }\"\n        />\n      </div>\n    </li>\n  </ul>\n</template>\n"
+    }
+  ]
+}

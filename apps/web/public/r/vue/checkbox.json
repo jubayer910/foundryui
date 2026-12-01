@@ -1,0 +1,18 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Checkbox with an ink fill and crisp check glyph.",
+  "framework": "vue",
+  "dependencies": [
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/icons.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/Checkbox.vue",
+      "content": "<script setup lang=\"ts\">\nimport { CheckboxIndicator, CheckboxRoot } from \"reka-ui\";\nimport Icon from \"./Icon.vue\";\n\ndefineProps<{ label?: string; defaultChecked?: boolean }>();\n/** v-model (boolean) is optional; without it the checkbox starts at defaultChecked. */\nconst model = defineModel<boolean>({ default: undefined });\n</script>\n\n<template>\n  <label class=\"inline-flex cursor-pointer items-center gap-2.5 text-sm text-fu-body\">\n    <CheckboxRoot\n      v-model=\"model\"\n      :default-value=\"defaultChecked\"\n      class=\"flex size-[18px] items-center justify-center rounded-[5px] border border-fu-line-strong bg-fu-surface transition-colors data-[state=checked]:border-fu-ink data-[state=checked]:bg-fu-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fu-accent\"\n    >\n      <CheckboxIndicator class=\"text-white\">\n        <Icon name=\"check\" :size=\"13\" :stroke-width=\"2\" />\n      </CheckboxIndicator>\n    </CheckboxRoot>\n    {{ label }}\n  </label>\n</template>\n"
+    }
+  ]
+}

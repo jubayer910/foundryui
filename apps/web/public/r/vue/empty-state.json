@@ -1,0 +1,16 @@
+{
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "Empty state with icon tile, title, description and one primary action.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/icons.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/EmptyState.vue",
+      "content": "<script setup lang=\"ts\">\nimport Icon from \"./Icon.vue\";\nimport type { IconName } from \"./icons\";\n\nwithDefaults(defineProps<{ icon?: IconName; title: string; description: string }>(), { icon: \"folder\" });\n</script>\n\n<!-- Empty state: icon tile, one-line title, helpful description, one primary action (#action slot). -->\n<template>\n  <div class=\"flex w-full flex-col items-center rounded-fu-lg border border-dashed border-fu-line-strong bg-fu-sunken px-6 py-10 text-center\">\n    <span class=\"relative mb-4 flex size-12 items-center justify-center rounded-fu-md border border-fu-line bg-fu-surface text-fu-ink shadow-fu-card\">\n      <Icon :name=\"icon\" :size=\"22\" />\n    </span>\n    <h3 class=\"text-[15px] font-medium tracking-[-0.01em] text-fu-ink\">{{ title }}</h3>\n    <p class=\"mt-1 max-w-72 text-[13px] leading-relaxed text-fu-muted\">{{ description }}</p>\n    <div v-if=\"$slots.action\" class=\"mt-5\"><slot name=\"action\" /></div>\n  </div>\n</template>\n"
+    }
+  ]
+}

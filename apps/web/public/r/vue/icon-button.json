@@ -1,0 +1,17 @@
+{
+  "name": "icon-button",
+  "title": "Icon button",
+  "description": "Square icon button with an optional notification indicator.",
+  "framework": "vue",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json",
+    "https://ingotui.com/r/vue/icons.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/IconButton.vue",
+      "content": "<script setup lang=\"ts\">\nimport Icon from \"./Icon.vue\";\nimport type { IconName } from \"./icons\";\nimport { cx } from \"./cx\";\n\nwithDefaults(defineProps<{ icon: IconName; label: string; size?: \"sm\" | \"md\"; indicator?: boolean }>(), { size: \"md\" });\n</script>\n\n<template>\n  <button\n    :aria-label=\"label\"\n    :class=\"\n      cx(\n        'relative inline-flex items-center justify-center rounded-fu-sm border border-fu-line-strong bg-fu-surface text-fu-body transition-colors duration-150 hover:bg-fu-hover hover:text-fu-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fu-accent',\n        size === 'sm' ? 'size-8' : 'size-9',\n      )\n    \"\n  >\n    <Icon :name=\"icon\" :size=\"size === 'sm' ? 16 : 18\" />\n    <span v-if=\"indicator\" class=\"absolute right-2 top-2 size-1.5 rounded-full bg-fu-accent ring-2 ring-fu-surface\" />\n  </button>\n</template>\n"
+    }
+  ]
+}

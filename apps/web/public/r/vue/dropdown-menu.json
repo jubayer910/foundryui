@@ -1,0 +1,19 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown menu",
+  "description": "Action menu with icons, shortcuts, separators and a danger item.",
+  "framework": "vue",
+  "dependencies": [
+    "reka-ui"
+  ],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/cx.json",
+    "https://ingotui.com/r/vue/icons.json"
+  ],
+  "files": [
+    {
+      "target": "components/ingot/DropdownMenu.vue",
+      "content": "<script setup lang=\"ts\">\nimport { DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuSeparator, DropdownMenuTrigger } from \"reka-ui\";\nimport Icon from \"./Icon.vue\";\nimport type { IconName } from \"./icons\";\nimport { cx } from \"./cx\";\n\nexport type MenuEntry = { label: string; icon?: IconName; shortcut?: string; danger?: boolean; onSelect?: () => void } | \"separator\";\n\n/** The trigger is the #trigger slot (one element, e.g. a Button). */\nwithDefaults(defineProps<{ items: MenuEntry[]; align?: \"start\" | \"center\" | \"end\" }>(), { align: \"end\" });\n</script>\n\n<template>\n  <DropdownMenuRoot :modal=\"false\">\n    <DropdownMenuTrigger as-child><slot name=\"trigger\" /></DropdownMenuTrigger>\n    <DropdownMenuPortal>\n      <DropdownMenuContent\n        :align=\"align\"\n        :side-offset=\"6\"\n        class=\"z-50 min-w-48 origin-[var(--reka-dropdown-menu-content-transform-origin)] rounded-fu-md border border-fu-line bg-fu-surface p-1 shadow-fu-overlay outline-none transition-[opacity,transform] duration-150 starting:scale-[0.97] starting:opacity-0\"\n      >\n        <template v-for=\"(it, i) in items\" :key=\"i\">\n          <DropdownMenuSeparator v-if=\"it === 'separator'\" class=\"mx-1 my-1 h-px bg-fu-line\" />\n          <DropdownMenuItem\n            v-else\n            :class=\"\n              cx(\n                'flex cursor-default select-none items-center gap-2 rounded-fu-xs px-2.5 py-2 text-[13px] outline-none data-[highlighted]:bg-fu-hover',\n                it.danger ? 'text-fu-negative-text' : 'text-fu-body data-[highlighted]:text-fu-ink',\n              )\n            \"\n            @select=\"it.onSelect?.()\"\n          >\n            <Icon v-if=\"it.icon\" :name=\"it.icon\" :size=\"16\" :class=\"it.danger ? '' : 'text-fu-muted'\" />\n            <span class=\"flex-1\">{{ it.label }}</span>\n            <kbd v-if=\"it.shortcut\" class=\"font-fu-mono text-[11px] text-fu-faint\">{{ it.shortcut }}</kbd>\n          </DropdownMenuItem>\n        </template>\n      </DropdownMenuContent>\n    </DropdownMenuPortal>\n  </DropdownMenuRoot>\n</template>\n"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "avatar-group": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "badge": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "button": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "capsule-bars": {
+    "diff": 0,
+    "size": "880×374",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "chart-kit": {
+    "diff": 0,
+    "size": "880×310",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "checkbox": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "cx": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "data-table": {
+    "diff": 0,
+    "size": "880×413",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "delta-chip": {
+    "diff": 0.098,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "dialog": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "dialog@open": {
+    "diff": 0,
+    "size": "956×628",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "donut": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "dropdown-menu": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "dropdown-menu@open": {
+    "diff": 0,
+    "size": "896×345",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "empty-state": {
+    "diff": 0,
+    "size": "880×351",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "hatch-track-list": {
+    "diff": 0.033,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "icon-button": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "icons": {
+    "diff": 0,
+    "size": "880×317",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "input": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "kpi-card": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "line-highlight": {
+    "diff": 0,
+    "size": "880×334",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "loopo-contact-status-card-18963710": {
+    "diff": 0,
+    "size": "677×444",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "loopo-people-table-18946573": {
+    "diff": 0,
+    "size": "1264×814",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "loopo-revenue-chart-18944540": {
+    "diff": 0,
+    "size": "1266×375",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "loopo-revenue-comparison-card-18944176": {
+    "diff": 0,
+    "size": "1310×484",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "loopo-transaction-value-trend-jan-18744332": {
+    "diff": 0,
+    "size": "676×444",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "pill-meter": {
+    "diff": 0.003,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "ranked-list": {
+    "diff": 0,
+    "size": "880×301",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "search-field": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "segmented-control": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "select": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "select@open": {
+    "diff": 0,
+    "size": "896×304",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "sidebar-nav": {
+    "diff": 0,
+    "size": "880×485",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "stacked-blocks": {
+    "diff": 0,
+    "size": "880×310",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "switch": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "tabs": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "tooltip": {
+    "diff": 0,
+    "size": "880×288",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  },
+  "tooltip@open": {
+    "diff": 0,
+    "size": "896×304",
+    "pass": true,
+    "checkedAt": "2026-12-01"
+  }
+}

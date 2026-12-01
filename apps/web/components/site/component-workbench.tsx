@@ -7,11 +7,14 @@ import { toJpeg, toPng, toSvg } from "html-to-image";
 import { Preview } from "./preview";
 import { Icon } from "@/registry/components/icons";
 import { Dialog as D } from "@base-ui/react/dialog";
+import { FrameworkSwitch, useFramework } from "./framework-switch";
 
 type Action = "copy_code" | "copy_figma" | "download_png" | "download_svg" | "download_jpeg" | "install";
 type Gate = { error?: string; remaining?: number | null; files?: { path: string; content: string }[] };
 
-export function ComponentWorkbench({ slug, name, files, installCmd, signedIn, facts, prompt }: { slug: string; name: string; files: { path: string; content: string }[]; installCmd: string; signedIn: boolean; facts: ReactNode; prompt: string }) {
+export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, installCmd, signedIn, facts, prompt }: { slug: string; name: string; files: { path: string; content: string }[]; vueFiles?: { path: string; content: string }[]; installCmd: string; signedIn: boolean; facts: ReactNode; prompt: string }) {
+  const [fw, setFw] = useFramework(!!vueFiles?.length);
+  const files = fw === "vue" && vueFiles?.length ? vueFiles : reactFiles;
   const saved = useLibrary("saved").includes(slug);
   const ref = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -47,7 +50,7 @@ export function ComponentWorkbench({ slug, name, files, installCmd, signedIn, fa
   async function run(action: Action) {
     setBusy(action);
     try {
-      const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action }) });
+      const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action, framework: fw }) });
       const data = (await res.json()) as Gate;
       if (!res.ok) {
         if (data.error === "login_required" || data.error === "upgrade_required") setGate(data.error);
@@ -62,9 +65,9 @@ export function ComponentWorkbench({ slug, name, files, installCmd, signedIn, fa
       if (action === "copy_code" && data.files) {
         const bundle = data.files.map((f) => "// " + f.path + "\n" + f.content).join("\n\n");
         await navigator.clipboard.writeText(bundle);
-        setToast("Copied " + data.files.length + " file" + (data.files.length > 1 ? "s" : ""));
+        setToast("Copied " + data.files.length + (fw === "vue" ? " Vue" : "") + " file" + (data.files.length > 1 ? "s" : ""));
       } else if (action === "install") {
-        await navigator.clipboard.writeText(installCmd);
+        await navigator.clipboard.writeText(fw === "vue" ? installCmd + " --vue" : installCmd);
         setToast("Install command copied");
       } else if (action === "copy_figma" && node) {
         const svg = node.querySelector("svg");
@@ -120,7 +123,7 @@ export function ComponentWorkbench({ slug, name, files, installCmd, signedIn, fa
           </button>
         </div>
         <div className="card flex items-center gap-2 p-1.5 pl-3">
-          <code className="min-w-0 flex-1 truncate font-fu-mono text-[12px]">{installCmd}</code>
+          <code className="min-w-0 flex-1 truncate font-fu-mono text-[12px]">{fw === "vue" ? installCmd + " --vue" : installCmd}</code>
           <button className="pill !h-7" onClick={() => run("install")} aria-label="Copy install command">
             <Icon name="copy" size={13} />
           </button>
@@ -151,6 +154,7 @@ export function ComponentWorkbench({ slug, name, files, installCmd, signedIn, fa
               {t}
             </button>
           ))}
+          {tab === "code" && vueFiles?.length ? <FrameworkSwitch value={fw} onChange={(v) => { setFw(v); setFile(0); }} className="ml-auto" /> : null}
         </div>
         <div className="overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]">
           <div className={tab === "preview" ? "flex min-h-[520px] items-center justify-center p-4 sm:p-8" : "hidden"}>

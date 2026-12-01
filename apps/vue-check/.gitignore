@@ -1,0 +1,4 @@
+node_modules
+# generated React copies + Vue ports of library components (their sources are git-ignored too)
+.gen
+out
