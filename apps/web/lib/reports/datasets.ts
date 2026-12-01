@@ -17,7 +17,7 @@ import type { Breakdown, DatasetResult, MetricDef } from "./types";
 const DAY_TABLE_NOTE = "Stored per UTC day. In Asia/Dhaka view each UTC day counts in the period that contains its date, so period edges can be up to 6 hours off.";
 
 const PLAN_NAME: Record<string, string> = { free: "Free", pro: "Pro", lifetime: "Lifetime", team: "Team" };
-const ACTION_NAME: Record<string, string> = { copy_code: "Copy React code", copy_figma: "Copy Figma layers", download_png: "Download PNG", download_svg: "Download SVG", download_jpeg: "Download JPEG", install: "Install (CLI)" };
+const ACTION_NAME: Record<string, string> = { copy_code: "Copy React code", copy_figma: "Copy Figma layers", download_png: "Download PNG", download_svg: "Download SVG", download_jpeg: "Download JPEG", install: "Install (CLI)", open_v0: "Open in v0" };
 const CLIENT_NAME: Record<string, string> = { web: "Website", mcp: "MCP server", cli: "CLI" };
 export const REV_PLAN_NAME: Record<string, string> = { proMonthly: "Pro monthly", proYearly: "Pro yearly", lifetimeDeal: "Lifetime deal", lifetimeAfter: "Lifetime", teamMonthly: "Team monthly", teamYearly: "Team yearly", other: "Other or unknown" };
 export const PROVIDER_NAME: Record<string, string> = { lemonsqueezy: "Lemon Squeezy", contra: "Contra", creem: "Creem" };

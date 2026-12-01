@@ -19,6 +19,8 @@ import { InstallLine } from "./install-line";
 import { mcpUrlFor } from "./connect-agent-config";
 import { SITE_URL } from "@/lib/catalog";
 import figmaSteps from "@/lib/figma-steps.generated.json";
+import { OpenInV0 } from "./open-in-v0";
+import { v0Kind, v0OpenUrl } from "@/lib/v0";
 import { hasVue } from "@/lib/vue";
 
 /** Page for a component that lives in a system's Figma library (code still in progress). */
@@ -74,6 +76,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
           <div className="flex flex-col gap-1.5">
             {qa && <FigmaCodePanel slug={item.slug} score={qa.score} compact hasVue={free && hasVue(item.slug)} />}
             {figmaPath(item.slug) && <FigmaCopy slug={item.slug} label={item.name} variant="wide" next={"/components/" + item.slug} />}
+            {v0Kind(item.slug) && <OpenInV0 slug={item.slug} href={v0OpenUrl(item.slug)} className="btn-line w-full" />}
             <SaveButton slug={item.slug} quiet={!!qa} />
             {!free && <PlanCta pro href={"/pricing?from=" + item.slug} label="Unlock with Pro" />}
           </div>

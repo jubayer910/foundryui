@@ -12,6 +12,7 @@ import { entries, figmaQA, getFigmaItem } from "@/lib/library";
 import { getSystem } from "@/lib/catalog";
 import { postsFor } from "@/lib/blog";
 import { categoryHref } from "@/lib/hubs";
+import { v0Kind, v0OpenUrl } from "@/lib/v0";
 import { hasVue, vueFiles } from "@/lib/vue";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, clip, isPart, pageMeta } from "@/lib/seo";
 
@@ -156,7 +157,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
     <div className="max-w-[1400px]">
       <JsonLd data={componentLd({ slug, name: it.name, description: it.description, system: "loopo", category: entry.category, coded: true, free: it.tier === "free" })} />
       <Suspense fallback={<div className="h-[560px] rounded-[8px] bg-tile" />}>
-        <Workbench slug={slug} name={it.name} files={files} vueFiles={vue} installCmd={"npx ingotui add " + slug} facts={facts} prompt={prompt} />
+        <Workbench slug={slug} name={it.name} files={files} vueFiles={vue} installCmd={"npx ingotui add " + slug} facts={facts} prompt={prompt} v0Url={v0Kind(slug) ? v0OpenUrl(slug) : undefined} />
       </Suspense>
       <A11yNotes slug={slug} category={entry.category} handBuilt />
 

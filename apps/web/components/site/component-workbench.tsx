@@ -7,12 +7,13 @@ import { toJpeg, toPng, toSvg } from "html-to-image";
 import { Preview } from "./preview";
 import { Icon } from "@/registry/components/icons";
 import { Dialog as D } from "@base-ui/react/dialog";
+import { OpenInV0 } from "./open-in-v0";
 import { FrameworkSwitch, useFramework } from "./framework-switch";
 
 type Action = "copy_code" | "copy_figma" | "download_png" | "download_svg" | "download_jpeg" | "install";
 type Gate = { error?: string; remaining?: number | null; files?: { path: string; content: string }[] };
 
-export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, installCmd, signedIn, facts, prompt }: { slug: string; name: string; files: { path: string; content: string }[]; vueFiles?: { path: string; content: string }[]; installCmd: string; signedIn: boolean; facts: ReactNode; prompt: string }) {
+export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, installCmd, signedIn, facts, prompt, v0Url }: { slug: string; name: string; files: { path: string; content: string }[]; vueFiles?: { path: string; content: string }[]; installCmd: string; signedIn: boolean; facts: ReactNode; prompt: string; v0Url?: string }) {
   const [fw, setFw] = useFramework(!!vueFiles?.length);
   const files = fw === "vue" && vueFiles?.length ? vueFiles : reactFiles;
   const saved = useLibrary("saved").includes(slug);
@@ -110,6 +111,7 @@ export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, in
             <Icon name="layers" size={15} /> {busy === "copy_figma" ? "Copying…" : "Copy to Figma"}
             <span className={kbd}>F</span>
           </button>
+          {v0Url && <OpenInV0 slug={slug} href={v0Url} />}
           <div className="grid grid-cols-3 gap-1.5">
             {(["download_png", "download_svg", "download_jpeg"] as const).map((a) => (
               <button key={a} className={sec + " justify-center"} onClick={() => run(a)} disabled={busy !== null}>

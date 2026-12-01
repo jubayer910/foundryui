@@ -4,6 +4,11 @@
   "title": "Ingot UI",
   "description": "Dashboard design systems for AI agents: React + Tailwind components, Figma layers, tokens.",
   "websiteUrl": "https://ingotui.com/mcp",
+  "repository": {
+    "url": "https://github.com/jubayer910/foundryui",
+    "source": "github",
+    "subfolder": "apps/mcp"
+  },
   "version": "1.0.0",
   "remotes": [
     {
@@ -12,8 +17,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <your Ingot UI API key>. Create a free key at https://ingotui.com/mcp",
-          "isRequired": true,
+          "description": "Optional. Bearer <your Ingot UI API key> (create one free at https://ingotui.com/account). Leave it out and your agent signs in through the browser (MCP OAuth).",
+          "isRequired": false,
           "isSecret": true
         }
       ]

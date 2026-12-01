@@ -201,7 +201,7 @@ export async function loadAnalytics(range: RangeKey) {
     } else if (comps.length < 15) comps.push({ label: d.name, system: d.system, n: t.n, href: d.href });
   }
   const CLIENT: Record<string, string> = { web: "Website", mcp: "MCP server", cli: "CLI" };
-  const ACTION: Record<string, string> = { copy_code: "Copy React code", copy_figma: "Copy Figma layers", download_png: "Download PNG", download_svg: "Download SVG", download_jpeg: "Download JPEG", install: "Install (CLI)" };
+  const ACTION: Record<string, string> = { copy_code: "Copy React code", copy_figma: "Copy Figma layers", download_png: "Download PNG", download_svg: "Download SVG", download_jpeg: "Download JPEG", install: "Install (CLI)", open_v0: "Open in v0" };
   const usage = {
     actions: byAction.map((r) => ({ label: ACTION[r.action] ?? r.action, n: r.n })),
     clients: [...clientTotals].sort((a, b) => b[1] - a[1]).map(([c, n]) => ({ label: CLIENT[c] ?? c, n })),

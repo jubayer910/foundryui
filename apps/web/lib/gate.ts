@@ -7,7 +7,7 @@ import { getFigmaItem, figmaQA, isFreeTemplate } from "./library";
 import { getEffectivePlan, isPaid } from "./plans";
 
 export const ANON_LIMIT = 5;
-export const ACTIONS = ["copy_code", "copy_figma", "download_png", "download_svg", "download_jpeg", "install"] as const;
+export const ACTIONS = ["copy_code", "copy_figma", "download_png", "download_svg", "download_jpeg", "install", "open_v0"] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export type GateResult =
@@ -35,8 +35,10 @@ export async function anonUsage() {
 
 export async function checkAndRecord(slug: string, action: Action, client = "web"): Promise<GateResult> {
   const fig = getFigmaItem(slug);
-  const item = slug.startsWith("icon:") ? { tier: "free" as const } : getItem(slug) ?? (fig && (action !== "copy_code" || figmaQA(slug)) ? { tier: (isFreeTemplate(slug) ? "free" : systems.find((s) => s.slug === fig.system)?.tier ?? "pro") as "free" | "pro" } : undefined);
+  const item = slug.startsWith("icon:") ? { tier: "free" as const } : getItem(slug) ?? (fig && ((action !== "copy_code" && action !== "open_v0") || figmaQA(slug)) ? { tier: (isFreeTemplate(slug) ? "free" : systems.find((s) => s.slug === fig.system)?.tier ?? "pro") as "free" | "pro" } : undefined);
   if (!item) return { ok: false, reason: "not_found", remaining: 0 };
+  // Open in v0 serves free components only (lib/v0.ts): Pro source never goes to v0.
+  if (action === "open_v0" && item.tier !== "free") return { ok: false, reason: "not_found", remaining: 0 };
   const user = await getSessionUser();
   const db = await getDb();
   if (user) {
