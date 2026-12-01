@@ -29,3 +29,7 @@ apps/web/lib/code-paths.generated.json
 apps/web/lib/figma-paste.generated.json
 apps/web/lib/component-specs.generated.json
 apps/mcp/src/code-paths.generated.json
+
+# dark preview export data (Figma dark trees + PNGs)
+packages/figma-library/export/data-dark/
+packages/figma-library/export/out-dark/
