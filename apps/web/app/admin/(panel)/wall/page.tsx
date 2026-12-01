@@ -22,7 +22,7 @@ export default async function AdminWall() {
 
       <WallEditor initial={wall} />
 
-      <Section title="Lifetime buyers shown on Pricing" sub="Only buyers who ticked “Show me as a Lifetime buyer” on their account appear here. Hide takes them off the site; they can untick themselves any time.">
+      <Section title="Lifetime buyers shown on the Wall of love" sub="Only buyers who ticked “Show me as a Lifetime buyer” on their account appear here. Hide takes them off the site; they can untick themselves any time.">
         {buyers.length ? (
           <ul className="divide-y divide-hair">
             {buyers.map((b) => (

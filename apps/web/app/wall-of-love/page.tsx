@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
+import { publicBuyers } from "@/lib/buyer-wall";
 import { LoveCard } from "@/components/site/love-card";
 import { pageMeta } from "@/lib/seo";
 import { XMark, X_URL } from "@/components/site/follow-x";
@@ -15,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 export const dynamic = "force-dynamic";
 
 export default async function WallOfLove() {
-  const { wall } = await getSettings();
+  const [{ wall }, buyers] = await Promise.all([getSettings(), publicBuyers(40)]);
   const featured = wall.posts.filter((p) => p.featured);
   const [lead, shot] = featured;
   // two quotes beside the highlights, so the top shows four voices, not two
@@ -41,6 +42,29 @@ export default async function WallOfLove() {
           <LoveCard key={p.id} p={p} />
         ))}
       </div>
+
+      {/* Lifetime buyers who chose to be shown (Account → Show me as a Lifetime buyer); hidden until someone opts in */}
+      {buyers.length > 0 && (
+        <section className="mt-12" aria-labelledby="buyers-h">
+          <h2 id="buyers-h" className="text-[13px] font-medium">Lifetime buyers</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {buyers.map((b) => (
+              <li key={b.userId} className="card flex items-center gap-2 py-1.5 pl-1.5 pr-3">
+                {b.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={b.image} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
+                ) : (
+                  <span className="flex size-7 items-center justify-center rounded-full bg-ink text-[11px] font-medium text-white">{b.name.slice(0, 1).toUpperCase()}</span>
+                )}
+                <span className="text-[13px] leading-tight">
+                  <span className="font-medium">{b.name}</span>
+                  {b.role && <span className="block text-[12px] text-mute">{b.role}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <p className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[13px] text-mute">
         Built something with Ingot UI?

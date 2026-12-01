@@ -6,7 +6,7 @@ type State = { eligible: boolean; on: boolean; role: string; name: string; image
 
 /**
  * "Show me as a Lifetime buyer" (optional, owner 2026-12-02: never push a buyer to share their photo): a Lifetime buyer can choose to appear (photo, name, what they build) next to the
- * buyer count on Pricing. Off until they tick it, and they can untick any time. Shown on Account and in the
+ * Lifetime buyers row on the Wall of love. Off until they tick it, and they can untick any time. Shown on Account and in the
  * thank-you banner after checkout (`tone="dark"`).
  */
 export function BuyerWallOptIn({ tone = "light" }: { tone?: "light" | "dark" }) {
@@ -34,7 +34,7 @@ export function BuyerWallOptIn({ tone = "light" }: { tone?: "light" | "dark" }) 
     setBusy(false);
     if (r?.ok) {
       setS({ ...s, on });
-      setMsg(on ? "Done. You'll show on the Pricing page within a minute." : "Removed. You no longer show on the site.");
+      setMsg(on ? "Done. You'll show on the Wall of love within a minute." : "Removed. You no longer show on the site.");
     } else setMsg("That didn't save. Try again.");
   };
 
@@ -46,7 +46,7 @@ export function BuyerWallOptIn({ tone = "light" }: { tone?: "light" | "dark" }) 
         <span>
           <span className="font-medium">Show me as a Lifetime buyer</span> <span className={dark ? "text-white/60" : "text-faint"}>(optional)</span>
           <span className={"block " + (dark ? "text-white/70" : "text-mute")}>
-            Your photo and name ({s.name}) next to the buyer count on <Link href="/pricing" className="underline underline-offset-2">Pricing</Link>. Only if you want to; leave it off and nothing about you is shown. Untick any time.
+            Your photo and name ({s.name}) in the Lifetime buyers row on the <Link href="/wall-of-love" className="underline underline-offset-2">Wall of love</Link>. Only if you want to; leave it off and nothing about you is shown. Untick any time.
           </span>
         </span>
       </label>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { publicBuyers } from "@/lib/buyer-wall";
 import { LoveCard } from "@/components/site/love-card";
 import { findPost } from "@/lib/wall-of-love";
 import { PageHero } from "@/components/site/hero/page-hero";
@@ -10,7 +9,7 @@ import Link from "next/link";
 import { JsonLd, ORG_ID, abs, faqLd, pageMeta } from "@/lib/seo";
 import { items, systems } from "@/lib/catalog";
 import { FIGMA_TOTAL } from "@/lib/figma-library";
-import { dealAudience, dealEndText, dealRule, getPriceBook, lifetimeBuyers, usd, yearlySaving, type CheckoutOption, type PriceBook } from "@/lib/plans";
+import { dealAudience, dealEndText, dealRule, getPriceBook, usd, yearlySaving, type CheckoutOption, type PriceBook } from "@/lib/plans";
 import { IlloTile } from "@/components/site/illo";
 import { Icon } from "@/registry/components/icons";
 import iconStats from "@/lib/icon-stats.json";
@@ -145,7 +144,7 @@ const M = "group-data-[billing=yearly]/plans:hidden";
 const Y = "hidden group-data-[billing=yearly]/plans:block";
 
 export default async function PricingPage() {
-  const [pb, buyers, buyerFaces] = await Promise.all([getPriceBook(), lifetimeBuyers(), publicBuyers(5)]);
+  const pb = await getPriceBook();
   const list = cards(pb);
   // quotes and buyer faces from admin → Wall of love
   const wall = pb.settings.wall;
@@ -200,31 +199,7 @@ export default async function PricingPage() {
         title="Pricing"
         sub="Start free. Go Pro, or pay once with Lifetime."
         aside={quote ? <LoveCard p={quote} variant="cover" /> : undefined}
-      >
-        {/* real count from paid Lifetime purchases (refunds left out); hidden until it is worth saying */}
-        {buyers >= 10 && (
-          <p className="mt-4 flex items-center gap-2 text-[13px] text-black/60">
-            {/* only buyers who chose to be shown (Account → Show me as a Lifetime buyer); none yet = no faces */}
-            {buyerFaces.length > 0 && (
-              <span className="flex">
-                {buyerFaces.map((f, i) =>
-                  f.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={f.userId} src={f.image} alt="" title={f.name + (f.role ? ", " + f.role : "")} width={22} height={22} className={"size-[22px] rounded-full object-cover ring-2 ring-[#fcfbf8]" + (i ? " -ml-1.5" : "")} />
-                  ) : (
-                    <span key={f.userId} title={f.name + (f.role ? ", " + f.role : "")} className={"flex size-[22px] items-center justify-center rounded-full bg-ink text-[10px] font-medium text-white ring-2 ring-[#fcfbf8]" + (i ? " -ml-1.5" : "")}>
-                      {f.name.slice(0, 1).toUpperCase()}
-                    </span>
-                  ),
-                )}
-              </span>
-            )}
-            <span>
-              <span className="font-medium text-ink tabular-nums">{buyers}</span> builders own Lifetime
-            </span>
-          </p>
-        )}
-      </PageHero>
+      />
       <Suspense fallback={null}>
         <PricingNotice labels={labels} />
       </Suspense>
