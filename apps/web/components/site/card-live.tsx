@@ -16,7 +16,7 @@ function loadMarkup(src: string) {
         const style = [...doc.querySelectorAll("style")].map((s) => s.textContent ?? "").join("\n");
         const c = doc.getElementById("c");
         if (!c) throw new Error("no #c");
-        return `<style>:host{all:initial}${style.replace(/html,body\{[^}]*\}/, "")}#c{display:inline-block;padding:${PAD}px;font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}</style>${c.outerHTML}`;
+        return `<style>:host{all:initial}${style.replace(/html,body\{[^}]*\}/, "")}#c{display:inline-block;font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}</style>${c.outerHTML}`;
       });
     p.catch(() => cache.delete(src));
     cache.set(src, p);
@@ -44,8 +44,10 @@ export function CardLive({ src, w, h, thumb, alt }: { src: string; w: number; h:
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"idle" | "ready" | "failed">("idle");
   const [scale, setScale] = useState(0);
-  const W = Math.ceil(w) + PAD * 2;
-  const H = Math.ceil(h) + PAD * 2;
+  // the size the preview page really draws (its own #c padding, card surfaces included), measured once loaded
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const W = size?.w ?? Math.ceil(w) + PAD * 2;
+  const H = size?.h ?? Math.ceil(h) + PAD * 2;
 
   useEffect(() => {
     const el = box.current;
@@ -73,6 +75,8 @@ export function CardLive({ src, w, h, thumb, alt }: { src: string; w: number; h:
             if (!h) return;
             const root = h.shadowRoot ?? h.attachShadow({ mode: "open" });
             root.innerHTML = markup;
+            const c = root.getElementById("c");
+            if (c && c.offsetWidth && c.offsetHeight) setSize({ w: c.offsetWidth, h: c.offsetHeight });
             setState("ready");
           })
           .catch(() => setState("failed"));

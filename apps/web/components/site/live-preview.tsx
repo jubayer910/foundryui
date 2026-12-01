@@ -6,9 +6,10 @@ const PAD = 32; // room for the component's own shadow, matches #c padding in th
 /**
  * The component's real React output: a static page pre-rendered from its code at build
  * time (scripts/library-finalize.mjs), shown at native size and scaled down to fit.
- * Until the frame loads, the Figma thumbnail sits underneath, so there is never a blank box.
+ * The box keeps its final size while the frame loads (no layout jump); the component fades in once ready.
+ * No Figma thumbnail underneath: it showed as a blurry flash before the real component (owner, 2026-12-02).
  */
-export function LivePreview({ src, w: cw, h: ch, thumb, alt }: { src: string; w: number; h: number; thumb: string; alt: string }) {
+export function LivePreview({ src, w: cw, h: ch, alt }: { src: string; w: number; h: number; thumb?: string; alt: string }) {
   const w = Math.ceil(cw) + PAD * 2;
   const h = Math.ceil(ch) + PAD * 2;
   const box = useRef<HTMLDivElement>(null);
@@ -26,14 +27,9 @@ export function LivePreview({ src, w: cw, h: ch, thumb, alt }: { src: string; w:
   return (
     <div ref={box} className="flex w-full justify-center">
       <div className="relative overflow-hidden rounded-[6px]" style={{ width: w * scale, height: h * scale }}>
-        {!loaded && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb} alt="" aria-hidden="true" className="absolute inset-0 size-full object-contain" />
-        )}
         <iframe
           src={src}
           title={alt}
-          loading="lazy"
           onLoad={() => setLoaded(true)}
           sandbox="allow-scripts"
           scrolling="no"
