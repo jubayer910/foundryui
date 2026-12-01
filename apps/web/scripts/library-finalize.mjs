@@ -90,13 +90,57 @@ const rebrand = (s) =>
     .replace(/Icons: Foundry Icons\./, "Icons: Ingot Icons.")
     .replace(/foundryui-icons/g, "ingotui-icons");
 
+// --- card surface for bare composites (owner, 2026-12-02): a chart, table or card whose outermost layer has no
+// fill looks unfinished on the page. Wrap it in its own system's card (fill, hairline, radius, padding), so the
+// preview and the copied code both show a finished component. Pieces of a bigger whole (modal and drawer parts,
+// page headers, navigation) and small rows keep their bare look. Figma is not changed yet (owner will do it).
+const SURFACE = {
+  loopo: { background: "#fefefe", borderRadius: "24px", boxShadow: "inset 0 0 0 1.1px #eaeaea", padding: 23 },
+  auton: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #eff1f2, 0px 2px 4px 0px rgba(0, 0, 0, 0.02)", padding: 17 },
+  mailpulse: { background: "#ffffff", borderRadius: "12.8px", boxShadow: "inset 0 0 0 0.9px #ededed", padding: 16 },
+  axon: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #ededed", padding: 19 },
+  veriq: { background: "#ffffff", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #e8e8e8, 0px 12px 28px -8px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.05)", padding: 21 },
+  vantage: { background: "#232323", borderRadius: "10px", boxShadow: "inset 0 0 0 1px #2e2e2e", padding: 16 },
+  montra: { background: "#fefefe", borderRadius: "11px", boxShadow: "inset 0 0 0 0.9px #ededed", padding: 16 },
+  spendix: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #e2e8f0", padding: 16 },
+  abotix: { background: "#ffffff", borderRadius: "8px", boxShadow: "inset 0 0 0 1px #ececec", padding: 17 },
+};
+const SURFACE_CATS = new Set(["Charts", "Tables and lists", "Cards and panels", "KPI and stats", "Forms", "Editors", "Feedback", "Popovers"]);
+const ITEM = new Map(JSON.parse(await readFile(join(WEB, "lib/figma-items.json"), "utf8")).map((i) => [i.slug, i]));
+const SURFACE_MARK = "data-ingot-surface";
+/** The code wrapped in its system's card, or null when it already has a surface or should stay bare. */
+function addSurface(code, sys, slug) {
+  if (code.includes(SURFACE_MARK)) return null;
+  const it = ITEM.get(slug);
+  const card = SURFACE[sys];
+  if (!it || !card || !SURFACE_CATS.has(it.category) || (it.h ?? 0) < 60 || (it.w ?? 0) < 120) return null;
+  const fnAt = code.search(/^export function /m);
+  if (fnAt < 0) return null;
+  const open = code.indexOf("  return (\n", fnAt);
+  if (open < 0) return null;
+  const start = open + "  return (\n".length;
+  const end = code.indexOf("\n  );\n}", start);
+  if (end < 0) return null;
+  const rootLine = code.slice(start, code.indexOf("\n", start));
+  const rootStyle = rootLine.match(/style=\{\{(.*?)\}\}/)?.[1] ?? "";
+  if (/\bbackground(Color)?:/.test(rootStyle)) return null; // already a finished surface
+  // a group of cards (KPI strips, card rows): its children are the surfaces, so another card around them would nest
+  const kids = code.slice(start, end).split("\n").filter((l) => /^ {6}<\w/.test(l));
+  const cardKids = kids.filter((l) => /\bbackground(Color)?:/.test(l) && /borderRadius:/.test(l)).length;
+  if (cardKids >= 2) return null;
+  const { padding, ...look } = card;
+  const style = JSON.stringify({ display: "inline-block", verticalAlign: "top", ...look, padding: padding + "px" }).replace(/"(\w+)":/g, "$1: ").replace(/,(?=\w+: )/g, ", ").replace(/^\{/, "{ ").replace(/\}$/, " }");
+  const body = code.slice(start, end).replace(/\n/g, "\n  ");
+  return code.slice(0, start) + `    <div ${SURFACE_MARK}="" style={${style}}>\n  ` + body + "\n    </div>" + code.slice(end);
+}
+
 // --- preview page
 const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Inter:wght@300..700&display=swap";
-const page = (title, body, script = "") => `<!doctype html>
+const page = (title, body, script = "", pad = 32) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>${title.replace(/[<&]/g, "")} preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}">
-<style>html,body{margin:0;padding:0;background:transparent}body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}*,*::before,*::after{box-sizing:border-box}#c{display:inline-block;padding:32px}</style>
+<style>html,body{margin:0;padding:0;background:transparent}body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}*,*::before,*::after{box-sizing:border-box}#c{display:inline-block;padding:${pad}px}</style>
 </head><body><div id="c">${body}</div>${script}</body></html>
 `;
 
@@ -124,7 +168,7 @@ async function hydrateScript(file, fn) {
   return '<script src="../_rt.js"></script><script>' + r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script") + "</script>";
 }
 
-let finalized = 0, rendered = 0, skipped = 0;
+let finalized = 0, rendered = 0, skipped = 0, surfaced = 0;
 const failed = [];
 for (const sys of await readdir(CODE)) {
   const dir = join(CODE, sys);
@@ -142,6 +186,14 @@ for (const sys of await readdir(CODE)) {
       code = rebrand(r.code);
       await writeFile(path, code);
       finalized++;
+    }
+
+    // 1b. card surface for bare composites
+    const wrapped = addSurface(code, sys, slug);
+    if (wrapped) {
+      code = wrapped;
+      await writeFile(path, code);
+      surfaced++;
     }
 
     // 2. live preview
@@ -168,7 +220,8 @@ for (const sys of await readdir(CODE)) {
         const { code: helper } = await transform(code.slice(at), { loader: "ts", minifyWhitespace: true });
         script = "<script>" + helper.replace(/<\/script/gi, "<\\/script") + ";(function(){var r=document.getElementById('c').firstElementChild;try{fuInteract(r)}catch(e){}})()</script>";
       }
-      await writeFile(html, page(title, markup, script));
+      const surf = code.includes(SURFACE_MARK) ? SURFACE[sys]?.padding ?? 0 : 0;
+      await writeFile(html, page(title, markup, script, 32 - surf));
       rendered++;
     } catch (e) {
       failed.push(slug + " (" + String(e.message).slice(0, 80) + ")");
@@ -204,5 +257,6 @@ for (const sys of await readdir(CODE)) {
 }
 await writeFile(join(WEB, "lib/component-specs.generated.json"), JSON.stringify(specs));
 console.log(`library-finalize: specs for ${Object.keys(specs).length} components`);
+console.log(`library-finalize: ${surfaced} bare composites given their system's card surface`);
 console.log(`library-finalize: ${finalized} code files made self-contained, ${rendered} previews rendered, ${skipped} up to date, ${failed.length} failed`);
 if (failed.length) console.log("  failed: " + failed.slice(0, 20).join("; ") + (failed.length > 20 ? " …" : ""));
