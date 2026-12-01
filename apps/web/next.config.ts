@@ -18,9 +18,27 @@ function codePostSlugs(): string[] {
 // One path segment that is not a code post (or the /blog share image): a database post, or a 404.
 const DB_SLUG = `(?!(?:${[...codePostSlugs(), "opengraph-image", "twitter-image"].join("|")})$)[a-z0-9-]{1,100}`;
 
+/**
+ * Browser security headers. HSTS: https only for a year. Framing: only our own pages may put the site in an
+ * iframe (components/site/live-preview.tsx). nosniff: files are used as the type we send. Referrer: other sites
+ * see only our origin. Permissions: no camera, microphone or location. Keep in sync with public/_headers.
+ */
+const SECURITY_HEADERS = [
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
   cacheComponents: false,
   partialPrefetching: false,
+  // Security headers on every page and API response (static files get the same from public/_headers).
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
   // Permanent redirects for likely and legacy URL shapes, so links never 404.
   async redirects() {
     return [
@@ -36,6 +54,9 @@ const nextConfig: NextConfig = {
       { source: "/system/:slug", destination: "/systems/:slug", permanent: true },
       { source: "/cli", destination: "/mcp#cli", permanent: true },
       { source: "/llm.txt", destination: "/llms.txt", permanent: true },
+      // Sign-in and sign-up URLs people type or paste (with a stray full stop from a post), query kept.
+      ...["/signup", "/signup.", "/sign-up.", "/register", "/join", "/get-started"].map((source) => ({ source, destination: "/sign-up", permanent: true })),
+      ...["/login", "/login.", "/log-in", "/signin", "/sign-in.", "/logon"].map((source) => ({ source, destination: "/sign-in", permanent: true })),
     ];
   },
   async rewrites() {

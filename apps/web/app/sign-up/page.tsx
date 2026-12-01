@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { NOINDEX } from "@/lib/seo";
-import { AuthForm } from "@/components/site/auth-form";
+import { AuthPanel } from "@/components/site/auth-panel";
 import { Icon } from "@/registry/components/icons";
 import { IlloTile } from "@/components/site/illo";
 import { ed } from "@/lib/content/edit";
+import { turnstileSiteKey } from "@/lib/auth-guard";
+import { authProviders } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Create account", robots: NOINDEX };
 
@@ -11,13 +14,17 @@ const GETS = ["Unlimited copies of every free component", "Saved items that foll
 
 export default async function SignUp({ searchParams }: PageProps<"/sign-up">) {
   const sp = await searchParams;
-  const after = typeof sp.next === "string" && sp.next.startsWith("/") ? sp.next : "/";
-  const next = "/welcome?next=" + encodeURIComponent(after);
+  const after = typeof sp.next === "string" && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/";
+  const [siteKey, providers] = await Promise.all([turnstileSiteKey(), authProviders()]);
+  // Coming from "connect your agent" (MCP): say that, so the account has a reason.
+  const agent = after.startsWith("/mcp");
   return (
-    <div className="mx-auto grid max-w-[760px] gap-8 pt-12 md:grid-cols-[1fr_340px] lg:pt-20">
-      <div>
-        <h1 className="page-title" {...ed("signup.head.title")}>Create your free account</h1>
-        <p className="page-sub mt-1" {...ed("signup.head.sub")}>Takes 20 seconds. No card.</p>
+    <div className="mx-auto grid max-w-[780px] gap-8 pt-10 md:grid-cols-[1fr_360px] lg:pt-20">
+      <div className="order-2 md:order-1">
+        <h1 className="page-title hidden md:block" {...(agent ? {} : ed("signup.head.title"))}>{agent ? "Connect your AI agent" : "Create your free account"}</h1>
+        <p className="page-sub mt-1 hidden md:block" {...(agent ? {} : ed("signup.head.sub"))}>
+          {agent ? "A free account gives your agent its API key. Takes 20 seconds, no card." : "Takes 20 seconds. No card, no password."}
+        </p>
         <ul className="mt-5 flex flex-col gap-2.5">
           {GETS.map((g) => (
             <li key={g} className="flex items-start gap-2 text-[13px]">
@@ -27,8 +34,27 @@ export default async function SignUp({ searchParams }: PageProps<"/sign-up">) {
           ))}
         </ul>
         <IlloTile scene="stack" label="The Loopo system, layer by layer" className="mt-8 hidden h-[170px] md:block" />
+        <p className="mt-6 text-[13px] text-mute">
+          Want to look around first?{" "}
+          <Link href="/templates" className="font-medium text-ink underline underline-offset-2">
+            Browse free templates
+          </Link>
+          , no account needed.
+        </p>
       </div>
-      <AuthForm mode="sign-up" next={next} email={typeof sp.email === "string" ? sp.email.slice(0, 200) : undefined} />
+      <div className="order-1 md:order-2">
+        <h1 className="page-title mb-1 md:hidden">{agent ? "Connect your AI agent" : "Create your free account"}</h1>
+        <p className="page-sub mb-5 md:hidden">Takes 20 seconds. No card, no password.</p>
+        {sp.error === "social" && (
+          <p role="alert" className="mb-4 rounded-[8px] bg-[#fdecea] px-3 py-2 text-[13px] text-[#a3261a]">
+            That sign-in was cancelled or failed. Try again, or use your email.
+          </p>
+        )}
+        <AuthPanel intent="sign-up" next={after} providers={providers} siteKey={siteKey} email={typeof sp.email === "string" ? sp.email.slice(0, 200) : undefined} />
+        <p className="mt-5 text-center text-[13px] text-mute">
+          Already have an account? Use the same email, the code logs you in.
+        </p>
+      </div>
     </div>
   );
 }

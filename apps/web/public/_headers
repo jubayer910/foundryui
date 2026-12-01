@@ -1,4 +1,12 @@
 # Cloudflare static-asset headers (Workers assets read this file at deploy).
+# Security headers for every static file; pages and API responses get the same from next.config.ts headers().
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 # Code files and shadcn registry JSON are for tools and copy buttons, not search results:
 # keep them out of Google's index without blocking the fetch.
 /c/*

@@ -66,6 +66,10 @@ export function LoginForm({ next }: { next: string }) {
       <button disabled={busy} className="btn-ink mt-1 w-full !h-9 disabled:opacity-60">
         {busy ? "Signing in…" : "Sign in"}
       </button>
+      {/* After one email-code sign-in an old password is removed (better-auth), so the code path must be here too. */}
+      <Link href={"/sign-in?next=" + encodeURIComponent(next)} className="text-center text-[13px] text-mute underline underline-offset-2 hover:text-ink">
+        Email me a code instead
+      </Link>
     </form>
   );
 }

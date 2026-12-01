@@ -32,4 +32,10 @@ interface CloudflareEnv {
   CONTRA_USERNAME?: string;
   /** Cloudflare Email Routing send_email binding, present once the owner enables Email Routing. */
   SUPPORT_MAIL?: { send(message: unknown): Promise<void> };
+  /** Cloudflare Turnstile on the sign-up form (lib/auth-guard.ts). Both must be set, or sign-up runs without it. */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET?: string;
+  /** Cloudflare Web Analytics / GraphQL (lib/analytics/cloudflare.ts). */
+  CF_API_TOKEN?: string;
+  CF_ZONE_ID?: string;
 }
