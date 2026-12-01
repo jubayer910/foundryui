@@ -27,7 +27,7 @@
 .ig-rail-btn[data-on="true"] { background: var(--ig-surface); color: var(--ig-accent); box-shadow: 0 0 1px rgba(0,0,0,.4); }
 
 /* sidebar */
-.ig-sidebar { width: 236px; flex-shrink: 0; display: flex; flex-direction: column; background: var(--ig-sidebar); transition: width .18s ease; position: sticky; top: 0; height: 100vh; }
+.ig-sidebar { width: 236px; flex-shrink: 0; display: flex; flex-direction: column; background: var(--ig-sidebar); position: sticky; top: 0; height: 100vh; }
 .ig-app[data-layout="frame"] .ig-sidebar { height: auto; position: static; }
 .ig-sidebar[data-collapsed="true"] { width: 64px; }
 .ig-sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 16px 10px 20px; }
