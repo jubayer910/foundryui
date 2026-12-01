@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { getSettings } from "@/lib/settings";
+import { LoveCard } from "@/components/site/love-card";
+import { pageMeta } from "@/lib/seo";
+import { XMark, X_URL } from "@/components/site/follow-x";
+import { PageHero } from "@/components/site/hero/page-hero";
+
+export const metadata: Metadata = pageMeta({
+  title: "Wall of love",
+  description: "What builders say about Ingot UI on X. Real posts, word for word, each linked to the original.",
+  path: "/wall-of-love",
+});
+
+// posts come from admin → Wall of love (settings.wall), so edits show without a deploy
+export const dynamic = "force-dynamic";
+
+export default async function WallOfLove() {
+  const { wall } = await getSettings();
+  const featured = wall.posts.filter((p) => p.featured);
+  const [lead, shot] = featured;
+  // two quotes beside the highlights, so the top shows four voices, not two
+  const side = wall.beside.map((id) => wall.posts.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p && p !== lead && p !== shot);
+  // the top uses the first two highlighted posts; everything else, in admin order, goes to the columns
+  const rest = wall.posts.filter((p) => p !== lead && p !== shot && !side.includes(p));
+
+  return (
+    <div className="max-w-[1100px]">
+      <PageHero width={1100} art="ingot" title="Wall of love" sub="What builders say about Ingot UI on X, word for word." />
+
+      {/* bento: the two highlights with the hero's gradient edge, two quotes filling the space beside them */}
+      <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+        {lead && <LoveCard p={lead} variant="feature" className="md:col-span-2" size="text-[20px] leading-[1.35] tracking-[-0.015em] sm:text-[24px] lg:text-[26px]" />}
+        {shot && <LoveCard p={shot} variant="feature" className="md:row-span-2 lg:col-start-3 lg:row-start-1" />}
+        {side.map((p) => (
+          <LoveCard key={p.id} p={p} variant="tile" />
+        ))}
+      </div>
+
+      <div className="mt-3 columns-1 gap-3 sm:columns-2 lg:columns-3">
+        {rest.map((p) => (
+          <LoveCard key={p.id} p={p} />
+        ))}
+      </div>
+
+      <p className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[13px] text-mute">
+        Built something with Ingot UI?
+        <a href={X_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-medium text-ink hover:underline">
+          Tag <XMark size={11} /> @ingotui
+        </a>
+      </p>
+    </div>
+  );
+}

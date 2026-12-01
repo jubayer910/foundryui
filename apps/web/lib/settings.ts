@@ -1,5 +1,6 @@
 import "server-only";
 import { getDb, getEnv, schema } from "./db";
+import { DEFAULT_WALL, type WallConfig } from "./wall-of-love";
 
 /** Every admin-controlled value, with the launch defaults (owner decisions 2026-11-15). */
 export type Settings = {
@@ -39,11 +40,13 @@ export type Settings = {
   announcement: { enabled: boolean; text: string; href: string; more: { text: string; href: string }[] };
   /** Sidebar sign-up card for signed-out visitors (admin → Announcement). Text is the owner's; avatars are image URLs
    *  or, when empty, the first letter of the newest members' names. */
-  signupCard: { enabled: boolean; title: string; note: string; button: string; avatars: string[] };
+  signupCard: { enabled: boolean; title: string; note: string; button: string; avatars: string[]; showAvatars: boolean };
   /** Referral links made in admin → Referral links (lib/ref.ts). `to` is the page the link opens. */
   refLinks: { name: string; note: string; to: string; createdAt: string }[];
   /** extra admins besides ADMIN_EMAILS and user.role = admin */
   adminEmails: string[];
+  /** Wall of love posts, the home hero faces and the Pricing quotes (admin → Wall of love) */
+  wall: WallConfig;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -55,9 +58,11 @@ export const DEFAULT_SETTINGS: Settings = {
   deal: { enabled: true, spotsTotal: 100, after: "price", endsAt: "", showSpots: true, showTimer: true },
   support: { email: "support@ingotui.com", contactEmail: "support@ingotui.com", notify: true },
   announcement: { enabled: true, text: "Launch deal: Lifetime for $49 instead of $99, every future update included", href: "/pricing", more: [] },
-  signupCard: { enabled: true, title: "", note: "", button: "Sign up", avatars: [] },
+  // photos off by default (owner 2026-12-02): the home hero already shows real faces, two rows of faces read twice
+  signupCard: { enabled: true, title: "", note: "", button: "Sign up", avatars: [], showAvatars: false },
   refLinks: [],
   adminEmails: [],
+  wall: DEFAULT_WALL,
 };
 
 const KV_KEY = "settings:v1";

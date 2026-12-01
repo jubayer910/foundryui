@@ -593,13 +593,19 @@ html[data-sheet] .admin-bottombar,
 .hero-btn-line { background: #fff; color: #0b0b0b; box-shadow: inset 0 0 0 1px #ececee, 0 1px 2px rgb(0 0 0 / 0.04); }
 .hero-btn-line:hover { box-shadow: inset 0 0 0 1px #d9d9dd, 0 1px 2px rgb(0 0 0 / 0.06); }
 .hero-glow { animation: hero-glow-breathe 7s ease-in-out infinite; }
+/* the page heroes' glow (components/site/hero/streak-art.tsx): same breath, no offset */
+.hero-glow-soft { animation: hero-glow-soft 7s ease-in-out infinite; }
+@keyframes hero-glow-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.82; transform: scale(1.06); }
+}
 @keyframes hero-glow-breathe {
   0%, 100% { opacity: 1; transform: translate(-50%, 38%) scale(1); }
   50% { opacity: 0.82; transform: translate(-50%, 38%) scale(1.06); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-eyebrow::before { animation: none; --hero-eyebrow-angle: 180deg; }
-  .hero-glow { animation: none; }
+  .hero-glow, .hero-glow-soft { animation: none; }
 }
 
 /* Home "What you get" row (components/site/feature-row.tsx) */

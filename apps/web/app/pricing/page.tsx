@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { publicBuyers } from "@/lib/buyer-wall";
+import { LoveCard } from "@/components/site/love-card";
+import { findPost } from "@/lib/wall-of-love";
+import { PageHero } from "@/components/site/hero/page-hero";
 import { PlanSlot } from "@/components/site/plan-slot";
 import { NotPaidOnly } from "@/components/site/viewer-gate";
 import { Suspense } from "react";
@@ -6,8 +10,7 @@ import Link from "next/link";
 import { JsonLd, ORG_ID, abs, faqLd, pageMeta } from "@/lib/seo";
 import { items, systems } from "@/lib/catalog";
 import { FIGMA_TOTAL } from "@/lib/figma-library";
-import { dealAudience, dealEndText, dealRule, getPriceBook, usd, yearlySaving, type CheckoutOption, type PriceBook } from "@/lib/plans";
-import { PageHead } from "@/components/site/page-head";
+import { dealAudience, dealEndText, dealRule, getPriceBook, lifetimeBuyers, usd, yearlySaving, type CheckoutOption, type PriceBook } from "@/lib/plans";
 import { IlloTile } from "@/components/site/illo";
 import { Icon } from "@/registry/components/icons";
 import iconStats from "@/lib/icon-stats.json";
@@ -142,8 +145,12 @@ const M = "group-data-[billing=yearly]/plans:hidden";
 const Y = "hidden group-data-[billing=yearly]/plans:block";
 
 export default async function PricingPage() {
-  const pb = await getPriceBook();
+  const [pb, buyers, buyerFaces] = await Promise.all([getPriceBook(), lifetimeBuyers(), publicBuyers(5)]);
   const list = cards(pb);
+  // quotes and buyer faces from admin → Wall of love
+  const wall = pb.settings.wall;
+  const quote = findPost(wall, wall.pricingQuote);
+  const strip = wall.pricingStrip.map((id) => findPost(wall, id)).filter((p): p is NonNullable<typeof p> => !!p);
   const questions = faq(pb);
   const lifeClosed = pb.lifetime === null;
   const unit = (price: number, d: "P1M" | "P1Y") => ({ "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", billingDuration: d, unitText: d === "P1M" ? "month" : "year" });
@@ -187,7 +194,37 @@ export default async function PricingPage() {
           faqLd(questions.map(([q, a]) => ({ q, a }))),
         ]}
       />
-      <PageHead edit="pricing" title="Pricing" sub="Start free. Go Pro, or pay once with Lifetime." />
+      <PageHero width={1180}
+        edit="pricing"
+        art="pricing"
+        title="Pricing"
+        sub="Start free. Go Pro, or pay once with Lifetime."
+        aside={quote ? <LoveCard p={quote} variant="cover" /> : undefined}
+      >
+        {/* real count from paid Lifetime purchases (refunds left out); hidden until it is worth saying */}
+        {buyers >= 10 && (
+          <p className="mt-4 flex items-center gap-2 text-[13px] text-black/60">
+            {/* only buyers who chose to be shown (Account → Show me as a Lifetime buyer); none yet = no faces */}
+            {buyerFaces.length > 0 && (
+              <span className="flex">
+                {buyerFaces.map((f, i) =>
+                  f.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={f.userId} src={f.image} alt="" title={f.name + (f.role ? ", " + f.role : "")} width={22} height={22} className={"size-[22px] rounded-full object-cover ring-2 ring-[#fcfbf8]" + (i ? " -ml-1.5" : "")} />
+                  ) : (
+                    <span key={f.userId} title={f.name + (f.role ? ", " + f.role : "")} className={"flex size-[22px] items-center justify-center rounded-full bg-ink text-[10px] font-medium text-white ring-2 ring-[#fcfbf8]" + (i ? " -ml-1.5" : "")}>
+                      {f.name.slice(0, 1).toUpperCase()}
+                    </span>
+                  ),
+                )}
+              </span>
+            )}
+            <span>
+              <span className="font-medium text-ink tabular-nums">{buyers}</span> builders own Lifetime
+            </span>
+          </p>
+        )}
+      </PageHero>
       <Suspense fallback={null}>
         <PricingNotice labels={labels} />
       </Suspense>
@@ -245,22 +282,25 @@ export default async function PricingPage() {
           <LifetimeCard pb={pb} />
         </div>
       </div>
-      <p className="mt-3 text-[12px] text-mute"><Link href="/refund" className="underline underline-offset-2 hover:text-ink">7-day refund</Link>. Prices in USD, tax added at checkout. <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</Link></p>
+      {/* the three worries before paying, answered right under the buttons */}
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-2" aria-label="Buying with confidence">
+        <li className="flex items-center gap-1.5"><Icon name="wallet" size={14} className="text-mute" /><Link href="/refund" className="hover:text-ink">7-day refund, no questions asked</Link></li>
+        <li className="flex items-center gap-1.5"><Icon name="lock" size={14} className="text-mute" />Secure checkout by Creem</li>
+        <li className="flex items-center gap-1.5"><Icon name="download" size={14} className="text-mute" />Access the moment you pay</li>
+      </ul>
+      <p className="mt-1.5 text-[12px] text-mute">Prices in USD, tax added at checkout. <Link href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</Link></p>
 
-      <section id="team" aria-labelledby="team-h" className="card mt-3 flex scroll-mt-6 flex-wrap items-center gap-4 p-5">
-        <IlloTile scene="founders" label="Team plan" className="hidden h-[88px] w-[120px] shrink-0 sm:block" />
-        <div className="min-w-[220px] flex-1">
-          <h2 id="team-h" className="text-[13px] font-medium" {...ed("pricing.team.h")}>
-            Buying for a team?
-          </h2>
-          <p className="mt-1 text-[13px] text-mute" {...ed("pricing.team.p")}>
-            Tell us how many people. One bill, a login for each.
-          </p>
+      {/* what buyers and users said, word for word, right after the prices */}
+      <section className="mt-10" aria-labelledby="said-h">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="said-h" className="text-[13px] font-medium">What builders say</h2>
+          <Link href="/wall-of-love" className="text-[13px] text-mute hover:text-ink">Wall of love</Link>
         </div>
-        <Link href="/support?topic=team" className="btn-ink">
-          <Icon name="mail" size={15} />
-          Talk to us
-        </Link>
+        <div className="mt-3 grid gap-3 md:grid-cols-3">
+          {strip.map((p) => (
+            <LoveCard key={p.id} p={p} variant="tile" />
+          ))}
+        </div>
       </section>
 
       <section className="mt-12" aria-labelledby="worth-h">
@@ -301,6 +341,22 @@ export default async function PricingPage() {
           ))}
         </div>
         <p className="mt-2 text-[11.5px] text-faint">One person, pay once. From each pricing page, November 2026. A cross means their pricing page doesn&rsquo;t list it.</p>
+      </section>
+
+      <section id="team" aria-labelledby="team-h" className="card mt-12 flex scroll-mt-6 flex-wrap items-center gap-4 p-5">
+        <IlloTile scene="founders" label="Team plan" className="hidden h-[88px] w-[120px] shrink-0 sm:block" />
+        <div className="min-w-[220px] flex-1">
+          <h2 id="team-h" className="text-[13px] font-medium" {...ed("pricing.team.h")}>
+            Buying for a team?
+          </h2>
+          <p className="mt-1 text-[13px] text-mute" {...ed("pricing.team.p")}>
+            Tell us how many people. One bill, a login for each.
+          </p>
+        </div>
+        <Link href="/support?topic=team" className="btn-ink">
+          <Icon name="mail" size={15} />
+          Talk to us
+        </Link>
       </section>
 
       <section className="mt-12" aria-labelledby="free-worth-h">

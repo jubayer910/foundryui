@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BuyerWallOptIn } from "@/components/site/buyer-wall-optin";
 import Link from "next/link";
 import { NOINDEX } from "@/lib/seo";
 import { redirect } from "next/navigation";
@@ -148,6 +149,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
             )
           )}
           <OnboardingChecklist user={user} />
+          {/* the thank-you banner carries its own copy of this right after checkout */}
+          {sp.welcome !== "1" && <BuyerWallOptIn />}
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {[
               ["Plan", planLabel(user.plan)],

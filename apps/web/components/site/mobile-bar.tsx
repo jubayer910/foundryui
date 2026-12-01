@@ -29,6 +29,7 @@ export function MobileBar({ systems, counts }: { systems: RailSystem[]; counts?:
             <Link href="/about" onClick={() => setOpen(false)} className="inline-flex min-h-6 items-center hover:text-ink">About</Link>
             <Link href="/changelog" onClick={() => setOpen(false)} className="inline-flex min-h-6 items-center hover:text-ink">Changelog</Link>
             <Link href="/support" onClick={() => setOpen(false)} className="inline-flex min-h-6 items-center hover:text-ink">Support</Link>
+            <Link href="/blog" onClick={() => setOpen(false)} className="inline-flex min-h-6 items-center hover:text-ink">Resources</Link>
             <XFooterLink onClick={() => setOpen(false)} />
           </p>
         </div>

@@ -1,4 +1,5 @@
 import { getPriceBook } from "@/lib/plans";
+import { facesFor } from "@/lib/wall-of-love";
 
 // Live site-wide values for static pages (announcement bar, deal spots, deal end). Static pages are served from the
 // static-assets cache and never revalidate, so anything an admin can change is read here instead.
@@ -11,7 +12,9 @@ export async function GET() {
   const c = book.settings.signupCard;
   return Response.json(
     {
-      signupCard: c.enabled ? { title: c.title, note: c.note, button: c.button || "Sign up", avatars: c.avatars.slice(0, 5) } : null,
+      signupCard: c.enabled ? { title: c.title, note: c.note, button: c.button || "Sign up", avatars: c.showAvatars ? c.avatars.slice(0, 5) : [], showAvatars: !!c.showAvatars } : null,
+      // faces under the home hero buttons (admin → Wall of love)
+      heroFaces: facesFor(book.settings.wall, book.settings.wall.heroFaces).slice(0, 5),
       announcement: a.enabled && a.text ? { text: a.text, href: a.href || null, more: (a.more ?? []).filter((m) => m.text).map((m) => ({ text: m.text, href: m.href || null })) } : null,
       // Only while the deal is really on sale (enabled, spots left, before the end date).
       deal: book.dealActive

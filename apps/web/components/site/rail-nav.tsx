@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { CIcon, type ChromeIconName } from "./chrome-icon";
 import { DISCORD_URL, DiscordMark } from "./join-discord";
 import { NewMark } from "./new-mark";
+import { useViewer } from "@/lib/viewer";
 
 type L = { href: string; label: string; icon: ChromeIconName; badge?: string };
 const GROUPS: { h: string; links: L[] }[] = [
@@ -21,8 +22,8 @@ const GROUPS: { h: string; links: L[] }[] = [
     h: "Build",
     links: [
       { href: "/mcp", label: "MCP for AI agents", icon: "plug" },
-      { href: "/blog", label: "Resources", icon: "book" },
       { href: "/compare", label: "Compare", icon: "git-compare" },
+      { href: "/wall-of-love", label: "Wall of love", icon: "heart" },
     ],
   },
   {
@@ -41,6 +42,8 @@ export type RailCounts = Record<string, number>;
 
 export function RailNav({ systems, counts, onNavigate }: { systems: RailSystem[]; counts?: RailCounts; onNavigate?: () => void }) {
   const path = usePathname();
+  // Saved and recent is a personal list: only for people with an account (the hint hides it before paint on repeat visits)
+  const { signedIn } = useViewer();
   const on = (href: string) => (href === "/" ? path === "/" || path.startsWith("/components") : path.startsWith(href));
   const link = (l: L) => (
     <li key={l.href}>
@@ -68,7 +71,7 @@ export function RailNav({ systems, counts, onNavigate }: { systems: RailSystem[]
       <div>
         <p className="eyebrow mb-1 px-2">{GROUPS[2].h}</p>
         <ul className="flex flex-col">
-          {GROUPS[2].links.map(link)}
+          {GROUPS[2].links.filter((l) => l.href !== "/saved" || signedIn).map(link)}
           {/* community: an outside link, so a plain <a>; black and white like the other rows (no Discord blurple) */}
           <li>
             <a

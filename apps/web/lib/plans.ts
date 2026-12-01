@@ -51,6 +51,17 @@ export function dealState(d: { enabled: boolean; left: number; endsAt: string | 
   return { active: reason === null, ended, reason };
 }
 
+/** How many people have paid for Lifetime (any price, refunds left out). Shown on Pricing as social proof, so it must stay this exact query. */
+export async function lifetimeBuyers(): Promise<number> {
+  try {
+    const db = await getDb();
+    const [r] = await db.select({ n: count() }).from(schema.purchase).where(and(eq(schema.purchase.plan, "lifetime"), eq(schema.purchase.status, "paid")));
+    return r?.n ?? 0;
+  } catch {
+    return 0;
+  }
+}
+
 /** Real spots: paid (not refunded) lifetime purchases at the deal. */
 export async function getDeal(s?: Settings, now = Date.now()): Promise<Deal> {
   const settings = s ?? (await getSettings());

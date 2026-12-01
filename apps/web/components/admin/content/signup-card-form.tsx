@@ -3,7 +3,7 @@ import { useActionState, useRef, useState } from "react";
 import { saveSignupCard, type SignupCardState } from "@/app/admin/(panel)/announcement/actions";
 import { input, pageSaveBar } from "@/components/admin/ui";
 
-type Card = { enabled: boolean; title: string; note: string; button: string; avatars: string[] };
+type Card = { enabled: boolean; title: string; note: string; button: string; avatars: string[]; showAvatars?: boolean };
 
 const NOTE = "Join 2,000+ members, including 30+ who signed up today";
 const PLACEHOLDER = [1, 2, 3, 4, 5].map((n) => `/avatars/${n}.jpg`);
@@ -97,6 +97,7 @@ export function SignupCardForm({ initial }: { initial: Card }) {
       <div className="grid gap-4 md:grid-cols-[1fr_260px]">
         <div className="flex flex-col gap-3">
           <label className="flex items-center gap-2 text-[13px]"><input type="checkbox" name="enabled" checked={c.enabled} onChange={(e) => setC({ ...c, enabled: e.target.checked })} /> Show the card</label>
+          <label className="flex items-center gap-2 text-[13px]"><input type="checkbox" name="showAvatars" checked={!!c.showAvatars} onChange={(e) => setC({ ...c, showAvatars: e.target.checked })} /> Show the photos next to the button</label>
           <div>
             <p className="text-[12px] text-mute">Photos (up to 5)</p>
             <p className="text-[12px] text-faint">Copy an image, click a circle, then press Cmd+V. You can also click to pick a file or paste an https image link.</p>

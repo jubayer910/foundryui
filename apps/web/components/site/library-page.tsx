@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHero } from "@/components/site/hero/page-hero";
 import { CATEGORIES, entries } from "@/lib/library";
 import { railSystems } from "./rail";
 import { Browser } from "./browser";
@@ -48,10 +49,7 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
           <HomeHeroV2 />
         </HomeTop>
       ) : (
-        <header className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <h1 className="page-title" {...ed("components.head.title")}>Components</h1>
-          <p className="page-sub" {...ed("components.head.sub")}>Dashboard components that look finished, in code, Figma and for your AI agent.</p>
-        </header>
+        <PageHero edit="components" art="components" title="Components" sub="Dashboard components that look finished, in code, Figma and for your AI agent." />
       )}
 
       {/* what the product is and why to trust it: for new visitors only, an existing user goes straight to the grid */}

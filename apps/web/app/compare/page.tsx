@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/site/hero/page-hero";
 import Link from "next/link";
 import { COMPARISONS } from "@/lib/compare";
 import { getPost } from "@/lib/blog";
@@ -37,20 +38,27 @@ export default function CompareIndex() {
           faqLd(faq),
         ]}
       />
-      <Crumbs trail={[["Ingot UI", "/"], ["Compare", "/compare"]]} />
-      <header className="mt-6 max-w-[760px]">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <BrandTile name="Ingot UI" size={36} />
-          {COMPARISONS.map((c) => (
-            <BrandTile key={c.slug} name={c.other.name} logo={c.other.logo} size={36} />
-          ))}
-        </div>
-        <h1 className="display mt-5 text-[28px] sm:text-[34px]" {...ed("compare.head.title")}>Compare Ingot UI</h1>
-        <p className="mt-2.5 text-[15px] leading-relaxed text-ink-2" {...ed("compare.head.sub")}>Where each tool is the better pick, with sources. Every page tells you when the other product suits you better.</p>
-        <p className="mt-3 text-[12px] leading-relaxed text-mute">
+      <PageHero width={1100}
+        edit="compare"
+        art="compare"
+        eyebrow={
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <BrandTile name="Ingot UI" size={32} />
+            {COMPARISONS.map((c) => (
+              <BrandTile key={c.slug} name={c.other.name} logo={c.other.logo} size={32} />
+            ))}
+          </div>
+        }
+        title="Compare Ingot UI"
+        sub="Where each tool is the better pick, with sources. Every page tells you when the other product suits you better."
+      >
+        <p className="mt-3 max-w-[560px] text-[12px] leading-relaxed text-mute">
           Ingot UI publishes these pages. We describe other tools only by what their own sites state, link every source and don’t quote their prices. Read the <Link href="/about#editorial" className="underline underline-offset-2 hover:text-ink">editorial policy</Link>.
         </p>
-      </header>
+      </PageHero>
+      <div className="mt-5">
+        <Crumbs trail={[["Ingot UI", "/"], ["Compare", "/compare"]]} />
+      </div>
 
       <Section id="comparisons" title="Comparisons" className="mt-10">
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BuyerWallOptIn } from "./buyer-wall-optin";
 import { Icon } from "@/registry/components/icons";
 
 export type BillingSub = { interval: string; status: string; renewsAt: string | null; endsAt: string | null; portalUrl: string | null; /** Creem: Manage billing posts to /api/billing/portal for a fresh portal link */ portal?: boolean };
@@ -23,14 +24,18 @@ export function WelcomeBanner({ plan, gift }: { plan: string; gift?: boolean }) 
   return (
     <div role="status" className="mt-5 flex items-start gap-3 rounded-[8px] bg-ink p-4 text-white">
       <Icon name="sparkle" size={18} className="mt-0.5 shrink-0" />
-      <p className="text-[13px]">
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px]">
         <span className="font-medium">Thank you for buying Ingot UI.</span>{" "}
         <span className="text-white/70">
           {done
             ? "Your " + (plan === "lifetime" ? "Lifetime" : plan === "team" ? "Team" : "Pro") + " plan is on. Every system and component is unlocked."
             : "Your payment is being confirmed. This takes a few seconds; refresh the page and your plan will show here. The receipt is in your inbox."}
         </span>
-      </p>
+        </p>
+        {/* Lifetime buyers can choose to show on Pricing right away (renders nothing for anyone else) */}
+        {plan === "lifetime" && <BuyerWallOptIn tone="dark" />}
+      </div>
     </div>
   );
 }

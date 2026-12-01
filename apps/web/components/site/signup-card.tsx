@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FreeMeter } from "./free-meter";
 
-type Card = { title: string; note: string; button: string; avatars: string[] };
+type Card = { title: string; note: string; button: string; avatars: string[]; showAvatars?: boolean };
 // placeholder faces (Unsplash portraits) until the owner sets their own in admin → Announcement
 const FACES = ["/avatars/1.jpg", "/avatars/2.jpg", "/avatars/3.jpg", "/avatars/4.jpg", "/avatars/5.jpg"];
 
@@ -38,12 +38,15 @@ export function SignupCard() {
         <Link href="/sign-up" className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-4 text-[14px] text-white hover:opacity-90">
           {card.button}
         </Link>
-        <span className="flex items-center" aria-hidden="true">
-          {faces.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={src} alt="" width={26} height={26} className={"size-[26px] rounded-full object-cover ring-2 ring-white" + (i ? " -ml-2" : "")} />
-          ))}
-        </span>
+        {/* photos only when admin → Announcement turns them on */}
+        {card.showAvatars && (
+          <span className="flex items-center" aria-hidden="true">
+            {faces.map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={src} alt="" width={26} height={26} className={"size-[26px] rounded-full object-cover ring-2 ring-white" + (i ? " -ml-2" : "")} />
+            ))}
+          </span>
+        )}
       </div>
       <FreeMeter />
     </div>

@@ -36,10 +36,11 @@ export function Rail() {
       <div className="mt-4 flex flex-col gap-3">
         <SignupCard />
         <p className="flex flex-wrap gap-x-3 border-t border-hair px-2 pt-3 text-[12px] text-mute">
-          {/* four links only; Roadmap, License, Accessibility, Terms and Privacy live at the end of /about */}
+          {/* footer links only; Roadmap, License, Accessibility, Terms and Privacy live at the end of /about */}
           <Link href="/about" className="inline-flex min-h-6 items-center hover:text-ink">About</Link>
           <Link href="/changelog" className="inline-flex min-h-6 items-center hover:text-ink">Changelog</Link>
           <Link href="/support" className="inline-flex min-h-6 items-center hover:text-ink">Support</Link>
+          <Link href="/blog" className="inline-flex min-h-6 items-center hover:text-ink">Resources</Link>
           <XFooterLink />
         </p>
       </div>

@@ -6,6 +6,8 @@ import { HeroDealButton } from "./hero-deal-button";
 import { HeroStartButton } from "./hero-start-button";
 import { ClientLogo } from "../client-logo";
 import { CLIENTS } from "../connect-agent-config";
+import { DEFAULT_WALL, facesFor } from "@/lib/wall-of-love";
+import { HeroFaces } from "./hero-faces";
 
 /**
  * Home hero from the owner's Figma frame "Hero · 2 · Ingot of streaks" (UwaYzhrLo0wwH61PauTGSw, 18:12432):
@@ -41,6 +43,9 @@ export function HomeHeroV2() {
           <HeroStartButton className="hero-btn hero-btn-ink" {...ed("home.hero.cta")} />
           <HeroDealButton fallbackPrice={DEFAULT_SETTINGS.prices.lifetimeDeal} />
         </div>
+
+        {/* real people who posted about Ingot UI on X, picked in admin → Wall of love */}
+        <HeroFaces initial={facesFor(DEFAULT_WALL, DEFAULT_WALL.heroFaces)} />
       </div>
     </section>
   );

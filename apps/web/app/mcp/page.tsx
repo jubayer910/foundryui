@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/site/hero/page-hero";
 import Link from "next/link";
 import { SITE_URL, systems } from "@/lib/catalog";
 import { JsonLd, abs, breadcrumbLd, faqLd, fmt, pageMeta, STATS, SITE_NAME, ORG_ID } from "@/lib/seo";
@@ -85,15 +86,16 @@ export default function McpPage() {
         ]}
       />
 
-      <header className="max-w-[760px]">
-        <p className="eyebrow" {...ed("mcp.hero.eyebrow")}>MCP server for UI components</p>
-        <h1 className="display mt-1.5 text-[26px] md:text-[34px]" {...ed("mcp.hero.title")}>Your agent builds with real components instead of guessing</h1>
-        <p className="mt-2.5 text-[14px] leading-relaxed text-ink-2" {...ed("mcp.hero.sub")}>
-          {`Connect your AI agent once. It gets ${fmt(STATS.coded)} React components checked against Figma, the design tokens and an audit, so the screens it writes look like one product, not a template.`}
-        </p>
+      <PageHero width={1100}
+        edit="mcp.hero"
+        art="mcp"
+        eyebrow={<p className="eyebrow" {...ed("mcp.hero.eyebrow")}>MCP server for UI components</p>}
+        title="Your agent builds with real components instead of guessing"
+        sub={`Connect your AI agent once. It gets ${fmt(STATS.coded)} React components checked against Figma, the design tokens and an audit, so the screens it writes look like one product, not a template.`}
+      >
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <a href="#connect" className="btn-ink">Connect your agent</a>
-          <a href="#tools" className="btn-line">See what it can do</a>
+          <a href="#connect" className="hero-btn hero-btn-ink !h-10">Connect your agent</a>
+          <a href="#tools" className="hero-btn hero-btn-line !h-10">See what it can do</a>
           <span className="text-[12px] text-mute">Free account · 50 calls a day · no card</span>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -106,7 +108,7 @@ export default function McpPage() {
           ))}
           <span className="text-[12px] text-mute">and any MCP client</span>
         </div>
-      </header>
+      </PageHero>
 
       <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <ConnectAgent siteUrl={SITE_URL} systemCount={systems.length} />

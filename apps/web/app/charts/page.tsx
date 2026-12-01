@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/site/hero/page-hero";
 import { railSystems } from "@/components/site/rail";
 import { CATEGORIES, entries } from "@/lib/library";
 import { Browser } from "@/components/site/browser";
@@ -17,10 +18,12 @@ export const metadata: Metadata = pageMeta({
 export default function ChartsPage() {
   return (
     <div className="max-w-[1400px]">
-      <h1 className="page-title" {...ed("charts.head.title")}>Dashboard charts</h1>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-fu-muted" {...ed("charts.head.sub")}>
-        No plain bars, no smooth sine waves. Every bar has a gradient, an inside stroke and a highlight; every line is dense and real-looking; every chart has a hover state.
-      </p>
+      <PageHero width={1400}
+        edit="charts"
+        art="charts"
+        title="Dashboard charts"
+        sub="No plain bars, no smooth sine waves. Every bar has a gradient, an inside stroke and a highlight; every line is dense and real-looking; every chart has a hover state."
+      />
       <div className="mt-8">
         <Browser entries={clientEntries(charts)} categories={CATEGORIES.filter((c) => c === "Charts")} systems={railSystems} initialCategory="Charts" />
       </div>

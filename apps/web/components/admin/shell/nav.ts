@@ -64,6 +64,7 @@ export const AREAS: NavArea[] = [
       { href: "/admin/changelog", label: "Changelog", perm: "content" },
       { href: "/admin/kb", label: "Knowledge base", perm: "kb" },
       { href: "/admin/announcement", label: "Announcement", perm: "content" },
+      { href: "/admin/wall", label: "Wall of love", perm: "content" },
     ],
   },
   {

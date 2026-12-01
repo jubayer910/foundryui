@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/site/hero/page-hero";
 import Link from "next/link";
-import { PageHead } from "@/components/site/page-head";
 import { IlloTile } from "@/components/site/illo";
 import { LIBRARY_CATEGORY_SCENE } from "@/components/site/illo/scenes";
 import { entries, hasCode } from "@/lib/library";
@@ -24,7 +24,7 @@ export default function Categories() {
   return (
     <div className="max-w-[1100px]">
       <JsonLd data={breadcrumbLd([["Components", "/"], ["Categories", "/categories"]])} />
-      <PageHead edit="categories" title="Categories" sub="Every dashboard component, grouped by what it does." />
+      <PageHero width={1100} edit="categories" art="categories" title="Categories" sub="Every dashboard component, grouped by what it does." />
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((r) => (
           <li key={r.href}>
