@@ -130,7 +130,7 @@ for (const sys of await readdir(CODE)) {
   const dir = join(CODE, sys);
   if (!(await stat(dir)).isDirectory()) continue;
   await mkdir(join(PREVIEW, sys), { recursive: true });
-  for (const file of (await readdir(dir)).filter((f) => f.endsWith(".txt"))) {
+  for (const file of (await readdir(dir)).filter((f) => f.endsWith(".txt") && !f.endsWith(".vue.txt"))) {
     const slug = file.slice(0, -4);
     const path = join(dir, file);
     let code = await readFile(path, "utf8");
@@ -186,7 +186,7 @@ const specs = {};
 for (const sys of await readdir(CODE)) {
   const dir = join(CODE, sys);
   if (!(await stat(dir)).isDirectory()) continue;
-  for (const file of (await readdir(dir)).filter((f) => f.endsWith(".txt"))) {
+  for (const file of (await readdir(dir)).filter((f) => f.endsWith(".txt") && !f.endsWith(".vue.txt"))) {
     const full = await readFile(join(dir, file), "utf8");
     const cut = full.indexOf("\n// Interactions:");
     const code = cut > 0 ? full.slice(0, cut) : full;
