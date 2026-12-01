@@ -2,49 +2,43 @@
 import { useEffect, useState } from "react";
 import { CIcon } from "./chrome-icon";
 
-export type ThemePref = "system" | "light" | "dark";
+export type ThemePref = "light" | "dark";
 const KEY = "ingot-theme";
 
 /** Inline script for <head>: sets data-theme before first paint so there is no light flash in dark mode.
  *  /admin stays light (its own design has no dark pass yet). */
-export const THEME_SCRIPT = `(function(){try{var p=localStorage.getItem("${KEY}")||"system";var d=!/^\\/admin(\\/|$)/.test(location.pathname)&&(p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches));document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}})()`;
+export const THEME_SCRIPT = `(function(){try{var d=localStorage.getItem("${KEY}")==="dark"&&!/^\\/admin(\\/|$)/.test(location.pathname);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}})()`;
 
 function apply(pref: ThemePref) {
-  const dark = !/^\/admin(\/|$)/.test(location.pathname) && (pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches));
+  const dark = pref === "dark" && !/^\/admin(\/|$)/.test(location.pathname);
   document.documentElement.dataset.theme = dark ? "dark" : "light";
 }
 
 function read(): ThemePref {
   try {
     const v = localStorage.getItem(KEY);
-    return v === "light" || v === "dark" ? v : "system";
+    return v === "dark" ? "dark" : "light";
   } catch {
-    return "system";
+    return "light";
   }
 }
 
-const OPTIONS: { value: ThemePref; label: string; icon: "computer" | "sun" | "moon" }[] = [
-  { value: "system", label: "System theme", icon: "computer" },
+const OPTIONS: { value: ThemePref; label: string; icon: "sun" | "moon" }[] = [
   { value: "light", label: "Light theme", icon: "sun" },
   { value: "dark", label: "Dark theme", icon: "moon" },
 ];
 
-/** Three-way theme switch (system / light / dark), saved per browser. */
+/** Light / dark switch, saved per browser. Everyone starts in light. */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [pref, setPref] = useState<ThemePref>("system");
-  useEffect(() => {
-    setPref(read());
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => read() === "system" && apply("system");
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  const [pref, setPref] = useState<ThemePref>("light");
+  useEffect(() => setPref(read()), []);
   const choose = (v: ThemePref) => {
     setPref(v);
     try {
       localStorage.setItem(KEY, v);
     } catch {}
     apply(v);
+    window.dispatchEvent(new CustomEvent("ingot-theme", { detail: v }));
   };
   return (
     <div role="radiogroup" aria-label="Theme" className={"inline-flex items-center gap-px rounded-full bg-chip p-0.5 " + className}>

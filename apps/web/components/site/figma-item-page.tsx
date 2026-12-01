@@ -13,6 +13,7 @@ import { getSpecs } from "@/lib/component-specs";
 import { surfaceStyle } from "@/lib/system-surface";
 import { QaBadge } from "./qa-badge";
 import { A11yNotes } from "./a11y-notes";
+import { MoreDetails } from "./more-details";
 import { PlanCta } from "./plan-cta";
 import { AgentPrompts } from "./agent-prompts";
 import { InstallLine } from "./install-line";
@@ -86,6 +87,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
         </aside>
         <GeneratedStage
           slug={item.slug}
+          system={item.system}
           src={qa ? `/library-preview/${item.system}/${item.slug}.html` : null}
           w={item.w}
           h={item.h}
@@ -97,8 +99,10 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
           hasVue={hasVue(item.slug)}
         />
       </div>
-      {specs && <ComponentSpecs s={specs} name={item.name} w={item.w} h={item.h} system={sys?.name ?? item.system} />}
-      <A11yNotes slug={item.slug} category={item.category} handBuilt={false} />
+      <MoreDetails name={item.name}>
+        {specs && <ComponentSpecs s={specs} name={item.name} w={item.w} h={item.h} system={sys?.name ?? item.system} />}
+        <A11yNotes slug={item.slug} category={item.category} handBuilt={false} />
+      </MoreDetails>
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="text-[13px] font-medium">More {item.category.toLowerCase()} in {sys?.name}</h2>

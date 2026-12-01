@@ -12,8 +12,22 @@ const SRC: Record<ClientId, string> = {
   codex: "/logos/codex.svg",
 };
 
+/** Marks drawn in near-black, swapped for their white version when the site is in dark theme. */
+const DARK_SRC: Partial<Record<ClientId, string>> = { cursor: "/logos/cursor-white.svg" };
+
 export function ClientLogo({ id, size = 16, onDark = false, className = "" }: { id: ClientId; size?: number; onDark?: boolean; className?: string }) {
-  const src = id === "cursor" && onDark ? "/logos/cursor-white.svg" : SRC[id];
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} width={size} height={size} alt="" aria-hidden="true" className={"shrink-0 " + className} style={{ width: size, height: size }} />;
+  const img = (src: string, cls = "") => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} width={size} height={size} alt="" aria-hidden="true" className={"shrink-0 " + cls + " " + className} style={{ width: size, height: size }} />
+  );
+  const dark = DARK_SRC[id];
+  if (!dark) return img(SRC[id]);
+  if (onDark) return img(dark);
+  // both in the page; CSS shows the one that fits the site theme (no flash, works in server components)
+  return (
+    <>
+      {img(SRC[id], "theme-light-only")}
+      {img(dark, "theme-dark-only")}
+    </>
+  );
 }

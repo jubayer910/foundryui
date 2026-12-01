@@ -7,6 +7,10 @@ import { pushRecent, toggleSaved, useLibrary } from "@/lib/local-library";
 import { Preview } from "./preview";
 import { CardLive } from "./card-live";
 import { surfaceStyle } from "@/lib/system-surface";
+import { hasDarkPreview, previewSrc, usePreviewMode } from "@/lib/preview-mode";
+
+/** Stage behind dark previews: the dark page grey, so the components' own #161616 cards stand off it. */
+const DARK_STAGE = { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #262626" };
 import { CIcon } from "./chrome-icon";
 import { NewMark } from "./new-mark";
 import { Icon } from "@/registry/components/icons";
@@ -97,6 +101,7 @@ const SYSTEM_NAMES: Record<string, string> = { loopo: "Loopo", mailpulse: "MailP
 /** Library card: the preview is the product. Quick actions on hover let people copy without opening. */
 export function ItemCard({ item }: { item: Entry }) {
   const router = useRouter();
+  const mode = usePreviewMode();
   const [note, setNote] = useState<string | null>(null);
   const saved = useLibrary("saved").includes(item.slug);
   useEffect(() => {
@@ -159,16 +164,24 @@ export function ItemCard({ item }: { item: Entry }) {
 
   const href = "/components/" + item.slug;
   const coded = item.kind === "code" || !!item.qa;
+  // dark preview when the site (or the library's Light / Dark filter) asks for it and this component has one
+  const darkOn = mode === "dark" && (item.kind === "code" || (!!item.qa && hasDarkPreview(item.slug)));
   return (
     <div className="group relative">
-      <Link href={href} data-light-stage className="block overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={surfaceStyle(item.system)}>
+      <Link
+        href={href}
+        data-light-stage={darkOn ? undefined : ""}
+        data-theme={darkOn ? "dark" : undefined}
+        className="block overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]"
+        style={darkOn ? DARK_STAGE : surfaceStyle(item.system)}
+      >
         <div className={"flex h-56 items-center overflow-hidden " + (item.kind === "figma" && !item.qa && (item.w ?? 1) / (item.h ?? 1) > 3.2 ? "justify-start" : "justify-center")}>
           {item.kind === "code" ? (
             <Preview slug={item.slug} size="card" />
           ) : item.qa ? (
             // the real design, rendered from the component's React code (not a screenshot)
             <div className="size-full p-3">
-              <CardLive src={`/library-preview/${item.system}/${item.slug}.html`} w={item.w ?? 320} h={item.h ?? 200} thumb={item.thumb ?? ""} alt={item.name + " component preview"} />
+              <CardLive src={previewSrc(item.system, item.slug, darkOn ? "dark" : "light")} w={item.w ?? 320} h={item.h ?? 200} thumb={item.thumb ?? ""} alt={item.name + " component preview"} />
             </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element

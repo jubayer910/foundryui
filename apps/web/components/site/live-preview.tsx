@@ -15,6 +15,11 @@ export function LivePreview({ src, w: cw, h: ch, alt }: { src: string; w: number
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(Math.min(1, 900 / w, 760 / h));
   const [loaded, setLoaded] = useState(false);
+  // the frame can finish loading before React attaches onLoad (fast cache hit): show it anyway after a moment
+  useEffect(() => {
+    const t = setTimeout(() => setLoaded(true), 1500);
+    return () => clearTimeout(t);
+  }, [src]);
   useEffect(() => {
     const el = box.current;
     if (!el) return;

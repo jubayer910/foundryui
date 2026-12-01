@@ -857,3 +857,10 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
   --color-white: #ffffff;
   --color-black: #000000;
 }
+
+/* Theme-specific assets (logos drawn for one background) */
+.theme-dark-only { display: none; }
+:root[data-theme="dark"] .theme-dark-only { display: revert; }
+:root[data-theme="dark"] .theme-light-only { display: none; }
+/* Hero ingot on dark: the navy ground shadow would read as a hole, so it becomes a faint violet ground glow */
+:root[data-theme="dark"] .streak-shadow { background: radial-gradient(closest-side, rgb(138 146 255 / 0.18), rgb(138 146 255 / 0)) !important; }

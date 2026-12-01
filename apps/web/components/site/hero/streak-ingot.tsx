@@ -11,6 +11,9 @@ import { useEffect, useRef } from "react";
 const DW = 1440;
 const DH = 709;
 const C = { indigo: [75, 85, 230], violet: [138, 92, 240], coral: [242, 112, 90], orange: [247, 154, 75], navy: [31, 42, 138] } as const;
+// Dark theme: same hues lifted so the streaks and particles read on the near-black hero (navy particles turn periwinkle)
+const C_DARK = { indigo: [128, 138, 255], violet: [168, 132, 255], coral: [255, 128, 104], orange: [255, 172, 96], navy: [176, 186, 255] } as const;
+const isDark = () => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark";
 type RGB = readonly [number, number, number];
 const rgba = (c: RGB, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
@@ -99,9 +102,9 @@ export function StreakIngot({ className = "", size }: { className?: string; size
       for (const [p, c, a] of stops) g.addColorStop(p, rgba(c, a));
       return g;
     };
-    const facesGrad = () => grad(578, 875, [[0, C.indigo, 0.05], [0.12, C.indigo, 0.45], [0.26, C.violet, 0.9], [0.42, C.coral, 1], [1, C.orange, 1]]);
-    const topsGrad = () => grad(489, 756, [[0, C.indigo, 0.1], [0.5, C.indigo, 0.6], [1, C.violet, 0.9]]);
-    const dotsGrad = () => grad(403, 692, [[0, C.indigo, 0], [0.55, C.indigo, 0.45], [1, C.navy, 0.9]]);
+    const facesGrad = (P: typeof C | typeof C_DARK) => grad(578, 875, [[0, P.indigo, 0.05], [0.12, P.indigo, 0.45], [0.26, P.violet, 0.9], [0.42, P.coral, 1], [1, P.orange, 1]]);
+    const topsGrad = (P: typeof C | typeof C_DARK) => grad(489, 756, [[0, P.indigo, 0.1], [0.5, P.indigo, 0.6], [1, P.violet, 0.9]]);
+    const dotsGrad = (P: typeof C | typeof C_DARK) => grad(403, 692, [[0, P.indigo, 0], [0.55, P.indigo, 0.45], [1, P.navy, 0.9]]);
 
     const strokeGroups = (segs: Seg[], style: CanvasGradient, base: number, t: number) => {
       ctx.strokeStyle = style;
@@ -122,9 +125,11 @@ export function StreakIngot({ className = "", size }: { className?: string; size
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.restore();
       ctx.save();
-      strokeGroups(faces, facesGrad(), 0.7, t);
-      strokeGroups(tops, topsGrad(), 0.55, t + 400);
-      ctx.fillStyle = dotsGrad();
+      const dark = isDark();
+      const P = dark ? C_DARK : C;
+      strokeGroups(faces, facesGrad(P), dark ? 0.9 : 0.7, t);
+      strokeGroups(tops, topsGrad(P), dark ? 0.8 : 0.55, t + 400);
+      ctx.fillStyle = dotsGrad(P);
       for (const d of dots) {
         const rise = still ? 0 : ((t * 0.001 * d.speed + d.h0 / 60) % 1) * d.range;
         const y = d.base - d.h0 - rise;
@@ -148,6 +153,8 @@ export function StreakIngot({ className = "", size }: { className?: string; size
     }
 
     const ro = new ResizeObserver(() => { fit(); if (still) draw(0); });
+    const onTheme = () => { if (still) draw(0); };
+    window.addEventListener("ingot-theme", onTheme);
     ro.observe(box);
     const io = new IntersectionObserver(([e]) => {
       const was = visible;
@@ -157,6 +164,7 @@ export function StreakIngot({ className = "", size }: { className?: string; size
     io.observe(box);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("ingot-theme", onTheme);
       ro.disconnect();
       io.disconnect();
     };
@@ -167,7 +175,7 @@ export function StreakIngot({ className = "", size }: { className?: string; size
       {/* base shadow and coral glow, same placement as the Figma ellipses (design space 1440 × 709) */}
       <div ref={glows} className="absolute inset-0" style={size ? { transformOrigin: "50% 100%" } : undefined}>
       <div className="hero-glow absolute bottom-0 left-1/2 h-[130px] w-[min(680px,90%)] -translate-x-1/2 translate-y-[38%] rounded-[50%] blur-[40px]" style={{ background: "radial-gradient(closest-side, rgba(242,112,90,.75), rgba(247,154,75,.35) 60%, rgba(247,154,75,0))", ...(size ? { translate: "none" } : null) }} />
-      <div className="absolute bottom-0 left-1/2 h-[60px] w-[min(760px,95%)] -translate-x-1/2 translate-y-[60%] rounded-[50%] blur-[24px]" style={{ background: "radial-gradient(closest-side, rgba(31,42,138,.22), rgba(31,42,138,0))" }} />
+      <div className="streak-shadow absolute bottom-0 left-1/2 h-[60px] w-[min(760px,95%)] -translate-x-1/2 translate-y-[60%] rounded-[50%] blur-[24px]" style={{ background: "radial-gradient(closest-side, rgba(31,42,138,.22), rgba(31,42,138,0))" }} />
       </div>
       <canvas ref={canvas} className="absolute inset-0" />
     </div>

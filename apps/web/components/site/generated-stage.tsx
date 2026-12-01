@@ -4,15 +4,24 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { LivePreview } from "./live-preview";
 import { FrameworkSwitch, useFramework } from "./framework-switch";
 import { VueVote } from "./vue-vote";
+import { CIcon } from "./chrome-icon";
+import { hasDarkPreview, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
 
 /**
  * Preview and code for a component generated from Figma, laid out like the hand-built workbench:
  * Preview / Code tabs and a stage that fills the column.
  * The preview is the real code's output and reacts to the pointer (hover, tooltips, tabs).
  */
-export function GeneratedStage({ slug, src, w, h, thumb, alt, hasCode, interactive, surface, hasVue = false }: { slug: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties; hasVue?: boolean }) {
+export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, interactive, surface, hasVue = false }: { slug: string; system: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties; hasVue?: boolean }) {
   const [fw, setFw] = useFramework(hasVue);
   const [tab, setTab] = useState<"preview" | "code">("preview");
+  // preview mode: follows the site theme until the visitor flips the switch on this page
+  const site = useSiteTheme();
+  const [pick, setPick] = useState<PreviewMode | null>(null);
+  const mode = pick ?? site;
+  const darkReady = !!src && hasDarkPreview(slug);
+  const dark = mode === "dark" && darkReady;
+  const shown = src && dark ? `/library-preview/${system}/${slug}.dark.html` : src;
   const [code, setCode] = useState<string | null>(null);
   const [locked, setLocked] = useState<null | "login_required" | "upgrade_required">(null);
   const [codeFw, setCodeFw] = useState(fw);
@@ -42,13 +51,35 @@ export function GeneratedStage({ slug, src, w, h, thumb, alt, hasCode, interacti
         ))}
         {hasVue && tab === "code" && !locked && <FrameworkSwitch value={fw} onChange={setFw} className="ml-auto" />}
         {!hasVue && hasCode && <VueVote slug={slug} className="ml-auto" />}
+        {tab === "preview" && src && (
+          <div role="radiogroup" aria-label="Preview theme" className={"inline-flex items-center gap-px rounded-full bg-chip p-0.5 " + (hasVue || !hasCode ? "ml-auto" : "")}>
+            {(["light", "dark"] as const).map((m) => {
+              const off = m === "dark" && !darkReady;
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  role="radio"
+                  aria-checked={(m === "dark") === dark}
+                  disabled={off}
+                  title={off ? "Dark preview coming soon for this component" : m === "dark" ? "Dark preview" : "Light preview"}
+                  onClick={() => setPick(m)}
+                  className={"flex h-6 items-center gap-1 rounded-full px-2 text-[12px] capitalize transition-colors disabled:cursor-not-allowed disabled:opacity-40 " + ((m === "dark") === dark ? "bg-card text-ink shadow-[0_0_0_1px_var(--color-hair-2)]" : "text-mute hover:text-ink")}
+                >
+                  <CIcon name={m === "dark" ? "moon" : "sun"} size={13} />
+                  {m}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
-      <div data-light-stage={tab === "preview" ? "" : undefined} className="flex min-h-[520px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? surface : undefined}>
+      <div data-light-stage={tab === "preview" && !dark ? "" : undefined} className="flex min-h-[520px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? (dark ? { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #262626", colorScheme: "dark" } : surface) : undefined}>
         {tab === "preview" ? (
           <div className="flex flex-1 items-center justify-center p-4 sm:p-8">
             <div className="w-full">
-              {src ? (
-                <LivePreview src={src} w={w} h={h} thumb={thumb} alt={alt} />
+              {shown ? (
+                <LivePreview key={shown} src={shown} w={w} h={h} thumb={thumb} alt={alt} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={thumb} alt={alt} width={Math.min(w, 960)} className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-[6px] shadow-[0_1px_3px_rgb(0_0_0/0.08),0_8px_24px_-12px_rgb(0_0_0/0.18)]" />

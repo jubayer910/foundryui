@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { PreviewModeContext, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
 import type { Entry } from "@/lib/library";
 const coded = (e: Entry) => e.kind === "code" || !!e.qa;
 import { ItemCard } from "./item-card";
@@ -85,6 +86,10 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   const [kind, setKind] = useState<"all" | "code" | "figma">("all");
   const [plan, setPlan] = useState<"all" | "free" | "pro">("all");
   const [sort, setSort] = useState<Sort>("featured");
+  // Light / Dark filter: which version of every preview to show (starts on the site theme)
+  const siteTheme = useSiteTheme();
+  const [pm, setPm] = useState<PreviewMode | null>(null);
+  const previewMode = pm ?? siteTheme;
   const [limit, setLimit] = useState(PAGE);
   const input = useRef<HTMLInputElement>(null);
   const more = useRef<HTMLDivElement>(null);
@@ -240,6 +245,7 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           <PillSelect label="Design system" value={sys} onChange={(v) => { setSys(v); setLimit(PAGE); toGrid(); }} options={[["all", "All systems"], ...systems.map((x): [string, string] => [x.slug, x.name])]} />
           <PillSelect label="Plan" value={plan} onChange={(v) => { setPlan(v as typeof plan); setLimit(PAGE); toGrid(); }} options={[["all", "Free and Pro"], ["free", "Free"], ["pro", "Pro"]]} />
           <PillSelect label="Format" value={kind} onChange={(v) => { setKind(v as typeof kind); setLimit(PAGE); toGrid(); }} options={[["all", "Code and Figma"], ["code", "With code"], ["figma", "Figma only (code coming)"]]} />
+          <PillSelect label="Theme" value={previewMode} onChange={(v) => setPm(v as PreviewMode)} options={[["light", "Light mode"], ["dark", "Dark mode"]]} />
           <PillSelect label="Sort" value={sort} onChange={(v) => { setSort(v as Sort); toGrid(); }} options={[["featured", "Featured"], ["code", "Code first"], ["az", "A to Z"]]} />
         </div>
       </div>
@@ -258,11 +264,13 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
 
       {shown.length ? (
         <>
-          <div className="mt-2 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-            {shown.slice(0, limit).map((e) => (
-              <ItemCard key={e.slug} item={e} />
-            ))}
-          </div>
+          <PreviewModeContext.Provider value={previewMode}>
+            <div className="mt-2 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {shown.slice(0, limit).map((e) => (
+                <ItemCard key={e.slug} item={e} />
+              ))}
+            </div>
+          </PreviewModeContext.Provider>
           {limit < shown.length && (
             <div ref={more} className="mt-6 flex justify-center">
               <button onClick={() => setLimit((l) => l + PAGE)} className="btn-line">
