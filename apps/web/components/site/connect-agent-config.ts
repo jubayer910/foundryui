@@ -39,11 +39,12 @@ export const mcpUrlFor = (siteUrl: string) => siteUrl.replace(/\/$/, "").replace
 
 const b64 = (s: string) => (typeof btoa === "function" ? btoa(s) : Buffer.from(s, "utf8").toString("base64"));
 
+// An empty key means MCP OAuth: no header, the agent signs in through the browser (apps/web/lib/oauth.ts).
 export function cursorEntry(url: string, key: string) {
-  return { url, headers: { Authorization: "Bearer " + key } };
+  return key ? { url, headers: { Authorization: "Bearer " + key } } : { url };
 }
 export function vscodeEntry(url: string, key: string) {
-  return { type: "http" as const, url, headers: { Authorization: "Bearer " + key } };
+  return key ? { type: "http" as const, url, headers: { Authorization: "Bearer " + key } } : { type: "http" as const, url };
 }
 
 /** One-click install link, or null for clients that have none. */
@@ -53,8 +54,12 @@ export function deepLink(id: ClientId, url: string, key: string): string | null 
   return null;
 }
 
-/** The text to paste (command, JSON or TOML) with the key in place. */
+/** The text to paste (command, JSON or TOML) with the key in place, or with no key for browser sign-in (key ""). */
 export function configText(id: ClientId, url: string, key: string): { label: string; code: string } {
+  if (!key) {
+    if (id === "claude") return { label: "Terminal", code: "claude mcp add --scope user --transport http " + SERVER_NAME + " " + url };
+    if (id === "codex") return { label: "Terminal", code: "codex mcp add " + SERVER_NAME + " --url " + url + "\ncodex mcp login " + SERVER_NAME };
+  }
   switch (id) {
     case "claude":
       return { label: "Terminal", code: "claude mcp add --scope user --transport http " + SERVER_NAME + " " + url + ' --header "Authorization: Bearer ' + key + '"' };
@@ -66,6 +71,14 @@ export function configText(id: ClientId, url: string, key: string): { label: str
       return { label: "~/.codex/config.toml", code: "[mcp_servers." + SERVER_NAME + ']\nurl = "' + url + '"\nhttp_headers = { Authorization = "Bearer ' + key + '" }' };
   }
 }
+
+/** How each agent starts the browser sign-in once the server is added without a key (MCP OAuth). */
+export const SIGN_IN_HOW: Record<ClientId, string> = {
+  claude: "In Claude Code, run /mcp, pick ingot-ui and choose Authenticate. Your browser opens on Ingot UI: press Approve.",
+  cursor: "In Cursor Settings → MCP, ingot-ui shows Needs login. Press it, and your browser opens on Ingot UI: press Approve.",
+  vscode: "VS Code asks to let ingot-ui sign in. Press Allow, and your browser opens on Ingot UI: press Approve.",
+  codex: "codex mcp login opens your browser on Ingot UI: press Approve.",
+};
 
 /** First prompt that proves the connection works. */
 export const TEST_PROMPT = "List the Ingot UI design systems.";

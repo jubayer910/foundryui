@@ -5,7 +5,7 @@ import { Icon } from "@/registry/components/icons";
 import { CIcon } from "./chrome-icon";
 import { CopyBlock } from "./copy-block";
 import { ClientLogo } from "./client-logo";
-import { CLIENTS, SETUP_PROMPT, TEST_PROMPT, clientName, configText, deepLink, mcpUrlFor, type ClientId } from "./connect-agent-config";
+import { CLIENTS, SETUP_PROMPT, SIGN_IN_HOW, TEST_PROMPT, clientName, configText, deepLink, mcpUrlFor, type ClientId } from "./connect-agent-config";
 
 type Session = { email: string } | null | undefined;
 
@@ -17,11 +17,14 @@ const BUILD_PROMPT = "Build an analytics overview page with the Ingot UI Loopo s
  * one command for Claude Code and Codex), 4 try it (ready prompts). The server URL sits underneath for any other client.
  * The session is read in the browser so the page around it stays static and cacheable.
  * Signed out it sends people to sign-up and back here with ?connect=1.
+ * Two ways in: "Sign in with the browser" (default, MCP OAuth: add the server with no key, then approve it on
+ * /oauth/authorize; lib/oauth.ts) and "Use an API key" (the original key flow, still needed for the CLI).
  */
 export function ConnectAgent({ siteUrl, systemCount, returnTo = "/mcp?connect=1" }: { siteUrl: string; systemCount: number; returnTo?: string }) {
   const url = mcpUrlFor(siteUrl);
   const [session, setSession] = useState<Session>(undefined);
   const [client, setClient] = useState<ClientId>("claude");
+  const [mode, setMode] = useState<"browser" | "key">("browser");
   const [key, setKey] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,8 +38,10 @@ export function ConnectAgent({ siteUrl, systemCount, returnTo = "/mcp?connect=1"
       .catch(() => null)
       .then((who) => {
         // ?client=cursor (from the "Works with" logos or the sign-up round trip) preselects that agent
-        const c = new URLSearchParams(window.location.search).get("client");
+        const sp = new URLSearchParams(window.location.search);
+        const c = sp.get("client");
         if (c && CLIENTS.some((x) => x.id === c)) setClient(c as ClientId);
+        if (sp.get("mode") === "key") setMode("key");
         setSession(who);
       });
   }, []);
@@ -65,17 +70,34 @@ export function ConnectAgent({ siteUrl, systemCount, returnTo = "/mcp?connect=1"
   }
 
   const c = CLIENTS.find((x) => x.id === client)!;
-  const cfg = configText(client, url, key ?? "YOUR_API_KEY");
+  const browser = mode === "browser";
+  const cfg = configText(client, url, browser ? "" : (key ?? "YOUR_API_KEY"));
   const oneClick = client === "cursor" || client === "vscode";
-  const link = key ? deepLink(client, url, key) : null;
-  const next = encodeURIComponent(returnTo + "&client=" + client);
+  const link = browser ? deepLink(client, url, "") : key ? deepLink(client, url, key) : null;
+  const next = encodeURIComponent(returnTo + "&client=" + client + "&mode=key");
 
   return (
     <section ref={root} id="connect" aria-labelledby="connect-h" className="card min-w-0 scroll-mt-6 self-start p-5 md:p-6">
       <h2 id="connect-h" className="text-[17px] font-medium tracking-[-0.01em]">
         Set up in under a minute
       </h2>
-      <p className="mt-1 text-[13px] text-mute">Pick your agent. The key and the config are made for you, so there is nothing to fill in.</p>
+      <p className="mt-1 text-[13px] text-mute">
+        {browser ? "Pick your agent and add Ingot UI. It opens your browser to sign in, so there is no key to copy." : "Pick your agent. The key and the config are made for you, so there is nothing to fill in."}
+      </p>
+
+      <div role="radiogroup" aria-label="How your agent signs in" className="mt-4 inline-flex rounded-full bg-chip p-0.5 text-[13px]">
+        {([["browser", "Sign in with the browser"], ["key", "Use an API key"]] as const).map(([id, label]) => (
+          <button
+            key={id}
+            role="radio"
+            aria-checked={mode === id}
+            onClick={() => setMode(id)}
+            className={"h-7 rounded-full px-3 " + (mode === id ? "bg-white font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)]" : "text-ink-2 hover:text-ink")}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       <ol className="mt-5">
         <Step n={1} done title="Pick your agent">
@@ -101,6 +123,7 @@ export function ConnectAgent({ siteUrl, systemCount, returnTo = "/mcp?connect=1"
           </div>
         </Step>
 
+        {!browser && (
         <Step n={2} done={!!key} title={key ? "Your API key is ready" : "Get your API key"}>
           {session === undefined && <div className="h-[60px] rounded-[8px] bg-tile" aria-hidden="true" />}
 
@@ -136,8 +159,9 @@ export function ConnectAgent({ siteUrl, systemCount, returnTo = "/mcp?connect=1"
             </p>
           )}
         </Step>
+        )}
 
-        <Step n={3} title={"Add Ingot UI to " + c.name} logo={client}>
+        <Step n={browser ? 2 : 3} title={"Add Ingot UI to " + c.name} logo={client}>
           <p className="mb-2.5 text-[13px] text-mute">{c.where}</p>
           {oneClick && (
             <div className="mb-2.5 flex flex-wrap items-center gap-2">
@@ -150,22 +174,32 @@ export function ConnectAgent({ siteUrl, systemCount, returnTo = "/mcp?connect=1"
                   <ClientLogo id={client} size={15} onDark /> Add to {c.name}
                 </span>
               )}
-              {!link && <span className="text-[12px] text-mute">Get your key in step 2 first: the link carries it.</span>}
+              {!link && !browser && <span className="text-[12px] text-mute">Get your key in step 2 first: the link carries it.</span>}
             </div>
           )}
           {oneClick ? (
             <details className="text-[13px]">
               <summary className="cursor-pointer text-mute hover:text-ink">Or paste the config yourself</summary>
               <div className="mt-2.5">
-                <CopyBlock key={client + (key ?? "")} blocks={[{ ...cfg, icon: <ClientLogo id={client} size={13} /> }]} />
+                <CopyBlock key={client + mode + (key ?? "")} blocks={[{ ...cfg, icon: <ClientLogo id={client} size={13} /> }]} />
               </div>
             </details>
           ) : (
-            <CopyBlock wrap={client === "claude"} key={client + (key ?? "")} blocks={[{ ...cfg, icon: <ClientLogo id={client} size={13} /> }]} />
+            <CopyBlock wrap={client === "claude" || browser} key={client + mode + (key ?? "")} blocks={[{ ...cfg, icon: <ClientLogo id={client} size={13} /> }]} />
           )}
-          {!key && !oneClick && <p className="mt-1.5 text-[12px] text-mute">YOUR_API_KEY is filled in for you when you create your key.</p>}
-          {client === "vscode" && <p className="mt-1.5 text-[12px] text-mute">Pasting into .vscode/mcp.json? Add it to .gitignore so the key never reaches your repo.</p>}
+          {!browser && !key && !oneClick && <p className="mt-1.5 text-[12px] text-mute">YOUR_API_KEY is filled in for you when you create your key.</p>}
+          {!browser && client === "vscode" && <p className="mt-1.5 text-[12px] text-mute">Pasting into .vscode/mcp.json? Add it to .gitignore so the key never reaches your repo.</p>}
         </Step>
+
+        {browser && (
+          <Step n={3} title="Approve it in your browser">
+            <p className="text-[13px] text-ink-2">{SIGN_IN_HOW[client]}</p>
+            <p className="mt-1.5 text-[12px] text-mute">
+              {session === null ? "No account yet? The same page lets you make a free one with an email code. " : ""}
+              The agent shows up in <Link href="/account?tab=keys" className="underline underline-offset-2">Account</Link>, where you can revoke it any time.
+            </p>
+          </Step>
+        )}
 
         <Step n={4} last title="Try it out">
           <p className="mb-2.5 text-[13px] text-mute">
@@ -181,7 +215,7 @@ export function ConnectAgent({ siteUrl, systemCount, returnTo = "/mcp?connect=1"
 
       <div className="mt-5 border-t border-hair pt-4">
         <p className="mb-2 text-[12px] text-mute">
-          <span className="font-medium text-ink">Another MCP client?</span> Add this server URL, sent with the header <code className="font-fu-mono">Authorization: Bearer</code> and your key.
+          <span className="font-medium text-ink">Another MCP client?</span> Add this server URL. Clients with MCP OAuth sign in through the browser; others send the header <code className="font-fu-mono">Authorization: Bearer</code> with an API key.
         </p>
         <CopyField value={url} />
       </div>

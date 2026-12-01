@@ -7,6 +7,8 @@ import { getSessionUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { planLabel, usd } from "@/lib/plans";
 import { ApiKeys } from "@/components/site/api-keys";
+import { ConnectedAgents } from "@/components/site/connected-agents";
+import { listGrants } from "@/lib/oauth";
 import { TeamSeats } from "@/components/site/team-seats";
 import { SignOut } from "@/components/site/sign-out";
 import { Billing, WelcomeBanner, type BillingSub, type Receipt } from "@/components/site/billing";
@@ -24,7 +26,7 @@ const TABS = [
   ["overview", "Overview"],
   ["profile", "Profile"],
   ["billing", "Plan and billing"],
-  ["keys", "API keys"],
+  ["keys", "Agents and keys"],
   ["team", "Team"],
   ["affiliate", "Affiliate"],
   ["feedback", "Feedback"],
@@ -51,7 +53,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
   if (!user) redirect("/sign-in?next=" + encodeURIComponent("/account" + (typeof sp.invite === "string" ? "?invite=" + sp.invite : "")));
   const tab: Tab = typeof sp.invite === "string" ? "team" : (TABS.find(([id]) => id === sp.tab)?.[0] ?? "overview");
   const db = await getDb();
-  const [keys, usage, subs, purchases, activation, click, myReview, aff] = await Promise.all([
+  const [keys, usage, subs, purchases, activation, click, myReview, aff, agents] = await Promise.all([
     db
       .select({ id: schema.apiKey.id, name: schema.apiKey.name, prefix: schema.apiKey.prefix, createdAt: schema.apiKey.createdAt, lastUsedAt: schema.apiKey.lastUsedAt })
       .from(schema.apiKey)
@@ -68,6 +70,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
     latestClick(user).catch(() => null),
     tab === "feedback" ? db.select().from(feedback).where(eq(feedback.userId, user.id)).get().catch(() => undefined) : Promise.resolve(undefined),
     tab === "affiliate" ? affiliateState(user) : Promise.resolve(null),
+    tab === "keys" ? listGrants(user.id) : Promise.resolve([]),
   ]);
   const total = usage.reduce((s, u) => s + Number(u.n), 0);
   const mcp = usage.filter((u) => u.client === "mcp").reduce((s, u) => s + Number(u.n), 0);
@@ -180,9 +183,17 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
       {tab === "team" && <TeamSeats invite={typeof sp.invite === "string" ? sp.invite : null} />}
 
       {tab === "keys" && (
+        <section className="mt-6" aria-label="Connected agents">
+          <h2 className="text-[13px] font-medium">Connected agents</h2>
+          <p className="mt-1 text-[13px] text-mute">Agents you approved in the browser. No key to copy: they share your plan and daily limit. Revoke one to sign it out at once.</p>
+          <ConnectedAgents initial={agents} />
+        </section>
+      )}
+
+      {tab === "keys" && (
         <section className="mt-6">
           <h2 className="text-[13px] font-medium">API keys</h2>
-          <p className="mt-1 text-[13px] text-mute">Use a key to connect the MCP server or the CLI. Keys are shown once and stored hashed.</p>
+          <p className="mt-1 text-[13px] text-mute">For the CLI, or agents that can’t sign in with the browser. Keys are shown once and stored hashed.</p>
           <ApiKeys initial={keys.map((k) => ({ ...k, createdAt: k.createdAt.toISOString(), lastUsedAt: k.lastUsedAt?.toISOString() ?? null }))} />
         </section>
       )}

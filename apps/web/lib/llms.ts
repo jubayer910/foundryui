@@ -76,7 +76,7 @@ ${systemLines()}
 
 ## For agents (machine-readable)
 
-- MCP server: ${MCP_URL} (Streamable HTTP). \`initialize\` and \`tools/list\` work without a key; tool calls need \`Authorization: Bearer <key>\` from ${abs("/account")}.
+- MCP server: ${MCP_URL} (Streamable HTTP). Sign-in is MCP OAuth: add the URL with no key and the agent opens the browser to approve it. Or send \`Authorization: Bearer <key>\` with a key from ${abs("/account")}.
 - [MCP discovery](${abs("/.well-known/mcp.json")}), [agent manifest](${abs("/.well-known/ai-agent.json")}) with every tool and its input schema, [A2A agent card](${abs("/.well-known/agent-card.json")}).
 - [OpenAPI](${abs("/openapi.json")}) for the public component registry, and [pricing.json](${abs("/pricing.json")}) with current plans.
 

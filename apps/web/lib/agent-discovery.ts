@@ -23,7 +23,11 @@ const AUTH = {
   keyPrefix: "fu_",
   obtain: SITE_URL + "/account",
   docs: SITE_URL + "/mcp",
-  note: "initialize and tools/list work without a key; every tool call needs one. Free accounts get a key.",
+  oauth: {
+    protectedResourceMetadata: MCP_URL.replace(/\/mcp$/, "") + "/.well-known/oauth-protected-resource/mcp",
+    authorizationServer: SITE_URL,
+  },
+  note: "MCP OAuth (authorization code + PKCE, dynamic client registration): clients sign in through the browser with no key. An API key (fu_…) from /account also works. Free accounts get 50 MCP calls a day.",
 };
 const RATE_LIMIT = { free: { requests: 50, period: "day", scope: "MCP tool calls" }, paid: "unlimited" };
 

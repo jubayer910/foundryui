@@ -30,6 +30,18 @@ export const CHANGE_TYPES: { type: ChangeType; label: string }[] = [
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.0",
+    date: "2026-12-01",
+    title: "Sign in your agent without a key",
+    scene: "plug",
+    summary: "Add the MCP server with no key. Your agent opens the browser, you press Approve, and it's connected.",
+    items: [
+      { type: "new", text: "MCP OAuth: Claude Code, Cursor, VS Code and Codex sign in through the browser. Log in with an email code, Google or GitHub and press Approve, with no API key to copy" },
+      { type: "new", text: "Connected agents in Account → Agents and keys, each with a Revoke button that signs the agent out at once" },
+      { type: "improved", text: "Agents signed in this way follow your plan and the same daily limit as API keys (50 MCP calls a day on Free). API keys still work for the CLI and other clients" },
+    ],
+  },
+  {
     version: "1.3.0",
     date: "2026-11-27",
     title: "Checkout moved to Creem: pay without an account, plan switches on automatically",

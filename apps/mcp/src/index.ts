@@ -1,6 +1,8 @@
 /**
  * Ingot UI — remote MCP server (Streamable HTTP, stateless) on Cloudflare Workers.
- * Auth: `Authorization: Bearer fu_…` API key created at <site>/account. Usage is logged to D1.
+ * Auth: `Authorization: Bearer …` with either an API key (fu_…, created at <site>/account) or an OAuth access token
+ * (ia_…, MCP OAuth: the agent signs in through the browser; authorization server in apps/web/lib/oauth.ts).
+ * Both resolve to the same user, plan and daily limit. Usage is logged to D1.
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
@@ -100,15 +102,63 @@ async function sha256Hex(input: string) {
   return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function authenticate(req: Request, env: Env): Promise<User | null> {
+/** null = no credential sent; "invalid" = a credential that is unknown, expired or revoked. */
+async function authenticate(req: Request, env: Env): Promise<User | "invalid" | null> {
   const raw = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim() || (req.headers.get("x-api-key") ?? "").trim();
-  if (!raw.startsWith("fu_")) return null;
+  if (!raw) return null;
+  const t = Math.floor(Date.now() / 1000);
+  if (raw.startsWith("ia_")) {
+    // OAuth access token (apps/web/lib/oauth.ts). A token minted for another resource is refused (RFC 8707).
+    const row = await env.DB.prepare(
+      "SELECT u.id, u.email, u.plan, g.id AS grantId, tk.resource FROM oauth_token tk JOIN oauth_grant g ON g.id = tk.grantId JOIN user u ON u.id = g.userId WHERE tk.hash = ? AND tk.kind = 'access' AND tk.expiresAt > ?",
+    )
+      .bind(await sha256Hex(raw), t)
+      .first<{ id: string; email: string; plan: string; grantId: string; resource: string | null }>()
+      .catch(() => null);
+    if (!row) return "invalid";
+    if (row.resource && row.resource.replace(/\/$/, "") !== resourceUrl(req)) return "invalid";
+    await env.DB.prepare("UPDATE oauth_grant SET lastUsedAt = ? WHERE id = ?").bind(t, row.grantId).run();
+    return { id: row.id, email: row.email, plan: await effectivePlan(env, row.id, row.plan) };
+  }
+  if (!raw.startsWith("fu_")) return "invalid";
   const row = await env.DB.prepare("SELECT u.id, u.email, u.plan, k.id AS keyId FROM api_key k JOIN user u ON u.id = k.userId WHERE k.hash = ?")
     .bind(await sha256Hex(raw))
     .first<{ id: string; email: string; plan: string; keyId: string }>();
-  if (!row) return null;
-  await env.DB.prepare("UPDATE api_key SET lastUsedAt = ? WHERE id = ?").bind(Math.floor(Date.now() / 1000), row.keyId).run();
+  if (!row) return "invalid";
+  await env.DB.prepare("UPDATE api_key SET lastUsedAt = ? WHERE id = ?").bind(t, row.keyId).run();
   return { id: row.id, email: row.email, plan: await effectivePlan(env, row.id, row.plan) };
+}
+
+/** This server's canonical resource URL (RFC 8707 / MCP authorization): https://mcp.ingotui.com/mcp */
+const resourceUrl = (req: Request) => new URL(req.url).origin + "/mcp";
+
+/** RFC 9728 protected resource metadata: tells the agent which authorization server to sign in with. */
+function resourceMetadata(req: Request, env: Env) {
+  return {
+    resource: resourceUrl(req),
+    authorization_servers: [env.SITE_URL],
+    bearer_methods_supported: ["header"],
+    scopes_supported: ["mcp"],
+    resource_name: "Ingot UI",
+    resource_documentation: env.SITE_URL + "/mcp",
+  };
+}
+
+/** RFC 8414 metadata, also served here for clients that look for it on the MCP host (MCP spec 2025-03-26). */
+function authServerMetadata(env: Env) {
+  const iss = env.SITE_URL;
+  return {
+    issuer: iss,
+    authorization_endpoint: iss + "/oauth/authorize",
+    token_endpoint: iss + "/api/oauth/token",
+    registration_endpoint: iss + "/api/oauth/register",
+    revocation_endpoint: iss + "/api/oauth/revoke",
+    response_types_supported: ["code"],
+    grant_types_supported: ["authorization_code", "refresh_token"],
+    code_challenge_methods_supported: ["S256"],
+    token_endpoint_auth_methods_supported: ["none"],
+    scopes_supported: ["mcp"],
+  };
 }
 
 async function callsToday(env: Env, user: User) {
@@ -467,30 +517,38 @@ function buildServer(env: Env, user: User) {
   return server;
 }
 
-/** JSON-RPC methods answered without an API key: the handshake and the tool list, never a tool call. */
-const DISCOVERY = new Set(["initialize", "notifications/initialized", "tools/list", "ping"]);
-
-const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type, mcp-session-id, mcp-protocol-version, x-api-key", "access-control-allow-methods": "GET, POST, DELETE, OPTIONS" };
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "authorization, content-type, mcp-session-id, mcp-protocol-version, x-api-key",
+  "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+  "access-control-expose-headers": "www-authenticate, mcp-session-id",
+};
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     if (url.pathname === "/" || url.pathname === "/health") return Response.json({ name: "ingot-ui-mcp", ok: true, endpoint: "/mcp", tools: 15, docs: env.SITE_URL + "/mcp" });
+    if (url.pathname === "/.well-known/oauth-protected-resource" || url.pathname === "/.well-known/oauth-protected-resource/mcp")
+      return Response.json(resourceMetadata(req, env), { headers: { ...CORS, "cache-control": "public, max-age=3600" } });
+    if (url.pathname === "/.well-known/oauth-authorization-server")
+      return Response.json(authServerMetadata(env), { headers: { ...CORS, "cache-control": "public, max-age=3600" } });
     if (url.pathname !== "/mcp") return new Response("Not found", { status: 404 });
-    let user = await authenticate(req, env);
-    // Discovery without a key: agents and directories may initialize and read tools/list (names and descriptions are
-    // public on /mcp anyway). Every tools/call still needs a key, so nothing in the library is served anonymously.
-    if (!user && req.method === "POST") {
-      const body = await req.clone().json().catch(() => null) as { method?: string } | { method?: string }[] | null;
-      const calls = Array.isArray(body) ? body : body ? [body] : [];
-      if (calls.length && calls.every((c) => DISCOVERY.has(c?.method ?? ""))) user = { id: "", email: "", plan: "anonymous" };
-    }
-    if (!user)
+    const user = await authenticate(req, env);
+    // No credential (or a bad one) → 401 with resource_metadata, as the MCP authorization spec says. That is what
+    // makes Claude Code, Cursor and VS Code open the browser sign-in on their own. API keys still work as before.
+    if (!user || user === "invalid") {
+      const meta = url.origin + "/.well-known/oauth-protected-resource/mcp";
+      const challenge = 'Bearer realm="ingot-ui", resource_metadata="' + meta + '"' + (user === "invalid" ? ', error="invalid_token", error_description="The key or token is unknown, expired or revoked"' : "");
       return Response.json(
-        { jsonrpc: "2.0", error: { code: -32001, message: "Missing or invalid API key. Create one at " + env.SITE_URL + "/account and send it as 'Authorization: Bearer fu_…'." }, id: null },
-        { status: 401, headers: { ...CORS, "www-authenticate": 'Bearer realm="ingot-ui"' } },
+        {
+          jsonrpc: "2.0",
+          error: { code: -32001, message: "Sign in to Ingot UI: your agent opens the browser to approve it. Or create an API key at " + env.SITE_URL + "/account and send it as 'Authorization: Bearer fu_…'." },
+          id: null,
+        },
+        { status: 401, headers: { ...CORS, "www-authenticate": challenge } },
       );
+    }
     const server = buildServer(env, user);
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     await server.connect(transport);

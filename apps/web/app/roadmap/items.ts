@@ -31,7 +31,6 @@ export const ROADMAP: RoadmapItem[] = [
   { id: "vpat", column: "later", title: "Accessibility conformance report", body: "An ACR/VPAT for the core components, for teams that go through procurement." },
   { id: "code-connect", column: "later", title: "Figma Code Connect", body: "Figma Dev Mode shows the real Ingot UI code for each component." },
   { id: "versioned-packages", column: "later", title: "Storybook and versioned packages", body: "A Storybook per system, versioned packages and codemods when something breaks." },
-  { id: "mcp-oauth", column: "later", title: "Sign in your agent without a key", body: "MCP OAuth: approve your agent in the browser instead of pasting an API key." },
   { id: "vue-port", column: "later", title: "Vue versions", body: "The most-used components for Vue, if enough of you ask for it." },
 ];
 

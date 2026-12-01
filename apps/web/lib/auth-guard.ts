@@ -31,6 +31,9 @@ const RULES: Record<string, Rule[]> = {
     { scope: "ip", max: 30, minutes: 10 },
     { scope: "email", max: 12, minutes: 10 },
   ],
+  // MCP OAuth (lib/oauth.ts): agents register themselves and swap codes for tokens without a session.
+  "oauth-register": [{ scope: "ip", max: 30, minutes: 60 }],
+  "oauth-token": [{ scope: "ip", max: 120, minutes: 10 }],
 };
 export type GuardAction = keyof typeof RULES;
 

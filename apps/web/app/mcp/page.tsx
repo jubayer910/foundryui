@@ -38,19 +38,23 @@ const TOOLS: [string, string][] = [
 const FAQ = [
   {
     q: "Which AI agents work with the Ingot UI MCP server?",
-    a: "Claude Code, Cursor, VS Code (GitHub Copilot agent mode) and Codex have ready configs on this page. Any other client that supports remote MCP servers over Streamable HTTP with an Authorization header works too, using the endpoint " + MCP_URL + ".",
+    a: "Claude Code, Cursor, VS Code (GitHub Copilot agent mode) and Codex have ready configs on this page. Any other client that supports remote MCP servers over Streamable HTTP works too, using the endpoint " + MCP_URL + ": clients with MCP OAuth sign in through the browser, others send an API key in the Authorization header.",
   },
   {
     q: "Is the MCP server free?",
     a: "Yes, with a free account. The Free plan includes 50 MCP calls a day with the free components and the Loopo system. Pro or Lifetime removes the daily limit and unlocks every Pro component.",
   },
   {
+    q: "Can my agent connect without an API key?",
+    a: "Yes. Add the server URL with no key and your agent opens the browser on Ingot UI. Log in (an email code, Google or GitHub) and press Approve, and the agent gets its own token. This is MCP OAuth, and Claude Code, Cursor, VS Code and Codex all support it. The token follows your plan and the same daily limit as keys, and the agent shows up under Connected agents in Account.",
+  },
+  {
     q: "What does the API key do?",
     a: "The key tells the MCP server which account is calling, so it can apply your plan and daily limit. It only reads the Ingot UI library: it cannot change your account, see your code or make payments. It is shown once and stored only as a SHA-256 hash.",
   },
   {
-    q: "How do I revoke a key?",
-    a: "Open Account, find the key under API keys and press Revoke. It stops working straight away. Then remove the ingot-ui server from your agent's config, or connect again to get a new key.",
+    q: "How do I disconnect an agent or revoke a key?",
+    a: "Open Account → Agents and keys. Press Revoke next to a connected agent or a key, and it stops working straight away. Then remove the ingot-ui server from your agent's config, or connect again.",
   },
   {
     q: "How does my agent stay on the design system in later sessions?",
@@ -110,7 +114,7 @@ export default function McpPage() {
           <IlloTile scene="plug" label="An AI agent plugged into the Ingot UI library" className="h-[170px]" />
           <ul className="mt-4 flex flex-col gap-3 text-[13px] text-ink-2">
             <li><span className="font-medium text-ink">Free to start.</span> 50 calls a day on a free account. <Link href="/pricing" className="underline underline-offset-2">Pro</Link> is unlimited.</li>
-            <li><span className="font-medium text-ink">Read-only key.</span> It only reads the library. Revoke it any time in <Link href="/account" className="underline underline-offset-2">Account</Link>.</li>
+            <li><span className="font-medium text-ink">No key to paste.</span> Your agent signs in through the browser. It only reads the library; revoke it any time in <Link href="/account?tab=keys" className="underline underline-offset-2">Account</Link>.</li>
             <li><span className="font-medium text-ink">Remembers the system.</span> init_project writes rules files, so every new session stays on your design system.</li>
             <li><span className="font-medium text-ink">No agent?</span> The <a href="#cli" className="underline underline-offset-2">CLI</a> adds the same components.</li>
           </ul>
@@ -136,12 +140,18 @@ export default function McpPage() {
       <section id="manual" className="mt-14 scroll-mt-6" aria-labelledby="manual-h">
         <h2 id="manual-h" className={H2} {...ed("mcp.manual.h")}>Set it up by hand</h2>
         <p className="mt-1 text-[13px] text-mute">
-          Endpoint <code className="font-fu-mono text-[12px]">{MCP_URL}</code>, sent with <code className="font-fu-mono text-[12px]">Authorization: Bearer</code> and a key from <Link href="/account" className="underline underline-offset-2">Account</Link>. Replace YOUR_API_KEY below.
+          Endpoint <code className="font-fu-mono text-[12px]">{MCP_URL}</code>. With no key, your agent signs in through the browser (MCP OAuth): add it, then approve it on Ingot UI.
+        </p>
+        <div className="mt-3">
+          <CopyBlock blocks={CLIENTS.map((c) => ({ label: c.name, icon: <ClientLogo id={c.id} size={13} />, code: configText(c.id, MCP_URL, "").code }))} />
+        </div>
+        <p className="mt-2 text-[12px] text-mute">Where it goes: {CLIENTS.map((c) => c.name + " → " + configText(c.id, MCP_URL, "").label).join(", ")}.</p>
+        <p className="mt-4 text-[13px] text-mute">
+          With an API key instead: send <code className="font-fu-mono text-[12px]">Authorization: Bearer</code> and a key from <Link href="/account?tab=keys" className="underline underline-offset-2">Account</Link>. Replace YOUR_API_KEY below.
         </p>
         <div className="mt-3">
           <CopyBlock blocks={CLIENTS.map((c) => ({ label: c.name, icon: <ClientLogo id={c.id} size={13} />, code: configText(c.id, MCP_URL, "YOUR_API_KEY").code }))} />
         </div>
-        <p className="mt-2 text-[12px] text-mute">Where it goes: {CLIENTS.map((c) => c.name + " → " + configText(c.id, MCP_URL, "").label).join(", ")}.</p>
       </section>
 
       <section id="cli" className="mt-14 scroll-mt-6" aria-labelledby="cli-h">
