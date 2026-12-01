@@ -1,0 +1,119 @@
+{
+  "_note": "Shell theme per system, measured from that system's own dashboard template in the browser (2026-12-02). layout: frame | panel | flat. Values are the template's; keep them in sync when a template changes.",
+  "_common": {
+    "--ig-font": "\"Geist\", ui-sans-serif, system-ui, sans-serif",
+    "--ig-pos": "#2db475", "--ig-pos-soft": "#e3f6ec", "--ig-pos-ink": "#1d7a4f",
+    "--ig-neg": "#e5484d", "--ig-neg-soft": "#fde4e4", "--ig-neg-ink": "#c42b2b",
+    "--ig-warn-soft": "#fff0e3", "--ig-warn-ink": "#b4520a",
+    "--ig-info-soft": "#e8f0fe", "--ig-info-ink": "#2f5bea",
+    "--ig-ink": "#111111", "--ig-body": "#2b2b2b", "--ig-muted": "#6b6b6b", "--ig-faint": "#a3a3a3",
+    "--ig-surface": "#ffffff", "--ig-main": "#ffffff", "--ig-line": "#ebebeb", "--ig-line-soft": "#f1f1f1",
+    "--ig-hover": "#f3f3f3", "--ig-chip": "#f3f3f3", "--ig-thead": "#fafafa", "--ig-row-hover": "#fbfbfb", "--ig-switch-off": "#d9d9de",
+    "--ig-badge-bg": "#ececec", "--ig-badge-ink": "#555555", "--ig-label": "#8a8a8a"
+  },
+  "abotix": {
+    "layout": "frame", "rail": true, "fontLink": "Geist:wght@400;500;600&family=Inter:wght@400;500;600",
+    "vars": {
+      "--ig-canvas": "#f4f4f5", "--ig-sidebar": "#fafafa", "--ig-accent": "#2563eb", "--ig-rail-logo": "#484ff5",
+      "--ig-nav-ink": "#2b2b2b", "--ig-nav-icon": "#5c5c5c", "--ig-nav-active-bg": "#eaf1fe", "--ig-nav-active-ink": "#1e3a8a", "--ig-nav-active-icon": "#2563eb",
+      "--ig-badge-bg": "#e3ecff", "--ig-badge-ink": "#2f5bea",
+      "--ig-card": "#fafafa", "--ig-card-radius": "8px", "--ig-card-shadow": "inset 0 0 0 1px #ececec",
+      "--ig-primary-bg": "linear-gradient(0deg, #0f61f3 26.7%, #5895ff 95.3%)", "--ig-primary-shadow": "0 0 0 1px #347bf9", "--ig-primary-radius": "10px",
+      "--ig-btn-font": "\"Inter\", ui-sans-serif, system-ui, sans-serif", "--ig-title-size": "20px", "--ig-title-weight": "600", "--ig-muted": "#747474", "--ig-faint": "#b3b3b3"
+    }
+  },
+  "loopo": {
+    "layout": "panel", "rail": false, "fontLink": "Geist:wght@400;500;600&family=Inter:wght@400;500;600",
+    "vars": {
+      "--ig-canvas": "#f5f5f5", "--ig-sidebar": "#f5f5f5", "--ig-accent": "#fd4b23",
+      "--ig-nav-ink": "#8f8f8f", "--ig-nav-icon": "#a6a6a6", "--ig-nav-weight": "500", "--ig-nav-active-bg": "#ececed", "--ig-nav-active-ink": "#000000", "--ig-nav-active-icon": "#000000", "--ig-nav-active-shadow": "inset 0 0 0 1px #e8e8e8",
+      "--ig-label": "#a6a6a6", "--ig-badge-bg": "#fde7e1", "--ig-badge-ink": "#c2401f",
+      "--ig-card": "#ffffff", "--ig-card-radius": "12px", "--ig-card-shadow": "inset 0 0 0 1px #eeeeee, 0 1px 4px rgba(0,0,0,.05)",
+      "--ig-panel-shadow": "0 0 0 1px #ececec, 0 1px 3px rgba(0,0,0,.04)",
+      "--ig-primary-bg": "linear-gradient(#838383 0%, #2d2d2d 100%)", "--ig-primary-shadow": "0 9px 9px rgba(0,0,0,.04)", "--ig-primary-radius": "999px",
+      "--ig-btn-radius": "999px", "--ig-title-size": "22px", "--ig-title-weight": "500"
+    }
+  },
+  "mailpulse": {
+    "layout": "panel", "rail": false, "fontLink": "Geist:wght@400;500;600",
+    "vars": {
+      "--ig-canvas": "#f5f5f5", "--ig-sidebar": "#f5f5f5", "--ig-accent": "#7c53f9",
+      "--ig-nav-ink": "#8f8f8f", "--ig-nav-icon": "#a6a6a6", "--ig-nav-weight": "500", "--ig-nav-active-bg": "#ececed", "--ig-nav-active-ink": "#000000", "--ig-nav-active-icon": "#7c53f9", "--ig-nav-active-shadow": "inset 0 0 0 1px #dfe1e6", "--ig-nav-radius": "9px",
+      "--ig-label": "#a6a6a6", "--ig-badge-bg": "#efe9ff", "--ig-badge-ink": "#5b34d6",
+      "--ig-card": "#ffffff", "--ig-card-radius": "12px", "--ig-card-shadow": "inset 0 0 0 1px #ececec, 0 1px 3px rgba(0,0,0,.04)",
+      "--ig-panel-shadow": "0 0 0 1px #ececec, 0 1px 3px rgba(0,0,0,.04)",
+      "--ig-primary-bg": "linear-gradient(#686868 0%, #222222 100%)", "--ig-primary-shadow": "0 8px 7px rgba(0,0,0,.14)", "--ig-primary-radius": "999px",
+      "--ig-btn-radius": "999px", "--ig-title-size": "20px", "--ig-title-weight": "500"
+    }
+  },
+  "auton": {
+    "layout": "flat", "rail": false, "fontLink": "Geist:wght@400;500;600",
+    "vars": {
+      "--ig-canvas": "#fafafa", "--ig-sidebar": "#fafafa", "--ig-main": "#ffffff", "--ig-accent": "#328ff9",
+      "--ig-nav-ink": "#555555", "--ig-nav-icon": "#777777", "--ig-nav-active-bg": "#ffffff", "--ig-nav-active-ink": "#111111", "--ig-nav-active-icon": "#328ff9", "--ig-nav-active-shadow": "inset 0 0 0 1px #e7e9eb, 0 1px 2px rgba(0,0,0,.04)",
+      "--ig-label": "#777777", "--ig-line": "#e2e4e5",
+      "--ig-card": "#ffffff", "--ig-card-radius": "10px", "--ig-card-shadow": "inset 0 0 0 1px #e2e4e5",
+      "--ig-primary-bg": "#328ff9", "--ig-primary-radius": "10px",
+      "--ig-title-size": "20px", "--ig-title-weight": "500"
+    }
+  },
+  "axon": {
+    "layout": "flat", "rail": false, "fontLink": "Geist:wght@400;500;600&family=Geist+Mono",
+    "vars": {
+      "--ig-canvas": "#ffffff", "--ig-sidebar": "#f5f5f5", "--ig-main": "#ffffff", "--ig-accent": "#1b8ce8", "--ig-ink": "#15171c",
+      "--ig-nav-ink": "#6b6b6b", "--ig-nav-icon": "#8a8a8a", "--ig-nav-active-bg": "#ffffff", "--ig-nav-active-ink": "#000000", "--ig-nav-active-icon": "#1b8ce8", "--ig-nav-active-shadow": "0 1.4px 1px rgba(0,0,0,.06), 0 0 1px rgba(0,0,0,.25)", "--ig-nav-radius": "6px",
+      "--ig-badge-bg": "#eff8ff", "--ig-badge-ink": "#1570c2",
+      "--ig-card": "#ffffff", "--ig-card-radius": "10px", "--ig-card-shadow": "inset 0 0 0 1px #ececec",
+      "--ig-primary-bg": "linear-gradient(0deg, #1b8ce8 34.7%, #4eb0ff 93.7%)", "--ig-primary-shadow": "0 8px 9px rgba(0,0,0,.12), inset .6px .6px 0 rgba(255,255,255,.25)", "--ig-primary-radius": "10px",
+      "--ig-title-size": "18px", "--ig-title-weight": "500"
+    }
+  },
+  "veriq": {
+    "layout": "panel", "rail": false, "fontLink": "Geist:wght@400;500;600&family=Inter:wght@400;500;600",
+    "vars": {
+      "--ig-canvas": "#f2f2f2", "--ig-sidebar": "#f2f2f2", "--ig-main": "#fafafa", "--ig-accent": "#fc7306",
+      "--ig-nav-ink": "#545359", "--ig-nav-icon": "#77767c", "--ig-nav-weight": "500", "--ig-nav-active-bg": "#ffffff", "--ig-nav-active-ink": "#000000", "--ig-nav-active-icon": "#fc7306", "--ig-nav-active-shadow": "0 1.4px 1px rgba(0,0,0,.06), 0 0 1px rgba(0,0,0,.25)", "--ig-nav-radius": "10px", "--ig-nav-h": "30px",
+      "--ig-label": "#a6a6a6", "--ig-badge-bg": "#fff0e3", "--ig-badge-ink": "#b4520a",
+      "--ig-card": "#ffffff", "--ig-card-radius": "9px", "--ig-card-shadow": "inset 0 0 0 1px #dfdfdf",
+      "--ig-panel-shadow": "0 0 0 1px #e6e6e6",
+      "--ig-primary-bg": "#fc7306", "--ig-primary-shadow": "inset 0 1px 0 #ff8d1d", "--ig-primary-radius": "10px",
+      "--ig-title-size": "20px", "--ig-title-weight": "600"
+    }
+  },
+  "vantage": {
+    "layout": "flat", "rail": false, "dark": true, "fontLink": "Geist:wght@400;500;600&family=Geist+Mono",
+    "vars": {
+      "--ig-canvas": "#1a1a1a", "--ig-sidebar": "#1a1a1a", "--ig-main": "#1a1a1a", "--ig-surface": "#232323", "--ig-accent": "#e11d48",
+      "--ig-ink": "#ededed", "--ig-body": "#d4d4d4", "--ig-muted": "#8c8c8c", "--ig-faint": "#5f5f5f", "--ig-label": "#5f5f5f",
+      "--ig-line": "#2c2c2c", "--ig-line-soft": "#262626", "--ig-hover": "#262626", "--ig-chip": "#262626", "--ig-thead": "#1f1f1f", "--ig-row-hover": "#262626", "--ig-switch-off": "#3a3a3a",
+      "--ig-nav-ink": "#8c8c8c", "--ig-nav-icon": "#6f6f6f", "--ig-nav-active-bg": "#232323", "--ig-nav-active-ink": "#dadada", "--ig-nav-active-icon": "#dadada", "--ig-nav-active-shadow": "inset 0 0 0 1px #191919, 0 0 4.6px rgba(0,0,0,.5)", "--ig-nav-radius": "6px",
+      "--ig-badge-bg": "#2c2c2c", "--ig-badge-ink": "#bdbdbd",
+      "--ig-card": "#1f1f1f", "--ig-card-radius": "10px", "--ig-card-shadow": "inset 0 0 0 1px #2c2c2c",
+      "--ig-primary-bg": "#ededed", "--ig-primary-ink": "#111111", "--ig-primary-radius": "8px",
+      "--ig-pos-soft": "#16301f", "--ig-pos-ink": "#5fd08f", "--ig-neg-soft": "#3a1a1c", "--ig-neg-ink": "#ff7a7f", "--ig-warn-soft": "#3a2a14", "--ig-warn-ink": "#f5b25c", "--ig-info-soft": "#1c2740", "--ig-info-ink": "#8fb3ff",
+      "--ig-title-size": "18px", "--ig-title-weight": "500"
+    }
+  },
+  "montra": {
+    "layout": "flat", "rail": false, "fontLink": "Geist:wght@400;500;600",
+    "vars": {
+      "--ig-canvas": "#f9f9f9", "--ig-sidebar": "#ffffff", "--ig-main": "#f9f9f9", "--ig-accent": "#4996fe",
+      "--ig-nav-ink": "#8f8f8f", "--ig-nav-icon": "#a6a6a6", "--ig-nav-weight": "500", "--ig-nav-active-bg": "#f5f5f5", "--ig-nav-active-ink": "#000000", "--ig-nav-active-icon": "#4996fe", "--ig-nav-active-shadow": "inset 0 0 0 1px #eeeeee", "--ig-nav-radius": "9px", "--ig-nav-h": "36px",
+      "--ig-label": "#a6a6a6", "--ig-badge-bg": "#e8f1ff", "--ig-badge-ink": "#2f6fd6",
+      "--ig-card": "#ffffff", "--ig-card-radius": "11px", "--ig-card-shadow": "0 1px 2px rgba(0,0,0,.09)",
+      "--ig-primary-bg": "linear-gradient(#222222 0%, #3a3a3a 57%, #222222 100%)", "--ig-primary-radius": "8px",
+      "--ig-title-size": "20px", "--ig-title-weight": "500"
+    }
+  },
+  "spendix": {
+    "layout": "flat", "rail": false, "fontLink": "Geist:wght@400;500;600&family=Manrope:wght@500;600",
+    "vars": {
+      "--ig-canvas": "#fcfcfc", "--ig-sidebar": "#ffffff", "--ig-main": "#fcfcfc", "--ig-accent": "#2563eb", "--ig-ink": "#0f172a", "--ig-muted": "#64748b", "--ig-line": "#e2e8f0",
+      "--ig-nav-ink": "#7d818c", "--ig-nav-icon": "#94a3b8", "--ig-nav-active-bg": "#fafafa", "--ig-nav-active-ink": "#000000", "--ig-nav-active-icon": "#0f172a", "--ig-nav-active-shadow": "inset 0 0 0 1px #e9e9e9", "--ig-nav-radius": "6px",
+      "--ig-label": "#a6a6a6", "--ig-badge-bg": "#f1f5f9", "--ig-badge-ink": "#475569",
+      "--ig-card": "#ffffff", "--ig-card-radius": "12px", "--ig-card-shadow": "inset 0 0 0 1px #e2e8f0",
+      "--ig-primary-bg": "#242424", "--ig-primary-shadow": "0 2px 6px rgba(15,15,15,.18), inset 0 1px 0 rgba(255,255,255,.12)", "--ig-primary-radius": "8px",
+      "--ig-btn-radius": "8px", "--ig-title-size": "18px", "--ig-title-weight": "500"
+    }
+  }
+}

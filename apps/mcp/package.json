@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --port 8788",
-    "deploy": "node scripts/build-library.mjs && node ../web/scripts/code-gate.mjs && wrangler deploy",
+    "deploy": "node scripts/build-library.mjs && node scripts/build-shell-kit.mjs && node ../web/scripts/code-gate.mjs && wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "library": "node scripts/build-library.mjs"
+    "library": "node scripts/build-library.mjs",
+    "shell-kit": "node scripts/build-shell-kit.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

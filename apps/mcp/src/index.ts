@@ -13,6 +13,9 @@ import library from "./library.generated.json";
 import codePaths from "./code-paths.generated.json";
 // Figma build runtime + steps per slug (written by apps/web/scripts/figma-steps-export.mjs)
 import figmaBuild from "./figma-runtime.generated.json";
+// App shell kit + one theme per system, packed by scripts/build-shell-kit.mjs from shell-kit/.
+import shellKit from "./shell-kit.generated.json";
+import { dashboardPage, entitiesFor, requestedPages, type ShellTheme } from "./scaffold";
 // Vue versions that matched their React original (written by apps/web/scripts/vue/build-vue.mjs)
 import vueData from "./vue.generated.json";
 
@@ -49,8 +52,15 @@ function libScore(l: Lib, q: string) {
 async function libCode(env: Env, l: Lib) {
   const token = (codePaths as Record<string, string>)[l.slug];
   if (!token) return null;
-  const r = await env.SITE.fetch(env.SITE_URL + "/c/" + token + ".txt");
-  return r.ok ? r.text() : null;
+  return siteText(env, "/c/" + token + ".txt");
+}
+
+/** A file from the site through the service binding, or straight over the network if the binding can't serve it. */
+async function siteText(env: Env, path: string) {
+  const r = await env.SITE.fetch(env.SITE_URL + path).catch(() => null);
+  if (r?.ok) return r.text();
+  const d = await fetch(env.SITE_URL + path).catch(() => null);
+  return d?.ok ? d.text() : null;
 }
 /** Vue versions (pilot): hand-ported registry items carry their files here; generated ones sit behind "vue:<slug>" tokens. */
 type VueReg = { files: { target: string; content: string }[]; dependencies: string[]; registryDependencies: string[] };
@@ -216,6 +226,7 @@ function rulesBody(system: string, site: string) {
     "- Colours, radii and shadows come only from the `--fu-*` tokens through Tailwind utilities (`bg-fu-surface`, `text-fu-ink`, `border-fu-line`, `rounded-fu-lg`). Never write raw hex, rgb() or Tailwind palette colours (`bg-blue-500`), and never raw radii (`rounded-lg`).",
     "- Charts: use `get_chart` and the Ingot chart components. No recharts or chart.js, no plain single-series bar or smooth line.",
     "- Icons: `<Icon name=… />` from `components/ingot/icons`, or `search_icons`. Every icon must depict its label. No decorative dots before labels or as bullets.",
+    "- Dashboards and app screens: call `scaffold_screen` first, even for a one-line request. Keep its shell (sidebar, topbar with breadcrumb, ⌘K search, notifications, account menu, page header with filters and a primary action), keep KPI cards and panels on the system's card surface, give every sidebar item a real page, and make every control work (tabs, search, sort, menus, create forms, detail drawers). Never ship a screen of loose components without the shell.",
     "- Before you finish any UI change, run `audit_ui` on each file you touched and fix every finding.",
     "- Missing a component? Use `send_feedback` instead of inventing one with custom styles.",
     "",
@@ -237,8 +248,128 @@ function rulesFiles(system: string, site: string, want: Set<string>) {
   return files;
 }
 
+/** What every dashboard built through Ingot must have, said up front so agents keep to it even for one-line prompts. */
+const DASHBOARD_RULES = [
+  "A dashboard always uses the chosen system's full shell: sidebar (brand, grouped nav, active state, counts, collapse), topbar (breadcrumb, ⌘K search, notifications, account menu) and a page header with filters and a primary action. scaffold_screen returns it; never build screens without it.",
+  "KPI cards and panels sit on the system's card surface (its background, border and radius), never bare text on the page.",
+  "Every sidebar item opens a real page. Every control works: tabs filter, search searches, sort sorts, menus act, Create opens a form that adds a row, rows open details. Demo data is fine; dead buttons are not.",
+  "Follow the brief for what goes where (sidebar size, sections, a small table), and fill in what a real product needs even when the user didn't say it.",
+  "One system per product. Use its components and colours only; no raw hex outside the theme, no other UI kits.",
+];
+
+/** Words that describe layout, not the product, so they don't steer component matching. */
+const LAYOUT_WORDS = new Set("a an and the of to for in on with my our me i want need please make build design create give dashboard screen page style system look sidebar side bar table small short little compact minimal simple clean only just few some feature features item items link links more less extra content not no without other than instead except below bottom top under also each every one two three four five six will should would be is are has have can it its this that these those their there very too lot much many".split(" "));
+
+type Planned = { label: string; picks: Lib[]; others: Lib[]; note?: string };
+
+/**
+ * scaffold_screen's planner: reads the brief, chooses the system (asked > named > best match, never one the brief rules
+ * out), the sidebar items, and the closest component per section from that one system. Pure, no I/O.
+ */
+function planScreen(brief: string, asked?: string) {
+  const d = brief.toLowerCase();
+  const slugs = SYSTEMS.map((x) => x.slug);
+  const excluded = slugs.filter((sl) => new RegExp("(not|no|without|except|other than|instead of|than)\\s+(the\\s+)?(an?\\s+)?" + sl + "\\b").test(d));
+  const named = slugs.filter((sl) => new RegExp("\\b" + sl + "\\b").test(d) && !excluded.includes(sl));
+  const words = d.split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !LAYOUT_WORDS.has(w) && !slugs.includes(w));
+  const topic = [...new Set(words)].join(" ");
+  const live = SYSTEMS.filter((x) => x.status === "live" && !excluded.includes(x.slug));
+  const fit = live
+    .map((x) => {
+      const scores = LIB.filter((l) => l.system === x.slug).map((l) => libScore(l, topic)).sort((a, b) => b - a).slice(0, 25);
+      const desc = libScore({ name: x.name, category: "", keywords: (x.tagline ?? "") + " " + (x.description ?? ""), system: x.slug } as Lib, topic);
+      return { x, s: scores.reduce((a, b) => a + b, 0) + desc * 4 };
+    })
+    .sort((a, b) => b.s - a.s);
+  let system = asked && slugs.includes(asked) ? asked : named[0] ?? fit[0]?.x.slug ?? "loopo";
+  if (asked && !slugs.includes(asked)) return { error: "Unknown system '" + asked + "'. Available: " + slugs.join(", ") };
+  if (excluded.includes(system) && !asked) system = fit[0]?.x.slug ?? "loopo";
+  const sysName = SYSTEMS.find((x) => x.slug === system)!.name;
+  const why = asked
+    ? "You chose " + sysName + "."
+    : named[0]
+      ? "The brief names " + sysName + "."
+      : "No system was named, so " + sysName + " was picked: its components match the brief best (" + topic.split(" ").slice(0, 6).join(", ") + ")." + (excluded.length ? " Ruled out by the brief: " + excluded.join(", ") + "." : "");
+  const alternatives = fit.filter((f) => f.x.slug !== system).slice(0, 3).map((f) => f.x.slug);
+
+  const minimal = /minimal|simple|clean|no extra|not too much|less content|few|kom|choto|chhoto|ato beshi na/.test(d);
+  const smallTable = /small table|short table|compact table|little table|few rows|choto table|chhoto table|table.{0,20}(small|short|compact)/.test(d) || (minimal && /table/.test(d));
+  // Sidebar: "3-4 features" → 4 items; else 5 (4 when minimal). Items named after what the brief is about.
+  const m = d.match(/(\d)\s*(?:-|to|or)?\s*(\d)?\s*(?:features?|items?|links?|pages?|menus?|tabs?)/);
+  const count = Math.min(8, Math.max(2, m ? Number(m[2] ?? m[1]) : minimal ? 4 : 5));
+  const NAV: [RegExp, string][] = [
+    [/agent/, "Agents"],
+    [/automat|workflow|trigger|pipeline/, "Automations"],
+    [/connect|integrat|graph|network|link/, "Connections"],
+    [/\brun|log|history|activity/, "Runs"],
+    [/customer|user|member|people/, "Customers"],
+    [/invoice|billing|payment/, "Billing"],
+    [/analytic|report|insight/, "Analytics"],
+    [/campaign|newsletter|email/, "Campaigns"],
+    [/security|threat|risk/, "Security"],
+  ];
+  const sidebar = ["Overview", ...NAV.filter(([re]) => re.test(d)).map(([, n]) => n), "Settings"].filter((v, i, a) => a.indexOf(v) === i);
+  while (sidebar.length > count) sidebar.splice(sidebar.length - 2, 1); // keep Overview first and Settings last
+  if (sidebar.length > count) sidebar.length = count;
+  // Too few from the brief: fill with common pages so the sidebar is never just Overview + Settings.
+  for (const extra of ["Analytics", "Reports"]) if (sidebar.length < Math.min(count, 4) && !sidebar.includes(extra)) sidebar.splice(sidebar.length - 1, 0, extra);
+
+  // Strong domain words in a component's name (copied from its Figma demo) that the brief never asked for: "Attack graph"
+  // in an agents dashboard reads wrong, so those rank lower. Words the brief uses are never penalised.
+  const OFF_TOPIC = ["attack", "threat", "vulnerab", "incident", "breach", "pentest", "invoice", "refund", "revenue", "subscriber", "newsletter", "cash", "payroll", "tax"];
+  const fitBonus = (l: Lib, label: string) => {
+    const n = l.name.toLowerCase();
+    let b = -8 * OFF_TOPIC.filter((w) => n.includes(w) && !d.includes(w)).length;
+    if (label === "Key numbers" && /kpi|total|stat/.test(n)) b += 3;
+    if (label === "Key numbers" && /run|progress|step|live/.test(n)) b -= 6;
+    return b;
+  };
+  const tableLike = (l: Lib) => l.category === "Tables and lists" || /table|list|runs\b|log/i.test(l.name);
+  const pool = LIB.filter((l) => l.system === system && l.category !== "Templates" && !/^template\b/i.test(l.name));
+  const used = new Set<string>();
+  const pick = (label: string, query: string, cats: string[], n: number, note?: string): Planned => {
+    const ranked = pool
+      .filter((l) => cats.includes(l.category) && !used.has(l.slug))
+      .map((l) => ({ l, s: libScore(l, query) * 3 + libScore(l, topic) + fitBonus(l, label) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || b.l.score - a.l.score);
+    const picks: Lib[] = [];
+    for (const r of ranked) {
+      if (picks.length >= n) break;
+      if (picks.some((p) => p.name === r.l.name)) continue;
+      picks.push(r.l);
+      used.add(r.l.slug);
+      // A strip or "metrics" card already holds several numbers: one is enough.
+      if (label === "Key numbers" && /strip|metrics|stats row/i.test(r.l.name)) break;
+    }
+    const others = ranked.filter((r) => !picks.includes(r.l)).slice(0, 3).map((r) => r.l);
+    return { label, picks, others, note: picks.length ? note : "No " + label.toLowerCase() + " component in " + sysName + " fits this brief; try search_components in another system." };
+  };
+  const sections: Planned[] = [];
+  if (!/no (kpi|stats|numbers)/.test(d)) sections.push(pick("Key numbers", "kpi stat metric total count", ["KPI and stats"], minimal ? 3 : 4));
+  if (/connect|graph|network|node|linked|relation|each other/.test(d)) sections.push(pick("Connections", "graph flow map connections node path", ["Charts", "Cards and panels"], 1));
+  if (/automat|workflow|trigger|pipeline/.test(d)) {
+    // With one small table asked for, the automations block must not be a second table.
+    const before = new Set(used);
+    const a = pick("Automations", "workflow automation trigger runs", ["Cards and panels", "Charts"], 3);
+    const keep = smallTable ? a.picks.filter((l) => !tableLike(l)).slice(0, 1) : a.picks.slice(0, 1);
+    a.picks.filter((l) => !keep.includes(l) && !before.has(l.slug)).forEach((l) => used.delete(l.slug));
+    sections.push({ ...a, picks: keep, note: keep.length ? a.note : "No non-table automations component in " + sysName + "; the table below covers runs." });
+  }
+  if (/trend|over time|usage|volume|chart|graph of|cost|calls/.test(d) && sections.length < (minimal ? 3 : 5)) sections.push(pick("Trend", "chart over time trend", ["Charts"], 1));
+  if (/table|list|rows/.test(d) || !minimal)
+    sections.push(pick("Table", (smallTable ? "compact recent " : "") + "table list rows", ["Tables and lists"], 1, smallTable ? "Keep it to about 5 rows." : undefined));
+  const templates = LIB.filter((l) => l.system === system && l.category === "Templates")
+    .map((l) => ({ l, s: libScore(l, topic) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 2)
+    .map((x) => x.l);
+  return { system, why, alternatives, excluded, sidebar, minimal, smallTable, sections, templates };
+}
+
 function buildServer(env: Env, user: User) {
-  const server = new McpServer({ name: "ingot-ui", version: "0.1.0" }, { instructions: "Ingot UI: design systems, React + Tailwind v4 components and charts, and real Figma layers. To design in Figma, call get_figma_design for a component or template slug (find them with search_components; templates are the \"<system>-<screen>-page-<id>\" items) and run each returned program, in order, with the Figma MCP tool use_figma on the user's Figma file. Call init_project once per project and write the rules files it returns (CLAUDE.md, AGENTS.md, .cursor/rules/ingot.mdc), then add_components or scaffold_screen. Write files to the paths given; never invent colours — use the --fu-* tokens. Run audit_ui before finishing UI work." });
+  const server = new McpServer({ name: "ingot-ui", version: "0.1.0" }, { instructions: "Ingot UI: design systems, React + Tailwind v4 components and charts, and real Figma layers. To design in Figma, call get_figma_design for a component or template slug (find them with search_components; templates are the \"<system>-<screen>-page-<id>\" items) and run each returned program, in order, with the Figma MCP tool use_figma on the user's Figma file. Call init_project once per project and write the rules files it returns (CLAUDE.md, AGENTS.md, .cursor/rules/ingot.mdc). When the user asks for a dashboard, admin, app or any screen, even in one short line, call scaffold_screen FIRST and build on what it returns: the system's full shell (sidebar, topbar with breadcrumb, ⌘K search, notifications, account menu, page header), KPI cards on the system's card surface, a working page for every sidebar item, and every control wired. Never hand-build a dashboard from loose components and never ship one without its shell. Use add_components for single pieces. Write files to the paths given; never invent colours — use the --fu-* tokens. Run audit_ui before finishing UI work." });
   const site = env.SITE_URL;
 
   /** wraps every tool: quota + usage log */
@@ -445,52 +576,64 @@ function buildServer(env: Env, user: User) {
 
   server.registerTool(
     "scaffold_screen",
-    { description: "Turn a screen description into a page component assembled from Ingot components. Returns the page file plus the components it needs.", inputSchema: { description: z.string(), name: z.string().default("Dashboard") } },
-    guard("scaffold_screen", async ({ description, name }: { description: string; name: string }) => {
-      const d = description.toLowerCase();
-      const want = new Set<string>(["sidebar-nav", "kpi-card"]);
-      if (/revenue|month|sales|growth|bar/.test(d)) want.add("capsule-bars");
-      if (/trend|users|traffic|over time|line|active/.test(d)) want.add("line-highlight");
-      if (/source|share|split|breakdown|channel/.test(d)) want.add("donut");
-      if (/table|transaction|invoice|orders|payments|list of/.test(d)) want.add("data-table");
-      if (/country|countries|top|rank/.test(d)) want.add("ranked-list");
-      if (/capacity|quota|usage|limit/.test(d)) want.add("pill-meter");
-      if (/weekly|stack|new vs|returning/.test(d)) want.add("stacked-blocks");
-      if (want.size === 2) ["capsule-bars", "data-table"].forEach((s) => want.add(s));
-      const comp = (s: string) => s.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("");
-      const has = (s: string) => want.has(s);
-      const page = [
-        '"use client";',
-        ...[...want].map((s) => "import { " + comp(s) + " } from \"@/components/ingot/" + s + "\";"),
-        "",
-        "export default function " + name.replace(/\W/g, "") + "Page() {",
-        "  return (",
-        '    <div className="flex min-h-screen gap-4 bg-fu-page p-4 font-fu">',
-        "      <SidebarNav />",
-        '      <main className="flex flex-1 flex-col gap-4 rounded-fu-xl border border-fu-line bg-fu-surface p-6">',
-        '        <h1 className="text-2xl font-medium tracking-[-0.02em] text-fu-ink">' + name + "</h1>",
-        '        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">',
-        '          <KpiCard label="Gross volume" value="$84,320" delta={12.4} icon="wallet" />',
-        '          <KpiCard label="Active customers" value="2,184" delta={4.2} icon="user" />',
-        '          <KpiCard label="Refunds" value="$1,204" delta={-3.1} icon="invoice" />',
-        "        </div>",
-        '        <div className="grid gap-4 lg:grid-cols-2">',
-        has("capsule-bars") ? '          <section className="rounded-fu-lg border border-fu-line p-5"><h2 className="mb-3 text-sm font-medium text-fu-ink">Monthly revenue</h2><CapsuleBars /></section>' : "",
-        has("line-highlight") ? '          <section className="rounded-fu-lg border border-fu-line p-5"><h2 className="mb-3 text-sm font-medium text-fu-ink">Active users</h2><LineHighlight /></section>' : "",
-        has("stacked-blocks") ? '          <section className="rounded-fu-lg border border-fu-line p-5"><h2 className="mb-3 text-sm font-medium text-fu-ink">New vs returning</h2><StackedBlocks /></section>' : "",
-        has("donut") ? '          <section className="rounded-fu-lg border border-fu-line p-5"><h2 className="mb-3 text-sm font-medium text-fu-ink">Traffic sources</h2><Donut /></section>' : "",
-        has("ranked-list") ? '          <section className="rounded-fu-lg border border-fu-line p-5"><RankedList /></section>' : "",
-        has("pill-meter") ? '          <section className="rounded-fu-lg border border-fu-line p-5"><PillMeter value={68} /></section>' : "",
-        "        </div>",
-        has("data-table") ? "        <DataTable />" : "",
-        "      </main>",
-        "    </div>",
-        "  );",
-        "}",
-      ].filter((l) => l !== "").join("\n");
-      const seen = new Set<string>();
-      const files = [...want].flatMap((s) => resolveFiles(s, seen));
-      return json({ page: { path: "app/" + name.toLowerCase().replace(/\W+/g, "-") + "/page.tsx", content: page }, files: files.map((f) => ({ path: target(f.path), content: f.content })), install: "npm install @base-ui/react", note: "Replace demo values with real data; every chart accepts its data via props." });
+    {
+      description:
+        "Build a dashboard or app screen from any brief, even a short or vague one ('make me a CRM dashboard', 'agentic platform, small table'). Returns a complete, working app on the chosen Ingot system: that system's own shell (sidebar, topbar with breadcrumb, ⌘K search, notifications, account menu, page header with filters and a primary action), KPI cards and panels in the system's card style, a page for every sidebar item (tables with tabs, search, sort, pagination, row menus, create modal, details drawer), settings, and demo data. Call it FIRST whenever the user asks for a dashboard, admin, app or screen, before writing any UI yourself. Pass `system` when the user named one; otherwise it picks the best fit and never one the brief rules out.",
+      inputSchema: {
+        description: z.string().describe("the user's request, in their words"),
+        name: z.string().default("Dashboard").describe("product or app name for the sidebar brand"),
+        system: z.string().optional().describe("system slug when the user chose one: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix or abotix"),
+      },
+    },
+    guard("scaffold_screen", async ({ description, name, system }: { description: string; name: string; system?: string }) => {
+      const plan = planScreen(description, system);
+      if ("error" in plan) return text(plan.error ?? "Could not plan this screen.");
+      const sys = SYSTEMS.find((x) => x.slug === plan.system)!;
+      const kit = shellKit as { files: Record<string, string>; themes: Record<string, ShellTheme & { css: string }> };
+      const theme = kit.themes[sys.slug] ?? kit.themes.abotix;
+      const paid = isPaid(user.plan);
+      // Sidebar: the brief's size ("3-4 features" → 4 incl. Overview), Settings pinned below.
+      const asked = requestedPages(description);
+      const slots = Math.max(2, Math.min(6, asked ? asked - 1 : plan.minimal ? 3 : 4));
+      const entities = entitiesFor(description, slots);
+      // One authentic system visual for the overview (graph or chart picked from this system's library), when allowed.
+      const vis = plan.sections.find((x) => x.label === "Connections" || x.label === "Trend")?.picks[0];
+      let visual: { name: string; importPath: string; label: string } | undefined;
+      const files: { path: string; content: string }[] = [
+        { path: "components/ingot/shell/kit.tsx", content: kit.files["kit.tsx"] },
+        { path: "components/ingot/shell/icons.tsx", content: kit.files["icons.tsx"] },
+        { path: "components/ingot/shell/shell.css", content: kit.files["shell.css"] },
+        { path: "components/ingot/shell/theme.css", content: theme.css },
+      ];
+      if (vis && (libTier(vis) === "free" || paid)) {
+        const code = await libCode(env, vis);
+        if (code) {
+          files.push({ path: libTarget(vis), content: code });
+          visual = { name: pascal(vis.name), importPath: "@/" + libTarget(vis).replace(/\.tsx$/, ""), label: plan.sections.find((x) => x.picks[0] === vis)?.label === "Connections" ? "How everything connects" : "Trend" };
+        }
+      }
+      const page = dashboardPage({ name, brief: description, systemName: sys.name, theme, entities, minimal: plan.minimal, smallTable: plan.smallTable, visual });
+      const slug = name.toLowerCase().replace(/\W+/g, "-").replace(/^-|-$/g, "") || "dashboard";
+      return json({
+        system: { slug: sys.slug, name: sys.name, why: plan.why, alternatives: plan.alternatives, ruledOut: plan.excluded },
+        app: {
+          sidebar: ["Overview", ...entities.map((e) => e.label), "Settings (pinned)"],
+          overview: [(plan.minimal ? 3 : 4) + " KPI cards", visual ? sys.name + " " + vis!.name : "Top " + entities[0].label.toLowerCase(), entities[1]?.label ?? entities[0].label, "small activity table (5 rows)"],
+          shell: theme.layout + (theme.rail ? " + icon rail" : "") + (theme.dark ? ", dark" : ""),
+        },
+        page: { path: "app/" + slug + "/page.tsx", content: page },
+        files,
+        fonts: "Load these fonts once in the root layout: <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=" + theme.fontLink + "&display=swap\" /> (or next/font).",
+        moreFromTheSystem: plan.sections.flatMap((x) => x.picks).filter((l) => l !== vis).slice(0, 6).map((l) => ({ slug: l.slug, name: l.name, tier: libTier(l) })),
+        templates: plan.templates.map((l) => ({ slug: l.slug, name: l.name })),
+        rules: DASHBOARD_RULES,
+        next: [
+          "Write every file and the page exactly at the paths given, add the font link, then open the page: it already works.",
+          "Rewrite the demo rows, labels and KPI names so they fit the user's product, keeping the shell, the card styles and every control working.",
+          "Add charts or panels the brief asks for inside <Card> (get_chart, or the moreFromTheSystem components). Never drop the shell.",
+          "Run audit_ui on the page before you finish.",
+        ],
+      });
     }),
   );
 
