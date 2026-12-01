@@ -13,7 +13,7 @@ export function MobileBar({ systems, counts }: { systems: RailSystem[]; counts?:
     <div className="sticky top-0 z-30 border-b border-hair bg-white/90 backdrop-blur lg:hidden">
       <div className="flex h-12 items-center justify-between px-4">
         <Link href="/" aria-label="Ingot UI home">
-          <Logo />
+          <Logo animated />
         </Link>
         <div className="flex items-center gap-2">
           <AccountLink />

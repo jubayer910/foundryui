@@ -733,3 +733,20 @@ html[data-ingot-cursor] :is(:disabled, [aria-disabled=true], :is([class^="cursor
 /* onboarding steps on /welcome: each new question rises in softly; none with reduced motion */
 @keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { [class*="animate-[fade-up"] { animation: none !important; } }
+
+/* Animated logo (components/site/logo.tsx): conveyor loop + hover wobble and letter wave. */
+.logo-anim * { transform-box: fill-box; }
+.logo-anim .logo-wob, .logo-anim .logo-l { transform-origin: center bottom; }
+.logo-anim .logo-mk { animation: logo-mk 7s ease-in-out infinite; }
+.logo-anim .logo-bar { opacity: 0; transform-origin: center bottom; animation: logo-conv 7s cubic-bezier(.25,1.3,.5,1) infinite; }
+a:hover > .logo-anim .logo-wob, .logo-anim:hover .logo-wob { animation: logo-wob .6s cubic-bezier(.3,1.5,.5,1); }
+a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5s cubic-bezier(.3,1.5,.5,1) both; animation-delay: var(--d); }
+@keyframes logo-mk { 0%, 6% { opacity: 1 } 11%, 52% { opacity: 0 } 60%, 100% { opacity: 1 } }
+@keyframes logo-conv { 0%, 9% { transform: translateX(-420px); opacity: 0 } 10% { opacity: 1 } 24% { transform: translateX(0) } 34% { transform: scale(1.04, .92) } 40%, 50% { transform: scale(1); opacity: 1 } 58%, 100% { opacity: 0; transform: none } }
+@keyframes logo-wob { 0%, 100% { transform: rotate(0) } 30% { transform: rotate(-7deg) } 60% { transform: rotate(4deg) } }
+@keyframes logo-wave { 0%, 100% { transform: translateY(0) } 45% { transform: translateY(-22px) } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-anim *, a:hover > .logo-anim * { animation: none !important; }
+  .logo-anim .logo-bar { display: none; }
+  .logo-anim .logo-mk { opacity: 1; }
+}

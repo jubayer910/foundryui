@@ -26,7 +26,7 @@ export function Rail() {
     <aside className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col border-r border-hair px-3 py-4 lg:flex">
       <div className="mb-6 flex items-center justify-between px-2">
         <Link href="/" aria-label="Ingot UI home">
-          <Logo />
+          <Logo animated />
         </Link>
         <AccountLink />
       </div>
