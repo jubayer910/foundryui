@@ -5,11 +5,12 @@ import { CIcon } from "./chrome-icon";
 export type ThemePref = "system" | "light" | "dark";
 const KEY = "ingot-theme";
 
-/** Inline script for <head>: sets data-theme before first paint so there is no light flash in dark mode. */
-export const THEME_SCRIPT = `(function(){try{var p=localStorage.getItem("${KEY}")||"system";var d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}})()`;
+/** Inline script for <head>: sets data-theme before first paint so there is no light flash in dark mode.
+ *  /admin stays light (its own design has no dark pass yet). */
+export const THEME_SCRIPT = `(function(){try{var p=localStorage.getItem("${KEY}")||"system";var d=!/^\\/admin(\\/|$)/.test(location.pathname)&&(p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches));document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}})()`;
 
 function apply(pref: ThemePref) {
-  const dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const dark = !/^\/admin(\/|$)/.test(location.pathname) && (pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches));
   document.documentElement.dataset.theme = dark ? "dark" : "light";
 }
 
