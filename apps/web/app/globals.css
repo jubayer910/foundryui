@@ -26,12 +26,43 @@
   --color-hair-2: rgb(0 0 0 / 0.11);
   --color-wash: rgb(0 0 0 / 0.035);
   --color-new: oklch(0.64 0.28 350);
+  --color-on-ink: #ffffff;
+  --color-ink-hover: #2a2a2a;
+  --color-field: #ffffff;
   --radius-btn: 9999px;
   --radius-card: 8px;
 }
 
 html {
   color-scheme: light;
+}
+
+/* Dark theme (Dark mode Revision 2: pure neutral greys, Linear-style steps; brand colour only on accents).
+   Set before paint by the inline script in app/layout.tsx from localStorage "ingot-theme" (light | dark | system).
+   --color-white / --color-black are flipped too, so Tailwind bg-white / bg-black / text-white follow the theme:
+   white surfaces become the card grey and ink buttons become light buttons with dark labels. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0b0b0b;
+  --color-card: #161616;
+  --color-tile: #161616;
+  --color-chip: #1f1f1f;
+  --color-chip-2: #262626;
+  --color-ink: #ededed;
+  --color-ink-2: rgb(255 255 255 / 0.74);
+  --color-mute: rgb(255 255 255 / 0.56);
+  --color-faint: rgb(255 255 255 / 0.5);
+  --color-hair: rgb(255 255 255 / 0.08);
+  --color-hair-2: rgb(255 255 255 / 0.14);
+  --color-wash: rgb(255 255 255 / 0.04);
+  --color-on-ink: #101010;
+  --color-ink-hover: #d4d4d4;
+  --color-field: #101010;
+  --color-white: #161616;
+  --color-black: #ededed;
+}
+:root[data-theme="dark"] ::selection {
+  background: rgb(255 255 255 / 0.18);
 }
 
 body {
@@ -95,7 +126,7 @@ body {
 }
 .pill[data-on="true"] {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
 }
 
 .btn-ink,
@@ -116,13 +147,13 @@ body {
 }
 .btn-ink {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-on-ink);
 }
 .btn-ink:hover {
-  background: #2a2a2a;
+  background: var(--color-ink-hover);
 }
 .btn-line {
-  background: #fff;
+  background: var(--color-card);
   color: var(--color-ink);
   box-shadow: inset 0 0 0 1px var(--color-hair-2);
 }
@@ -138,7 +169,7 @@ body {
 /* Card: 8px radius, one hairline */
 .card {
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-card);
   box-shadow: inset 0 0 0 1px var(--color-hair);
 }
 
@@ -275,7 +306,7 @@ html[data-sheet] .admin-bottombar,
 }
 .hairgrid > * {
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-card);
   box-shadow: inset 0 0 0 1px var(--color-hair);
 }
 
@@ -296,8 +327,8 @@ html[data-sheet] .admin-bottombar,
 .select-pill:focus-visible,
 .select-pill:has(select:focus-visible) {
   outline: none;
-  background-color: #fff;
-  box-shadow: inset 0 0 0 1px var(--color-ink), 0 0 0 2px rgb(11 11 11 / 0.15);
+  background-color: var(--color-field);
+  box-shadow: inset 0 0 0 1px var(--color-ink), 0 0 0 2px rgb(127 127 127 / 0.2);
 }
 .field-pill :is(input, select, textarea):focus,
 .field-pill :is(input, select, textarea):focus-visible {
@@ -368,7 +399,7 @@ html[data-sheet] .admin-bottombar,
   font-variant-numeric: tabular-nums;
 }
 .pill[data-on="true"] .pill-count {
-  color: rgb(255 255 255 / 0.7);
+  color: color-mix(in srgb, var(--color-on-ink) 70%, transparent);
 }
 .scroll-btn {
   position: absolute;
@@ -379,7 +410,7 @@ html[data-sheet] .admin-bottombar,
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: #fff;
+  background: var(--color-card);
   color: var(--color-ink);
   box-shadow: 0 0 0 1px var(--color-hair-2), 0 2px 6px -2px rgb(0 0 0 / 0.12);
   transform: translateY(-50%);
@@ -616,7 +647,7 @@ html[data-sheet] .admin-bottombar,
   height: 7px;
   margin: -3px;
   border-radius: 2px;
-  background: #fff;
+  background: var(--color-card);
   box-shadow: inset 0 0 0 1px var(--color-hair-2);
 }
 .feat + .feat { box-shadow: inset 1px 0 0 var(--color-hair); }
@@ -755,4 +786,74 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
   .logo-anim *, a:hover > .logo-anim * { animation: none !important; }
   .logo-anim .logo-bar { display: none; }
   .logo-anim .logo-mk { opacity: 1; }
+}
+
+/* Dark theme: hand-tuned pieces that use their own colours in light (hero, eyebrow, illustrations, map/dot grid). */
+:root[data-theme="dark"] .hero-paper { background-color: #0b0b0b; }
+:root[data-theme="dark"] .hero-paper::before { opacity: 0.35; }
+:root[data-theme="dark"] .hero-eyebrow { background: #161616; box-shadow: inset 0 0 0 0.94px #2e2e2e; color: #ededed; }
+:root[data-theme="dark"] .hero-eyebrow-logo { background: #1f1f1f; }
+:root[data-theme="dark"] .hero-eyebrow-logo + .hero-eyebrow-logo { box-shadow: 0 0 0 0.94px #161616; }
+:root[data-theme="dark"] .hero-btn-ink { background: #ededed; color: #101010; }
+:root[data-theme="dark"] .hero-btn-ink:hover { background: #d4d4d4; }
+:root[data-theme="dark"] .hero-btn-line { background: #161616; color: #ededed; box-shadow: inset 0 0 0 1px #2e2e2e; }
+:root[data-theme="dark"] .hero-btn-line:hover { box-shadow: inset 0 0 0 1px #3a3a3a; }
+:root[data-theme="dark"] .illo {
+  --illo-line: rgb(237 237 237 / 0.62);
+  --illo-faint: rgb(237 237 237 / 0.28);
+  --illo-ink: #ededed;
+  --illo-top: #1f1f1f;
+  --illo-l: #161616;
+  --illo-r: #101010;
+  --illo-accent: #9aa0ff;
+  --illo-accent-wash: #23254a;
+}
+:root[data-theme="dark"] .illo-tile { background-image: radial-gradient(rgb(255 255 255 / 0.08) 0.8px, transparent 0.8px); }
+
+/* Component previews stay on their own light stage until per-system dark previews ship (Figma Dark mode → preview export). */
+:root[data-theme="dark"] [data-light-stage] {
+  color-scheme: light;
+  --color-tile: #f5f5f5;
+  --color-card: #ffffff;
+  --color-hair: rgb(0 0 0 / 0.063);
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+:root[data-theme="dark"] .hero-title { color: #ededed; }
+:root[data-theme="dark"] .feat-badge-pro { background: #23254a; color: #b4b9ff; }
+:root[data-theme="dark"] .feat-link::before { background: #9aa0ff; }
+
+/* Dark theme: one-off Tailwind hex classes on public pages (status text, soft tints) mapped to readable dark values. */
+:root[data-theme="dark"] .text-\[\#9b1c1c\] { color: #f87171; }
+:root[data-theme="dark"] .text-\[\#a3261a\] { color: #f87171; }
+:root[data-theme="dark"] .text-\[\#c62828\] { color: #f87171; }
+:root[data-theme="dark"] .text-\[\#c4321b\] { color: #f87171; }
+:root[data-theme="dark"] .text-\[\#c0392b\] { color: #f87171; }
+:root[data-theme="dark"] .text-\[\#b42318\] { color: #f87171; }
+:root[data-theme="dark"] .text-\[\#c4282e\] { color: #f87171; }
+:root[data-theme="dark"] .border-\[\#c0392b\] { border-color: #f87171; }
+:root[data-theme="dark"] .bg-\[\#fdecea\] { background-color: #2a1615; }
+:root[data-theme="dark"] .bg-\[\#fdecec\] { background-color: #2a1615; }
+:root[data-theme="dark"] .text-\[\#17663a\] { color: #4ade80; }
+:root[data-theme="dark"] .text-\[\#18794e\] { color: #4ade80; }
+:root[data-theme="dark"] .text-\[\#16a34a\] { color: #4ade80; }
+:root[data-theme="dark"] .text-\[\#0f7d4f\] { color: #4ade80; }
+:root[data-theme="dark"] .bg-\[\#e7f6ec\] { background-color: #10261a; }
+:root[data-theme="dark"] .bg-\[\#e7f4ec\] { background-color: #10261a; }
+:root[data-theme="dark"] .text-\[\#8a5a00\] { color: #fbbf24; }
+:root[data-theme="dark"] .text-\[\#5c3d00\] { color: #fbbf24; }
+:root[data-theme="dark"] .text-\[\#c2410c\] { color: #fb923c; }
+:root[data-theme="dark"] .bg-\[\#fff4dc\] { background-color: #2a2210; }
+:root[data-theme="dark"] .text-\[\#4b55e6\] { color: #9aa0ff; }
+:root[data-theme="dark"] .text-\[\#3730a3\] { color: #9aa0ff; }
+:root[data-theme="dark"] .bg-\[\#eef2ff\] { background-color: #1e2040; }
+:root[data-theme="dark"] .bg-\[\#fafafa\] { background-color: #1c1c1c; }
+:root[data-theme="dark"] .bg-\[\#f2f2f2\] { background-color: #1f1f1f; }
+:root[data-theme="dark"] .text-\[\#e0177d\] { color: #f472b6; }
+:root[data-theme="dark"] .ring-\[\#fcfbf8\] { --tw-ring-color: #0b0b0b; }
+
+/* Registry demos (nested [data-system] areas) use the system's own --fu-* dark tokens; keep Tailwind white/black literal there. */
+:root[data-theme="dark"] body [data-system] {
+  --color-white: #ffffff;
+  --color-black: #000000;
 }

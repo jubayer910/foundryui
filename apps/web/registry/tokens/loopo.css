@@ -1,5 +1,6 @@
 /* Loopo — tokens extracted from the Loopo dashboard (1440 design values).
-   Light mode only (dark mode is planned for the first post-launch update). */
+   Light by default; dark values below follow the Loopo Figma file's Dark mode (neutral greys, brand only on accents).
+   Dark turns on under [data-theme="dark"] or .dark on any ancestor (or on the [data-system] element itself). */
 :root,
 [data-system="loopo"] {
   --fu-font: var(--font-geist-sans, "Geist"), ui-sans-serif, system-ui, sans-serif;
@@ -42,4 +43,44 @@
   --fu-shadow-card: 0 1px 4px rgb(0 0 0 / 0.05);
   --fu-shadow-overlay: 0 16px 32px -12px rgb(13 13 18 / 0.12), 0 1px 2px rgb(13 13 18 / 0.05);
   --fu-shadow-button: 0 9px 8px rgb(0 0 0 / 0.04), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+/* Dark mode (Figma "Color" collection, mode Dark, Revision 2): pure neutral surfaces, brand on accents only. */
+[data-theme="dark"][data-system="loopo"],
+[data-theme="dark"] [data-system="loopo"],
+.dark[data-system="loopo"],
+.dark [data-system="loopo"] {
+  color-scheme: dark;
+  --fu-page: #101010;
+  --fu-surface: #161616;
+  --fu-raised: #1c1c1c;
+  --fu-sunken: #0d0d0d;
+  --fu-hover: #1f1f1f;
+  --fu-line: #262626;
+  --fu-line-strong: #333333;
+  --fu-ink: #ededed;
+  --fu-body: #d6d6d6;
+  --fu-muted: #999999;
+  --fu-faint: #8f8f8f;
+  --fu-accent: #d63f1c;
+  --fu-accent-soft: #3d1f18;
+  --fu-accent-ink: #ffffff;
+  --fu-accent-grad: linear-gradient(180deg, #e2532f 0%, #d63f1c 100%);
+  --fu-series-2: #69a7fb;
+  --fu-series-3: #fc75ac;
+  --fu-series-4: #f1cd58;
+  --fu-positive: #1ec47e;
+  --fu-positive-soft: #162a22;
+  --fu-negative: #e56165;
+  --fu-negative-soft: #411c19;
+  --fu-warning: #d68a14;
+  --fu-warning-soft: #413319;
+  --fu-positive-text: #4ade80;
+  --fu-negative-text: #f87171;
+  --fu-warning-text: #f1ad41;
+  --fu-accent-text: #f99b86;
+  --fu-primary-grad: linear-gradient(180deg, #4a4a4a 0%, #2e2e2e 100%);
+  --fu-shadow-card: 0 0 0 1px #262626;
+  --fu-shadow-overlay: 0 16px 32px -12px rgb(0 0 0 / 0.6), 0 0 0 1px #2e2e2e;
+  --fu-shadow-button: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.06);
 }

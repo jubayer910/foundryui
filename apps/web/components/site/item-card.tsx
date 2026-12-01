@@ -161,7 +161,7 @@ export function ItemCard({ item }: { item: Entry }) {
   const coded = item.kind === "code" || !!item.qa;
   return (
     <div className="group relative">
-      <Link href={href} className="block overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={surfaceStyle(item.system)}>
+      <Link href={href} data-light-stage className="block overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={surfaceStyle(item.system)}>
         <div className={"flex h-56 items-center overflow-hidden " + (item.kind === "figma" && !item.qa && (item.w ?? 1) / (item.h ?? 1) > 3.2 ? "justify-start" : "justify-center")}>
           {item.kind === "code" ? (
             <Preview slug={item.slug} size="card" />

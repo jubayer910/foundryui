@@ -43,7 +43,7 @@ export function GeneratedStage({ slug, src, w, h, thumb, alt, hasCode, interacti
         {hasVue && tab === "code" && !locked && <FrameworkSwitch value={fw} onChange={setFw} className="ml-auto" />}
         {!hasVue && hasCode && <VueVote slug={slug} className="ml-auto" />}
       </div>
-      <div className="flex min-h-[520px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? surface : undefined}>
+      <div data-light-stage={tab === "preview" ? "" : undefined} className="flex min-h-[520px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? surface : undefined}>
         {tab === "preview" ? (
           <div className="flex flex-1 items-center justify-center p-4 sm:p-8">
             <div className="w-full">

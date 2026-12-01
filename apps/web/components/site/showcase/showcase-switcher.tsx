@@ -27,7 +27,7 @@ export function ShowcaseSwitcher({ systems }: { systems: SwitcherSystem[] }) {
               aria-pressed={on}
               onClick={() => setActive(s.system)}
               className="pill shrink-0"
-              style={on ? { background: `color-mix(in srgb, ${s.accent} 12%, white)`, boxShadow: `inset 0 0 0 1.5px ${s.accent}`, color: "var(--color-ink)" } : undefined}
+              style={on ? { background: `color-mix(in srgb, ${s.accent} 14%, var(--color-card))`, boxShadow: `inset 0 0 0 1.5px ${s.accent}`, color: "var(--color-ink)" } : undefined}
             >
               {s.name}
             </button>

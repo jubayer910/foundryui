@@ -9,6 +9,7 @@ import { SignupCard } from "./signup-card";
 import { RailNav, type RailCounts } from "./rail-nav";
 import { Logo } from "./logo";
 import { XFooterLink } from "./follow-x";
+import { ThemeToggle } from "./theme-toggle";
 
 export const railSystems = systems.map((s) => ({ slug: s.slug, name: s.name, accent: s.accent, live: s.status === "live" || codeCount(s.slug) > 0 }));
 
@@ -35,6 +36,10 @@ export function Rail() {
       </div>
       <div className="mt-4 flex flex-col gap-3">
         <SignupCard />
+        <div className="flex items-center justify-between px-2">
+          <span className="text-[12px] text-mute">Theme</span>
+          <ThemeToggle />
+        </div>
         <p className="flex flex-wrap gap-x-3 border-t border-hair px-2 pt-3 text-[12px] text-mute">
           {/* footer links only; Roadmap, License, Accessibility, Terms and Privacy live at the end of /about */}
           <Link href="/about" className="inline-flex min-h-6 items-center hover:text-ink">About</Link>

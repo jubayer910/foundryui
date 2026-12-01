@@ -4,6 +4,7 @@ import { Rail, railCounts, railSystems } from "@/components/site/rail";
 import { MobileBar } from "@/components/site/mobile-bar";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { CustomCursor } from "@/components/site/cursor/custom-cursor";
+import { THEME_SCRIPT } from "@/components/site/theme-toggle";
 import { JsonLd, SITE, organizationLd, websiteLd } from "@/lib/seo";
 import "./globals.css";
 
@@ -33,7 +34,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable} h-full antialiased`} data-system="loopo">
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} h-full antialiased`} data-system="loopo" suppressHydrationWarning>
+      <head>
+        {/* sets data-theme before paint (light | dark from the saved choice or the OS setting) */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full">
         <JsonLd data={[organizationLd(), websiteLd()]} />
         <CustomCursor />
