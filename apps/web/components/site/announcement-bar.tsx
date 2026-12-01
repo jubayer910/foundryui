@@ -3,6 +3,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CIcon } from "./chrome-icon";
 import { DealCountdown, msLeft } from "./deal-countdown";
+import { useViewer } from "@/lib/viewer";
+
+/** Price and deal talk: not shown to people who already bought (Pro, Lifetime, Team). */
+const DEALISH = /\$\s?\d|\bdeals?\b|lifetime|discount|% off|\bsale\b|spots left|pric(e|ing)/i;
 
 export type SiteDeal = { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean };
 type Msg = { text: string; href: string | null };
@@ -13,6 +17,7 @@ export function AnnouncementBar() {
   const [site, setSite] = useState<Site | null>(null);
   const [hidden, setHidden] = useState(true);
   const [ended, setEnded] = useState(false);
+  const { paid } = useViewer();
 
   const load = useCallback((fresh: boolean) => {
     let alive = true;
@@ -55,7 +60,9 @@ export function AnnouncementBar() {
   }, [endsAt, onEnd]);
 
   // Rotate through the messages every 5 seconds; pause while hovered or focused (WCAG 2.2.2).
-  const msgs: Msg[] = site?.announcement ? [site.announcement, ...(site.announcement.more ?? [])] : [];
+  // the first message carries the deal timer and spots; buyers get only the non-deal news
+  const all: (Msg & { deal: boolean })[] = site?.announcement ? [{ ...site.announcement, deal: true }, ...(site.announcement.more ?? []).map((m) => ({ ...m, deal: false }))] : [];
+  const msgs = paid ? all.filter((m) => !DEALISH.test(m.text) && !(m.deal && site?.deal)) : all;
   const [i, setI] = useState(0);
   const paused = useRef(false);
   useEffect(() => {
@@ -66,11 +73,11 @@ export function AnnouncementBar() {
     return () => clearInterval(t);
   }, [msgs.length]);
 
-  if (!site?.announcement || hidden) return null;
+  if (!site?.announcement || hidden || !msgs.length) return null;
   const m = msgs[i % msgs.length];
   return (
     <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
-      <BarView key={i} text={m.text} href={m.href} deal={i === 0 ? site.deal : null} ended={i === 0 && ended} onDismiss={() => {
+      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} onDismiss={() => {
         try {
           localStorage.setItem("ingot:bar", barKey(site.announcement!));
         } catch {}

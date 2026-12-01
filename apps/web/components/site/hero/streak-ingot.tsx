@@ -57,8 +57,13 @@ function build() {
   return { faces, tops, dots };
 }
 
-export function StreakIngot({ className = "" }: { className?: string }) {
+/**
+ * `size` fixes the drawing scale (e.g. 0.5) and puts the ingot on the right instead of the centre, for short bands
+ * such as the signed-in welcome strip. The hero leaves it unset.
+ */
+export function StreakIngot({ className = "", size }: { className?: string; size?: number }) {
   const wrap = useRef<HTMLDivElement>(null);
+  const glows = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -78,8 +83,13 @@ export function StreakIngot({ className = "" }: { className?: string }) {
       cv.style.width = w + "px";
       cv.style.height = h + "px";
       // keep the ingot readable on phones; anchor the design's bottom edge to the hero's bottom edge
-      scale = Math.max(w / DW, Math.min(1, 0.62));
-      ox = (w - DW * scale) / 2;
+      // phones get a smaller ingot tucked into the bottom-right corner of the band
+      const band = size ? (w < 640 ? size * 0.6 : size) : 0;
+      scale = band || Math.max(w / DW, Math.min(1, 0.62));
+      // centred in the hero; in a band, the ingot's centre sits near the right edge and the glows follow it
+      const cx = band ? (w < 640 ? w - 95 : w - Math.max(190, w * 0.18)) : w / 2;
+      ox = cx - (DW / 2) * scale;
+      if (glows.current && band) glows.current.style.transform = `translateX(${cx - w / 2}px) scale(${band / 0.62})`;
       oy = h - DH * scale;
       ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy);
     };
@@ -150,13 +160,15 @@ export function StreakIngot({ className = "" }: { className?: string }) {
       ro.disconnect();
       io.disconnect();
     };
-  }, []);
+  }, [size]);
 
   return (
     <div ref={wrap} aria-hidden="true" className={"pointer-events-none absolute inset-0 overflow-hidden " + className}>
       {/* base shadow and coral glow, same placement as the Figma ellipses (design space 1440 × 709) */}
-      <div className="hero-glow absolute bottom-0 left-1/2 h-[130px] w-[min(680px,90%)] -translate-x-1/2 translate-y-[38%] rounded-[50%] blur-[40px]" style={{ background: "radial-gradient(closest-side, rgba(242,112,90,.75), rgba(247,154,75,.35) 60%, rgba(247,154,75,0))" }} />
+      <div ref={glows} className="absolute inset-0" style={size ? { transformOrigin: "50% 100%" } : undefined}>
+      <div className="hero-glow absolute bottom-0 left-1/2 h-[130px] w-[min(680px,90%)] -translate-x-1/2 translate-y-[38%] rounded-[50%] blur-[40px]" style={{ background: "radial-gradient(closest-side, rgba(242,112,90,.75), rgba(247,154,75,.35) 60%, rgba(247,154,75,0))", ...(size ? { translate: "none" } : null) }} />
       <div className="absolute bottom-0 left-1/2 h-[60px] w-[min(760px,95%)] -translate-x-1/2 translate-y-[60%] rounded-[50%] blur-[24px]" style={{ background: "radial-gradient(closest-side, rgba(31,42,138,.22), rgba(31,42,138,0))" }} />
+      </div>
       <canvas ref={canvas} className="absolute inset-0" />
     </div>
   );

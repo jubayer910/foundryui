@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PlanSlot } from "@/components/site/plan-slot";
+import { NotPaidOnly } from "@/components/site/viewer-gate";
 import { Suspense } from "react";
 import Link from "next/link";
 import { JsonLd, ORG_ID, abs, faqLd, pageMeta } from "@/lib/seo";
@@ -222,20 +224,22 @@ export default async function PricingPage() {
                   </li>
                 ))}
               </ul>
-              {c.key === "free" ? (
-                <Link href="/sign-up" className="btn-line mt-6 w-full">
-                  {c.monthly.cta}
-                </Link>
-              ) : (
-                (c.monthly === c.yearly ? [c.yearly] : [c.monthly, c.yearly]).map((p, i, all) => (
-                  <form key={p.option} action="/api/checkout" method="post" className={"mt-6 " + (all.length === 1 ? "" : i ? Y : M)}>
-                    <input type="hidden" name="option" value={p.option!} />
-                    <button type="submit" className="btn-line w-full">
-                      {p.cta}
-                    </button>
-                  </form>
-                ))
-              )}
+              <PlanSlot card={c.key === "free" ? "free" : "pro"}>
+                {c.key === "free" ? (
+                  <Link href="/sign-up" className="btn-line mt-6 w-full">
+                    {c.monthly.cta}
+                  </Link>
+                ) : (
+                  (c.monthly === c.yearly ? [c.yearly] : [c.monthly, c.yearly]).map((p, i, all) => (
+                    <form key={p.option} action="/api/checkout" method="post" className={"mt-6 " + (all.length === 1 ? "" : i ? Y : M)}>
+                      <input type="hidden" name="option" value={p.option!} />
+                      <button type="submit" className="btn-line w-full">
+                        {p.cta}
+                      </button>
+                    </form>
+                  ))
+                )}
+              </PlanSlot>
             </div>
           ))}
           <LifetimeCard pb={pb} />
@@ -432,13 +436,19 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
           </li>
         ))}
       </ul>
-      <form action="/api/checkout" method="post" className="mt-6">
-        <input type="hidden" name="option" value="lifetime" />
-        <button type="submit" disabled={closed} className="btn-ink w-full disabled:cursor-not-allowed disabled:opacity-50">
-          {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(pb.lifetime!) : "Get Lifetime"}
-        </button>
-      </form>
-      {deal.enabled && <p className="mt-2 text-[11px] leading-snug text-mute">{dealRule(pb)}</p>}
+      <PlanSlot card="lifetime">
+        <form action="/api/checkout" method="post" className="mt-6">
+          <input type="hidden" name="option" value="lifetime" />
+          <button type="submit" disabled={closed} className="btn-ink w-full disabled:cursor-not-allowed disabled:opacity-50">
+            {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(pb.lifetime!) : "Get Lifetime"}
+          </button>
+        </form>
+      </PlanSlot>
+      {deal.enabled && (
+        <NotPaidOnly>
+          <p className="mt-2 text-[11px] leading-snug text-mute">{dealRule(pb)}</p>
+        </NotPaidOnly>
+      )}
     </div>
   );
 }

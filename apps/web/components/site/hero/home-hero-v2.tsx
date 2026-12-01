@@ -3,6 +3,7 @@ import { DEFAULT_SETTINGS } from "@/lib/settings";
 import { ed } from "@/lib/content/edit";
 import { StreakIngot } from "./streak-ingot";
 import { HeroDealButton } from "./hero-deal-button";
+import { HeroStartButton } from "./hero-start-button";
 import { ClientLogo } from "../client-logo";
 import { CLIENTS } from "../connect-agent-config";
 
@@ -36,9 +37,8 @@ export function HomeHeroV2() {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-1.5">
-          <Link href="/sign-up" className="hero-btn hero-btn-ink" {...ed("home.hero.cta")}>
-            Start for free
-          </Link>
+          {/* hidden once the visitor is signed in: they already started */}
+          <HeroStartButton className="hero-btn hero-btn-ink" {...ed("home.hero.cta")} />
           <HeroDealButton fallbackPrice={DEFAULT_SETTINGS.prices.lifetimeDeal} />
         </div>
       </div>

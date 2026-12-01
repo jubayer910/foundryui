@@ -5,6 +5,8 @@ import { Browser } from "./browser";
 import { IlloTile, PostCover } from "./illo";
 import { ShowcaseBand } from "./home-hero";
 import { HomeHeroV2 } from "./hero/home-hero-v2";
+import { HomeTop } from "./hero/home-top";
+import { NotPaidOnly, SignedOutOnly } from "./viewer-gate";
 import { FeatureRow } from "./feature-row";
 import { ProofStrip, HOME_PROOF } from "./proof-strip";
 import { posts, readingTime } from "@/lib/blog";
@@ -42,7 +44,9 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
   return (
     <div>
       {home ? (
-        <HomeHeroV2 />
+        <HomeTop>
+          <HomeHeroV2 />
+        </HomeTop>
       ) : (
         <header className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <h1 className="page-title" {...ed("components.head.title")}>Components</h1>
@@ -50,25 +54,31 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
         </header>
       )}
 
-      {home && <ProofStrip {...HOME_PROOF} />}
-      {home && <ShowcaseBand />}
+      {/* what the product is and why to trust it: for new visitors only, an existing user goes straight to the grid */}
+      <SignedOutOnly>
+        {home && <ProofStrip {...HOME_PROOF} />}
+        {home && <ShowcaseBand />}
+        {intro && <FeatureRow />}
+      </SignedOutOnly>
 
-      {intro && <FeatureRow />}
-
-      <div className="mt-5">
+      <div id="library" className="mt-5 scroll-mt-4">
         <Browser entries={clientEntries(entries)} categories={CATEGORIES} systems={railSystems} initialQuery={q} initialCategory={c} initialSystem={s} />
       </div>
       {intro && (
         <section className="mt-16 grid gap-3 md:grid-cols-3" aria-label="More">
-          {MORE.map((m) => (
-            <Link key={m.href} href={m.href} className="card group flex items-center gap-3 p-2 transition-colors hover:bg-tile">
-              <IlloTile scene={m.scene} label="" className="h-[76px] w-[104px] shrink-0" />
-              <span className="min-w-0 pr-2">
-                <span className="block text-[13px] font-medium">{m.h}</span>
-                <span className="mt-1 block text-[12.5px] leading-snug text-mute">{m.b}</span>
-              </span>
-            </Link>
-          ))}
+          {MORE.map((m) => {
+            const card = (
+              <Link key={m.href} href={m.href} className="card group flex items-center gap-3 p-2 transition-colors hover:bg-tile">
+                <IlloTile scene={m.scene} label="" className="h-[76px] w-[104px] shrink-0" />
+                <span className="min-w-0 pr-2">
+                  <span className="block text-[13px] font-medium">{m.h}</span>
+                  <span className="mt-1 block text-[12.5px] leading-snug text-mute">{m.b}</span>
+                </span>
+              </Link>
+            );
+            // the plans card means nothing to someone who already bought
+            return m.href === "/pricing" ? <NotPaidOnly key={m.href}>{card}</NotPaidOnly> : card;
+          })}
         </section>
       )}
 
