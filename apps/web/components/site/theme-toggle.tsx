@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { CIcon } from "./chrome-icon";
 
 export type ThemePref = "light" | "dark";
@@ -23,6 +23,12 @@ function read(): ThemePref {
   }
 }
 
+/** Re-render when this or another switch on the page changes the theme. */
+function subscribe(cb: () => void) {
+  window.addEventListener("ingot-theme", cb);
+  return () => window.removeEventListener("ingot-theme", cb);
+}
+
 const OPTIONS: { value: ThemePref; label: string; icon: "sun" | "moon" }[] = [
   { value: "light", label: "Light theme", icon: "sun" },
   { value: "dark", label: "Dark theme", icon: "moon" },
@@ -30,10 +36,8 @@ const OPTIONS: { value: ThemePref; label: string; icon: "sun" | "moon" }[] = [
 
 /** Light / dark switch, saved per browser. Everyone starts in light. */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [pref, setPref] = useState<ThemePref>("light");
-  useEffect(() => setPref(read()), []);
+  const pref = useSyncExternalStore(subscribe, read, () => "light" as ThemePref);
   const choose = (v: ThemePref) => {
-    setPref(v);
     try {
       localStorage.setItem(KEY, v);
     } catch {}
