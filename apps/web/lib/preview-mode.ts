@@ -1,12 +1,17 @@
 "use client";
 import { useEffect, useState, createContext, useContext } from "react";
 import dark from "./dark-previews.json";
+import darkThumbs from "./dark-thumbs.json";
 
 export type PreviewMode = "light" | "dark";
 const DARK = dark as Record<string, boolean>;
 
 /** True when the component has a QA-passed dark preview (<slug>.dark.html, listed in lib/dark-previews.json). */
 export const hasDarkPreview = (slug: string) => DARK[slug] === true;
+
+const THUMBS = darkThumbs as Record<string, string>;
+/** Dark picture for components that have no code yet (their light card is a picture too). */
+export const darkThumb = (slug: string) => THUMBS[slug] as string | undefined;
 
 /** Preview page for a slug in a mode; falls back to the light page when no dark one exists yet. */
 export const previewSrc = (system: string, slug: string, mode: PreviewMode) =>

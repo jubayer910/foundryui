@@ -5,7 +5,7 @@ import { LivePreview } from "./live-preview";
 import { FrameworkSwitch, useFramework } from "./framework-switch";
 import { VueVote } from "./vue-vote";
 import { CIcon } from "./chrome-icon";
-import { hasDarkPreview, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
+import { darkThumb, hasDarkPreview, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
 
 /**
  * Preview and code for a component generated from Figma, laid out like the hand-built workbench:
@@ -19,7 +19,7 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
   const site = useSiteTheme();
   const [pick, setPick] = useState<PreviewMode | null>(null);
   const mode = pick ?? site;
-  const darkReady = !!src && hasDarkPreview(slug);
+  const darkReady = src ? hasDarkPreview(slug) : !!darkThumb(slug);
   const dark = mode === "dark" && darkReady;
   const shown = src && dark ? `/library-preview/${system}/${slug}.dark.html` : src;
   const [code, setCode] = useState<string | null>(null);
@@ -51,7 +51,7 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
         ))}
         {hasVue && tab === "code" && !locked && <FrameworkSwitch value={fw} onChange={setFw} className="ml-auto" />}
         {!hasVue && hasCode && <VueVote slug={slug} className="ml-auto" />}
-        {tab === "preview" && src && (
+        {tab === "preview" && (src || darkThumb(slug)) && (
           <div role="radiogroup" aria-label="Preview theme" className={"inline-flex items-center gap-px rounded-full bg-chip p-0.5 " + (hasVue || !hasCode ? "ml-auto" : "")}>
             {(["light", "dark"] as const).map((m) => {
               const off = m === "dark" && !darkReady;
@@ -82,7 +82,7 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
                 <LivePreview key={shown} src={shown} w={w} h={h} thumb={thumb} alt={alt} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={thumb} alt={alt} width={Math.min(w, 960)} className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-[6px] shadow-[0_1px_3px_rgb(0_0_0/0.08),0_8px_24px_-12px_rgb(0_0_0/0.18)]" />
+                <img src={dark ? darkThumb(slug) ?? thumb : thumb} alt={alt} width={Math.min(w, 960)} className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-[6px] shadow-[0_1px_3px_rgb(0_0_0/0.08),0_8px_24px_-12px_rgb(0_0_0/0.18)]" />
               )}
             </div>
           </div>

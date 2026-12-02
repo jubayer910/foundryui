@@ -7,7 +7,7 @@ import { pushRecent, toggleSaved, useLibrary } from "@/lib/local-library";
 import { Preview } from "./preview";
 import { CardLive } from "./card-live";
 import { surfaceStyle } from "@/lib/system-surface";
-import { hasDarkPreview, previewSrc, usePreviewMode } from "@/lib/preview-mode";
+import { darkThumb, hasDarkPreview, previewSrc, usePreviewMode } from "@/lib/preview-mode";
 
 /** Stage behind dark previews: the dark page grey, so the components' own #161616 cards stand off it. */
 const DARK_STAGE = { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #262626" };
@@ -165,7 +165,7 @@ export function ItemCard({ item }: { item: Entry }) {
   const href = "/components/" + item.slug;
   const coded = item.kind === "code" || !!item.qa;
   // dark preview when the site (or the library's Light / Dark filter) asks for it and this component has one
-  const darkOn = mode === "dark" && (item.kind === "code" || (!!item.qa && hasDarkPreview(item.slug)));
+  const darkOn = mode === "dark" && (item.kind === "code" || (!!item.qa && hasDarkPreview(item.slug)) || (!item.qa && !!darkThumb(item.slug)));
   return (
     <div className="group relative">
       <Link
@@ -186,7 +186,7 @@ export function ItemCard({ item }: { item: Entry }) {
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={item.thumb}
+              src={darkOn ? darkThumb(item.slug) : item.thumb}
               alt={item.name + " component preview"}
               loading="lazy"
               decoding="async"
