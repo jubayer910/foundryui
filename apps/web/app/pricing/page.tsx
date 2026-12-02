@@ -33,11 +33,23 @@ const cents = (n: number) => usd(Math.round(n * 100) / 100);
 
 export async function generateMetadata(): Promise<Metadata> {
   const pb = await getPriceBook();
-  const life = pb.lifetime === null ? "" : " Lifetime is " + usd(pb.lifetime) + " once" + (pb.dealActive ? " for " + dealAudience(pb) : "") + ".";
+  const plans = pb.settings.plans;
   const pro = pb.monthly ? usd(pb.proMonthly) + "/mo" : usd(pb.proYearly) + "/yr";
+  const showLife = plans.showLifetime && pb.lifetime !== null;
+  const showTeam = plans.showTeamLifetime;
+  // the title and description name only the plans the page shows (admin → Pricing & deal → Plans)
+  const parts = ["Free"];
+  if (plans.showPro) parts.push("Pro " + pro);
+  if (showLife) parts.push("Lifetime " + usd(pb.lifetime!));
+  if (showTeam) parts.push("Team Lifetime " + usd(pb.teamLifetime));
+  const desc = ["Start free."];
+  if (plans.showPro) desc.push("Pro is " + (pb.monthly ? usd(pb.proMonthly) + " a month" : usd(pb.proYearly) + " a year") + " for one founder.");
+  if (showLife) desc.push("Lifetime is " + usd(pb.lifetime!) + " once" + (pb.dealActive ? " for " + dealAudience(pb) : "") + " for one person.");
+  desc.push(showTeam ? "Team Lifetime is " + usd(pb.teamLifetime) + " once for " + pb.teamLifetimeSeats + " people." : "Buying for a team? Talk to us.");
+  desc.push("All nine systems, React + Figma.");
   return pageMeta({
-    title: "Pricing: Free, Pro " + pro + (pb.lifetime === null ? "" : ", Lifetime " + usd(pb.lifetime) + " once"),
-    description: "Start free. Pro is " + (pb.monthly ? usd(pb.proMonthly) + " a month" : usd(pb.proYearly) + " a year") + " for one founder." + life + " Buying for a team? Talk to us. All nine systems, React + Figma.",
+    title: "Pricing: " + parts.join(", "),
+    description: desc.join(" "),
     path: "/pricing", image: "/pricing/opengraph-image",
   });
 }
