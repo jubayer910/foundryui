@@ -57,7 +57,7 @@ export type Settings = {
     /** extra messages; `off` keeps one saved but not shown */
     more: { text: string; href: string; off?: boolean }[];
     /** colours of the bar: ink (black), brand (indigo) or plum */
-    tone?: "ink" | "brand" | "plum";
+    tone?: "ink" | "brand" | "plum" | "indigo" | "violet" | "coral" | "navy" | "paper";
     /** a lightning icon before the text */
     icon?: boolean;
     /** the first part (text) in bold */

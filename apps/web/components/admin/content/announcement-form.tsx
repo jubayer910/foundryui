@@ -29,8 +29,13 @@ const later = (h: number) => {
 };
 const TONES: [BarTone, string, string][] = [
   ["ink", "Black", "bg-ink"],
-  ["brand", "Indigo", "bg-[#1b1d4a]"],
+  ["brand", "Midnight", "bg-[#1b1d4a]"],
   ["plum", "Plum", "bg-[#2a1220]"],
+  ["navy", "Navy", "bg-[#1f2a8a]"],
+  ["indigo", "Indigo bright", "bg-[#4b55e6]"],
+  ["violet", "Violet", "bg-[#8a5cf0]"],
+  ["coral", "Coral", "bg-[#f2705a]"],
+  ["paper", "Paper", "bg-[#f6f3ee]"],
 ];
 
 /**
@@ -153,10 +158,10 @@ export function AnnouncementForm({ initial, deal, prices }: Props) {
 
         <div className="flex flex-wrap items-center gap-4">
           <span className="text-[12px] text-mute">Colour</span>
-          <span className="flex gap-1.5">
+          <span className="flex flex-wrap gap-1.5">
             {TONES.map(([id, label, sw]) => (
               <button key={id} type="button" onClick={() => setTone(id)} aria-pressed={tone === id} className={"flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] " + (tone === id ? "bg-ink text-white" : "bg-tile text-ink-2 hover:bg-chip")}>
-                <span className={"size-3.5 rounded-full ring-1 ring-white/40 " + sw} />
+                <span className={"size-3.5 rounded-full ring-1 ring-black/15 " + sw} />
                 {label}
               </button>
             ))}

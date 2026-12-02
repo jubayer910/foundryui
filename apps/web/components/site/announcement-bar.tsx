@@ -10,7 +10,7 @@ const DEALISH = /\$\s?\d|\bdeals?\b|lifetime|discount|% off|\bsale\b|spots left|
 
 export type SiteDeal = { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean };
 type Msg = { text: string; href: string | null };
-export type BarTone = "ink" | "brand" | "plum";
+export type BarTone = "ink" | "brand" | "plum" | "indigo" | "violet" | "coral" | "navy" | "paper";
 /** The Lifetime prices the bar's {price} and {after} stand for, whether or not a deal runs. */
 export type BarPrices = { price: number; after: number };
 type Site = { announcement: (Msg & { more?: Msg[]; tone?: BarTone; icon?: boolean; bold?: boolean; tail?: string; countdown?: string | null }) | null; deal: SiteDeal | null; lifetime?: BarPrices };
@@ -98,6 +98,13 @@ const TONE: Record<BarTone, { bar: string; dim: string; strong: string }> = {
   ink: { bar: "bg-ink text-white", dim: "text-white/70", strong: "text-white" },
   brand: { bar: "bg-[#1b1d4a] text-[#c9ccff]", dim: "text-[#c9ccff]/75", strong: "text-white" },
   plum: { bar: "bg-[#2a1220] text-[#f39ac6]", dim: "text-[#f39ac6]/80", strong: "text-[#ff8cc6]" },
+  // the illustration colours (streak art: indigo, violet, coral, orange, navy)
+  indigo: { bar: "bg-[#4b55e6] text-white", dim: "text-white/80", strong: "text-white" },
+  violet: { bar: "bg-[#8a5cf0] text-white", dim: "text-white/80", strong: "text-white" },
+  coral: { bar: "bg-[#f2705a] text-white", dim: "text-white/85", strong: "text-white" },
+  navy: { bar: "bg-[#1f2a8a] text-[#c9ccff]", dim: "text-[#c9ccff]/80", strong: "text-white" },
+  // light: the hero's warm paper with ink text and an indigo highlight
+  paper: { bar: "bg-[#f6f3ee] text-ink border-b border-black/[.06]", dim: "text-black/60", strong: "text-[#4b55e6]" },
 };
 const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 

@@ -25,7 +25,8 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
     return { text: String(m.text ?? "").replace(/\s+/g, " ").trim().slice(0, 160), href: /^(\/(?!\/)|https:\/\/)\S*$/.test(h) ? h.slice(0, 300) : "", off: !!m.off };
   }).filter((m) => m.text);
   const toneRaw = String(f.get("tone") ?? "ink");
-  const tone = toneRaw === "brand" || toneRaw === "plum" ? toneRaw : "ink";
+  const TONES = ["ink", "brand", "plum", "indigo", "violet", "coral", "navy", "paper"] as const;
+  const tone = (TONES as readonly string[]).includes(toneRaw) ? (toneRaw as (typeof TONES)[number]) : "ink";
   const icon = f.get("icon") === "on";
   const bold = f.get("bold") === "on";
   const tail = String(f.get("tail") ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
