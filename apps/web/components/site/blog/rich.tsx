@@ -21,7 +21,7 @@ export function Rich({ x }: { x: string }) {
         ),
       );
     } else if (m[3]) out.push(<strong key={k} className="font-medium text-ink">{m[3]}</strong>);
-    else if (m[4]) out.push(<code key={k} className="rounded-[4px] bg-tile px-1 py-px font-fu-mono text-[0.88em] text-ink">{m[4]}</code>);
+    else if (m[4]) out.push(<code key={k} className="rounded-[4px] bg-tile px-1 py-px font-fu-mono text-[0.88em] text-ink [overflow-wrap:anywhere]">{m[4]}</code>);
     last = m.index! + m[0].length;
   }
   if (last < x.length) out.push(x.slice(last));

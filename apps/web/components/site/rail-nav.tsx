@@ -50,7 +50,7 @@ export function RailNav({ systems, counts, onNavigate }: { systems: RailSystem[]
         href={l.href}
         onClick={onNavigate}
         aria-current={on(l.href) ? "page" : undefined}
-        className={"flex h-7 items-center gap-2 rounded-[6px] px-2 text-[13px] transition-colors " + (on(l.href) ? "bg-tile text-ink" : "text-mute hover:text-ink")}
+        className={"flex h-7 items-center gap-2 rounded-[6px] px-2 text-[13px] transition-colors max-lg:h-11 max-lg:text-[15px] " + (on(l.href) ? "bg-tile text-ink" : "text-mute hover:text-ink")}
       >
         <CIcon name={l.icon} size={15} />
         {l.label}

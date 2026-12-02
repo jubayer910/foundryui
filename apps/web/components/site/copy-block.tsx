@@ -32,7 +32,7 @@ export function CopyBlock({ blocks, wrap = false }: { blocks: { label?: string; 
           <Icon name={done ? "check" : "copy"} size={12} /> {done ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre className={"p-3 font-fu-mono text-[12px] leading-relaxed " + (wrap ? "whitespace-pre-wrap break-all" : "overflow-x-auto")}>{b.code}</pre>
+      <pre className={"p-3 font-fu-mono text-[12px] leading-relaxed " + (wrap ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "overflow-x-auto")}>{b.code}</pre>
     </div>
   );
 }

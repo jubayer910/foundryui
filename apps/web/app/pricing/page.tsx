@@ -550,18 +550,18 @@ function FeatureLi({ pt, tone }: { pt: Point; tone: "free" | "pro" | "lifetime" 
   // Lifetime: the illustrations' coral, a soft tint with a deeper check so it reads clearly
   const dot = tone === "lifetime" ? "bg-[#f2705a]/15 text-[#e0563d]" : tone === "pro" ? "bg-[#4b55e6]/12 text-[#4b55e6]" : "bg-chip text-ink-2";
   return (
-    <li className="flex items-start gap-2.5 text-[13px] leading-[1.45]">
+    <li className="relative flex items-start gap-2.5 text-[13px] leading-[1.45]">
       <span className={"mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full " + dot} aria-hidden="true">
         <Icon name="check" size={11} />
       </span>
       <span className="min-w-0">
         <span {...edv("pricing", pt.t)}>{pt.t}</span>
         {pt.tip && (
-          <span className="group relative ml-1 inline-flex align-[-3px]">
+          <span className="group ml-1 inline-flex align-[-3px] sm:relative">
             <button type="button" aria-label={"About: " + pt.t} className="text-faint hover:text-ink focus-visible:text-ink">
               <CIcon name="info-circle" size={14} />
             </button>
-            <span role="tooltip" className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-1.5 w-[220px] -translate-x-1/2 rounded-[8px] bg-ink px-2.5 py-2 text-[12px] leading-snug text-white opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <span role="tooltip" className="pointer-events-none invisible absolute bottom-full left-0 right-0 z-20 mb-1.5 rounded-[8px] sm:left-1/2 sm:right-auto sm:w-[220px] sm:-translate-x-1/2 bg-ink px-2.5 py-2 text-[12px] leading-snug text-white opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <span {...edv("pricing.tip", pt.tip)}>{pt.tip}</span>
             </span>
           </span>

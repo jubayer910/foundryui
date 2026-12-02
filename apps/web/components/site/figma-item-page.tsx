@@ -50,8 +50,8 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
   const moreLinks = ring.slice(4, 12);
   return (
     <div className="max-w-[1400px]">
-      <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-5 lg:self-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-5 lg:self-start">
           <div>
             <nav className="flex items-center gap-1 text-[12px] text-mute" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-ink">Components</Link>

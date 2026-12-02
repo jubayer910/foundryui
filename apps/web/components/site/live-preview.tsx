@@ -6,7 +6,8 @@ const PAD = 32; // room for the component's own shadow, matches #c padding in th
 /**
  * The component's real React output: a static page pre-rendered from its code at build
  * time (scripts/library-finalize.mjs), shown at native size and scaled down to fit.
- * The box keeps its final size while the frame loads (no layout jump); the component fades in once ready.
+ * The box keeps its final size while the frame loads (no layout jump). The frame is always visible: an onLoad
+ * gate raced hydration (a fast frame loaded before React listened) and left some previews blank.
  * No Figma thumbnail underneath: it showed as a blurry flash before the real component (owner, 2026-12-02).
  */
 export function LivePreview({ src, w: cw, h: ch, alt }: { src: string; w: number; h: number; thumb?: string; alt: string }) {
@@ -14,12 +15,6 @@ export function LivePreview({ src, w: cw, h: ch, alt }: { src: string; w: number
   const h = Math.ceil(ch) + PAD * 2;
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(Math.min(1, 900 / w, 760 / h));
-  const [loaded, setLoaded] = useState(false);
-  // the frame can finish loading before React attaches onLoad (fast cache hit): show it anyway after a moment
-  useEffect(() => {
-    const t = setTimeout(() => setLoaded(true), 1500);
-    return () => clearTimeout(t);
-  }, [src]);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -35,11 +30,10 @@ export function LivePreview({ src, w: cw, h: ch, alt }: { src: string; w: number
         <iframe
           src={src}
           title={alt}
-          onLoad={() => setLoaded(true)}
           sandbox="allow-scripts"
           scrolling="no"
           className="absolute left-0 top-0 origin-top-left border-0 bg-transparent"
-          style={{ width: w, height: h, transform: `scale(${scale})`, opacity: loaded ? 1 : 0, transition: "opacity .2s" }}
+          style={{ width: w, height: h, transform: `scale(${scale})` }}
         />
       </div>
     </div>

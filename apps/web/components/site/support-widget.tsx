@@ -84,12 +84,13 @@ export function SupportWidget() {
         aria-label={open ? "Minimise help" : "Open help"}
         style={lift ? { bottom: `calc(${lift}px + env(safe-area-inset-bottom))` } : undefined}
         className={
-          "fixed bottom-[calc(16px+env(safe-area-inset-bottom))] right-[calc(16px+env(safe-area-inset-right))] z-50 inline-flex h-11 items-center gap-2 rounded-full bg-ink pl-3.5 pr-4 text-[13px] font-medium text-white shadow-[0_6px_20px_rgb(0_0_0/0.18)] transition-[background-color,transform,bottom] duration-150 ease-out hover:bg-[#2a2a2a] active:scale-[0.97] motion-reduce:transition-none print:hidden " +
+          "fixed bottom-[calc(16px+env(safe-area-inset-bottom))] right-[calc(16px+env(safe-area-inset-right))] z-50 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink text-[13px] max-sm:w-11 sm:pl-3.5 sm:pr-4 font-medium text-white shadow-[0_6px_20px_rgb(0_0_0/0.18)] transition-[background-color,transform,bottom] duration-150 ease-out hover:bg-[#2a2a2a] active:scale-[0.97] motion-reduce:transition-none print:hidden " +
           (open ? "max-sm:hidden" : "")
         }
       >
         <Icon name={open ? "x" : "chat"} size={18} />
-        <span>{open ? "Close" : "Help"}</span>
+        {/* phones: a round icon button, so it covers less of the page */}
+        <span className="max-sm:sr-only">{open ? "Close" : "Help"}</span>
       </button>
     </>
   );

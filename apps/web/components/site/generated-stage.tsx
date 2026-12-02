@@ -43,7 +43,7 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <div className="mb-2 flex items-center gap-1.5">
+      <div className="mb-2 flex flex-wrap items-center gap-1.5">
         {(hasCode ? (["preview", "code"] as const) : (["preview"] as const)).map((t) => (
           <button key={t} onClick={() => setTab(t)} data-on={tab === t} className="pill capitalize">
             {t}
@@ -74,7 +74,7 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
           </div>
         )}
       </div>
-      <div data-light-stage={tab === "preview" && !dark ? "" : undefined} className="flex min-h-[520px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? (dark ? { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #262626", colorScheme: "dark" } : surface) : undefined}>
+      <div data-light-stage={tab === "preview" && !dark ? "" : undefined} className="flex min-h-[320px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile sm:min-h-[520px] shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? (dark ? { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #262626", colorScheme: "dark" } : surface) : undefined}>
         {tab === "preview" ? (
           <div className="flex flex-1 items-center justify-center p-4 sm:p-8">
             <div className="w-full">

@@ -195,7 +195,7 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
           )}
         </span>
       )}
-      {href && !preview && <span aria-hidden="true">→</span>}
+      {href && !preview && <span aria-hidden="true" className="max-sm:hidden">→</span>}
     </>
   );
   const wrap = "inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-0.5 motion-safe:animate-[bar-in_300ms_ease-out]";
@@ -213,7 +213,7 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
           type="button"
           aria-label="Dismiss announcement"
           onClick={onDismiss}
-          className={"absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full hover:bg-white/10 " + t.dim}
+          className={"absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 sm:right-2 sm:size-6 items-center justify-center rounded-full hover:bg-white/10 " + t.dim}
         >
           <CIcon name="x" size={13} />
         </button>

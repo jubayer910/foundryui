@@ -99,9 +99,9 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
 
       <section className="mt-12" aria-labelledby="by-system">
         <h2 id="by-system" className="text-[13px] font-medium">Every {h.h1.toLowerCase()} component, by system</h2>
-        <div className="mt-3 grid gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
           {bySystem.map(([s, l]) => (
-            <div key={s.slug}>
+            <div key={s.slug} className="min-w-0">
               <h3 className="flex items-center gap-1.5 text-[12px] text-mute">
                 <Link href={"/systems/" + s.slug} className="font-medium text-ink hover:underline">{s.name}</Link>
                 <span className="tabular-nums">{l.length}</span>
