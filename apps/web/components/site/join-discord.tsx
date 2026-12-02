@@ -36,3 +36,12 @@ export function JoinDiscord() {
     </a>
   );
 }
+
+/** Footer: the Discord mark next to the X link (owner 2026-12-03: moved out of the sidebar list). */
+export function DiscordFooterLink({ onClick }: { onClick?: () => void }) {
+  return (
+    <a href={DISCORD_URL} target="_blank" rel="noopener" onClick={onClick} aria-label="Join the Ingot UI Discord (opens in a new tab)" title="Discord" className="inline-flex min-h-6 items-center hover:text-ink">
+      <DiscordMark size={13} />
+    </a>
+  );
+}

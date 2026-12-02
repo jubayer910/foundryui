@@ -9,6 +9,7 @@ import { SignupCard } from "./signup-card";
 import { RailNav, type RailCounts } from "./rail-nav";
 import { Logo } from "./logo";
 import { XFooterLink } from "./follow-x";
+import { DiscordFooterLink } from "./join-discord";
 import { ThemeToggle } from "./theme-toggle";
 
 export const railSystems = systems.map((s) => ({ slug: s.slug, name: s.name, accent: s.accent, live: s.status === "live" || codeCount(s.slug) > 0 }));
@@ -47,6 +48,7 @@ export function Rail() {
           <Link href="/support" className="inline-flex min-h-6 items-center hover:text-ink">Support</Link>
           <Link href="/blog" className="inline-flex min-h-6 items-center hover:text-ink">Resources</Link>
           <XFooterLink />
+          <DiscordFooterLink />
         </p>
       </div>
     </aside>

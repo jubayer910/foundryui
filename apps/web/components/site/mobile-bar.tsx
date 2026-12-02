@@ -6,6 +6,7 @@ import { RailNav, type RailCounts, type RailSystem } from "./rail-nav";
 import { Logo } from "./logo";
 import { AccountLink } from "./account-link";
 import { XFooterLink } from "./follow-x";
+import { DiscordFooterLink } from "./join-discord";
 import { ThemeToggle } from "./theme-toggle";
 
 export function MobileBar({ systems, counts }: { systems: RailSystem[]; counts?: RailCounts }) {
@@ -36,6 +37,7 @@ export function MobileBar({ systems, counts }: { systems: RailSystem[]; counts?:
             <Link href="/support" onClick={() => setOpen(false)} className="inline-flex min-h-6 items-center hover:text-ink">Support</Link>
             <Link href="/blog" onClick={() => setOpen(false)} className="inline-flex min-h-6 items-center hover:text-ink">Resources</Link>
             <XFooterLink onClick={() => setOpen(false)} />
+            <DiscordFooterLink onClick={() => setOpen(false)} />
           </p>
         </div>
       )}
