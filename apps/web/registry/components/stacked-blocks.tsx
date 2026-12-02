@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Bar, ChartDefs, GridLines, TipCard, mix, useChartIds } from "./chart-kit";
+import { Bar, ChartDefs, GridLines, TipCard, soft, useChartIds } from "./chart-kit";
 
 const LABELS = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12"];
 const A = [38, 44, 41, 52, 49, 57, 61, 55, 66, 63, 71, 76];
@@ -36,10 +36,10 @@ export function StackedBlocks({ a = A, b = B, labels = LABELS, color = "#fd4b23"
           const hb = (b[i] / max) * H;
           return (
             <g key={i} onMouseEnter={() => setSel(i)} className="cursor-pointer">
-              {i === sel && <rect x={x - gap / 2} y={0} width={w + gap} height={H} fill="#0d0d12" opacity={0.035} rx={6} />}
+              {i === sel && <rect x={x - gap / 2} y={0} width={w + gap} height={H} style={{ fill: "var(--fu-band)" }} opacity={0.035} rx={6} />}
               <Bar x={x} y={H - ha} w={w} h={ha} r={5} color={color} ids={ids} gradKey="a" />
               <Bar x={x} y={H - ha - g - hb} w={w} h={hb} r={5} color={color} ids={ids} gradKey="a" tint />
-              <text x={x + w / 2} y={H + 18} textAnchor="middle" fontSize="11" fill={i === sel ? "#202020" : "#8b8b91"}>
+              <text x={x + w / 2} y={H + 18} textAnchor="middle" fontSize="11" style={{ fill: i === sel ? "var(--fu-ink)" : "var(--fu-axis)" }}>
                 {labels[i]}
               </text>
             </g>
@@ -51,7 +51,7 @@ export function StackedBlocks({ a = A, b = B, labels = LABELS, color = "#fd4b23"
         title={labels[sel] + ", total " + (a[sel] + b[sel])}
         rows={[
           { label: nameA, value: String(a[sel]), color },
-          { label: nameB, value: String(b[sel]), color: mix(color, 0.7) },
+          { label: nameB, value: String(b[sel]), color: soft(color, 0.7) },
         ]}
       />
     </div>

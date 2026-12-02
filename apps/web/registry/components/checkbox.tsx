@@ -12,7 +12,7 @@ export function Checkbox({ label, defaultChecked, onCheckedChange }: CheckboxPro
         onCheckedChange={(v) => onCheckedChange?.(v)}
         className="flex size-[18px] items-center justify-center rounded-[5px] border border-fu-line-strong bg-fu-surface transition-colors data-[checked]:border-fu-ink data-[checked]:bg-fu-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fu-accent"
       >
-        <C.Indicator className="text-white data-[unchecked]:hidden">
+        <C.Indicator className="text-fu-surface data-[unchecked]:hidden">
           <Icon name="check" size={13} strokeWidth={2} />
         </C.Indicator>
       </C.Root>

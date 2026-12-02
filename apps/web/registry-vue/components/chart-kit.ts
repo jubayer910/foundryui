@@ -6,6 +6,12 @@
  */
 import { useId } from "vue";
 
+/** Soft tint of a colour as CSS: fades toward --fu-mix (white in light mode, the card in dark), so pale
+ *  tracks and tint bars stay pale-on-light and dim-on-dark. Same result as mix(hex, amount) in light mode. */
+export function soft(hex: string, amount: number) {
+  return "color-mix(in srgb, " + hex + ", var(--fu-mix, #ffffff) " + Math.round(amount * 1000) / 10 + "%)";
+}
+
 export function mix(hex: string, amount: number, to = "#ffffff") {
   const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const a = p(hex);

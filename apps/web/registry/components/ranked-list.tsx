@@ -1,4 +1,4 @@
-import { mix } from "./chart-kit";
+import { soft } from "./chart-kit";
 
 export interface RankedRow {
   label: string;
@@ -28,7 +28,7 @@ export function RankedList({ rows = DEFAULT, color = "#fd4b23", title = "Top cou
           <li key={r.label} className="relative flex h-9 items-center overflow-hidden rounded-fu-sm px-2.5 text-[13px]">
             <span
               className="absolute inset-y-0 left-0 rounded-fu-sm"
-              style={{ width: (r.value / max) * 100 + "%", background: i === 0 ? mix(color, 0.86) : mix(color, 0.93), boxShadow: "inset 0 0 0 1px " + mix(color, 0.8) }}
+              style={{ width: (r.value / max) * 100 + "%", background: i === 0 ? soft(color, 0.86) : soft(color, 0.93), boxShadow: "inset 0 0 0 1px " + soft(color, 0.8) }}
             />
             {r.code && <span className="relative mr-2 w-6 font-fu-mono text-[11px] text-fu-muted">{r.code}</span>}
             <span className="relative flex-1 text-fu-body">{r.label}</span>

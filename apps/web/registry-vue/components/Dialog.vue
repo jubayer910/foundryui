@@ -11,7 +11,7 @@ const open = defineModel<boolean>("open", { default: undefined });
   <DialogRoot v-model:open="open">
     <DialogTrigger as-child><slot name="trigger" /></DialogTrigger>
     <DialogPortal>
-      <DialogOverlay class="fixed inset-0 z-40 bg-[rgb(13_13_18/0.32)] transition-opacity duration-200 starting:opacity-0" />
+      <DialogOverlay class="fixed inset-0 z-40 bg-fu-scrim transition-opacity duration-200 starting:opacity-0" />
       <DialogContent
         class="fixed left-1/2 top-1/2 z-50 w-[min(440px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-fu-lg border border-fu-line bg-fu-surface p-5 shadow-fu-overlay outline-none transition-[opacity,scale] duration-200 starting:scale-[0.97] starting:opacity-0"
       >

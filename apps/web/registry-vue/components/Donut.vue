@@ -42,7 +42,7 @@ const shown = computed(() => (active.value === null ? null : props.data[active.v
 <template>
   <div class="flex w-full flex-wrap items-center gap-6">
     <svg viewBox="0 0 180 180" class="w-40 shrink-0" role="img" :aria-label="caption">
-      <circle cx="90" cy="90" :r="R" fill="none" stroke="#f4f4f5" :stroke-width="T" />
+      <circle cx="90" cy="90" :r="R" fill="none" :style="{ stroke: 'var(--fu-track)' }" :stroke-width="T" />
       <path
         v-for="a in arcs"
         :key="a.i"
@@ -56,8 +56,8 @@ const shown = computed(() => (active.value === null ? null : props.data[active.v
         @mouseenter="active = a.i"
         @mouseleave="active = null"
       />
-      <text x="90" y="86" text-anchor="middle" font-size="22" font-weight="500" fill="#202020">{{ (shown ? shown.value : total).toLocaleString() }}</text>
-      <text x="90" y="106" text-anchor="middle" font-size="11" fill="#747474">{{ shown ? shown.label : caption }}</text>
+      <text x="90" y="86" text-anchor="middle" font-size="22" font-weight="500" :style="{ fill: 'var(--fu-ink)' }">{{ (shown ? shown.value : total).toLocaleString() }}</text>
+      <text x="90" y="106" text-anchor="middle" font-size="11" :style="{ fill: 'var(--fu-muted)' }">{{ shown ? shown.label : caption }}</text>
     </svg>
     <ul class="flex min-w-48 flex-1 flex-col gap-2.5">
       <li v-for="(d, i) in data" :key="d.label" class="flex items-center gap-2.5 text-[13px]" @mouseenter="active = i" @mouseleave="active = null">

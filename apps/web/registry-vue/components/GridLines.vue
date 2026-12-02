@@ -11,7 +11,7 @@ withDefaults(defineProps<{ width: number; height: number; rows: number; left?: n
       :x2="width"
       :y1="(height / rows) * (i - 1)"
       :y2="(height / rows) * (i - 1)"
-      :stroke="i - 1 === rows ? '#e2e2e5' : '#ececee'"
+      :style="{ stroke: i - 1 === rows ? 'var(--fu-grid-base)' : 'var(--fu-grid)' }"
       :stroke-dasharray="i - 1 === rows ? undefined : '3 3'"
     />
   </g>

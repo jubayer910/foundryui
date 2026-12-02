@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { mix } from "./chart-kit";
+import { mix, soft } from "./chart-kit";
 
 const props = withDefaults(defineProps<{ value: number; max?: number; pills?: number; color?: string; label?: string }>(), {
   max: 100,
@@ -26,7 +26,7 @@ const on = computed(() => Math.round((props.value / props.max) * props.pills));
         :style="
           i - 1 < on
             ? { background: 'linear-gradient(' + mix(color, 0.13) + ',' + color + ')', boxShadow: 'inset 0 0 0 1px ' + mix(color, 0.22, '#000000') + '55, inset 0 1px 0 #ffffff4d' }
-            : { background: mix(color, 0.84) }
+            : { background: soft(color, 0.84) }
         "
       />
     </div>

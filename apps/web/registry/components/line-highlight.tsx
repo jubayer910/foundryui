@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ChartDefs, GridLines, TipCard, mix, seededSeries, useChartIds } from "./chart-kit";
+import { ChartDefs, GridLines, TipCard, mix, soft, seededSeries, useChartIds } from "./chart-kit";
 
 export interface LineHighlightProps {
   data?: number[];
@@ -45,20 +45,20 @@ export function LineHighlight({ data, compare, color = "#fd4b23", title = "Activ
         <ChartDefs ids={ids} colors={{ a: color }} />
         <GridLines width={W} height={H} rows={4} />
         <path d={area} fill={"url(#" + ids.area("a") + ")"} />
-        <path d={path(prev)} fill="none" stroke={mix(color, 0.55)} strokeWidth="1.4" strokeDasharray="4 4" />
+        <path d={path(prev)} fill="none" style={{ stroke: soft(color, 0.55) }} strokeWidth="1.4" strokeDasharray="4 4" />
         <path d={path(series)} fill="none" stroke={color} strokeWidth="1.6" strokeLinejoin="round" style={{ filter: "drop-shadow(0 2px 3px " + mix(color, 0.5) + "66)" }} />
         <rect x={x(ev) - 10} y={y(series[ev])} width={20} height={H - y(series[ev])} fill={color} opacity="0.07" rx="4" />
         <line x1={x(ev)} x2={x(ev)} y1={y(series[ev])} y2={H} stroke={color} strokeDasharray="2 3" />
         <line x1={x(ev) - 6} x2={x(ev) + 6} y1={H} y2={H} stroke={color} strokeWidth="2" strokeLinecap="round" />
         <circle cx={x(ev)} cy={y(series[ev])} r="4.5" fill="#fff" stroke={color} strokeWidth="2" />
         {["Jan", "Mar", "May", "Jul", "Sep", "Nov"].map((m, i) => (
-          <text key={m} x={(i / 6) * W + 4} y={H + 18} fontSize="11" fill="#8b8b91">
+          <text key={m} x={(i / 6) * W + 4} y={H + 18} fontSize="11" style={{ fill: "var(--fu-axis)" }}>
             {m}
           </text>
         ))}
       </svg>
       {hover === null ? (
-        <div className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-full bg-fu-ink px-2.5 py-1 text-[11px] font-medium text-white" style={{ left: (x(event) / W) * 100 + "%", top: (y(series[event]) / (H + 24)) * 100 - 3 + "%" }}>
+        <div className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-full bg-fu-ink px-2.5 py-1 text-[11px] font-medium text-fu-surface" style={{ left: (x(event) / W) * 100 + "%", top: (y(series[event]) / (H + 24)) * 100 - 3 + "%" }}>
           {eventLabel}
         </div>
       ) : (
@@ -67,7 +67,7 @@ export function LineHighlight({ data, compare, color = "#fd4b23", title = "Activ
           title={"Week " + (hover + 1)}
           rows={[
             { label: "This year", value: series[hover].toLocaleString(), color },
-            { label: "Last year", value: prev[hover].toLocaleString(), color: mix(color, 0.55) },
+            { label: "Last year", value: prev[hover].toLocaleString(), color: soft(color, 0.55) },
           ]}
         />
       )}

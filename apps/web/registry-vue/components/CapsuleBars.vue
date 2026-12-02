@@ -34,9 +34,9 @@ const max = computed(() => Math.max(...props.data) * 1.08);
     <svg :viewBox="'0 0 ' + W + ' ' + (H + 24)" class="w-full overflow-visible" role="img" :aria-label="title + ' by month'">
       <ChartDefs :ids="ids" :colors="{ a: color }" />
       <g v-for="(v, i) in data" :key="i" class="cursor-pointer" @mouseenter="focus = i">
-        <rect :x="i * (w + gap)" :y="0" :width="w" :height="H" :rx="w / 2" fill="#f6f6f4" />
+        <rect :x="i * (w + gap)" :y="0" :width="w" :height="H" :rx="w / 2" :style="{ fill: 'var(--fu-track-soft)' }" />
         <Bar :x="i * (w + gap)" :y="H - (v / max) * H" :w="w" :h="(v / max) * H" :r="w / 2" :color="color" :ids="ids" grad-key="a" :tint="i !== focus" :hatch="i !== focus" />
-        <text :x="i * (w + gap) + w / 2" :y="H + 18" text-anchor="middle" font-size="11" :fill="i === focus ? '#202020' : '#8b8b91'" :font-weight="i === focus ? 500 : 400">{{ labels[i] }}</text>
+        <text :x="i * (w + gap) + w / 2" :y="H + 18" text-anchor="middle" font-size="11" :style="{ fill: i === focus ? 'var(--fu-ink)' : 'var(--fu-axis)' }" :font-weight="i === focus ? 500 : 400">{{ labels[i] }}</text>
       </g>
     </svg>
   </div>

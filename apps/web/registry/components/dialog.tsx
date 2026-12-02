@@ -10,7 +10,7 @@ export function Dialog({ trigger, title, description, children, footer }: Dialog
     <D.Root>
       <D.Trigger render={trigger} />
       <D.Portal>
-        <D.Backdrop className="fixed inset-0 z-40 bg-[rgb(13_13_18/0.32)] transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+        <D.Backdrop className="fixed inset-0 z-40 bg-fu-scrim transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <D.Popup className="fixed left-1/2 top-1/2 z-50 w-[min(440px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-fu-lg border border-fu-line bg-fu-surface p-5 shadow-fu-overlay outline-none transition-[opacity,transform] duration-200 data-[ending-style]:scale-[0.97] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.97] data-[starting-style]:opacity-0">
           <div className="flex items-start justify-between gap-4">
             <div>

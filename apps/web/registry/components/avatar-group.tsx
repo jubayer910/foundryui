@@ -1,6 +1,6 @@
 import { cx } from "./cx";
 
-const TINTS = ["#ffe3d9", "#dce9ff", "#ffe1ee", "#fdf1c9", "#dff5ea"];
+const TINTS = [1, 2, 3, 4, 5].map((n) => "var(--fu-tint-" + n + ")");
 
 export interface AvatarGroupProps { names: string[]; max?: number; size?: number; className?: string }
 

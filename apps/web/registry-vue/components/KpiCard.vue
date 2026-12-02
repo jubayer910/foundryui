@@ -34,7 +34,7 @@ const line = computed(() => {
       </span>
       {{ label }}
     </div>
-    <div class="flex items-end justify-between gap-3 rounded-fu-sm bg-white/90 p-3 shadow-[0_0_1px_rgb(0_0_0/0.25)]">
+    <div class="flex items-end justify-between gap-3 rounded-fu-sm bg-fu-inset p-3 shadow-[0_0_1px_rgb(0_0_0/0.25)]">
       <div class="flex flex-col gap-1.5">
         <span class="text-xl font-medium tracking-[-0.02em] tabular-nums text-fu-ink">{{ value }}</span>
         <span class="flex items-center gap-1.5 text-[11px] text-fu-muted">

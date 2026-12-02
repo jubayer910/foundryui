@@ -35,7 +35,7 @@ export function Donut({ data = DEFAULT, caption = "Total visits" }: { data?: Don
   return (
     <div className="flex w-full flex-wrap items-center gap-6">
       <svg viewBox="0 0 180 180" className="w-40 shrink-0" role="img" aria-label={caption}>
-        <circle cx="90" cy="90" r={R} fill="none" stroke="#f4f4f5" strokeWidth={T} />
+        <circle cx="90" cy="90" r={R} fill="none" style={{ stroke: "var(--fu-track)" }} strokeWidth={T} />
         {arcs.map((a) => (
           <path
             key={a.i}
@@ -50,10 +50,10 @@ export function Donut({ data = DEFAULT, caption = "Total visits" }: { data?: Don
             onMouseLeave={() => setActive(null)}
           />
         ))}
-        <text x="90" y="86" textAnchor="middle" fontSize="22" fontWeight="500" fill="#202020">
+        <text x="90" y="86" textAnchor="middle" fontSize="22" fontWeight="500" style={{ fill: "var(--fu-ink)" }}>
           {(shown ? shown.value : total).toLocaleString()}
         </text>
-        <text x="90" y="106" textAnchor="middle" fontSize="11" fill="#747474">
+        <text x="90" y="106" textAnchor="middle" fontSize="11" style={{ fill: "var(--fu-muted)" }}>
           {shown ? shown.label : caption}
         </text>
       </svg>

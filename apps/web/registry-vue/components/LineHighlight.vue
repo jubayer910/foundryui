@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { mix, seededSeries, useChartIds } from "./chart-kit";
+import { mix, soft, seededSeries, useChartIds } from "./chart-kit";
 import ChartDefs from "./ChartDefs.vue";
 import GridLines from "./GridLines.vue";
 import TipCard from "./TipCard.vue";
@@ -53,17 +53,17 @@ function onMove(e: MouseEvent) {
       <ChartDefs :ids="ids" :colors="{ a: color }" />
       <GridLines :width="W" :height="H" :rows="4" />
       <path :d="area" :fill="'url(#' + ids.area('a') + ')'" />
-      <path :d="path(prev)" fill="none" :stroke="mix(color, 0.55)" stroke-width="1.4" stroke-dasharray="4 4" />
+      <path :d="path(prev)" fill="none" :style="{ stroke: soft(color, 0.55) }" stroke-width="1.4" stroke-dasharray="4 4" />
       <path :d="path(series)" fill="none" :stroke="color" stroke-width="1.6" stroke-linejoin="round" :style="{ filter: 'drop-shadow(0 2px 3px ' + mix(color, 0.5) + '66)' }" />
       <rect :x="x(ev) - 10" :y="y(series[ev])" :width="20" :height="H - y(series[ev])" :fill="color" opacity="0.07" rx="4" />
       <line :x1="x(ev)" :x2="x(ev)" :y1="y(series[ev])" :y2="H" :stroke="color" stroke-dasharray="2 3" />
       <line :x1="x(ev) - 6" :x2="x(ev) + 6" :y1="H" :y2="H" :stroke="color" stroke-width="2" stroke-linecap="round" />
       <circle :cx="x(ev)" :cy="y(series[ev])" r="4.5" fill="#fff" :stroke="color" stroke-width="2" />
-      <text v-for="(m, i) in ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov']" :key="m" :x="(i / 6) * W + 4" :y="H + 18" font-size="11" fill="#8b8b91">{{ m }}</text>
+      <text v-for="(m, i) in ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov']" :key="m" :x="(i / 6) * W + 4" :y="H + 18" font-size="11" :style="{ fill: 'var(--fu-axis)' }">{{ m }}</text>
     </svg>
     <div
       v-if="hover === null"
-      class="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-full bg-fu-ink px-2.5 py-1 text-[11px] font-medium text-white"
+      class="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-full bg-fu-ink px-2.5 py-1 text-[11px] font-medium text-fu-surface"
       :style="{ left: (x(event) / W) * 100 + '%', top: (y(series[event]) / (H + 24)) * 100 - 3 + '%' }"
     >
       {{ eventLabel }}
@@ -74,7 +74,7 @@ function onMove(e: MouseEvent) {
       :title="'Week ' + (hover + 1)"
       :rows="[
         { label: 'This year', value: series[hover].toLocaleString(), color },
-        { label: 'Last year', value: prev[hover].toLocaleString(), color: mix(color, 0.55) },
+        { label: 'Last year', value: prev[hover].toLocaleString(), color: soft(color, 0.55) },
       ]"
     />
   </div>

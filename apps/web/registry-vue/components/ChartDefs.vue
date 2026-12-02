@@ -15,7 +15,7 @@ defineProps<{ ids: ChartIds; colors: Record<string, string> }>();
       <stop offset="1" :stop-color="c" stop-opacity="0" />
     </linearGradient>
     <pattern :id="ids.hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="1.3" height="5" fill="#fff" opacity="0.6" />
+      <rect width="1.3" height="5" :style="{ fill: 'var(--fu-mix, #fff)' }" opacity="0.6" />
     </pattern>
     <filter :id="ids.shadow" x="-20%" y="-20%" width="140%" height="160%">
       <feDropShadow dx="0" dy="1" stdDeviation="0.7" flood-color="#0d0d12" flood-opacity="0.09" />

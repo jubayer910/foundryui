@@ -14,7 +14,7 @@ const model = defineModel<boolean>({ default: undefined });
       :default-value="defaultChecked"
       class="flex size-[18px] items-center justify-center rounded-[5px] border border-fu-line-strong bg-fu-surface transition-colors data-[state=checked]:border-fu-ink data-[state=checked]:bg-fu-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fu-accent"
     >
-      <CheckboxIndicator class="text-white">
+      <CheckboxIndicator class="text-fu-surface">
         <Icon name="check" :size="13" :stroke-width="2" />
       </CheckboxIndicator>
     </CheckboxRoot>

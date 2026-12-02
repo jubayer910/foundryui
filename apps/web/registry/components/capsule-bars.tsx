@@ -33,9 +33,9 @@ export function CapsuleBars({ data = DEFAULT, labels = MONTHS, color = "#fd4b23"
           const on = i === focus;
           return (
             <g key={i} onMouseEnter={() => setFocus(i)} className="cursor-pointer">
-              <rect x={x} y={0} width={w} height={H} rx={w / 2} fill="#f6f6f4" />
+              <rect x={x} y={0} width={w} height={H} rx={w / 2} style={{ fill: "var(--fu-track-soft)" }} />
               <Bar x={x} y={H - h} w={w} h={h} r={w / 2} color={color} ids={ids} gradKey="a" tint={!on} hatch={!on} />
-              <text x={x + w / 2} y={H + 18} textAnchor="middle" fontSize="11" fill={on ? "#202020" : "#8b8b91"} fontWeight={on ? 500 : 400}>
+              <text x={x + w / 2} y={H + 18} textAnchor="middle" fontSize="11" style={{ fill: on ? "var(--fu-ink)" : "var(--fu-axis)" }} fontWeight={on ? 500 : 400}>
                 {labels[i]}
               </text>
             </g>

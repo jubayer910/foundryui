@@ -1,4 +1,4 @@
-import { mix } from "./chart-kit";
+import { mix, soft } from "./chart-kit";
 
 export interface PillMeterProps {
   value: number;
@@ -28,7 +28,7 @@ export function PillMeter({ value, max = 100, pills = 24, color = "#fd4b23", lab
             style={
               i < on
                 ? { background: "linear-gradient(" + mix(color, 0.13) + "," + color + ")", boxShadow: "inset 0 0 0 1px " + mix(color, 0.22, "#000000") + "55, inset 0 1px 0 #ffffff4d" }
-                : { background: mix(color, 0.84) }
+                : { background: soft(color, 0.84) }
             }
           />
         ))}

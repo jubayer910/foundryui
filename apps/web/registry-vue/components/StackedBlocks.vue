@@ -6,7 +6,7 @@ const B = [18, 22, 26, 21, 29, 27, 31, 36, 33, 39, 37, 42];
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { mix, useChartIds } from "./chart-kit";
+import { soft, useChartIds } from "./chart-kit";
 import Bar from "./Bar.vue";
 import ChartDefs from "./ChartDefs.vue";
 import GridLines from "./GridLines.vue";
@@ -38,10 +38,10 @@ const max = computed(() => Math.max(...props.a.map((v, i) => v + props.b[i])) * 
       <ChartDefs :ids="ids" :colors="{ a: color }" />
       <GridLines :width="W" :height="H" :rows="4" />
       <g v-for="(va, i) in a" :key="i" class="cursor-pointer" @mouseenter="sel = i">
-        <rect v-if="i === sel" :x="i * (w + gap) - gap / 2" :y="0" :width="w + gap" :height="H" fill="#0d0d12" :opacity="0.035" :rx="6" />
+        <rect v-if="i === sel" :x="i * (w + gap) - gap / 2" :y="0" :width="w + gap" :height="H" :style="{ fill: 'var(--fu-band)' }" :opacity="0.035" :rx="6" />
         <Bar :x="i * (w + gap)" :y="H - (va / max) * H" :w="w" :h="(va / max) * H" :r="5" :color="color" :ids="ids" grad-key="a" />
         <Bar :x="i * (w + gap)" :y="H - (va / max) * H - g - (b[i] / max) * H" :w="w" :h="(b[i] / max) * H" :r="5" :color="color" :ids="ids" grad-key="a" tint />
-        <text :x="i * (w + gap) + w / 2" :y="H + 18" text-anchor="middle" font-size="11" :fill="i === sel ? '#202020' : '#8b8b91'">{{ labels[i] }}</text>
+        <text :x="i * (w + gap) + w / 2" :y="H + 18" text-anchor="middle" font-size="11" :style="{ fill: i === sel ? 'var(--fu-ink)' : 'var(--fu-axis)' }">{{ labels[i] }}</text>
       </g>
     </svg>
     <TipCard
@@ -49,7 +49,7 @@ const max = computed(() => Math.max(...props.a.map((v, i) => v + props.b[i])) * 
       :title="labels[sel] + ', total ' + (a[sel] + b[sel])"
       :rows="[
         { label: nameA, value: String(a[sel]), color },
-        { label: nameB, value: String(b[sel]), color: mix(color, 0.7) },
+        { label: nameB, value: String(b[sel]), color: soft(color, 0.7) },
       ]"
     />
   </div>

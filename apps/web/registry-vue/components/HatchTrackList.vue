@@ -15,10 +15,10 @@ const DEFAULT: HatchTrackRow[] = [
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { mix } from "./chart-kit";
+import { mix, soft } from "./chart-kit";
 
 const props = withDefaults(defineProps<{ rows?: HatchTrackRow[]; color?: string }>(), { rows: () => DEFAULT, color: "#fd4b23" });
-const hatch = computed(() => "repeating-linear-gradient(135deg, " + mix(props.color, 0.86) + " 0 1.3px, " + mix(props.color, 0.94) + " 1.3px 5px)");
+const hatch = computed(() => "repeating-linear-gradient(135deg, " + soft(props.color, 0.86) + " 0 1.3px, " + soft(props.color, 0.94) + " 1.3px 5px)");
 </script>
 
 <!-- Share of total in a list: gradient fill on a hatched pale track, value at the end. -->

@@ -37,7 +37,7 @@ export function SidebarNav({ groups = DEFAULT, brand = "Loopo" }: { groups?: typ
                 aria-current={on ? "page" : undefined}
                 className={cx(
                   "flex h-9 items-center gap-2.5 rounded-fu-md border px-2.5 text-[13px] font-medium transition-colors",
-                  on ? "border-fu-line-strong bg-[#ececed] text-fu-ink" : "border-transparent text-fu-muted hover:bg-fu-hover hover:text-fu-body",
+                  on ? "border-fu-line-strong bg-fu-selected text-fu-ink" : "border-transparent text-fu-muted hover:bg-fu-hover hover:text-fu-body",
                 )}
               >
                 <Icon name={it.icon} size={17} />

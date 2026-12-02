@@ -28,6 +28,17 @@
   --color-fu-negative-text: var(--fu-negative-text);
   --color-fu-warning-text: var(--fu-warning-text);
   --color-fu-accent-text: var(--fu-accent-text);
+  --color-fu-selected: var(--fu-selected);
+  --color-fu-track: var(--fu-track);
+  --color-fu-track-soft: var(--fu-track-soft);
+  --color-fu-grid: var(--fu-grid);
+  --color-fu-grid-base: var(--fu-grid-base);
+  --color-fu-axis: var(--fu-axis);
+  --color-fu-tooltip: var(--fu-tooltip);
+  --color-fu-tooltip-line: var(--fu-tooltip-line);
+  --color-fu-inset: var(--fu-inset);
+  --color-fu-band: var(--fu-band);
+  --color-fu-scrim: var(--fu-scrim);
   --radius-fu-xs: var(--fu-radius-xs);
   --radius-fu-sm: var(--fu-radius-sm);
   --radius-fu-md: var(--fu-radius-md);

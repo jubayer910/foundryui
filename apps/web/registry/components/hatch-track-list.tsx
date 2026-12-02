@@ -1,4 +1,4 @@
-import { mix } from "./chart-kit";
+import { mix, soft } from "./chart-kit";
 
 export interface HatchTrackRow {
   label: string;
@@ -15,7 +15,7 @@ const DEFAULT: HatchTrackRow[] = [
 
 /** Share of total in a list: gradient fill on a hatched pale track, value at the end. */
 export function HatchTrackList({ rows = DEFAULT, color = "#fd4b23" }: { rows?: HatchTrackRow[]; color?: string }) {
-  const hatch = "repeating-linear-gradient(135deg, " + mix(color, 0.86) + " 0 1.3px, " + mix(color, 0.94) + " 1.3px 5px)";
+  const hatch = "repeating-linear-gradient(135deg, " + soft(color, 0.86) + " 0 1.3px, " + soft(color, 0.94) + " 1.3px 5px)";
   return (
     <ul className="flex w-full flex-col gap-4">
       {rows.map((r) => (
