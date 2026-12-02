@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CIcon } from "@/components/site/chrome-icon";
 import type { Settings } from "@/lib/settings";
 import { LoveCard } from "@/components/site/love-card";
 import { findPost } from "@/lib/wall-of-love";
@@ -7,7 +8,7 @@ import { PlanSlot } from "@/components/site/plan-slot";
 import { NotPaidOnly } from "@/components/site/viewer-gate";
 import { Suspense } from "react";
 import Link from "next/link";
-import { JsonLd, ORG_ID, abs, faqLd, pageMeta } from "@/lib/seo";
+import { JsonLd, ORG_ID, STATS, abs, faqLd, pageMeta } from "@/lib/seo";
 import { items, systems } from "@/lib/catalog";
 import { FIGMA_TOTAL } from "@/lib/figma-library";
 import { dealAudience, dealEndText, dealRule, getPriceBook, usd, yearlySaving, type CheckoutOption, type PriceBook } from "@/lib/plans";
@@ -43,6 +44,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** One price as the card shows it, monthly or yearly. */
 type Price = { option: CheckoutOption | null; price: string; per: string; note: string; badge?: string; cta: string };
+/** One line on a plan card; `tip` opens from the ⓘ next to it. Every line must be true of the product today. */
+type Point = { t: string; tip?: string };
 type Card = {
   key: "free" | "pro";
   scene: string;
@@ -50,8 +53,11 @@ type Card = {
   fits: string;
   monthly: Price;
   yearly: Price;
-  points: string[];
+  points: Point[];
 };
+
+const charts = entries.filter((e) => e.category === "Charts").length;
+const systemNames = systems.map((s) => s.name).join(", ");
 
 function cards(pb: PriceBook): Card[] {
   const save = yearlySaving(pb);
@@ -67,7 +73,17 @@ function cards(pb: PriceBook): Card[] {
       fits: "Personal, learning and non-commercial projects.",
       monthly: freeP,
       yearly: freeP,
-      points: ["The Loopo system", fmt(free) + " free components in code", "15 dashboard templates", fmt(iconStats.line) + " stroke icons", "MCP server, 50 calls a day"],
+      points: [
+        { t: "The Loopo design system, free forever", tip: "A complete system: its components in React + Tailwind and its Figma kit, yours to use on personal projects." },
+        { t: fmt(free) + " free components in React + Tailwind" },
+        { t: TEMPLATES.length + " full dashboard templates", tip: "Whole screens (overview, analytics, settings and more) from all " + systems.length + " systems, ready to copy as code or paste into Figma." },
+        { t: "Copy to Figma as editable layers", tip: "Paste any free item into Figma as real auto-layout layers, not a picture." },
+        { t: fmt(iconStats.line) + " icons in Stroke and Sharp" },
+        { t: "MCP for your AI agent, 50 calls a day", tip: "Claude Code, Cursor, Codex or any MCP client can search and pull our components while it builds your screens." },
+        { t: "Open free components in v0" },
+        { t: "Light and dark mode" },
+        { t: "Personal and learning projects" },
+      ],
     },
     {
       key: "pro",
@@ -76,7 +92,18 @@ function cards(pb: PriceBook): Card[] {
       fits: "A solo founder shipping a product without a designer.",
       monthly: m({ option: "proMonthly", price: usd(pb.proMonthly), per: "a month", note: "1 person. Cancel any time.", cta: "Get Pro monthly" }, PRO_Y),
       yearly: PRO_Y,
-      points: ["All " + systems.length + " design systems", "Every component in code and Figma", "Full Figma kit per system", "Unlimited MCP and CLI", "New components every week"],
+      points: [
+        { t: "Everything in Free" },
+        { t: "All " + systems.length + " design systems", tip: systemNames + "." },
+        { t: fmt(STATS.coded) + " React components, checked against Figma", tip: "Each component's code is compared with its Figma frame before it ships." },
+        { t: fmt(charts) + " dashboard charts", tip: "Bars, lines, areas, donuts and more, each with its hover state." },
+        { t: "The full Figma kit for every system", tip: fmt(FIGMA_TOTAL) + " Figma components with variables, light and dark." },
+        { t: "All " + fmt(iconStats.total) + " icons in " + iconStats.styles + " styles", tip: "Stroke, Sharp, Solid, Duotone, Twotone and Bulk." },
+        { t: "Unlimited MCP and the CLI" },
+        { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
+        { t: "New components every week" },
+        { t: "Email support" },
+      ],
     },
   ];
 }
@@ -235,10 +262,7 @@ export default async function PricingPage() {
 
               <ul className="mt-5 flex flex-1 flex-col gap-2">
                 {c.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2 text-[13px]">
-                    <Icon name="check" size={15} className="mt-0.5 shrink-0" />
-                    {pt}
-                  </li>
+                  <FeatureLi key={pt.t} pt={pt} tone={c.key} />
                 ))}
               </ul>
               <PlanSlot card={c.key === "free" ? "free" : "pro"}>
@@ -469,11 +493,19 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
       {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
 
       <ul className="mt-5 flex flex-1 flex-col gap-2">
-        {["Everything in Pro, forever", "All " + systems.length + " systems, plus every future one", "Every future update, no renewals", "Unlimited MCP and CLI", "Dark mode when it ships"].map((pt) => (
-          <li key={pt} className="flex items-start gap-2 text-[13px]">
-            <Icon name="check" size={15} className="mt-0.5 shrink-0" />
-            {pt}
-          </li>
+        {(
+          [
+            { t: "Everything in Pro, forever" },
+            { t: "All " + systems.length + " systems, plus every future one", tip: systemNames + ", and each new system we add." },
+            { t: "Every future update, no renewals" },
+            { t: "Unlimited MCP and the CLI" },
+            { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
+            { t: "Light and dark mode for every component" },
+            { t: "Email support" },
+            { t: "7-day refund, no questions asked" },
+          ] as Point[]
+        ).map((pt) => (
+          <FeatureLi key={pt.t} pt={pt} tone="lifetime" />
         ))}
       </ul>
       <PlanSlot card="lifetime">
@@ -490,5 +522,34 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
         </NotPaidOnly>
       )}
     </div>
+  );
+}
+
+/**
+ * One feature line: a check in a tinted circle (neutral on Free, indigo on Pro, coral on Lifetime), the words
+ * (editable in admin → Pages), and an ⓘ that shows a short explanation on hover, focus or tap.
+ */
+function FeatureLi({ pt, tone }: { pt: Point; tone: "free" | "pro" | "lifetime" }) {
+  // Lifetime: the illustrations' coral, a soft tint with a deeper check so it reads clearly
+  const dot = tone === "lifetime" ? "bg-[#f2705a]/15 text-[#e0563d]" : tone === "pro" ? "bg-[#4b55e6]/12 text-[#4b55e6]" : "bg-chip text-ink-2";
+  return (
+    <li className="flex items-start gap-2.5 text-[13px] leading-[1.45]">
+      <span className={"mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full " + dot} aria-hidden="true">
+        <Icon name="check" size={11} />
+      </span>
+      <span className="min-w-0">
+        <span {...edv("pricing", pt.t)}>{pt.t}</span>
+        {pt.tip && (
+          <span className="group relative ml-1 inline-flex align-[-3px]">
+            <button type="button" aria-label={"About: " + pt.t} className="text-faint hover:text-ink focus-visible:text-ink">
+              <CIcon name="info-circle" size={14} />
+            </button>
+            <span role="tooltip" className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-1.5 w-[220px] -translate-x-1/2 rounded-[8px] bg-ink px-2.5 py-2 text-[12px] leading-snug text-white opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <span {...edv("pricing.tip", pt.tip)}>{pt.tip}</span>
+            </span>
+          </span>
+        )}
+      </span>
+    </li>
   );
 }
