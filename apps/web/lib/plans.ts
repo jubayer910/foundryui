@@ -230,9 +230,12 @@ export function dealRule(pb: PriceBook) {
   const after = usd(settings.prices.lifetimeAfter);
   if (deal.reason === "sold_out") {
     const taken = deal.showSpots ? "All " + deal.total + " launch spots are taken" : "The launch seats are filled";
-    return deal.after === "closed" ? taken + ", so Lifetime is closed." : taken + ". Lifetime is now " + after + ".";
+    return deal.after === "closed" ? taken + ", so Lifetime is closed." : taken + ". Lifetime is still available for " + after + ", paid once.";
   }
-  if (deal.reason === "ended") return deal.after === "closed" ? "The launch deal has ended, so Lifetime is closed." : "The launch deal has ended. Lifetime is now " + after + ".";
+  // Say "launch price", not "deal": "the Lifetime deal has ended" reads as if Lifetime itself is gone.
+  const was = usd(settings.prices.lifetimeDeal);
+  const until = deal.endsAt ? " ended on " + dealEndText(deal.endsAt).replace(/,.*$/, "") : " has ended";
+  if (deal.reason === "ended") return deal.after === "closed" ? "The " + was + " launch price" + until + ", so Lifetime is closed." : "The " + was + " launch price" + until + ". Lifetime is still available for " + after + ", paid once.";
   const end = deal.endsAt ? " or on " + dealEndText(deal.endsAt) : "";
   const when = deal.showSpots
     ? "When all " + deal.total + " spots are taken" + end
