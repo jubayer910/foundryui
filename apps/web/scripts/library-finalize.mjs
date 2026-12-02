@@ -305,6 +305,10 @@ async function finalizeDark() {
   const EXPORT = join(WEB, "../../packages/figma-library/export");
   const TH = Number((process.argv.find((a) => a.startsWith("--threshold=")) || "--threshold=99").slice(12));
   const only = process.argv.find((a) => a.startsWith("--systems="))?.slice(10).split(",");
+  const approvedRaw = JSON.parse(await readFile(join(EXPORT, "data-dark", "approved-extra.json"), "utf8").catch(() => "[]"));
+  const APPROVED = new Set(Array.isArray(approvedRaw) ? approvedRaw : Object.keys(approvedRaw)); // slugs
+  // rejected by eye (wrong capture, real defect): held whatever the score
+  const REJECTED = new Set(JSON.parse(await readFile(join(EXPORT, "data-dark", "rejected.json"), "utf8").catch(() => "[]")));
   const manifestFile = join(WEB, "lib/dark-previews.json");
   const manifest = JSON.parse(await readFile(manifestFile, "utf8").catch(() => "{}"));
   const report = [];
@@ -315,7 +319,9 @@ async function finalizeDark() {
     for (const r of qa) {
       const src = join(EXPORT, "out-dark", sys, r.slug + ".dark.tsx");
       const html = join(PREVIEW, sys, r.slug + ".dark.html");
-      const pass = r.score !== undefined && r.score >= TH && existsSync(join(PREVIEW, sys, r.slug + ".html")) && existsSync(src);
+      // approved by eye (data-dark/approved-extra.json, like light's data/approved-extra.json): the render matches the dark
+      // Figma frame by eye and only loses points to anti-aliasing / sub-pixel text drift
+      const pass = r.score !== undefined && !REJECTED.has(r.slug) && (r.score >= TH || APPROVED.has(r.slug)) && existsSync(join(PREVIEW, sys, r.slug + ".html")) && existsSync(src);
       delete manifest[r.slug];
       if (!pass) { held++; await rm(html, { force: true }); continue; }
       try {
