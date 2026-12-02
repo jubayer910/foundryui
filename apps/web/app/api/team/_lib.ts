@@ -1,5 +1,6 @@
 import "server-only";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
+import { getSettings } from "@/lib/settings";
 import { getSessionUser, type SessionUser } from "@/lib/auth";
 import { getDb, schema } from "@/lib/db";
 import { TEAM_SEATS, isTeamActive, memberTeam, team, teamMember } from "@/lib/plans";
@@ -29,14 +30,37 @@ export async function ownedTeam(ownerId: string) {
   return t ?? null;
 }
 
+/** Seats this owner paid for: a Team Lifetime purchase gives admin's teamLifetimeSeats, otherwise the Team plan's TEAM_SEATS. */
+async function seatsFor(ownerId: string) {
+  const db = await getDb();
+  const P = schema.purchase;
+  const [life] = await db
+    .select({ id: P.id })
+    .from(P)
+    .where(and(eq(P.userId, ownerId), eq(P.plan, "team"), eq(P.variant, "teamLifetime"), eq(P.status, "paid")))
+    .limit(1);
+  if (!life) return TEAM_SEATS;
+  const s = await getSettings();
+  return Math.max(TEAM_SEATS, s.plans.teamLifetimeSeats || 10);
+}
+
 /** Creates the owner's team (and the owner's own seat) the first time it is needed. Only for an active Team. */
 export async function ensureTeam(owner: SessionUser) {
+  const seats = await seatsFor(owner.id);
   const existing = await ownedTeam(owner.id);
-  if (existing) return existing;
+  if (existing) {
+    // a Team bought earlier, then Team Lifetime: grow to the seats paid for, never shrink
+    if (existing.seats < seats) {
+      const db = await getDb();
+      await db.update(team).set({ seats, updatedAt: new Date() }).where(eq(team.id, existing.id));
+      return { ...existing, seats };
+    }
+    return existing;
+  }
   const db = await getDb();
   const now = new Date();
   const id = "team_" + crypto.randomUUID();
-  await db.insert(team).values({ id, ownerId: owner.id, name: null, seats: TEAM_SEATS, createdAt: now, updatedAt: now }).onConflictDoNothing();
+  await db.insert(team).values({ id, ownerId: owner.id, name: null, seats, createdAt: now, updatedAt: now }).onConflictDoNothing();
   const t = (await ownedTeam(owner.id))!;
   await db
     .insert(teamMember)

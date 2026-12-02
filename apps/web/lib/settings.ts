@@ -11,18 +11,19 @@ export type Settings = {
     lifetimeAfter: number; // USD once, after the deal (used when deal.after = "price")
     teamMonthly: number; // USD per month, Team (5 seats); 0 = no monthly plan
     teamYearly: number; // USD per year, Team (5 seats)
+    teamLifetime: number; // USD once, Team Lifetime (plans.teamLifetimeSeats seats)
   };
   /** Lemon Squeezy variant IDs, one per paid option. Empty = that option shows the waitlist. */
-  variants: { proMonthly: string; proYearly: string; lifetimeDeal: string; lifetimeAfter: string; teamMonthly: string; teamYearly: string };
+  variants: { proMonthly: string; proYearly: string; lifetimeDeal: string; lifetimeAfter: string; teamMonthly: string; teamYearly: string; teamLifetime: string };
   /** External checkout page per option (e.g. a Contra product link), used when Lemon Squeezy checkout is not set up. Empty = waitlist. */
-  externalCheckout: { proMonthly: string; proYearly: string; lifetimeDeal: string; lifetimeAfter: string; teamMonthly: string; teamYearly: string };
+  externalCheckout: { proMonthly: string; proYearly: string; lifetimeDeal: string; lifetimeAfter: string; teamMonthly: string; teamYearly: string; teamLifetime: string };
   /**
    * Creem (creem.io, Merchant of Record) product IDs per paid option ("prod_..."), lib/creem.ts. Not secret: the
    * API key and webhook secret are Worker secrets (CREEM_API_KEY, CREEM_WEBHOOK_SECRET). Empty product = that
    * option falls back to Lemon Squeezy, then the Contra link, then the waitlist. preferContra: send buyers to the
    * Contra link (when the option has one) even while Creem is set up, to fall back fast.
    */
-  creem: { products: { proMonthly: string; proYearly: string; lifetimeDeal: string; lifetimeAfter: string; teamMonthly: string; teamYearly: string }; preferContra: boolean };
+  creem: { products: { proMonthly: string; proYearly: string; lifetimeDeal: string; lifetimeAfter: string; teamMonthly: string; teamYearly: string; teamLifetime: string }; preferContra: boolean };
   deal: {
     enabled: boolean;
     spotsTotal: number; // "first N buyers"
@@ -42,8 +43,10 @@ export type Settings = {
    * "compare at" price per option, 0 = none. lifetimeStrike: during the deal, cross out the after-deal price, a custom
    * price (strike.lifetime) or nothing.
    */
+  /** Which plan cards sell (admin → Pricing & deal → Plans). Hidden plans keep working for people who bought them. */
+  plans: { showPro: boolean; showLifetime: boolean; showTeamLifetime: boolean; teamLifetimeSeats: number };
   display: {
-    strike: { proMonthly: number; proYearly: number; teamMonthly: number; teamYearly: number; lifetime: number };
+    strike: { proMonthly: number; proYearly: number; teamMonthly: number; teamYearly: number; lifetime: number; teamLifetime: number };
     lifetimeStrike: "after" | "custom" | "none";
     showYearsOfPro: boolean;
     showDealRule: boolean;
@@ -80,12 +83,13 @@ export type Settings = {
 
 export const DEFAULT_SETTINGS: Settings = {
   // Option B with Lifetime launch at $49 (owner 2026-11-18, Documents/Design Library Platform/PRICING-PLAN.md): yearly + Lifetime, no monthly.
-  prices: { proMonthly: 0, proYearly: 39, lifetimeDeal: 49, lifetimeAfter: 99, teamMonthly: 0, teamYearly: 129 },
-  variants: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "" },
-  externalCheckout: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "" },
-  creem: { products: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "" }, preferContra: false },
+  prices: { proMonthly: 0, proYearly: 39, lifetimeDeal: 49, lifetimeAfter: 99, teamMonthly: 0, teamYearly: 129, teamLifetime: 549 },
+  variants: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "", teamLifetime: "" },
+  externalCheckout: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "", teamLifetime: "" },
+  creem: { products: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "", teamLifetime: "" }, preferContra: false },
+  plans: { showPro: true, showLifetime: true, showTeamLifetime: false, teamLifetimeSeats: 10 },
   deal: { enabled: true, spotsTotal: 100, after: "price", endsAt: "", showSpots: true, showTimer: true, startsAt: "" },
-  display: { strike: { proMonthly: 0, proYearly: 0, teamMonthly: 0, teamYearly: 0, lifetime: 0 }, lifetimeStrike: "after", showYearsOfPro: true, showDealRule: true },
+  display: { strike: { proMonthly: 0, proYearly: 0, teamMonthly: 0, teamYearly: 0, lifetime: 0, teamLifetime: 0 }, lifetimeStrike: "after", showYearsOfPro: true, showDealRule: true },
   support: { email: "support@ingotui.com", contactEmail: "support@ingotui.com", notify: true },
   announcement: { enabled: true, text: "Launch deal: Lifetime for $49 instead of $99, every future update included", href: "/pricing", more: [] },
   // photos off by default (owner 2026-12-02): the home hero already shows real faces, two rows of faces read twice

@@ -56,13 +56,13 @@ export const provenAt = (u: { emailVerified: boolean | null; createdAt: Date }, 
 /** What the user's rows entitle them to right now. */
 export async function entitlement(db: Db, userId: string, now = new Date()): Promise<PlanId> {
   const purchases = await db
-    .select({ plan: schema.purchase.plan, status: schema.purchase.status })
+    .select({ plan: schema.purchase.plan, status: schema.purchase.status, variant: schema.purchase.variant })
     .from(schema.purchase)
     .where(and(eq(schema.purchase.userId, userId), inArray(schema.purchase.status, LIVE_PURCHASE)));
   if (purchases.some((p) => p.plan === "lifetime")) return "lifetime";
   // A paid Pro/Team order is only a subscription payment (the subscription row decides);
   // a manual grant from admin (status "granted") counts on its own.
-  if (purchases.some((p) => p.plan === "team" && p.status === "granted")) return "team";
+  if (purchases.some((p) => p.plan === "team" && (p.status === "granted" || p.variant === "teamLifetime"))) return "team";
   const subs = await db
     .select({ plan: schema.subscription.plan, status: schema.subscription.status, endsAt: schema.subscription.endsAt })
     .from(schema.subscription)
@@ -96,6 +96,8 @@ export async function applyPlan(db: Db, user: { id: string; plan: string }, mode
 export const optionPlan = (k: VariantKey | null): { plan: PlanId; variant: string; interval?: "monthly" | "yearly" } | null =>
   k === "lifetimeDeal" || k === "lifetimeAfter"
     ? { plan: "lifetime", variant: k }
+    : k === "teamLifetime"
+      ? { plan: "team", variant: "teamLifetime" }
     : k === "proMonthly"
       ? { plan: "pro", variant: "monthly", interval: "monthly" }
       : k === "proYearly"

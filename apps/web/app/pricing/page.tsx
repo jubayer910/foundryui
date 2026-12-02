@@ -174,6 +174,7 @@ const Y = "hidden group-data-[billing=yearly]/plans:block";
 export default async function PricingPage() {
   const pb = await getPriceBook();
   const list = cards(pb);
+  const shownCards = 1 + (pb.settings.plans.showPro ? 1 : 0) + (pb.settings.plans.showLifetime ? 1 : 0) + (pb.settings.plans.showTeamLifetime ? 1 : 0);
   // quotes and buyer faces from admin → Wall of love
   const wall = pb.settings.wall;
   const quote = findPost(wall, wall.pricingQuote);
@@ -238,8 +239,9 @@ export default async function PricingPage() {
           <p className="text-[12px] text-mute" {...ed("pricing.prices-in-usd-7-day")}>Prices in USD. 7-day refund on every paid plan.</p>
         </div>
 
-        <div className="mt-3 grid gap-3 md:grid-cols-3">
-          {list.map((c) => (
+        {/* the cards admin → Pricing & deal → Plans has switched on; Free always shows */}
+        <div className={"mt-3 grid gap-3 " + (shownCards >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : shownCards === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+          {list.filter((c) => c.key === "free" || pb.settings.plans.showPro).map((c) => (
             <div key={c.key} id={c.key} className="card flex scroll-mt-6 flex-col p-5">
               <IlloTile scene={c.scene} label={c.name + " plan"} className="-mx-2 -mt-2 mb-5 h-[120px]" />
               <div className="flex min-h-[22px] items-center justify-between gap-2">
@@ -283,7 +285,8 @@ export default async function PricingPage() {
               </PlanSlot>
             </div>
           ))}
-          <LifetimeCard pb={pb} />
+          {pb.settings.plans.showLifetime && <LifetimeCard pb={pb} />}
+          {pb.settings.plans.showTeamLifetime && <TeamLifetimeCard pb={pb} />}
         </div>
       </div>
       {/* the three worries before paying, answered right under the buttons */}
@@ -351,7 +354,7 @@ export default async function PricingPage() {
         <IlloTile scene="founders" label="Team plan" className="hidden h-[88px] w-[120px] shrink-0 sm:block" />
         <div className="min-w-[220px] flex-1">
           <h2 id="team-h" className="text-[13px] font-medium" {...ed("pricing.team.h")}>
-            Buying for a team?
+            {pb.settings.plans.showTeamLifetime ? `More than ${pb.teamLifetimeSeats} people?` : "Buying for a team?"}
           </h2>
           <p className="mt-1 text-[13px] text-mute" {...ed("pricing.team.p")}>
             Tell us how many people. One bill, a login for each.
@@ -551,5 +554,56 @@ function FeatureLi({ pt, tone }: { pt: Point; tone: "free" | "pro" | "lifetime" 
         )}
       </span>
     </li>
+  );
+}
+
+/**
+ * Team Lifetime: one payment, a set number of seats (admin → Pricing & deal → Plans). The owner invites people by
+ * email from Account → Team; who they are is up to the buyer.
+ */
+function TeamLifetimeCard({ pb }: { pb: PriceBook }) {
+  const seats = pb.teamLifetimeSeats;
+  const price = pb.teamLifetime;
+  const strike = pb.settings.display.strike.teamLifetime;
+  const perSeat = price / seats;
+  return (
+    <div id="team-lifetime" className="card relative flex scroll-mt-6 flex-col p-5">
+      <IlloTile scene="founders" label="Team Lifetime plan" className="-mx-2 -mt-2 mb-5 h-[120px]" />
+      <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
+        <h2 className="text-[13px] font-medium" {...ed("pricing.teamlifetime")}>
+          Team Lifetime
+        </h2>
+        <span className="rounded-full bg-[#4b55e6]/10 px-2 py-0.5 text-[11px] font-medium text-[#4b55e6] tabular-nums">{seats} seats</span>
+      </div>
+      <p className="mt-4 flex items-baseline gap-1.5">
+        {strike > price && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>}
+        <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{usd(price)}</span>
+        <span className="text-[13px] text-mute" {...ed("pricing.teamlifetime.once")}>once</span>
+      </p>
+      <p className="text-[12px] text-mute">
+        <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat * 100) / 100)}</span> per seat. {seats} people, one payment.
+      </p>
+      <ul className="mt-5 flex flex-1 flex-col gap-2">
+        {(
+          [
+            { t: "Everything in Lifetime, for " + seats + " people" },
+            { t: seats + " seats, the owner included", tip: "Add people by email from Account, Team. Swap a seat any time." },
+            { t: "Each person gets their own login and MCP key" },
+            { t: "Every future system and update, no renewals" },
+            { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
+            { t: "Email support" },
+            { t: "7-day refund, no questions asked" },
+          ] as Point[]
+        ).map((pt) => (
+          <FeatureLi key={pt.t} pt={pt} tone="pro" />
+        ))}
+      </ul>
+      <form action="/api/checkout" method="post" className="mt-6">
+        <input type="hidden" name="option" value="teamLifetime" />
+        <button type="submit" className="btn-line w-full">
+          {"Get Team Lifetime for " + usd(price)}
+        </button>
+      </form>
+    </div>
   );
 }

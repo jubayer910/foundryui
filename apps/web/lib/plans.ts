@@ -6,7 +6,7 @@ import { getSettings, type Settings } from "./settings";
 
 /** Single source for plans and prices. Pricing, home, docs, llms.txt, account and admin read from here. */
 export type PlanId = "free" | "pro" | "team" | "lifetime";
-export type Option = "free" | "proMonthly" | "proYearly" | "teamMonthly" | "teamYearly" | "lifetime";
+export type Option = "free" | "proMonthly" | "proYearly" | "teamMonthly" | "teamYearly" | "lifetime" | "teamLifetime";
 
 /** Paid plans that unlock Pro items. */
 export const PAID_PLANS: PlanId[] = ["pro", "team", "lifetime"];
@@ -108,6 +108,9 @@ export type PriceBook = {
   proYearly: number;
   teamMonthly: number;
   teamYearly: number;
+  /** Team Lifetime: one payment for teamLifetimeSeats seats */
+  teamLifetime: number;
+  teamLifetimeSeats: number;
   /** false when the admin set the monthly prices to 0: yearly + Lifetime only */
   monthly: boolean;
   /** seats in one Team plan, the owner included */
@@ -132,6 +135,8 @@ export async function getPriceBook(now = Date.now()): Promise<PriceBook> {
     proYearly: settings.prices.proYearly,
     teamMonthly: settings.prices.teamMonthly,
     teamYearly: settings.prices.teamYearly,
+    teamLifetime: settings.prices.teamLifetime,
+    teamLifetimeSeats: Math.max(2, settings.plans.teamLifetimeSeats || 10),
     monthly: settings.prices.proMonthly > 0 && settings.prices.teamMonthly > 0,
     teamSeats: TEAM_SEATS,
     lifetime: closed ? null : dealActive ? settings.prices.lifetimeDeal : settings.prices.lifetimeAfter,
@@ -145,10 +150,10 @@ export const usd = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2))
 /* ---- W1 helpers (payments and pricing) ---- */
 
 /** What a buy button asks for. Lifetime resolves to the deal or after-deal variant at checkout time. */
-export type CheckoutOption = "proMonthly" | "proYearly" | "teamMonthly" | "teamYearly" | "lifetime";
-export const CHECKOUT_OPTIONS: CheckoutOption[] = ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetime"];
+export type CheckoutOption = "proMonthly" | "proYearly" | "teamMonthly" | "teamYearly" | "lifetime" | "teamLifetime";
+export const CHECKOUT_OPTIONS: CheckoutOption[] = ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetime", "teamLifetime"];
 export const isCheckoutOption = (v: unknown): v is CheckoutOption => typeof v === "string" && (CHECKOUT_OPTIONS as string[]).includes(v);
-export const isTeamOption = (o: string): o is "teamMonthly" | "teamYearly" => o === "teamMonthly" || o === "teamYearly";
+export const isTeamOption = (o: string): o is "teamMonthly" | "teamYearly" | "teamLifetime" => o === "teamMonthly" || o === "teamYearly" || o === "teamLifetime";
 
 /** Key into settings.variants / settings.prices. */
 export type VariantKey = keyof Settings["variants"];
@@ -196,6 +201,7 @@ export function optionPriceText(pb: PriceBook, option: CheckoutOption) {
   if (option === "proYearly") return usd(pb.proYearly) + " a year";
   if (option === "teamMonthly") return usd(pb.teamMonthly) + " a month";
   if (option === "teamYearly") return usd(pb.teamYearly) + " a year";
+  if (option === "teamLifetime") return usd(pb.teamLifetime) + " once, " + pb.teamLifetimeSeats + " seats";
   return pb.lifetime === null ? "closed" : usd(pb.lifetime) + " once";
 }
 
@@ -211,7 +217,9 @@ export const optionName = (option: string) =>
         ? "Team monthly"
         : option === "teamYearly"
           ? "Team yearly"
-          : option.startsWith("lifetime")
+          : option === "teamLifetime"
+            ? "Team Lifetime"
+            : option.startsWith("lifetime")
             ? "Lifetime"
             : "Free";
 
@@ -331,7 +339,8 @@ export async function isTeamActive(ownerId: string, ownerPlan?: string | null): 
     db
       .select({ id: P.id })
       .from(P)
-      .where(and(eq(P.userId, ownerId), eq(P.plan, "team"), eq(P.status, "granted")))
+      // a manual grant, or a paid Team Lifetime (one payment, seats forever)
+      .where(and(eq(P.userId, ownerId), eq(P.plan, "team"), or(eq(P.status, "granted"), and(eq(P.status, "paid"), eq(P.variant, "teamLifetime")))))
       .limit(1),
   ]);
   return sub.length > 0 || grant.length > 0;

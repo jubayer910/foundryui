@@ -31,7 +31,7 @@ const LIVE_API = "https://api.creem.io";
 const TEST_API = "https://test-api.creem.io";
 const SITE = "https://ingotui.com";
 
-export const PRODUCT_KEYS: VariantKey[] = ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetimeDeal", "lifetimeAfter"];
+export const PRODUCT_KEYS: VariantKey[] = ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetimeDeal", "lifetimeAfter", "teamLifetime"];
 export const PRODUCT_ID_RE = /^prod_[A-Za-z0-9]{1,64}$/;
 
 /* ------------------------------------------------------------------ config */

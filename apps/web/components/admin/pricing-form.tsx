@@ -14,6 +14,15 @@ type Values = {
   price_teamYearly: string;
   price_lifetimeDeal: string;
   price_lifetimeAfter: string;
+  price_teamLifetime: string;
+  variant_teamLifetime: string;
+  ext_teamLifetime: string;
+  creem_teamLifetime: string;
+  strike_teamLifetime: string;
+  showPro: boolean;
+  showLifetime: boolean;
+  showTeamLifetime: boolean;
+  teamLifetimeSeats: string;
   variant_proMonthly: string;
   variant_proYearly: string;
   variant_teamMonthly: string;
@@ -181,6 +190,31 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
     <form action={formAction} className="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-4">
         <fieldset className="card p-4">
+          <legend className="sr-only">Plans</legend>
+          <p className="text-[13px] font-medium">Plans on the pricing page</p>
+          <p className="mt-0.5 text-[12px] text-faint">Hide a plan to stop selling it. Everyone who already bought it keeps it.</p>
+          <div className="mt-3 flex flex-col gap-2">
+            <label className={toggleCls}>
+              <input type="checkbox" name="showPro" checked={v.showPro} onChange={(e) => set("showPro", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
+              Pro (yearly{Number(v.price_proMonthly) > 0 ? " and monthly" : ""})
+            </label>
+            <label className={toggleCls}>
+              <input type="checkbox" name="showLifetime" checked={v.showLifetime} onChange={(e) => set("showLifetime", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
+              Lifetime, 1 person
+            </label>
+            <label className={toggleCls}>
+              <input type="checkbox" name="showTeamLifetime" checked={v.showTeamLifetime} onChange={(e) => set("showTeamLifetime", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
+              Team Lifetime
+            </label>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {num("price_teamLifetime", "Team Lifetime price", "$", "once, for the whole team")}
+            {num("teamLifetimeSeats", "Team Lifetime seats", undefined, Number(v.price_teamLifetime) > 0 && Number(v.teamLifetimeSeats) > 0 ? `${usd((Number(v.price_teamLifetime) / Number(v.teamLifetimeSeats)).toFixed(2))} per seat, the owner included` : "people, the owner included")}
+          </div>
+          {v.showTeamLifetime && !v.creem_teamLifetime && <p className="mt-2 text-[12px] text-[#c62828]">Add the Team Lifetime Creem product ID below, or the button sends buyers to Talk to us.</p>}
+        </fieldset>
+
+        <fieldset className="card p-4">
           <legend className="sr-only">Prices</legend>
           <p className="text-[13px] font-medium">Prices (USD)</p>
           <div className="mt-3 grid grid-cols-2 gap-3">
@@ -202,6 +236,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             {num("strike_proMonthly", "Crossed out on Pro monthly", "$")}
             {num("strike_teamYearly", "Crossed out on Team yearly", "$")}
             {num("strike_teamMonthly", "Crossed out on Team monthly", "$")}
+            {num("strike_teamLifetime", "Crossed out on Team Lifetime", "$")}
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <label className="flex flex-col gap-1">
@@ -367,6 +402,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             {pid("creem_teamYearly", "Team yearly")}
             {pid("creem_lifetimeDeal", "Lifetime deal")}
             {pid("creem_lifetimeAfter", "Lifetime after deal")}
+            {pid("creem_teamLifetime", "Team Lifetime")}
           </div>
           <label className={toggleCls + " mt-3"}>
             <input type="checkbox" name="creem_preferContra" checked={v.creem_preferContra} onChange={(e) => set("creem_preferContra", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
@@ -385,6 +421,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             {num("variant_teamYearly", "Team yearly")}
             {num("variant_lifetimeDeal", "Lifetime deal")}
             {num("variant_lifetimeAfter", "Lifetime after deal")}
+            {num("variant_teamLifetime", "Team Lifetime")}
           </div>
         </fieldset>
 
@@ -399,6 +436,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             {link("ext_teamYearly", "Team yearly")}
             {link("ext_lifetimeDeal", "Lifetime deal")}
             {link("ext_lifetimeAfter", "Lifetime after deal")}
+            {link("ext_teamLifetime", "Team Lifetime")}
           </div>
         </fieldset>
 

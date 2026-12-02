@@ -7,7 +7,7 @@ import { PRODUCT_ID_RE } from "@/lib/creem";
 
 export type PricingState = { ok?: string; errors?: Record<string, string> };
 
-const PRICE_KEYS = ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetimeDeal", "lifetimeAfter"] as const;
+const PRICE_KEYS = ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetimeDeal", "lifetimeAfter", "teamLifetime"] as const;
 
 export async function savePricing(_prev: PricingState, f: FormData): Promise<PricingState> {
   const { user: me } = await requireStaff("pricing");
@@ -83,7 +83,7 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
 
   // Crossed-out "compare at" prices on the cards: 0 or empty = none.
   const strike = {} as Settings["display"]["strike"];
-  for (const k of ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetime"] as const) {
+  for (const k of ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetime", "teamLifetime"] as const) {
     const raw = str("strike_" + k);
     const n = raw === "" ? 0 : Number(raw);
     if (!Number.isFinite(n) || n < 0) errors["strike_" + k] = "A price, or empty for none";
@@ -96,6 +96,16 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
     lifetimeStrike: ls === "custom" || ls === "none" ? ls : "after",
     showYearsOfPro: f.get("showYearsOfPro") === "on",
     showDealRule: f.get("showDealRule") === "on",
+  };
+
+  // Which plan cards sell; hidden plans keep working for everyone who already bought them.
+  const seatsN = Number(str("teamLifetimeSeats"));
+  if (!Number.isInteger(seatsN) || seatsN < 2 || seatsN > 500) errors.teamLifetimeSeats = "Whole number, 2 to 500";
+  const plans: Settings["plans"] = {
+    showPro: f.get("showPro") === "on",
+    showLifetime: f.get("showLifetime") === "on",
+    showTeamLifetime: f.get("showTeamLifetime") === "on",
+    teamLifetimeSeats: Number.isInteger(seatsN) ? seatsN : 10,
   };
 
   if (Object.keys(errors).length) return { errors };
@@ -115,9 +125,10 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
   await setSetting("creem", creem);
   await setSetting("deal", dealNext);
   await setSetting("display", display);
+  await setSetting("plans", plans);
   await audit(me.email, "settings.pricing", "prices,variants,creem,deal", {
-    before: { prices: before.prices, variants: before.variants, externalCheckout: before.externalCheckout, creem: before.creem, deal: before.deal, display: before.display },
-    after: { prices, variants, externalCheckout, creem, deal: dealNext, display },
+    before: { prices: before.prices, variants: before.variants, externalCheckout: before.externalCheckout, creem: before.creem, deal: before.deal, display: before.display, plans: before.plans },
+    after: { prices, variants, externalCheckout, creem, deal: dealNext, display, plans },
   });
   revalidatePath("/pricing");
   revalidatePath("/", "layout");
