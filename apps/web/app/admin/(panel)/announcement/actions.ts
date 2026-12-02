@@ -12,15 +12,23 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
   const text = String(f.get("text") ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
   const href = String(f.get("href") ?? "").trim().slice(0, 300);
   if (enabled && !text) return { field: "text", err: "Write the bar text or turn the bar off.", at: Date.now() };
-  if (text.length > 140) return { field: "text", err: "Keep it under 140 characters.", at: Date.now() };
+  if (text.length > 160) return { field: "text", err: "Keep it under 160 characters.", at: Date.now() };
   if (href && (!/^(\/(?!\/)|https:\/\/)/.test(href) || /\s/.test(href))) return { field: "href", err: "Start the link with / (a page on the site) or https://.", at: Date.now() };
-  // more messages: one per line, "text | /link" (link optional)
-  const more = String(f.get("more") ?? "").split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 5).map((l) => {
-    const [t, h = ""] = l.split("|").map((x) => x.trim());
-    return { text: t.replace(/\s+/g, " ").slice(0, 140), href: /^(\/(?!\/)|https:\/\/)\S*$/.test(h) ? h.slice(0, 300) : "" };
+  // more messages: a JSON list from the form, each with its own show/hide switch
+  let rawMore: { text?: unknown; href?: unknown; off?: unknown }[] = [];
+  try {
+    const v = JSON.parse(String(f.get("more") ?? "[]"));
+    if (Array.isArray(v)) rawMore = v;
+  } catch {}
+  const more = rawMore.slice(0, 8).map((m) => {
+    const h = String(m.href ?? "").trim();
+    return { text: String(m.text ?? "").replace(/\s+/g, " ").trim().slice(0, 160), href: /^(\/(?!\/)|https:\/\/)\S*$/.test(h) ? h.slice(0, 300) : "", off: !!m.off };
   }).filter((m) => m.text);
+  const toneRaw = String(f.get("tone") ?? "ink");
+  const tone = toneRaw === "brand" || toneRaw === "plum" ? toneRaw : "ink";
+  const icon = f.get("icon") === "on";
   const before = (await getSettings()).announcement;
-  const after = { enabled, text, href, more };
+  const after = { enabled, text, href, more, tone, icon } as const;
   await setSetting("announcement", after);
   await audit(me.email, "settings.announcement", "announcement", { before, after });
   revalidatePath("/admin/announcement");

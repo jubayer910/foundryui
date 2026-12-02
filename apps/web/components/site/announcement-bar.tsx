@@ -10,7 +10,10 @@ const DEALISH = /\$\s?\d|\bdeals?\b|lifetime|discount|% off|\bsale\b|spots left|
 
 export type SiteDeal = { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean };
 type Msg = { text: string; href: string | null };
-type Site = { announcement: (Msg & { more?: Msg[] }) | null; deal: SiteDeal | null };
+export type BarTone = "ink" | "brand" | "plum";
+/** The Lifetime prices the bar's {price} and {after} stand for, whether or not a deal runs. */
+export type BarPrices = { price: number; after: number };
+type Site = { announcement: (Msg & { more?: Msg[]; tone?: BarTone; icon?: boolean }) | null; deal: SiteDeal | null; lifetime?: BarPrices };
 
 /** Admin-controlled bar above the page. Reads /api/site so prerendered pages stay static. Dismissal is remembered per text. */
 export function AnnouncementBar() {
@@ -77,7 +80,7 @@ export function AnnouncementBar() {
   const m = msgs[i % msgs.length];
   return (
     <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
-      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} onDismiss={() => {
+      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} onDismiss={() => {
         try {
           localStorage.setItem("ingot:bar", barKey(site.announcement!));
         } catch {}
@@ -90,23 +93,67 @@ export function AnnouncementBar() {
 /** Dismissal is remembered for this exact set of messages; any change shows the bar again. */
 const barKey = (a: Msg & { more?: Msg[] }) => [a.text, ...(a.more ?? []).map((x) => x.text)].join("\n");
 
+const TONE: Record<BarTone, { bar: string; dim: string; strong: string }> = {
+  ink: { bar: "bg-ink text-white", dim: "text-white/70", strong: "text-white" },
+  brand: { bar: "bg-[#1b1d4a] text-[#c9ccff]", dim: "text-[#c9ccff]/75", strong: "text-white" },
+  plum: { bar: "bg-[#2a1220] text-[#f39ac6]", dim: "text-[#f39ac6]/80", strong: "text-[#ff8cc6]" },
+};
+const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+
+/**
+ * The bar text with the owner's placeholders filled in: {price} (Lifetime price now), {after} (price after the deal),
+ * {timer} (live countdown to the deal's end), {spots} (spots left); **words** are bold.
+ */
+function Rich({ text, deal, prices, strong, onEnd }: { text: string; deal: SiteDeal | null; prices?: BarPrices; strong: string; onEnd?: () => void }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\{price\}|\{after\}|\{timer\}|\{spots\})/g).filter(Boolean);
+  const fill = (t: string): React.ReactNode =>
+    t === "{price}"
+      ? prices ? money(prices.price) : ""
+      : t === "{after}"
+        ? prices ? money(prices.after) : ""
+        : t === "{spots}"
+          ? deal ? String(deal.left) : ""
+          : t === "{timer}"
+            ? deal?.endsAt && msLeft(deal.endsAt) > 0 ? <DealCountdown key={deal.endsAt} endsAt={deal.endsAt} prefix="" onEnd={onEnd} className="font-medium" /> : ""
+            : t;
+  return (
+    <>
+      {parts.map((t, i) =>
+        t.startsWith("**") ? (
+          <strong key={i} className={"font-semibold " + strong}>
+            {t.slice(2, -2).split(/(\{price\}|\{after\}|\{spots\})/g).map((x, j) => <span key={j}>{fill(x)}</span>)}
+          </strong>
+        ) : (
+          <span key={i}>{fill(t)}</span>
+        ),
+      )}
+    </>
+  );
+}
+
 /** The bar itself, shared with the admin live preview. */
-export function BarView({ text, href, deal, ended, onDismiss, preview }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean }) {
-  const timer = !!deal && deal.showTimer && !!deal.endsAt && msLeft(deal.endsAt) > 0;
-  const spots = !!deal && deal.showSpots && !ended;
+export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "ink", icon, prices }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean; tone?: BarTone; icon?: boolean; prices?: BarPrices }) {
+  const t = TONE[tone] ?? TONE.ink;
+  // the owner placed the countdown or spots in the text themselves: don't add them again at the end
+  const inline = /\{timer\}|\{spots\}/.test(text);
+  const timer = !inline && !!deal && deal.showTimer && !!deal.endsAt && msLeft(deal.endsAt) > 0;
+  const spots = !inline && !!deal && deal.showSpots && !ended;
   const body = (
     <>
-      <span className="font-medium">{text}</span>
-      {(timer || spots || ended) && (
-        <span className="inline-flex items-center gap-x-2 text-white/70">
+      <span className="font-medium">
+        {icon && <CIcon name="bolt" size={14} className={"mr-1 inline-block shrink-0 align-[-2px] " + t.strong} />}
+        <Rich text={text} deal={deal} prices={prices} strong={t.strong} />
+      </span>
+      {(timer || spots || (ended && !inline)) && (
+        <span className={"inline-flex items-center gap-x-2 " + t.dim}>
           {ended ? (
-            <span className="inline-flex items-center gap-1 text-white">
+            <span className={"inline-flex items-center gap-1 " + t.strong}>
               <CIcon name="clock" size={13} />
               Deal ended
             </span>
           ) : (
             timer && (
-              <span className="inline-flex items-center gap-1 text-white">
+              <span className={"inline-flex items-center gap-1 " + t.strong}>
                 <CIcon name="clock" size={13} />
                 <DealCountdown key={deal!.endsAt} endsAt={deal!.endsAt!} />
               </span>
@@ -119,11 +166,12 @@ export function BarView({ text, href, deal, ended, onDismiss, preview }: { text:
           )}
         </span>
       )}
+      {href && !preview && <span aria-hidden="true">→</span>}
     </>
   );
   const wrap = "inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-0.5 motion-safe:animate-[bar-in_300ms_ease-out]";
   return (
-    <div className={"relative bg-ink px-9 py-2 text-center text-[12px] leading-snug text-white" + (preview ? " rounded-[8px]" : "")}>
+    <div className={"relative px-9 py-2 text-center text-[12px] leading-snug " + t.bar + (preview ? " rounded-[8px]" : "")}>
       {href && !preview ? (
         <Link href={href} className={wrap + " hover:underline"}>
           {body}
@@ -136,7 +184,7 @@ export function BarView({ text, href, deal, ended, onDismiss, preview }: { text:
           type="button"
           aria-label="Dismiss announcement"
           onClick={onDismiss}
-          className="absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+          className={"absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full hover:bg-white/10 " + t.dim}
         >
           <CIcon name="x" size={13} />
         </button>

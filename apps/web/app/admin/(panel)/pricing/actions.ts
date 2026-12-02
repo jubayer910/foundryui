@@ -71,6 +71,33 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
     else if (endMs > Date.now() + 366 * 86400000) errors.deal_endsAt = "Keep the end within a year";
   }
 
+  // Optional start: before it the deal price is not on sale yet ("upcoming").
+  const rawStart = str("deal_startsAt");
+  const startMs = dealEndMs(rawStart);
+  let startsAt = "";
+  if (rawStart && startMs === null) errors.deal_startsAt = "Pick a valid date and time";
+  else if (startMs !== null) {
+    startsAt = new Date(startMs).toISOString();
+    if (endMs !== null && startMs >= endMs) errors.deal_startsAt = "The start must be before the end";
+  }
+
+  // Crossed-out "compare at" prices on the cards: 0 or empty = none.
+  const strike = {} as Settings["display"]["strike"];
+  for (const k of ["proMonthly", "proYearly", "teamMonthly", "teamYearly", "lifetime"] as const) {
+    const raw = str("strike_" + k);
+    const n = raw === "" ? 0 : Number(raw);
+    if (!Number.isFinite(n) || n < 0) errors["strike_" + k] = "A price, or empty for none";
+    else if (n > 100000) errors["strike_" + k] = "That looks too high";
+    strike[k] = Math.round((Number.isFinite(n) ? n : 0) * 100) / 100;
+  }
+  const ls = str("lifetimeStrike");
+  const display: Settings["display"] = {
+    strike,
+    lifetimeStrike: ls === "custom" || ls === "none" ? ls : "after",
+    showYearsOfPro: f.get("showYearsOfPro") === "on",
+    showDealRule: f.get("showDealRule") === "on",
+  };
+
   if (Object.keys(errors).length) return { errors };
 
   const dealNext: Settings["deal"] = {
@@ -80,15 +107,17 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
     endsAt,
     showSpots: f.get("deal_showSpots") === "on",
     showTimer: f.get("deal_showTimer") === "on",
+    startsAt,
   };
   await setSetting("prices", prices);
   await setSetting("variants", variants);
   await setSetting("externalCheckout", externalCheckout);
   await setSetting("creem", creem);
   await setSetting("deal", dealNext);
+  await setSetting("display", display);
   await audit(me.email, "settings.pricing", "prices,variants,creem,deal", {
-    before: { prices: before.prices, variants: before.variants, externalCheckout: before.externalCheckout, creem: before.creem, deal: before.deal },
-    after: { prices, variants, externalCheckout, creem, deal: dealNext },
+    before: { prices: before.prices, variants: before.variants, externalCheckout: before.externalCheckout, creem: before.creem, deal: before.deal, display: before.display },
+    after: { prices, variants, externalCheckout, creem, deal: dealNext, display },
   });
   revalidatePath("/pricing");
   revalidatePath("/", "layout");

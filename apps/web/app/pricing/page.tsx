@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Settings } from "@/lib/settings";
 import { LoveCard } from "@/components/site/love-card";
 import { findPost } from "@/lib/wall-of-love";
 import { PageHero } from "@/components/site/hero/page-hero";
@@ -221,6 +222,10 @@ export default async function PricingPage() {
               {[c.monthly, c.yearly].map((p, i) => (
                 <div key={i} className={c.monthly === c.yearly ? (i ? "hidden" : "") : i ? Y : M}>
                   <p className="mt-4 flex items-baseline gap-1.5">
+                    {/* crossed-out "compare at" price from admin → Pricing & deal → On the cards */}
+                    {p.option && (pb.settings.display.strike[p.option as keyof Settings["display"]["strike"]] ?? 0) > 0 && (
+                      <span className="text-[17px] text-faint tabular-nums line-through">{usd(pb.settings.display.strike[p.option as keyof Settings["display"]["strike"]])}</span>
+                    )}
                     <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums" {...edv("pricing", p.price)}>{p.price}</span>
                     <span className="text-[13px] text-mute" {...edv("pricing", p.per)}>{p.per}</span>
                   </p>
@@ -428,6 +433,10 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
   const closed = pb.lifetime === null;
   const after = usd(pb.settings.prices.lifetimeAfter);
   const running = !closed && pb.dealActive;
+  // what is crossed out next to the Lifetime price (admin → Pricing & deal → On the cards)
+  const d = pb.settings.display;
+  const strike = d.lifetimeStrike === "none" ? 0 : d.lifetimeStrike === "custom" ? d.strike.lifetime : running ? pb.settings.prices.lifetimeAfter : 0;
+  const shown = closed ? pb.settings.prices.lifetimeAfter : pb.lifetime!;
   return (
     <div id="lifetime" className="card relative flex scroll-mt-6 flex-col p-5 shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
       <IlloTile scene="ingots" label="Lifetime plan" className="-mx-2 -mt-2 mb-5 h-[120px]" />
@@ -448,12 +457,12 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
         </div>
       </div>
       <p className="mt-4 flex items-baseline gap-1.5">
+        {strike > shown && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>}
         <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(pb.lifetime!)}</span>
-        {running && <span className="text-[15px] text-faint tabular-nums line-through" {...edv("pricing", after)}>{after}</span>}
         <span className="text-[13px] text-mute" {...ed("pricing.once")}>once</span>
       </p>
       <p className="text-[12px] text-mute">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
-      {!closed && !running && pb.settings.prices.proYearly > 0 && (
+      {d.showYearsOfPro && !closed && !running && pb.settings.prices.proYearly > 0 && (
         <p className="mt-1 text-[12px] text-ink-2">{`The price of ${(pb.settings.prices.lifetimeAfter / pb.settings.prices.proYearly).toFixed(1).replace(/\.0$/, "")} years of Pro. Yours forever.`}</p>
       )}
       {running && deal.showTimer && deal.endsAt ? <LifetimeCountdown endsAt={deal.endsAt} /> : null}
@@ -475,7 +484,7 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
           </button>
         </form>
       </PlanSlot>
-      {deal.enabled && (
+      {deal.enabled && d.showDealRule && (
         <NotPaidOnly>
           <p className="mt-2 text-[11px] leading-snug text-mute">{dealRule(pb)}</p>
         </NotPaidOnly>

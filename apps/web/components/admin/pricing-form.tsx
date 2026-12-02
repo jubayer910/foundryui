@@ -40,6 +40,16 @@ type Values = {
   deal_endsAt: string;
   deal_showSpots: boolean;
   deal_showTimer: boolean;
+  /** UTC ISO or "" */
+  deal_startsAt: string;
+  strike_proMonthly: string;
+  strike_proYearly: string;
+  strike_teamMonthly: string;
+  strike_teamYearly: string;
+  strike_lifetime: string;
+  lifetimeStrike: "after" | "custom" | "none";
+  showYearsOfPro: boolean;
+  showDealRule: boolean;
   ann_enabled: boolean;
   ann_text: string;
   ann_href: string;
@@ -94,6 +104,8 @@ export type CreemSetup = { apiKey: boolean; mode: "test" | "live" | null; webhoo
 
 export function PricingForm({ initial, sold, action, creem }: { initial: Values; sold: number; action: (s: PricingState, f: FormData) => Promise<PricingState>; creem: CreemSetup }) {
   const [v, setV] = useState<Values>(initial);
+  const [runDays, setRunDays] = useState("7");
+  const [runHours, setRunHours] = useState("0");
   const [state, formAction, pending] = useActionState(action, {});
   const set = <K extends keyof Values>(k: K, val: Values[K]) => setV((p) => ({ ...p, [k]: val }));
   const err = (k: string) => state.errors?.[k];
@@ -157,7 +169,8 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
   const endPassed = hasEnd && mounted && msLeft(v.deal_endsAt) <= 0;
   const soldOut = v.deal_enabled && left === 0;
   const ended = v.deal_enabled && !soldOut && endPassed;
-  const dealActive = v.deal_enabled && !soldOut && !ended;
+  const upcoming = v.deal_enabled && !!v.deal_startsAt && mounted && msLeft(v.deal_startsAt) > 0;
+  const dealActive = v.deal_enabled && !soldOut && !ended && !upcoming;
   const closed = (soldOut || ended) && v.after === "closed";
   const belowSold = total < sold;
   const endLocal = mounted && hasEnd ? new Date(v.deal_endsAt).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
@@ -178,6 +191,40 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             {num("price_lifetimeDeal", "Lifetime deal", "$", "while the deal runs")}
             {num("price_lifetimeAfter", "Lifetime after deal", "$", "after the deal ends")}
           </div>
+        </fieldset>
+
+        <fieldset className="card p-4">
+          <legend className="sr-only">On the cards</legend>
+          <p className="text-[13px] font-medium">On the cards</p>
+          <p className="mt-0.5 text-[12px] text-faint">A crossed-out price shows before the real price on that card. Empty = nothing crossed out.</p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {num("strike_proYearly", "Crossed out on Pro yearly", "$")}
+            {num("strike_proMonthly", "Crossed out on Pro monthly", "$")}
+            {num("strike_teamYearly", "Crossed out on Team yearly", "$")}
+            {num("strike_teamMonthly", "Crossed out on Team monthly", "$")}
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <label className="flex flex-col gap-1">
+              <span className="text-[12px] text-mute">Crossed out on Lifetime</span>
+              <select name="lifetimeStrike" value={v.lifetimeStrike} onChange={(e) => set("lifetimeStrike", e.target.value as Values["lifetimeStrike"])} className={inputCls}>
+                <option value="after">The after-deal price, while the deal runs</option>
+                <option value="custom">A price I choose, always</option>
+                <option value="none">Nothing</option>
+              </select>
+            </label>
+            {v.lifetimeStrike === "custom" ? num("strike_lifetime", "Crossed-out Lifetime price", "$") : <input type="hidden" name="strike_lifetime" value={v.strike_lifetime} />}
+          </div>
+          <div className="mt-4 flex flex-col gap-2">
+            <label className={toggleCls}>
+              <input type="checkbox" name="showYearsOfPro" checked={v.showYearsOfPro} onChange={(e) => set("showYearsOfPro", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
+              Show “The price of N years of Pro” on Lifetime (when no deal runs)
+            </label>
+            <label className={toggleCls}>
+              <input type="checkbox" name="showDealRule" checked={v.showDealRule} onChange={(e) => set("showDealRule", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
+              Show the small deal rule under the Lifetime button
+            </label>
+          </div>
+          <p className="mt-3 text-[12px] text-faint">Every word on the cards (names, points, buttons) is in Content, Pages, Pricing.</p>
         </fieldset>
 
         <fieldset className="card p-4">
@@ -205,6 +252,43 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
                 <p className="text-[18px] font-medium tabular-nums">{belowSold ? "Too low" : left}</p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-4">
+            <label className="flex flex-col gap-1">
+              <span className="text-[12px] text-mute">Deal starts at{tz ? ` (your time, ${tz})` : ""}, optional</span>
+              <input type="datetime-local" value={mounted ? toLocalInput(v.deal_startsAt) : ""} onChange={(e) => set("deal_startsAt", fromLocalInput(e.target.value))} aria-invalid={!!err("deal_startsAt")} className={inputCls + " sm:max-w-[260px]"} />
+            </label>
+            <input type="hidden" name="deal_startsAt" value={v.deal_startsAt} />
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <button type="button" onClick={() => set("deal_startsAt", plus(0))} className="btn-line !h-7 !px-2.5 !text-[12px]">Now</button>
+              <button type="button" onClick={() => set("deal_startsAt", "")} disabled={!v.deal_startsAt} className="btn-line !h-7 !px-2.5 !text-[12px] disabled:opacity-50">Clear</button>
+            </div>
+            <p className={"mt-1.5 text-[12px] " + (err("deal_startsAt") ? "text-[#c62828]" : "text-faint")}>
+              {err("deal_startsAt") ?? (v.deal_startsAt ? (mounted && msLeft(v.deal_startsAt) > 0 ? "Scheduled: the deal price goes on sale at that time." : "Started.") : "Empty: the deal is on as soon as it's switched on.")}
+            </p>
+          </div>
+
+          <div className="mt-4">
+            <span className="text-[12px] text-mute">Run for</span>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <input aria-label="Days" inputMode="numeric" value={runDays} onChange={(e) => setRunDays(e.target.value.replace(/\D/g, ""))} className={inputCls + " !w-16"} />
+              <span className="text-[12px] text-mute">days</span>
+              <input aria-label="Hours" inputMode="numeric" value={runHours} onChange={(e) => setRunHours(e.target.value.replace(/\D/g, ""))} className={inputCls + " !w-16"} />
+              <span className="text-[12px] text-mute">hours</span>
+              <button
+                type="button"
+                onClick={() => {
+                  const from = v.deal_startsAt && msLeft(v.deal_startsAt) > 0 ? Date.parse(v.deal_startsAt) : Date.now();
+                  const ms = ((Number(runDays) || 0) * 24 + (Number(runHours) || 0)) * H;
+                  if (ms > 0) set("deal_endsAt", new Date(from + ms).toISOString());
+                }}
+                className="btn-line !h-8 !px-3 !text-[12px]"
+              >
+                Set the end
+              </button>
+            </div>
+            <p className="mt-1.5 text-[12px] text-faint">Sets “Deal ends at” to that long after the start (or after now).</p>
           </div>
 
           <div className="mt-4">
@@ -368,6 +452,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             name="Pro yearly"
             price={usd(v.price_proYearly)}
             per="per year"
+            strike={Number(v.strike_proYearly) > 0 ? usd(v.strike_proYearly) : undefined}
             note={Number.isFinite(yearlyMonthly) && yearlyMonthly > 0 ? `${usd(yearlyMonthly.toFixed(2))} a month${saving > 0 ? `, save ${saving}%` : ""}` : "Billed yearly"}
             missing={!v.variant_proYearly && !v.creem_proYearly && !v.ext_proYearly}
           />
@@ -377,7 +462,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             <PreviewCard
               name="Lifetime deal"
               price={usd(v.price_lifetimeDeal)}
-              strike={usd(v.price_lifetimeAfter)}
+              strike={v.lifetimeStrike === "none" ? undefined : v.lifetimeStrike === "custom" ? (Number(v.strike_lifetime) > 0 ? usd(v.strike_lifetime) : undefined) : usd(v.price_lifetimeAfter)}
               per="once"
               note={v.deal_showSpots ? `${left} of ${total} spots left` : "Spots hidden"}
               meter={v.deal_showSpots && total ? left / total : undefined}

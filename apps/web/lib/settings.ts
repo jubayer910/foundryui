@@ -34,10 +34,33 @@ export type Settings = {
     showSpots: boolean;
     /** Show the countdown to endsAt (only when endsAt is set). */
     showTimer: boolean;
+    /** Optional start as a UTC ISO string: before it, the deal price is not on sale yet. "" = starts when switched on. */
+    startsAt: string;
+  };
+  /**
+   * What the pricing cards show besides the price (admin → Pricing & deal → On the cards). strike: a crossed-out
+   * "compare at" price per option, 0 = none. lifetimeStrike: during the deal, cross out the after-deal price, a custom
+   * price (strike.lifetime) or nothing.
+   */
+  display: {
+    strike: { proMonthly: number; proYearly: number; teamMonthly: number; teamYearly: number; lifetime: number };
+    lifetimeStrike: "after" | "custom" | "none";
+    showYearsOfPro: boolean;
+    showDealRule: boolean;
   };
   support: { email: string; contactEmail: string; notify: boolean };
   /** `more`: extra messages the bar rotates to every 5 seconds (admin → Announcement). */
-  announcement: { enabled: boolean; text: string; href: string; more: { text: string; href: string }[] };
+  announcement: {
+    enabled: boolean;
+    text: string;
+    href: string;
+    /** extra messages; `off` keeps one saved but not shown */
+    more: { text: string; href: string; off?: boolean }[];
+    /** colours of the bar: ink (black), brand (indigo) or plum */
+    tone?: "ink" | "brand" | "plum";
+    /** a lightning icon before the text */
+    icon?: boolean;
+  };
   /** Sidebar sign-up card for signed-out visitors (admin → Announcement). Text is the owner's; avatars are image URLs
    *  or, when empty, the first letter of the newest members' names. */
   signupCard: { enabled: boolean; title: string; note: string; button: string; avatars: string[]; showAvatars: boolean };
@@ -55,7 +78,8 @@ export const DEFAULT_SETTINGS: Settings = {
   variants: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "" },
   externalCheckout: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "" },
   creem: { products: { proMonthly: "", proYearly: "", lifetimeDeal: "", lifetimeAfter: "", teamMonthly: "", teamYearly: "" }, preferContra: false },
-  deal: { enabled: true, spotsTotal: 100, after: "price", endsAt: "", showSpots: true, showTimer: true },
+  deal: { enabled: true, spotsTotal: 100, after: "price", endsAt: "", showSpots: true, showTimer: true, startsAt: "" },
+  display: { strike: { proMonthly: 0, proYearly: 0, teamMonthly: 0, teamYearly: 0, lifetime: 0 }, lifetimeStrike: "after", showYearsOfPro: true, showDealRule: true },
   support: { email: "support@ingotui.com", contactEmail: "support@ingotui.com", notify: true },
   announcement: { enabled: true, text: "Launch deal: Lifetime for $49 instead of $99, every future update included", href: "/pricing", more: [] },
   // photos off by default (owner 2026-12-02): the home hero already shows real faces, two rows of faces read twice

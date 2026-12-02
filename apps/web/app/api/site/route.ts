@@ -15,7 +15,11 @@ export async function GET() {
       signupCard: c.enabled ? { title: c.title, note: c.note, button: c.button || "Sign up", avatars: c.showAvatars ? c.avatars.slice(0, 5) : [], showAvatars: !!c.showAvatars } : null,
       // faces under the home hero buttons (admin → Wall of love)
       heroFaces: facesFor(book.settings.wall, book.settings.wall.heroFaces).slice(0, 5),
-      announcement: a.enabled && a.text ? { text: a.text, href: a.href || null, more: (a.more ?? []).filter((m) => m.text).map((m) => ({ text: m.text, href: m.href || null })) } : null,
+      announcement: a.enabled && a.text
+        ? { text: a.text, href: a.href || null, tone: a.tone ?? "ink", icon: !!a.icon, more: (a.more ?? []).filter((m) => m.text && !m.off).map((m) => ({ text: m.text, href: m.href || null })) }
+        : null,
+      // what {price} and {after} stand for in the bar text
+      lifetime: { price: book.lifetime ?? book.settings.prices.lifetimeAfter, after: book.settings.prices.lifetimeAfter },
       // Only while the deal is really on sale (enabled, spots left, before the end date).
       deal: book.dealActive
         ? { price: book.settings.prices.lifetimeDeal, left: d.left, total: d.total, endsAt: d.endsAt, showSpots: d.showSpots, showTimer: d.showTimer }

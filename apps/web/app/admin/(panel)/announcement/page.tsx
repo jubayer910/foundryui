@@ -17,7 +17,11 @@ export default async function AdminAnnouncement() {
       <AdminHead title="Announcement" sub="The bar above every page of the site.">
         <Tag tone={live ? "good" : "plain"}>{live ? "On" : "Off"}</Tag>
       </AdminHead>
-      <AnnouncementForm initial={a} deal={book.dealActive ? { left: book.deal.left, total: book.deal.total } : null} />
+      <AnnouncementForm
+        initial={a}
+        prices={{ price: book.lifetime ?? book.settings.prices.lifetimeAfter, after: book.settings.prices.lifetimeAfter }}
+        deal={book.dealActive ? { price: book.settings.prices.lifetimeDeal, left: book.deal.left, total: book.deal.total, endsAt: book.deal.endsAt, showSpots: book.deal.showSpots, showTimer: book.deal.showTimer } : null}
+      />
       <SignupCardForm initial={book.settings.signupCard} />
     </div>
   );

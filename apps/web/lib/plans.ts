@@ -15,7 +15,7 @@ export const isPaid = (plan: string | null | undefined) => plan === "pro" || pla
 /** Seats in one Team plan, the owner included. */
 export const TEAM_SEATS = 5;
 
-export type DealReason = "disabled" | "sold_out" | "ended";
+export type DealReason = "disabled" | "upcoming" | "sold_out" | "ended";
 export type Deal = {
   enabled: boolean;
   total: number;
@@ -25,6 +25,8 @@ export type Deal = {
   after: Settings["deal"]["after"];
   /** Real end date (UTC ISO) or null when the deal has no end date. */
   endsAt: string | null;
+  /** Start (UTC ISO) or null; before it the deal is "upcoming", not on sale. */
+  startsAt: string | null;
   /** The end date has passed. */
   ended: boolean;
   /** The deal price is on sale right now: enabled, spots left and before endsAt. */
@@ -44,10 +46,11 @@ export function dealEndMs(endsAt: string | null | undefined): number | null {
 }
 
 /** The one rule for "is the deal price on sale": enabled AND spots left AND (no end date OR now < end). Checkout, pricing, /api/site and admin all use it. */
-export function dealState(d: { enabled: boolean; left: number; endsAt: string | null | undefined }, now = Date.now()): { active: boolean; ended: boolean; reason: DealReason | null } {
+export function dealState(d: { enabled: boolean; left: number; endsAt: string | null | undefined; startsAt?: string | null }, now = Date.now()): { active: boolean; ended: boolean; reason: DealReason | null } {
   const end = dealEndMs(d.endsAt);
+  const start = dealEndMs(d.startsAt);
   const ended = end !== null && now >= end;
-  const reason: DealReason | null = !d.enabled ? "disabled" : d.left <= 0 ? "sold_out" : ended ? "ended" : null;
+  const reason: DealReason | null = !d.enabled ? "disabled" : start !== null && now < start ? "upcoming" : d.left <= 0 ? "sold_out" : ended ? "ended" : null;
   return { active: reason === null, ended, reason };
 }
 
@@ -78,7 +81,9 @@ export async function getDeal(s?: Settings, now = Date.now()): Promise<Deal> {
   const left = Math.max(0, total - sold);
   const end = dealEndMs(settings.deal.endsAt);
   const endsAt = end === null ? null : new Date(end).toISOString();
-  const st = dealState({ enabled: settings.deal.enabled, left, endsAt }, now);
+  const start = dealEndMs(settings.deal.startsAt);
+  const startsAt = start === null ? null : new Date(start).toISOString();
+  const st = dealState({ enabled: settings.deal.enabled, left, endsAt, startsAt }, now);
   return {
     enabled: settings.deal.enabled,
     total,
@@ -87,6 +92,7 @@ export async function getDeal(s?: Settings, now = Date.now()): Promise<Deal> {
     soldOut: left === 0,
     after: settings.deal.after,
     endsAt,
+    startsAt,
     ended: st.ended,
     active: st.active,
     reason: st.reason,
