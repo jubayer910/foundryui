@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { audit, requireStaff } from "@/lib/admin";
 import { getSettings, setSetting } from "@/lib/settings";
 
-export type AnnouncementState = { ok?: string; err?: string; field?: "text" | "href"; at?: number };
+export type AnnouncementState = { ok?: string; err?: string; field?: "text" | "href" | "cd"; at?: number };
 
 /** Save the announcement bar (settings.announcement). The bar reads /api/site, so it updates within a minute. */
 export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): Promise<AnnouncementState> {
@@ -27,8 +27,15 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
   const toneRaw = String(f.get("tone") ?? "ink");
   const tone = toneRaw === "brand" || toneRaw === "plum" ? toneRaw : "ink";
   const icon = f.get("icon") === "on";
+  const bold = f.get("bold") === "on";
+  const tail = String(f.get("tail") ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
+  const cdOn = f.get("cd_on") === "on";
+  const cdRaw = String(f.get("cd_endsAt") ?? "").trim();
+  const cdMs = cdRaw ? Date.parse(cdRaw) : NaN;
+  if (cdOn && !Number.isFinite(cdMs)) return { field: "cd", err: "Pick when the countdown ends.", at: Date.now() };
+  const countdown = { on: cdOn, endsAt: Number.isFinite(cdMs) ? new Date(cdMs).toISOString() : "" };
   const before = (await getSettings()).announcement;
-  const after = { enabled, text, href, more, tone, icon } as const;
+  const after = { enabled, text, href, more, tone, icon, bold, tail, countdown } as const;
   await setSetting("announcement", after);
   await audit(me.email, "settings.announcement", "announcement", { before, after });
   revalidatePath("/admin/announcement");

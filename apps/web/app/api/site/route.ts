@@ -16,7 +16,16 @@ export async function GET() {
       // faces under the home hero buttons (admin → Wall of love)
       heroFaces: facesFor(book.settings.wall, book.settings.wall.heroFaces).slice(0, 5),
       announcement: a.enabled && a.text
-        ? { text: a.text, href: a.href || null, tone: a.tone ?? "ink", icon: !!a.icon, more: (a.more ?? []).filter((m) => m.text && !m.off).map((m) => ({ text: m.text, href: m.href || null })) }
+        ? {
+            text: a.text,
+            href: a.href || null,
+            tone: a.tone ?? "ink",
+            icon: !!a.icon,
+            bold: !!a.bold,
+            tail: a.tail || "",
+            // the bar's own countdown: only while switched on and still in the future
+            countdown: a.countdown?.on && a.countdown.endsAt && Date.parse(a.countdown.endsAt) > Date.now() ? a.countdown.endsAt : null,
+            more: (a.more ?? []).filter((m) => m.text && !m.off).map((m) => ({ text: m.text, href: m.href || null })) }
         : null,
       // what {price} and {after} stand for in the bar text
       lifetime: { price: book.lifetime ?? book.settings.prices.lifetimeAfter, after: book.settings.prices.lifetimeAfter },

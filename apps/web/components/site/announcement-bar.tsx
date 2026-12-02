@@ -13,7 +13,7 @@ type Msg = { text: string; href: string | null };
 export type BarTone = "ink" | "brand" | "plum";
 /** The Lifetime prices the bar's {price} and {after} stand for, whether or not a deal runs. */
 export type BarPrices = { price: number; after: number };
-type Site = { announcement: (Msg & { more?: Msg[]; tone?: BarTone; icon?: boolean }) | null; deal: SiteDeal | null; lifetime?: BarPrices };
+type Site = { announcement: (Msg & { more?: Msg[]; tone?: BarTone; icon?: boolean; bold?: boolean; tail?: string; countdown?: string | null }) | null; deal: SiteDeal | null; lifetime?: BarPrices };
 
 /** Admin-controlled bar above the page. Reads /api/site so prerendered pages stay static. Dismissal is remembered per text. */
 export function AnnouncementBar() {
@@ -65,7 +65,8 @@ export function AnnouncementBar() {
   // Rotate through the messages every 5 seconds; pause while hovered or focused (WCAG 2.2.2).
   // the first message carries the deal timer and spots; buyers get only the non-deal news
   const all: (Msg & { deal: boolean })[] = site?.announcement ? [{ ...site.announcement, deal: true }, ...(site.announcement.more ?? []).map((m) => ({ ...m, deal: false }))] : [];
-  const msgs = paid ? all.filter((m) => !DEALISH.test(m.text) && !(m.deal && site?.deal)) : all;
+  // buyers: drop any message with price or deal words, counting the main message's words after the countdown too
+  const msgs = paid ? all.filter((m) => !DEALISH.test(m.text + " " + (m.deal ? (site?.announcement?.tail ?? "") : "")) && !(m.deal && site?.deal)) : all;
   const [i, setI] = useState(0);
   const paused = useRef(false);
   useEffect(() => {
@@ -80,7 +81,7 @@ export function AnnouncementBar() {
   const m = msgs[i % msgs.length];
   return (
     <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
-      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} onDismiss={() => {
+      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
         try {
           localStorage.setItem("ingot:bar", barKey(site.announcement!));
         } catch {}
@@ -132,17 +133,38 @@ function Rich({ text, deal, prices, strong, onEnd }: { text: string; deal: SiteD
 }
 
 /** The bar itself, shared with the admin live preview. */
-export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "ink", icon, prices }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean; tone?: BarTone; icon?: boolean; prices?: BarPrices }) {
+export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "ink", icon, prices, bold, tail, countdown }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean; tone?: BarTone; icon?: boolean; prices?: BarPrices; bold?: boolean; tail?: string; countdown?: string | null }) {
+  const [cdDone, setCdDone] = useState(false);
+  const ownTimer = !!countdown && !cdDone && msLeft(countdown) > 0;
   const t = TONE[tone] ?? TONE.ink;
   // the owner placed the countdown or spots in the text themselves: don't add them again at the end
-  const inline = /\{timer\}|\{spots\}/.test(text);
+  // the owner's own countdown replaces the deal's timer and spots at the end
+  const inline = /\{timer\}|\{spots\}/.test(text) || !!countdown || !!tail;
   const timer = !inline && !!deal && deal.showTimer && !!deal.endsAt && msLeft(deal.endsAt) > 0;
   const spots = !inline && !!deal && deal.showSpots && !ended;
   const body = (
     <>
       <span className="font-medium">
         {icon && <CIcon name="bolt" size={14} className={"mr-1 inline-block shrink-0 align-[-2px] " + t.strong} />}
-        <Rich text={text} deal={deal} prices={prices} strong={t.strong} />
+        {bold ? (
+          <strong className={"font-semibold " + t.strong}>
+            <Rich text={text} deal={deal} prices={prices} strong={t.strong} />
+          </strong>
+        ) : (
+          <Rich text={text} deal={deal} prices={prices} strong={t.strong} />
+        )}
+        {ownTimer && (
+          <>
+            {" "}
+            <DealCountdown key={countdown!} endsAt={countdown!} prefix="" onEnd={() => setCdDone(true)} className={t.strong} />
+          </>
+        )}
+        {tail && (
+          <span className={t.dim}>
+            {" "}
+            <Rich text={tail} deal={deal} prices={prices} strong={t.strong} />
+          </span>
+        )}
       </span>
       {(timer || spots || (ended && !inline)) && (
         <span className={"inline-flex items-center gap-x-2 " + t.dim}>

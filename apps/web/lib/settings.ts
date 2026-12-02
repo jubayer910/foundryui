@@ -60,6 +60,12 @@ export type Settings = {
     tone?: "ink" | "brand" | "plum";
     /** a lightning icon before the text */
     icon?: boolean;
+    /** the first part (text) in bold */
+    bold?: boolean;
+    /** a countdown after the first part, to a time the owner sets here; it stops at zero and then hides */
+    countdown?: { on: boolean; endsAt: string };
+    /** words after the countdown, e.g. "– get everything for $99 now" */
+    tail?: string;
   };
   /** Sidebar sign-up card for signed-out visitors (admin → Announcement). Text is the owner's; avatars are image URLs
    *  or, when empty, the first letter of the newest members' names. */

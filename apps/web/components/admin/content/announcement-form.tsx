@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useState } from "react";
 import { saveAnnouncement, type AnnouncementState } from "@/app/admin/(panel)/announcement/actions";
 import { BarView, type BarTone, type SiteDeal } from "@/components/site/announcement-bar";
 import { input, saveBar } from "@/components/admin/ui";
@@ -7,18 +7,26 @@ import { CIco } from "./icons";
 
 type More = { text: string; href: string; off?: boolean };
 type Props = {
-  initial: { enabled: boolean; text: string; href: string; more?: More[]; tone?: BarTone; icon?: boolean };
+  initial: { enabled: boolean; text: string; href: string; more?: More[]; tone?: BarTone; icon?: boolean; bold?: boolean; tail?: string; countdown?: { on: boolean; endsAt: string } };
   /** the deal as the site sees it now (for the preview's spots and countdown), or null when it isn't on sale */
   deal: SiteDeal | null;
   prices: { price: number; after: number };
 };
 
-const TOKENS: [string, string][] = [
-  ["{price}", "Lifetime price now"],
-  ["{after}", "Price after the deal"],
-  ["{timer}", "Live countdown to the deal's end"],
-  ["{spots}", "Spots left"],
-];
+/** datetime-local value in the browser's zone ↔ UTC ISO */
+const toLocal = (iso: string) => {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return "";
+  const d = new Date(t);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+const fromLocal = (v: string) => (v && Number.isFinite(new Date(v).getTime()) ? new Date(v).toISOString() : "");
+const later = (h: number) => {
+  const d = new Date(Date.now() + h * 3600000);
+  d.setSeconds(0, 0);
+  return d.toISOString();
+};
 const TONES: [BarTone, string, string][] = [
   ["ink", "Black", "bg-ink"],
   ["brand", "Indigo", "bg-[#1b1d4a]"],
@@ -38,20 +46,19 @@ export function AnnouncementForm({ initial, deal, prices }: Props) {
   const [tone, setTone] = useState<BarTone>(initial.tone ?? "ink");
   const [icon, setIcon] = useState(!!initial.icon);
   const [more, setMore] = useState<More[]>(initial.more ?? []);
-  const textRef = useRef<HTMLInputElement>(null);
+  const [bold, setBold] = useState(initial.bold ?? false);
+  const [tail, setTail] = useState(initial.tail ?? "");
+  const [cdOn, setCdOn] = useState(!!initial.countdown?.on);
+  const [cdEnd, setCdEnd] = useState(initial.countdown?.endsAt ?? "");
   const err = (f: string) => (state.err && state.field === f ? state.err : null);
   const ring = (f: string) => (err(f) ? " !shadow-[inset_0_0_0_1px_#c0392b]" : "");
 
-  const insert = (tok: string) => {
-    const el = textRef.current;
-    const at = el?.selectionStart ?? text.length;
-    const next = text.slice(0, at) + tok + text.slice(el?.selectionEnd ?? at);
-    setText(next);
-    requestAnimationFrame(() => {
-      el?.focus();
-      el?.setSelectionRange(at + tok.length, at + tok.length);
-    });
-  };
+  const cdLive = cdOn && !!cdEnd && Date.parse(cdEnd) > Date.now();
+  const bar = (w?: string) => (
+    <div className={w}>
+      <BarView preview text={text} href={href || null} deal={deal} tone={tone} icon={icon} prices={prices} bold={bold} tail={tail} countdown={cdLive ? cdEnd : null} />
+    </div>
+  );
   const setM = (i: number, v: Partial<More>) => setMore(more.map((m, j) => (j === i ? { ...m, ...v } : m)));
   const moveM = (i: number, d: -1 | 1) => {
     const j = i + d;
@@ -66,6 +73,7 @@ export function AnnouncementForm({ initial, deal, prices }: Props) {
     <form action={action} className="mt-5 flex flex-col gap-5">
       <input type="hidden" name="more" value={JSON.stringify(more)} />
       <input type="hidden" name="tone" value={tone} />
+      <input type="hidden" name="cd_endsAt" value={cdEnd} />
 
       <section className="card overflow-hidden" aria-label="Preview">
         <p className="flex items-center gap-2 border-b border-hair px-4 py-2 text-[12px] text-mute">
@@ -75,10 +83,8 @@ export function AnnouncementForm({ initial, deal, prices }: Props) {
         <div className="flex flex-col gap-3 bg-tile p-4">
           {enabled && text ? (
             <>
-              <BarView preview text={text} href={href || null} deal={deal} tone={tone} icon={icon} prices={prices} />
-              <div className="w-[375px] max-w-full">
-                <BarView preview text={text} href={href || null} deal={deal} tone={tone} icon={icon} prices={prices} />
-              </div>
+              {bar()}
+              {bar("w-[375px] max-w-full")}
               {shownMore.length > 0 && <p className="text-[12px] text-mute">Then, every 5 seconds: {shownMore.map((m) => `“${m.text}”`).join(", ")}</p>}
             </>
           ) : (
@@ -86,7 +92,7 @@ export function AnnouncementForm({ initial, deal, prices }: Props) {
           )}
         </div>
         <p className="border-t border-hair px-4 py-2 text-[12px] text-faint">
-          {deal ? `The countdown runs to the deal's end date in Pricing & deal${deal.endsAt ? "" : " (none set yet, so {timer} shows nothing)"}.` : "The Lifetime deal isn't on sale right now, so {timer} and {spots} show nothing."} Visitors can close the bar; it comes back when the text changes.
+          The countdown stops at zero and then hides by itself. Visitors can close the bar; it comes back when the text changes.
         </p>
       </section>
 
@@ -96,25 +102,47 @@ export function AnnouncementForm({ initial, deal, prices }: Props) {
           Show the bar on every page of the site
         </label>
 
+        <p className="text-[12px] text-mute">The bar reads left to right: <b className="text-ink-2">1</b> first part, <b className="text-ink-2">2</b> countdown, <b className="text-ink-2">3</b> text after, then an arrow when it links somewhere. Write each part exactly as you want it.</p>
+
         <label className="flex flex-col gap-1">
           <span className="flex text-[12px] text-mute">
-            Main message
+            1. First part
             <span className={"ml-auto tabular-nums " + (text.length > 160 ? "text-[#9b1c1c]" : "text-faint")}>{text.length} / 160</span>
           </span>
-          <input ref={textRef} name="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="**Ingot UI Lifetime goes up to {after}** in {timer}, get everything for {price} now" className={input + ring("text")} />
+          <input name="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Ingot UI Lifetime goes up to $149 in" className={input + ring("text")} />
           {err("text") && <span className="text-[12px] text-[#9b1c1c]">{err("text")}</span>}
-          <span className="mt-1 flex flex-wrap items-center gap-1.5">
-            <span className="text-[12px] text-faint">Insert:</span>
-            {TOKENS.map(([tok, label]) => (
-              <button key={tok} type="button" onClick={() => insert(tok)} title={label} className="rounded-full bg-tile px-2 py-0.5 font-fu-mono text-[11.5px] text-ink-2 hover:bg-chip">
-                {tok}
-              </button>
-            ))}
-            <button type="button" onClick={() => insert("**bold words**")} className="rounded-full bg-tile px-2 py-0.5 text-[11.5px] font-semibold text-ink-2 hover:bg-chip">
-              **Bold**
-            </button>
-          </span>
-          <span className="text-[12px] text-faint">The placeholders fill in by themselves from Pricing & deal, so the bar never shows an old price.</span>
+          <label className="mt-1 flex cursor-pointer items-center gap-2 text-[13px]">
+            <input type="checkbox" name="bold" checked={bold} onChange={(e) => setBold(e.target.checked)} className="size-4 accent-[#0b0b0b]" />
+            Bold
+          </label>
+        </label>
+
+        <div className="flex flex-col gap-1">
+          <label className="flex cursor-pointer items-center gap-2 text-[13px]">
+            <input type="checkbox" name="cd_on" checked={cdOn} onChange={(e) => setCdOn(e.target.checked)} className="size-4 accent-[#0b0b0b]" />
+            2. Countdown
+          </label>
+          {cdOn && (
+            <div className="mt-1 flex flex-col gap-1.5 pl-6">
+              <span className="text-[12px] text-mute">Ends at (your time)</span>
+              <input type="datetime-local" value={toLocal(cdEnd)} onChange={(e) => setCdEnd(fromLocal(e.target.value))} className={input + " sm:max-w-[260px]" + ring("cd")} />
+              <span className="flex flex-wrap gap-1.5">
+                {[["+24 h", 24], ["+3 days", 72], ["+7 days", 168]].map(([l, h]) => (
+                  <button key={l} type="button" onClick={() => setCdEnd(later(h as number))} className="btn-line !h-7 !px-2.5 !text-[12px]">
+                    {l}
+                  </button>
+                ))}
+              </span>
+              <span className={"text-[12px] " + (err("cd") ? "text-[#9b1c1c]" : "text-faint")}>
+                {err("cd") ?? (cdEnd ? (Date.parse(cdEnd) > Date.now() ? `Shows as “1d 04h 31m 35s” until ${new Date(cdEnd).toLocaleString()}, then hides.` : "That time has passed, so the countdown is hidden. Pick a new time.") : "Pick when it ends.")}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <label className="flex flex-col gap-1">
+          <span className="text-[12px] text-mute">3. Text after (optional)</span>
+          <input name="tail" value={tail} onChange={(e) => setTail(e.target.value)} maxLength={160} placeholder="– get everything for $99 now" className={input} />
         </label>
 
         <label className="flex flex-col gap-1">
