@@ -1,12 +1,15 @@
 // Runs inside the Figma Desktop Bridge (via new Function). args: {sys, file, off, lim}
+// Dark run (args.dark): args.pairs = [[mainId, darkInstanceId], ...] from the "Foundry Library · Dark" page; each dark
+// instance is serialized (its paints already resolve to the Dark mode) and saved under the MAIN id; args.url = own receiver.
 // For each Foundry Library component: posts a compact node tree (/node) and a 1x PNG (/png) to the local receiver.
 if (figma.root.name.toLowerCase() !== args.file.toLowerCase()) throw new Error("wrong file " + figma.root.name);
 const P = figma.root.children.find((p) => p.name === "Foundry Library");
 // with explicit ids, load the page without switching the owner's view
-if (args.ids) await P.loadAsync(); else await figma.setCurrentPageAsync(P);
+if (args.ids || args.dark) await P.loadAsync(); else await figma.setCurrentPageAsync(P);
+if (args.dark) await figma.root.children.find((p) => p.name === "Foundry Library · Dark").loadAsync();
 const L = [];
 for (const s of P.children) if (s.type === "SECTION" && !/\/ (Templates)$/.test(s.name)) for (const c of s.children) if (c.type === "COMPONENT" || c.type === "COMPONENT_SET") L.push(c);
-const U = "http://localhost:9231";
+const U = args.url || "http://localhost:9231";
 const IMGS = new Set();
 const hex = (c) => "#" + [c.r, c.g, c.b].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -207,16 +210,22 @@ async function ser(n, parent) {
   return o;
 }
 let ok = 0; const err = []; const t0 = Date.now();
-const LIST = args.ids ? await Promise.all(args.ids.map((i) => figma.getNodeByIdAsync(i))) : L.slice(args.off, args.off + args.lim);
+const LIST = args.dark ? await Promise.all(args.pairs.map((p) => figma.getNodeByIdAsync(p[1]))) : args.ids ? await Promise.all(args.ids.map((i) => figma.getNodeByIdAsync(i))) : L.slice(args.off, args.off + args.lim);
+const KEY = args.dark ? new Map(args.pairs.map((p) => [p[1], p[0]])) : null;
 const timing = [];
 for (const c of LIST) {
   const tc = Date.now();
   if (Date.now() - t0 > (args.budget || 30000)) break;
   globalThis.__fuSer = { sys: args.sys, done: ok + err.length, of: LIST.length };
+  // dark run: the preview page's grid frames clip, which would cut shadows out of the render bounds and the PNG;
+  // unclip the instance's ancestors for this export only and put every flag back afterwards
+  const unclip = [];
+  if (KEY) for (let p = c.parent; p && p.type !== "PAGE"; p = p.parent) if (p.clipsContent) { unclip.push(p); p.clipsContent = false; }
   try {
-    const id = c.id.replace(/[:;]/g, "-");
+    const id = (KEY ? KEY.get(c.id) : c.id).replace(/[:;]/g, "-");
     if (c.findAll(() => true).length > (args.maxNodes || 1200)) { err.push(id + ":too-large"); continue; }
     const tree = await ser(c, null);
+    if (KEY) tree.t = "COMPONENT"; // same root type as the light export of the main component
     // the PNG export includes shadow bleed: remember where the box sits inside it
     const rb = c.absoluteRenderBounds, bb = c.absoluteBoundingBox;
     if (rb && bb) tree.rb = [Math.round(bb.x - rb.x), Math.round(bb.y - rb.y)];
@@ -233,6 +242,7 @@ for (const c of LIST) {
     if (r1.ok && r2_.ok) ok++; else err.push(id);
     timing.push(c.name.split("/").pop() + ":" + (Date.now() - tc));
   } catch (e) { err.push(c.id + ":" + String(e).slice(0, 80)); }
+  finally { for (const p of unclip) p.clipsContent = true; }
   if ((ok + err.length) % (args.yieldEvery || 50) === 0) await new Promise((r) => setTimeout(r, 0));
   args.done = (args.done || 0) + 1;
 }

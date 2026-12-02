@@ -12,6 +12,12 @@
  *
  * Idempotent: already-finalised files are left as they are, and a preview is only
  * re-rendered when its code file is newer. Usage: node scripts/library-finalize.mjs [--force]
+ *
+ * --dark [--systems=abotix,...] [--threshold=99]: dark live previews instead (nothing above runs, light files are
+ * never read for writing). Source: packages/figma-library/export/out-dark/<sys>/<slug>.dark.tsx (made by
+ * `qa.mjs <sys> --dark` + `regen.mjs <sys> --dark`), made copy-ready in place, rendered to
+ * public/library-preview/<sys>/<slug>.dark.html (same page as the light file plus color-scheme: dark) for every slug
+ * that has a light preview and scored >= threshold in data-dark/<sys>/qa.json; lib/dark-previews.json is merged.
  */
 import { readFile, writeFile, readdir, mkdir, stat, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -25,6 +31,7 @@ const PREVIEW = join(WEB, "public/library-preview");
 const ICONS = join(WEB, "../../packages/icons/react");
 const TMP = join(WEB, "node_modules/.cache/ingot-preview");
 const FORCE = process.argv.includes("--force");
+const DARK = process.argv.includes("--dark");
 
 if (!existsSync(CODE)) {
   console.log("library-finalize: no public/library-code, skipping");
@@ -109,10 +116,9 @@ const SURFACE_CATS = new Set(["Charts", "Tables and lists", "Cards and panels", 
 const ITEM = new Map(JSON.parse(await readFile(join(WEB, "lib/figma-items.json"), "utf8")).map((i) => [i.slug, i]));
 const SURFACE_MARK = "data-ingot-surface";
 /** The code wrapped in its system's card, or null when it already has a surface or should stay bare. */
-function addSurface(code, sys, slug) {
+function addSurface(code, sys, slug, card = SURFACE[sys]) {
   if (code.includes(SURFACE_MARK)) return null;
   const it = ITEM.get(slug);
-  const card = SURFACE[sys];
   if (!it || !card || !SURFACE_CATS.has(it.category) || (it.h ?? 0) < 60 || (it.w ?? 0) < 120) return null;
   const fnAt = code.search(/^export function /m);
   if (fnAt < 0) return null;
@@ -145,11 +151,11 @@ function addSurface(code, sys, slug) {
 
 // --- preview page
 const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Inter:wght@300..700&display=swap";
-const page = (title, body, script = "", pad = 32) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+const page = (title, body, script = "", pad = 32, dark = false) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">${dark ? '<meta name="color-scheme" content="dark">' : ""}
 <title>${title.replace(/[<&]/g, "")} preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}">
-<style>html,body{margin:0;padding:0;background:transparent}body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}*,*::before,*::after{box-sizing:border-box}#c{display:inline-block;padding:${pad}px}</style>
+<style>${dark ? ":root{color-scheme:dark}" : ""}html,body{margin:0;padding:0;background:transparent}body{font-family:'Geist',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}*,*::before,*::after{box-sizing:border-box}#c{display:inline-block;padding:${pad}px}</style>
 </head><body><div id="c">${body}</div>${script}</body></html>
 `;
 
@@ -162,7 +168,7 @@ await mkdir(TMP, { recursive: true });
 // per-component bundle that hydrates the server-rendered markup.
 const RT_ENTRY = join(TMP, "_rt-entry.mjs");
 await writeFile(RT_ENTRY, 'import * as react from "react"; import * as jsxr from "react/jsx-runtime"; import { hydrateRoot } from "react-dom/client"; window.FuRT = { react, jsxr, hydrateRoot };');
-await build({ entryPoints: [RT_ENTRY], bundle: true, minify: true, format: "iife", outfile: join(PREVIEW, "_rt.js"), define: { "process.env.NODE_ENV": '"production"' }, nodePaths: [join(WEB, "node_modules")], logLevel: "error" });
+if (!DARK) await build({ entryPoints: [RT_ENTRY], bundle: true, minify: true, format: "iife", outfile: join(PREVIEW, "_rt.js"), define: { "process.env.NODE_ENV": '"production"' }, nodePaths: [join(WEB, "node_modules")], logLevel: "error" });
 const globals = {
   name: "fu-globals",
   setup(b) {
@@ -175,6 +181,12 @@ async function hydrateScript(file, fn) {
   await writeFile(entry, `import { ${fn} } from ${JSON.stringify(file.replace(/\.mjs$/, ".src.tsx"))};\nwindow.FuRT.hydrateRoot(document.getElementById("c"), <${fn} />);`);
   const r = await build({ entryPoints: [entry], bundle: true, minify: true, format: "iife", write: false, jsx: "automatic", plugins: [globals], logLevel: "error" });
   return '<script src="../_rt.js"></script><script>' + r.outputFiles[0].text.replace(/<\/script/gi, "<\\/script") + "</script>";
+}
+
+if (DARK) {
+  await finalizeDark();
+  await rm(TMP, { recursive: true, force: true });
+  process.exit(0);
 }
 
 let finalized = 0, rendered = 0, skipped = 0, surfaced = 0;
@@ -269,3 +281,83 @@ console.log(`library-finalize: specs for ${Object.keys(specs).length} components
 console.log(`library-finalize: ${surfaced} bare composites given their system's card surface`);
 console.log(`library-finalize: ${finalized} code files made self-contained, ${rendered} previews rendered, ${skipped} up to date, ${failed.length} failed`);
 if (failed.length) console.log("  failed: " + failed.slice(0, 20).join("; ") + (failed.length > 20 ? " …" : ""));
+
+// --- dark live previews (--dark). The system's card surface in Dark: each colour of the light card is looked up among
+// the file's colour variables (data-dark/<sys>/vars.json, first mode = the light preview's mode) and swapped for the
+// variable's Dark value, preferring a surface/background variable for the fill and a border variable for the hairline.
+async function darkCard(sys) {
+  const card = SURFACE[sys];
+  const vars = JSON.parse(await readFile(join(WEB, "../../packages/figma-library/export/data-dark", sys, "vars.json"), "utf8").catch(() => "[]"));
+  if (!card || !vars.length) return null;
+  const swap = (hex, roles) => {
+    const hits = vars.filter((v) => { const ms = Object.values(v.m); return ms[0] && ms[0][0] === hex.toLowerCase() && ms[0][1] === 1; });
+    const darkOf = (v) => { const k = Object.keys(v.m).find((n) => /dark/i.test(n) && !/original/i.test(n)); return k && v.m[k][1] === 1 ? v.m[k][0] : null; };
+    // roles: most specific name first (bg/surface before any other white surface, border/default before dividers)
+    const best = roles.map((re) => hits.find((v) => re.test(v.n) && darkOf(v))).find(Boolean) || hits.find((v) => darkOf(v));
+    return best ? darkOf(best) : null;
+  };
+  const bg = swap(card.background, [/^bg\/surface$/i, /^(bg|surface)\/(card|surface)$/i, /^(bg|surface)\//i, /surface|card/i]);
+  let missing = !bg;
+  const shadow = card.boxShadow.replace(/#[0-9a-f]{6}/gi, (h) => { const d = swap(h, [/^border\/default$/i, /^border\/(card|subtle)$/i, /^border\/(?!.*raised)/i, /border|line/i]); if (!d) missing = true; return d || h; });
+  return missing ? null : { ...card, background: bg, boxShadow: shadow };
+}
+async function finalizeDark() {
+  const EXPORT = join(WEB, "../../packages/figma-library/export");
+  const TH = Number((process.argv.find((a) => a.startsWith("--threshold=")) || "--threshold=99").slice(12));
+  const only = process.argv.find((a) => a.startsWith("--systems="))?.slice(10).split(",");
+  const manifestFile = join(WEB, "lib/dark-previews.json");
+  const manifest = JSON.parse(await readFile(manifestFile, "utf8").catch(() => "{}"));
+  const report = [];
+  for (const sys of (await readdir(join(EXPORT, "out-dark")).catch(() => [])).filter((s) => !only || only.includes(s))) {
+    const qa = JSON.parse(await readFile(join(EXPORT, "data-dark", sys, "qa.json"), "utf8").catch(() => "[]"));
+    const card = await darkCard(sys);
+    let rendered = 0, failed = [], held = 0;
+    for (const r of qa) {
+      const src = join(EXPORT, "out-dark", sys, r.slug + ".dark.tsx");
+      const html = join(PREVIEW, sys, r.slug + ".dark.html");
+      const pass = r.score !== undefined && r.score >= TH && existsSync(join(PREVIEW, sys, r.slug + ".html")) && existsSync(src);
+      delete manifest[r.slug];
+      if (!pass) { held++; await rm(html, { force: true }); continue; }
+      try {
+        let code = await readFile(src, "utf8");
+        if (/from "(?:foundryui|ingotui)-icons\/react\//.test(code) || /Foundry/.test(code.slice(0, 400))) {
+          const x = inlineIcons(code);
+          if (x.missing) throw new Error("icon " + x.missing);
+          code = rebrand(x.code);
+        }
+        const wrapped = addSurface(code, sys, r.slug, card || undefined);
+        if (wrapped && !card) throw new Error("no dark card surface for " + sys);
+        if (wrapped) code = wrapped;
+        await writeFile(src, code); // copy-ready dark code, like library-code/<sys>/<slug>.txt for light
+        const fn = code.match(/^export function (\w+)/m)?.[1];
+        if (!fn) throw new Error("no exported component");
+        const { code: js } = await transform(code, { loader: "tsx", jsx: "automatic", format: "esm" });
+        const tmp = join(TMP, sys + "-" + r.slug + ".dark.mjs");
+        await writeFile(tmp, js);
+        const mod = await import(pathToFileURL(tmp).href + "?t=" + Date.now());
+        const live = /^"use client";/.test(code);
+        const markup = (live ? renderToString : renderToStaticMarkup)(React.createElement(mod[fn]));
+        const title = code.match(/^(?:"use client";\n)?\/\/ (.+?) \(/m)?.[1] ?? r.slug;
+        let script = "";
+        if (live) { await writeFile(tmp.replace(/\.mjs$/, ".src.tsx"), code); script = await hydrateScript(tmp, fn); }
+        const at = code.indexOf("function fuInteract(");
+        if (at >= 0) {
+          const { code: helper } = await transform(code.slice(at), { loader: "ts", minifyWhitespace: true });
+          script = "<script>" + helper.replace(/<\/script/gi, "<\\/script") + ";(function(){var r=document.getElementById('c').firstElementChild;try{fuInteract(r)}catch(e){}})()</script>";
+        }
+        const surf = code.includes(SURFACE_MARK) ? SURFACE[sys]?.padding ?? 0 : 0;
+        await writeFile(html, page(title, markup, script, 32 - surf, true));
+        manifest[r.slug] = true;
+        rendered++;
+      } catch (e) {
+        failed.push(r.slug + " (" + String(e.message).slice(0, 80) + ")");
+        await rm(html, { force: true });
+      }
+    }
+    report.push({ sys, rendered, held, failed });
+  }
+  const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, true]));
+  await writeFile(manifestFile, JSON.stringify(sorted, null, 1) + "\n");
+  for (const x of report) console.log(`library-finalize --dark: ${x.sys}: ${x.rendered} dark previews, ${x.held} held (below threshold or no light preview), ${x.failed.length} failed` + (x.failed.length ? "\n  " + x.failed.join("; ") : ""));
+  console.log(`library-finalize --dark: manifest ${Object.keys(sorted).length} slugs`);
+}

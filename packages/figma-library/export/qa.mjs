@@ -1,5 +1,8 @@
 // Visual QA: convert each exported tree, render it in headless Chrome, and diff against the Figma 1x PNG.
 // Usage: node qa.mjs <system> [limit]   -> data/<system>/qa.json, out/<system>/<id>.tsx, data/<system>/<id>.diff.png
+// Dark: node qa.mjs <system> [limit] [id] --dark [--bg=#161616]  -> the same scoring on data-dark/<system> (trees and PNGs
+// of the Dark-mode instances), writing out-dark/<system>/<slug>.dark.tsx and data-dark/<system>/qa.json. Transparent
+// pixels are flattened onto the dark page colour (--bg) instead of white, and "ink" means "differs from that colour".
 import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import puppeteer from "puppeteer-core";
@@ -11,10 +14,16 @@ const ABS = new Set(JSON.parse(await readFile(new URL("./data/abs-stroke.json", 
 import { createRequire } from "node:module";
 const sharp = createRequire(new URL("../../../apps/web/package.json", import.meta.url))("sharp");
 
-const sys = process.argv[2];
-const limit = Number(process.argv[3] || 1e9);
-const only = process.argv[4];
-const DATA = new URL("./data/" + sys + "/", import.meta.url).pathname;
+const DARK = process.argv.includes("--dark");
+const BG = DARK ? (process.argv.find((a) => a.startsWith("--bg=")) || "--bg=#161616").slice(5) : "#ffffff";
+const BGC = [1, 3, 5].map((i) => parseInt(BG.slice(i, i + 2), 16));
+const ARGV = process.argv.filter((a) => !a.startsWith("--"));
+// light: near-white is background (sum < 750); dark: anything more than 15 levels away from the page colour is ink
+const isInk = DARK ? (d, i) => Math.abs(d[i] - BGC[0]) + Math.abs(d[i + 1] - BGC[1]) + Math.abs(d[i + 2] - BGC[2]) > 15 : (d, i) => d[i] + d[i + 1] + d[i + 2] < 750;
+const sys = ARGV[2];
+const limit = Number(ARGV[3] || 1e9);
+const only = ARGV[4];
+const DATA = new URL((DARK ? "./data-dark/" : "./data/") + sys + "/", import.meta.url).pathname;
 // image fills exported with serialize args.images: inline them so the render shows the real picture
 setImageUrl((h) => {
   const f = DATA + "img/" + h + ".bin";
@@ -23,7 +32,7 @@ setImageUrl((h) => {
   const mime = b[0] === 0x89 ? "image/png" : b[0] === 0xff ? "image/jpeg" : b[0] === 0x47 ? "image/gif" : "image/webp";
   return "'data:" + mime + ";base64," + b.toString("base64") + "'";
 });
-const OUT = new URL("./out/" + sys + "/", import.meta.url).pathname;
+const OUT = new URL((DARK ? "./out-dark/" : "./out/") + sys + "/", import.meta.url).pathname;
 await mkdir(OUT, { recursive: true });
 const meta = JSON.parse(await readFile(new URL("../../../apps/web/lib/figma-items.json", import.meta.url), "utf8")).filter((m) => m.system === sys);
 // whole-screen copies made for the site showcase are not library items: their metadata is in showcase.json
@@ -122,7 +131,7 @@ for (const id of ids) {
     // like with like instead of failing on antialiasing alone.
     let clear = false;
     for (let i = 3; i < ref.data.length; i += 4) if (ref.data[i] < 250) { clear = true; break; }
-    const html = `<!doctype html><html><head><meta charset="utf-8">${links}<style>*{box-sizing:border-box}html,body{margin:0;background:${clear ? "transparent" : "#fff"};-webkit-font-smoothing:antialiased}#root{display:inline-block}</style></head><body><div id="root" style="padding:${PAD}px">${toHTML(build(tree))}</div></body></html>`;
+    const html = `<!doctype html><html><head><meta charset="utf-8">${links}<style>*{box-sizing:border-box}html,body{margin:0;background:${clear ? "transparent" : DARK ? BG : "#fff"};-webkit-font-smoothing:antialiased}#root{display:inline-block}</style></head><body><div id="root" style="padding:${PAD}px">${toHTML(build(tree))}</div></body></html>`;
     await page.setViewport({ width: Math.max(ref.width + 2 * PAD, 50), height: Math.max(ref.height + 2 * PAD, 50), deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: "load", timeout: 20000 });
     // wait until every family is really loaded (a fallback font would fail the comparison for the wrong reason)
@@ -135,9 +144,9 @@ for (const id of ids) {
       }
     }, fonts.filter((f) => FONTS[f]));
     const big = PNG.sync.read(await page.screenshot({ clip: { x: 0, y: 0, width: ref.width + 2 * PAD, height: ref.height + 2 * PAD }, omitBackground: clear }));
-    if (clear) for (let i = 0; i < big.data.length; i += 4) { const a = big.data[i + 3] / 255; for (let c = 0; c < 3; c++) big.data[i + c] = Math.round(big.data[i + c] * a + 255 * (1 - a)); big.data[i + 3] = 255; }
+    if (clear) for (let i = 0; i < big.data.length; i += 4) { const a = big.data[i + 3] / 255; for (let c = 0; c < 3; c++) big.data[i + c] = Math.round(big.data[i + c] * a + BGC[c] * (1 - a)); big.data[i + 3] = 255; }
     // flatten the Figma PNG first so alignment compares like with like
-    for (let i = 0; i < ref.data.length; i += 4) { const a = ref.data[i + 3] / 255; for (let c = 0; c < 3; c++) ref.data[i + c] = Math.round(ref.data[i + c] * a + 255 * (1 - a)); ref.data[i + 3] = 255; }
+    for (let i = 0; i < ref.data.length; i += 4) { const a = ref.data[i + 3] / 255; for (let c = 0; c < 3; c++) ref.data[i + c] = Math.round(ref.data[i + c] * a + BGC[c] * (1 - a)); ref.data[i + 3] = 255; }
     const [ox, oy] = align(ref, big);
     const shot = new PNG({ width: ref.width, height: ref.height });
     PNG.bitblt(big, shot, ox, oy, ref.width, ref.height, 0, 0);
@@ -150,7 +159,7 @@ for (const id of ids) {
     const diff = new PNG({ width: ref.width, height: ref.height });
     const bad = pixelmatch(ref.data, shot.data, diff.data, ref.width, ref.height, { threshold: 0.2, includeAA: false });
     let ink = 0;
-    for (let i = 0; i < ref.data.length; i += 4) { const a = ref.data[i] + ref.data[i + 1] + ref.data[i + 2], b = shot.data[i] + shot.data[i + 1] + shot.data[i + 2]; if (a < 750 || b < 750) ink++; }
+    for (let i = 0; i < ref.data.length; i += 4) { if (isInk(ref.data, i) || isInk(shot.data, i)) ink++; }
     const strict = Math.round((1 - bad / Math.max(ink, 1)) * 1000) / 10;
     // perceptual score: half size + slight blur on both, so 1px text shifts don't count as errors
     const soft = async (png) => {
@@ -160,7 +169,7 @@ for (const id of ids) {
     const A = await soft(ref), B = await soft(shot);
     const badSoft = pixelmatch(A.data, B.data, null, A.w, A.h, { threshold: 0.12, includeAA: false });
     let inkSoft = 0;
-    for (let i = 0; i < A.data.length; i += 4) { if (A.data[i] + A.data[i + 1] + A.data[i + 2] < 750 || B.data[i] + B.data[i + 1] + B.data[i + 2] < 750) inkSoft++; }
+    for (let i = 0; i < A.data.length; i += 4) { if (isInk(A.data, i) || isInk(B.data, i)) inkSoft++; }
     const score = Math.round((1 - badSoft / Math.max(inkSoft, 1)) * 1000) / 10;
     const ss = ssim(ref, shot);
     // layout score: one-third size, light blur: anti-aliasing vanishes, wrong position, size or colour does not
@@ -171,10 +180,10 @@ for (const id of ids) {
     const A3 = await third(ref), B3 = await third(shot);
     const bad3 = pixelmatch(A3.data, B3.data, null, A3.w, A3.h, { threshold: 0.1, includeAA: false });
     let ink3 = 0;
-    for (let i = 0; i < A3.data.length; i += 4) if (A3.data[i] + A3.data[i + 1] + A3.data[i + 2] < 750 || B3.data[i] + B3.data[i + 1] + B3.data[i + 2] < 750) ink3++;
+    for (let i = 0; i < A3.data.length; i += 4) if (isInk(A3.data, i) || isInk(B3.data, i)) ink3++;
     const layout = Math.round((1 - bad3 / Math.max(ink3, 1)) * 1000) / 10;
     await writeFile(join(DATA, id + ".diff.png"), PNG.sync.write(diff));
-    await writeFile(join(OUT, m.slug + ".tsx"), toTSX(tree, {}, m));
+    await writeFile(join(OUT, m.slug + (DARK ? ".dark.tsx" : ".tsx")), toTSX(tree, {}, m));
     results.push({ id, slug: m.slug, name: m.name, category: m.category, w: ref.width, h: ref.height, score, strict, layout, icons: iconRects.length, offset: [ox - PAD, oy - PAD] });
   } catch (e) {
     results.push({ id, slug: m.slug, name: m.name, error: String(e).slice(0, 160) });

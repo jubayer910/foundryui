@@ -2,6 +2,7 @@
 // Use after a converter change that cannot alter the look at rest (e.g. interaction roles).
 //   node regen.mjs [systems=all] [category filter regex]
 // Pictures point at their hosted copies (public/library-img), exactly as publish-images.mjs writes them.
+// --dark: the same from data-dark/<sys> (Dark-mode trees) into out-dark/<sys>/<slug>.dark.tsx.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { toTSX, setAbsStroke, setImageUrl, assignRoles } from "./convert.mjs";
 
@@ -9,8 +10,11 @@ const HERE = new URL("./", import.meta.url).pathname;
 const WEB = new URL("../../../apps/web/", import.meta.url).pathname;
 const SITE = "https://ingotui.com";
 const ALL = ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix"];
-const systems = process.argv[2] && process.argv[2] !== "all" ? process.argv[2].split(",") : ALL;
-const cat = process.argv[3] ? new RegExp(process.argv[3], "i") : null;
+const DARK = process.argv.includes("--dark");
+const ARGV = process.argv.filter((a) => !a.startsWith("--"));
+const DATA = DARK ? "data-dark/" : "data/", OUTD = DARK ? "out-dark/" : "out/", EXT = DARK ? ".dark.tsx" : ".tsx";
+const systems = ARGV[2] && ARGV[2] !== "all" ? ARGV[2].split(",") : ALL;
+const cat = ARGV[3] ? new RegExp(ARGV[3], "i") : null;
 const ABS = new Set(JSON.parse(readFileSync(HERE + "data/abs-stroke.json", "utf8")));
 const items = JSON.parse(readFileSync(WEB + "lib/figma-items.json", "utf8"));
 const showcase = JSON.parse(readFileSync(HERE + "showcase.json", "utf8"));
@@ -20,12 +24,12 @@ setImageUrl((h) => (hosted.has(h) ? `'${SITE}/library-img/${hosted.get(h)}'` : n
 let written = 0, interactive = 0;
 const byRole = {};
 for (const sys of systems) {
-  const qa = JSON.parse(readFileSync(HERE + `data/${sys}/qa.json`, "utf8"));
+  const qa = JSON.parse(readFileSync(HERE + DATA + `${sys}/qa.json`, "utf8"));
   for (const r of qa) {
     if (r.score === undefined) continue;
     const m = items.find((i) => i.system === sys && i.id.replace(/[:;]/g, "-") === r.id) || showcase.find((i) => i.system === sys && i.id.replace(/[:;]/g, "-") === r.id);
     if (!m || (cat && !cat.test(m.category))) continue;
-    const file = HERE + `data/${sys}/${r.id}.json`;
+    const file = HERE + DATA + `${sys}/${r.id}.json`;
     if (!existsSync(file)) continue;
     const tree = JSON.parse(readFileSync(file, "utf8"));
     setAbsStroke(ABS.has(sys + ":" + r.id));
@@ -34,7 +38,7 @@ for (const sys of systems) {
       interactive++;
       for (const x of code.matchAll(/data-fu="(\w+)"/g)) byRole[x[1]] = (byRole[x[1]] || 0) + 1;
     }
-    writeFileSync(HERE + `out/${sys}/${r.slug}.tsx`, code);
+    writeFileSync(HERE + OUTD + `${sys}/${r.slug}` + EXT, code);
     written++;
   }
 }
