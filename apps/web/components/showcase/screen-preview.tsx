@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Geist } from "next/font/google";
 import type { ShowcaseScreen } from "./data";
+import generated from "./generated.json";
+import dark from "@/lib/dark-previews.json";
+import { useSiteTheme } from "@/lib/preview-mode";
+import { ensureFonts, loadMarkup } from "@/components/site/card-live";
 
 // The generated screens use Geist (the systems' typeface); the site itself runs on Inter.
 const geist = Geist({ subsets: ["latin"], variable: "--font-showcase-geist", preload: false, display: "swap" });
@@ -27,6 +31,17 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType }>> = {
 };
 const cache = new Map<string, ComponentType>();
 
+// Dark mode: the screens are Figma hex values, so instead of recolouring them we show the screen's own dark
+// version, the Figma template rendered in its Dark mode (public/library-preview/<sys>/<item>.dark.html).
+const DARK_KEYS = Object.keys(dark as Record<string, boolean>).filter((k) => (dark as Record<string, boolean>)[k]);
+function darkItem(screen: ShowcaseScreen): string | null {
+  if (DARK_KEYS.includes(screen.slug)) return screen.slug;
+  const g = generated.find((x) => x.slug === screen.slug);
+  if (!g) return null;
+  const tail = "-" + g.source.replace(":", "");
+  return DARK_KEYS.find((k) => k.startsWith(g.system + "-") && k.endsWith(tail)) ?? null;
+}
+
 /** A full dashboard at its native size (e.g. 1440 px wide), scaled down to the width it gets.
  *  Fixed aspect ratio, so nothing moves when the screen arrives. Decorative: hidden from assistive tech. */
 export function ScreenPreview({ screen, eager = false }: { screen: ShowcaseScreen; eager?: boolean }) {
@@ -34,6 +49,11 @@ export function ScreenPreview({ screen, eager = false }: { screen: ShowcaseScree
   const [scale, setScale] = useState(0);
   const [near, setNear] = useState(eager);
   const [Screen, setScreen] = useState<ComponentType | null>(() => cache.get(screen.slug) ?? null);
+  const theme = useSiteTheme();
+  const darkSlug = theme === "dark" ? darkItem(screen) : null;
+  const host = useRef<HTMLDivElement>(null);
+  const sized = scale > 0;
+  const [darkReady, setDarkReady] = useState<string | null>(null);
 
   // scale = available width / native width
   useEffect(() => {
@@ -54,6 +74,26 @@ export function ScreenPreview({ screen, eager = false }: { screen: ShowcaseScree
     return () => io.disconnect();
   }, [near]);
 
+  // dark: copy the dark preview page's styles and markup into a shadow root (same as the library cards)
+  useEffect(() => {
+    if (!darkSlug || !near || !sized) return;
+    let live = true;
+    ensureFonts();
+    loadMarkup(`/library-preview/${screen.system}/${darkSlug}.dark.html`)
+      .then((markup) => {
+        const h = host.current;
+        if (!live || !h) return;
+        const root = h.shadowRoot ?? h.attachShadow({ mode: "open" });
+        root.innerHTML = markup + "<style>#c{padding:0!important;display:block!important}</style>";
+        setDarkReady(darkSlug);
+      })
+      .catch(() => live && setDarkReady(null));
+    return () => {
+      live = false;
+    };
+  }, [darkSlug, near, sized, screen.system]);
+  const showDark = !!darkSlug && darkReady === darkSlug;
+
   useEffect(() => {
     if (screen.kind !== "code" || !near) return;
     const hit = cache.get(screen.slug);
@@ -71,7 +111,14 @@ export function ScreenPreview({ screen, eager = false }: { screen: ShowcaseScree
 
   return (
     <div ref={box} className="relative w-full overflow-hidden bg-tile" style={{ aspectRatio: `${screen.w} / ${screen.h}` }} aria-hidden="true" inert>
-      {screen.kind === "image" && screen.src ? (
+      {darkSlug && scale > 0 && (
+        <div
+          ref={host}
+          className="absolute left-0 top-0 z-[1] origin-top-left"
+          style={{ width: screen.w, height: screen.h, transform: `scale(${scale})`, opacity: showDark ? 1 : 0, transition: "opacity .2s" }}
+        />
+      )}
+      {showDark ? null : screen.kind === "image" && screen.src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={screen.src} alt="" loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full object-cover object-top" />
       ) : (

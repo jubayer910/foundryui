@@ -6,7 +6,7 @@ const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&fami
 const cache = new Map<string, Promise<string>>();
 
 /** Fetch a pre-rendered preview page once and keep only its styles and the component markup. */
-function loadMarkup(src: string) {
+export function loadMarkup(src: string) {
   let p = cache.get(src);
   if (!p) {
     p = fetch(src)
@@ -25,7 +25,7 @@ function loadMarkup(src: string) {
 }
 
 /** Fonts used by the previews, added to the page once (font faces are shared with shadow roots). */
-function ensureFonts() {
+export function ensureFonts() {
   if (typeof document === "undefined" || document.getElementById("ingot-preview-fonts")) return;
   const l = document.createElement("link");
   l.id = "ingot-preview-fonts";
