@@ -17,6 +17,9 @@ import { fitFor, lc, shotSrc } from "../fit";
 import { NewMark } from "@/components/site/new-mark";
 import { NEW_SYSTEMS } from "@/lib/new-systems";
 
+/** Day the page was rendered: seeds the library order so server HTML and first client render match. */
+const BUILD_DAY = Math.floor(Date.now() / 86_400_000);
+
 export function generateStaticParams() {
   return systems.map((s) => ({ slug: s.slug }));
 }
@@ -164,7 +167,7 @@ export default async function SystemPage({ params }: PageProps<"/systems/[slug]"
 
         <section className="mt-10">
           <h2 className="mb-3 text-[13px] font-medium">Browse {s.name}</h2>
-          <Browser entries={clientEntries(own)} categories={CATEGORIES} systems={railSystems.filter((r) => r.slug === s.slug)} initialSystem={s.slug} />
+          <Browser entries={clientEntries(own)} categories={CATEGORIES} systems={railSystems.filter((r) => r.slug === s.slug)} initialSystem={s.slug} seedDay={BUILD_DAY} />
         </section>
 
         <section className="mt-12" aria-labelledby="all-components">

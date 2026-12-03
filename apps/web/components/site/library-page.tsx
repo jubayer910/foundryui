@@ -15,6 +15,9 @@ import { clientEntries } from "@/lib/seo-entries";
 import { HUBS } from "@/lib/hubs";
 import { ed, edv } from "@/lib/content/edit";
 
+/** Day the page was rendered: seeds the library order so server HTML and first client render match. */
+const BUILD_DAY = Math.floor(Date.now() / 86_400_000);
+
 /**
  * Guides that already rank on Google (Search Console, Nov 2026) and get a link from the home page, which carries
  * the most weight on the site. Update the list from Search Console's pages report when rankings move.
@@ -60,7 +63,7 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
       </SignedOutOnly>
 
       <div id="library" className="mt-5 scroll-mt-4">
-        <Browser entries={clientEntries(entries)} categories={CATEGORIES} systems={railSystems} initialQuery={q} initialCategory={c} initialSystem={s} />
+        <Browser entries={clientEntries(entries)} categories={CATEGORIES} systems={railSystems} initialQuery={q} initialCategory={c} initialSystem={s} seedDay={BUILD_DAY} />
       </div>
       {intro && (
         <section className="mt-16 grid gap-3 md:grid-cols-3" aria-label="More">

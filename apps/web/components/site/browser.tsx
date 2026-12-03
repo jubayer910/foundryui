@@ -33,11 +33,27 @@ const area = (e: Entry) => (e.w && e.h ? e.w * e.h : 640 * 360);
 const quality = (e: Entry) => Math.sqrt(area(e)) * (coded(e) ? 1.25 : 1);
 
 /**
+ * Daily rotation (owner, 2026-12-04: "the same components every day looks like nothing is updated"). The day number
+ * seeds a stable random value per item, so the order stays the same all day for everyone and changes the next day.
+ * Rules do not change: rich charts, KPIs, tables and overlays still lead, systems stay interleaved, parts stay last.
+ */
+const today = () => Math.floor(Date.now() / 86_400_000);
+function rnd(key: string, seed: number) {
+  let h = 2166136261 ^ seed;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+/**
  * Every system mixed, best first: each system's blocks sorted by `weight` (higher first), then taken in rounds,
  * one per system per round, so the first screens of any filter show all nine looks instead of one system's list.
  * Part-only pieces (a modal header, a card footer) go after everything else.
  */
-function mixSystems(list: Entry[], part: RegExp, weight: (e: Entry) => number): Entry[] {
+function mixSystems(list: Entry[], part: RegExp, base: (e: Entry) => number, seed: number): Entry[] {
+  // up to ±25% per item per day: neighbours trade places, a small part never jumps above a big chart
+  const weight = (e: Entry) => base(e) * (0.75 + 0.5 * rnd(e.slug, seed));
   const parts = list.filter((e) => part.test(e.name));
   const by = new Map<string, Entry[]>();
   for (const e of list) if (!part.test(e.name)) by.set(e.system, [...(by.get(e.system) ?? []), e]);
@@ -57,17 +73,23 @@ function mixSystems(list: Entry[], part: RegExp, weight: (e: Entry) => number): 
  * chart, table, KPI, card and overlay; coded ones first, part-only pieces left out), interleaved system by
  * system so the first screens show all nine looks, free and Pro together.
  */
-function showcase(list: Entry[], part: RegExp): Entry[] {
+function showcase(list: Entry[], part: RegExp, seed: number): Entry[] {
   const drawn = (e: Entry) => (e.w ?? 0) * (e.h ?? 0);
   const score = (e: Entry) => drawn(e) * (coded(e) ? 1.6 : 1);
   const all = [...new Set(list.map((e) => e.system))];
-  const order = [...all.filter((x) => !LOW_SYSTEMS.has(x)), ...all.filter((x) => LOW_SYSTEMS.has(x))];
+  // which system leads changes every day (dark-only systems still go last)
+  const lead = all.filter((x) => !LOW_SYSTEMS.has(x)).sort((a, b) => rnd(a, seed) - rnd(b, seed));
+  const order = [...lead, ...all.filter((x) => LOW_SYSTEMS.has(x))];
   const used = new Set<string>();
   const out: Entry[] = [];
   for (const round of SHOWCASE_ROUNDS) {
     for (const system of order) {
       const pool = list.filter((e) => e.system === system && round.cats.includes(e.category) && !used.has(e.slug) && !part.test(e.name) && drawn(e) > 0);
-      const best = (xs: Entry[]) => [...xs].sort((a, b) => score(b) - score(a))[0];
+      // one of the system's four most detailed matches, a different one each day
+      const best = (xs: Entry[]) => {
+        const top = [...xs].sort((a, b) => score(b) - score(a)).slice(0, 4);
+        return top[Math.floor(rnd(system + "|" + round.name.source, seed) * top.length)];
+      };
       // only blocks that are what the round promises; a system without one sits that round out
       const pick = best(pool.filter((e) => round.name.test(e.name) && !/\bform\b|settings/i.test(e.name)));
       if (pick) {
@@ -79,13 +101,19 @@ function showcase(list: Entry[], part: RegExp): Entry[] {
   return out;
 }
 
-export function Browser({ entries, categories, systems, initialCategory = "all", initialQuery = "", initialSystem = "all" }: { entries: Entry[]; categories: string[]; systems: Sys[]; initialCategory?: string; initialQuery?: string; initialSystem?: string }) {
+export function Browser({ entries, categories, systems, initialCategory = "all", initialQuery = "", initialSystem = "all", seedDay }: { entries: Entry[]; categories: string[]; systems: Sys[]; initialCategory?: string; initialQuery?: string; initialSystem?: string; seedDay?: number }) {
   const [q, setQ] = useState(initialQuery);
   const [cat, setCat] = useState(initialCategory);
   const [sys, setSys] = useState(initialSystem);
   const [kind, setKind] = useState<"all" | "code" | "figma">("all");
   const [plan, setPlan] = useState<"all" | "free" | "pro">("all");
   const [sort, setSort] = useState<Sort>("featured");
+  // the page is prerendered: start from the build day (matches the server HTML), then switch to today once mounted
+  const [seed, setSeed] = useState(seedDay ?? today());
+  useEffect(() => {
+    const t = setTimeout(() => setSeed(today()), 0);
+    return () => clearTimeout(t);
+  }, []);
   // Light / Dark filter: which version of every preview to show (starts on the site theme)
   const siteTheme = useSiteTheme();
   const [pm, setPm] = useState<PreviewMode | null>(null);
@@ -197,12 +225,12 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     // across categories the ones that sell lead (charts before atoms); inside one category it is detail alone
     const weight = (e: Entry) => quality(e) / (1 + 0.15 * (W[e.category] ?? 9));
     // a filter (Templates, Headers, a search…) still mixes all nine systems, best first
-    if (sys !== "all" || cat !== "all" || words.length) return mixSystems(list, part, weight);
+    if (sys !== "all" || cat !== "all" || words.length) return mixSystems(list, part, weight, seed);
     // "All" with no filters: open with the richest chart, KPI, table and overlay of every system, then the same mix
-    const head = showcase(list, part);
+    const head = showcase(list, part, seed);
     const taken = new Set(head.map((e) => e.slug));
-    return [...head, ...mixSystems(list.filter((e) => !taken.has(e.slug)), part, weight)];
-  }, [base, cat, sort, sys, words.length]);
+    return [...head, ...mixSystems(list.filter((e) => !taken.has(e.slug)), part, weight, seed)];
+  }, [base, cat, sort, sys, words.length, seed]);
   const count = (c: string) => (c === "all" ? base.length : base.filter((e) => e.category === c).length);
   const cats = ["all", ...categories.filter((c) => base.some((e) => e.category === c))];
 
