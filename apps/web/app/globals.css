@@ -864,3 +864,21 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
 :root[data-theme="dark"] .theme-light-only { display: none; }
 /* Hero ingot on dark: the navy ground shadow would read as a hole, so it becomes a faint violet ground glow */
 :root[data-theme="dark"] .streak-shadow { background: radial-gradient(closest-side, rgb(138 146 255 / 0.18), rgb(138 146 255 / 0)) !important; }
+
+/* Pricing feature icons (app/pricing/page.tsx FeatureLi): hovering a plan card plays each icon's small motion,
+   one after another; hovering a line replays its own. Reduced motion keeps them still. */
+.ficon svg { transform-box: fill-box; transform-origin: center; transition: transform .2s ease-out; }
+.ficon-card:hover .ficon svg { animation: ficon-pop .55s cubic-bezier(.3,1.6,.5,1) both; animation-delay: var(--fi, 0ms); }
+.ficon-card:hover .ficon[data-motion="spin"] svg { animation-name: ficon-spin; animation-duration: .7s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+.ficon-card:hover .ficon[data-motion="lift"] svg { animation-name: ficon-lift; }
+.ficon-card:hover .ficon[data-motion="tilt"] svg { animation-name: ficon-tilt; }
+.ficon-card li:hover .ficon svg { animation-delay: 0ms; }
+.ficon { transition: transform .2s ease-out; }
+.ficon-card li:hover .ficon { transform: scale(1.08); }
+@keyframes ficon-pop { 0% { transform: scale(1) rotate(0); } 40% { transform: scale(1.22) rotate(-8deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes ficon-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes ficon-lift { 0% { transform: translate(0, 0); } 45% { transform: translate(2px, -3px) scale(1.12); } 100% { transform: translate(0, 0); } }
+@keyframes ficon-tilt { 0% { transform: rotate(0); } 35% { transform: rotate(-22deg) scale(1.1); } 70% { transform: rotate(10deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .ficon-card:hover .ficon svg, .ficon-card li:hover .ficon { animation: none !important; transform: none !important; }
+}
