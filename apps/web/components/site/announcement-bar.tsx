@@ -13,7 +13,9 @@ type Msg = { text: string; href: string | null };
 export type BarTone = "ink" | "brand" | "plum" | "indigo" | "violet" | "coral" | "navy" | "paper";
 /** The Lifetime prices the bar's {price} and {after} stand for, whether or not a deal runs. */
 export type BarPrices = { price: number; after: number };
-type Site = { announcement: (Msg & { more?: Msg[]; tone?: BarTone; icon?: boolean; bold?: boolean; tail?: string; countdown?: string | null }) | null; deal: SiteDeal | null; lifetime?: BarPrices };
+type Site = { announcement: (Msg & { more?: Msg[]; tone?: BarTone; icon?: boolean; bold?: boolean; tail?: string; countdown?: string | null }) | null; deal: SiteDeal | null; lifetime?: BarPrices; planPrices?: number[] };
+/** Regional pricing for the bar: the visitor's percent off and the plan prices it applies to (lib/ppp.ts). */
+export type BarPpp = { discount: number; prices: number[] } | null;
 
 /** Admin-controlled bar above the page. Reads /api/site so prerendered pages stay static. Dismissal is remembered per text. */
 export function AnnouncementBar() {
@@ -47,6 +49,18 @@ export function AnnouncementBar() {
   }, []);
 
   useEffect(() => load(false), [load]);
+  // regional pricing: the bar's plan prices follow the pricing page (same country, same percent)
+  const [pppOff, setPppOff] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/ppp" + (typeof location !== "undefined" ? location.search.match(/[?&](ppp=[A-Za-z]{2})/)?.[0].replace(/^&/, "?") ?? "" : ""))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { offer?: { discount: number } | null } | null) => alive && setPppOff(d?.offer?.discount ?? 0))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   // The end date passed while the page was open: say so, then ask the server again (it no longer returns the deal).
   const onEnd = useCallback(() => {
@@ -81,7 +95,7 @@ export function AnnouncementBar() {
   const m = msgs[i % msgs.length];
   return (
     <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
-      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
+      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} ppp={pppOff && site.planPrices ? { discount: pppOff, prices: site.planPrices } : null} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
         try {
           localStorage.setItem("ingot:bar", barKey(site.announcement!));
         } catch {}
@@ -107,23 +121,26 @@ const TONE: Record<BarTone, { bar: string; dim: string; strong: string }> = {
   paper: { bar: "bg-[#f6f3ee] text-ink border-b border-black/[.06]", dim: "text-black/60", strong: "text-[#4b55e6]" },
 };
 const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+const scale = (n: number, ppp?: BarPpp) => (ppp ? Math.round(n * (100 - ppp.discount)) / 100 : n);
+/** Plan prices written in the text ("$99", "$149") follow the visitor's regional price; other amounts stay. */
+const regional = (t: string, ppp?: BarPpp) => (ppp ? t.replace(/\$\s?(\d+(?:\.\d{1,2})?)(?!\d)/g, (m, v) => (ppp.prices.includes(Number(v)) ? money(scale(Number(v), ppp)) : m)) : t);
 
 /**
  * The bar text with the owner's placeholders filled in: {price} (Lifetime price now), {after} (price after the deal),
  * {timer} (live countdown to the deal's end), {spots} (spots left); **words** are bold.
  */
-function Rich({ text, deal, prices, strong, onEnd }: { text: string; deal: SiteDeal | null; prices?: BarPrices; strong: string; onEnd?: () => void }) {
+function Rich({ text, deal, prices, strong, onEnd, ppp }: { text: string; deal: SiteDeal | null; prices?: BarPrices; strong: string; onEnd?: () => void; ppp?: BarPpp }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\{price\}|\{after\}|\{timer\}|\{spots\})/g).filter(Boolean);
   const fill = (t: string): React.ReactNode =>
     t === "{price}"
-      ? prices ? money(prices.price) : ""
+      ? prices ? money(scale(prices.price, ppp)) : ""
       : t === "{after}"
-        ? prices ? money(prices.after) : ""
+        ? prices ? money(scale(prices.after, ppp)) : ""
         : t === "{spots}"
           ? deal ? String(deal.left) : ""
           : t === "{timer}"
             ? deal?.endsAt && msLeft(deal.endsAt) > 0 ? <DealCountdown key={deal.endsAt} endsAt={deal.endsAt} prefix="" onEnd={onEnd} className="font-medium" /> : ""
-            : t;
+            : regional(t, ppp);
   return (
     <>
       {parts.map((t, i) =>
@@ -140,7 +157,7 @@ function Rich({ text, deal, prices, strong, onEnd }: { text: string; deal: SiteD
 }
 
 /** The bar itself, shared with the admin live preview. */
-export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "ink", icon, prices, bold, tail, countdown }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean; tone?: BarTone; icon?: boolean; prices?: BarPrices; bold?: boolean; tail?: string; countdown?: string | null }) {
+export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "ink", icon, prices, bold, tail, countdown, ppp }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean; tone?: BarTone; icon?: boolean; prices?: BarPrices; bold?: boolean; tail?: string; countdown?: string | null; ppp?: BarPpp }) {
   const [cdDone, setCdDone] = useState(false);
   const ownTimer = !!countdown && !cdDone && msLeft(countdown) > 0;
   const t = TONE[tone] ?? TONE.ink;
@@ -155,10 +172,10 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
         {icon && <CIcon name="bolt" size={14} className={"mr-1 inline-block shrink-0 align-[-2px] " + t.strong} />}
         {bold ? (
           <strong className={"font-semibold " + t.strong}>
-            <Rich text={text} deal={deal} prices={prices} strong={t.strong} />
+            <Rich text={text} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
           </strong>
         ) : (
-          <Rich text={text} deal={deal} prices={prices} strong={t.strong} />
+          <Rich text={text} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
         )}
         {ownTimer && (
           <>
@@ -170,7 +187,7 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
         {tail && (
           <span className={"font-semibold " + t.strong}>
             {" "}
-            <Rich text={tail} deal={deal} prices={prices} strong={t.strong} />
+            <Rich text={tail} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
           </span>
         )}
       </span>

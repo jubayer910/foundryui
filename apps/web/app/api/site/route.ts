@@ -27,6 +27,8 @@ export async function GET() {
             countdown: a.countdown?.on && a.countdown.endsAt && Date.parse(a.countdown.endsAt) > Date.now() ? a.countdown.endsAt : null,
             more: (a.more ?? []).filter((m) => m.text && !m.off).map((m) => ({ text: m.text, href: m.href || null })) }
         : null,
+      // every plan price a visitor can see: the bar rescales these for regional pricing (/api/ppp)
+      planPrices: [...new Set([book.lifetime ?? 0, book.settings.prices.lifetimeAfter, book.settings.prices.teamLifetime, book.settings.prices.proYearly, ...Object.values(book.settings.display.strike)].filter((n) => n > 0))],
       // what {price} and {after} stand for in the bar text
       lifetime: { price: book.lifetime ?? book.settings.prices.lifetimeAfter, after: book.settings.prices.lifetimeAfter },
       // Only while the deal is really on sale (enabled, spots left, before the end date).
