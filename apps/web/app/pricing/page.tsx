@@ -533,7 +533,7 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
           </button>
         </form>
       </PlanSlot>
-      {deal.enabled && d.showDealRule && (
+      {deal.enabled && running && d.showDealRule && (
         <NotPaidOnly>
           <p className="mt-2 text-[11px] leading-snug text-mute">{dealRule(pb)}</p>
         </NotPaidOnly>
