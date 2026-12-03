@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CIcon, type ChromeIconName } from "./chrome-icon";
 import { NewMark } from "./new-mark";
+import { SystemLogo } from "./system-logo";
 import { useViewer } from "@/lib/viewer";
 
 /*
@@ -165,9 +166,9 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
               sub(
                 "/systems/" + s.slug,
                 s.name,
-                // the system's own colour with its initial: a stand-in for its logo
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-[4px] text-[9px] font-semibold text-[#fff]" style={{ background: s.accent }} aria-hidden="true">
-                  {s.name[0]}
+                // the system's glass app icon (components/site/system-logo.tsx)
+                <span className="flex shrink-0" aria-hidden="true">
+                  <SystemLogo slug={s.slug} size={16} />
                 </span>,
                 undefined,
               ),
