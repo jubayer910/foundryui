@@ -4,6 +4,7 @@ import { getDb, getEnv, schema } from "@/lib/db";
 import { audit } from "@/lib/admin";
 import { checkoutKeys, createCheckout } from "@/lib/lemonsqueezy";
 import { checkoutBody, createCheckout as createCreemCheckout, pickCheckout, type CreemKeys } from "@/lib/creem";
+import { countryFrom, pppTier } from "@/lib/ppp";
 import { getEffectivePlan, getPriceBook, isCheckoutOption, isPaid, isTeamActive, isTeamOption, variantKeyFor, type CheckoutOption, type VariantKey, isMonthlyOff } from "@/lib/plans";
 
 /**
@@ -18,8 +19,13 @@ import { getEffectivePlan, getPriceBook, isCheckoutOption, isPaid, isTeamActive,
 export async function POST(req: Request) {
   const isJson = (req.headers.get("content-type") ?? "").includes("application/json");
   let raw: unknown;
+  let devCountry: string | null = null;
   if (isJson) raw = ((await req.json().catch(() => ({}))) as { option?: unknown }).option;
-  else raw = (await req.formData().catch(() => null))?.get("option");
+  else {
+    const fd = await req.formData().catch(() => null);
+    raw = fd?.get("option");
+    devCountry = typeof fd?.get("ppp") === "string" ? (fd!.get("ppp") as string) : null; // localhost testing only (countryFrom)
+  }
   const origin = new URL(req.url).origin;
   const go = (path: string) => (isJson ? Response.json({ url: path.startsWith("http") ? path : origin + path }) : Response.redirect(path.startsWith("http") ? path : origin + path, 303));
 
@@ -37,7 +43,11 @@ export async function POST(req: Request) {
   /** A Creem hosted checkout; the webhook grants the plan. */
   const creem = async (keys: CreemKeys, productId: string, key: VariantKey, buyer: { email: string; id: string } | null) => {
     try {
+      // Regional pricing: Pro yearly and the regular Lifetime get the visitor's tier code (never the deal or Team).
+      const country = countryFrom(req.headers, devCountry);
+      const tier = key === "proYearly" || key === "lifetimeAfter" ? pppTier((await getPriceBook()).settings.ppp, country) : null;
       const body = checkoutBody({
+        discountCode: tier?.code ?? null,
         productId,
         variantKey: key,
         option,
@@ -48,7 +58,7 @@ export async function POST(req: Request) {
       });
       const { url } = await createCreemCheckout(keys, body);
       try {
-        await audit(buyer?.email ?? "guest", "checkout.creem", key, { option, userId: buyer?.id ?? null, requestId: body.request_id });
+        await audit(buyer?.email ?? "guest", "checkout.creem", key, { option, userId: buyer?.id ?? null, requestId: body.request_id, ...(tier ? { ppp: { country, discount: tier.discount } } : {}) });
       } catch {}
       return go(url);
     } catch (e) {

@@ -1,4 +1,5 @@
 import "server-only";
+import { PPP_DEFAULT, type PppSettings } from "./ppp";
 import { getDb, getEnv, schema } from "./db";
 import { DEFAULT_WALL, type WallConfig } from "./wall-of-love";
 
@@ -75,6 +76,8 @@ export type Settings = {
   signupCard: { enabled: boolean; title: string; note: string; button: string; avatars: string[]; showAvatars: boolean };
   /** Referral links made in admin → Referral links (lib/ref.ts). `to` is the page the link opens. */
   refLinks: { name: string; note: string; to: string; createdAt: string }[];
+  /** Regional pricing tiers and their Creem discount codes (lib/ppp.ts). */
+  ppp: PppSettings;
   /** extra admins besides ADMIN_EMAILS and user.role = admin */
   adminEmails: string[];
   /** Wall of love posts, the home hero faces and the Pricing quotes (admin → Wall of love) */
@@ -95,6 +98,7 @@ export const DEFAULT_SETTINGS: Settings = {
   // photos off by default (owner 2026-12-02): the home hero already shows real faces, two rows of faces read twice
   signupCard: { enabled: true, title: "", note: "", button: "Sign up", avatars: [], showAvatars: false },
   refLinks: [],
+  ppp: PPP_DEFAULT,
   adminEmails: [],
   wall: DEFAULT_WALL,
 };

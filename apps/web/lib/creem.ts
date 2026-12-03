@@ -90,7 +90,7 @@ export function pickCheckout(env: CloudflareEnv, s: Settings, key: VariantKey): 
 
 /* ------------------------------------------------------------------ API */
 
-export type CheckoutInput = { productId: string; variantKey: VariantKey; option: string; successUrl: string; email?: string | null; userId?: string | null; requestId?: string };
+export type CheckoutInput = { discountCode?: string | null; productId: string; variantKey: VariantKey; option: string; successUrl: string; email?: string | null; userId?: string | null; requestId?: string };
 
 /** Body of POST /v1/checkouts. Pure, so the tests can check it without calling Creem. */
 export function checkoutBody(input: CheckoutInput) {
@@ -100,6 +100,7 @@ export function checkoutBody(input: CheckoutInput) {
     units: 1,
     success_url: input.successUrl,
     ...(input.email ? { customer: { email: input.email } } : {}),
+    ...(input.discountCode ? { discount_code: input.discountCode } : {}),
     metadata: { variantKey: input.variantKey, option: input.option, ...(input.userId ? { userId: input.userId } : {}) },
   };
 }

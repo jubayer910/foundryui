@@ -22,6 +22,8 @@ import { Payback } from "./payback";
 import { TEMPLATES } from "@/components/site/templates/data";
 import { entries, getFigmaItem } from "@/lib/library";
 import { ed, edv } from "@/lib/content/edit";
+import { headers } from "next/headers";
+import { countryFrom, pppOffer, pppPrice, type PppOffer } from "@/lib/ppp";
 
 /** Spots left and admin price changes show within a minute. */
 // Dynamic on purpose: the static-assets page cache never revalidates, and prices + real deal spots come from D1.
@@ -184,8 +186,12 @@ const VS = [
 const M = "group-data-[billing=yearly]/plans:hidden";
 const Y = "hidden group-data-[billing=yearly]/plans:block";
 
-export default async function PricingPage() {
+export default async function PricingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const pb = await getPriceBook();
+  // Regional pricing (lib/ppp.ts): the visitor's country from Cloudflare; ?ppp=IN only works on localhost.
+  const sp = await searchParams;
+  const devPpp = typeof sp.ppp === "string" && process.env.NODE_ENV !== "production" ? sp.ppp : null;
+  const offer = pppOffer(pb.settings.ppp, countryFrom(await headers(), devPpp));
   const list = cards(pb);
   const shownCards = 1 + (pb.settings.plans.showPro ? 1 : 0) + (pb.settings.plans.showLifetime ? 1 : 0) + (pb.settings.plans.showTeamLifetime ? 1 : 0);
   // quotes and buyer faces from admin → Wall of love
@@ -252,12 +258,18 @@ export default async function PricingPage() {
           <p className="text-[12px] text-mute" {...ed("pricing.prices-in-usd-7-day")}>Prices in USD. 7-day refund on every paid plan.</p>
         </div>
 
+        {offer && (
+          <p className="mt-3 rounded-[8px] bg-tile px-4 py-2.5 text-[13px]">
+            <span className="font-medium">{`Regional pricing for ${offer.name}:`}</span>
+            <span className="text-ink-2">{` ${offer.discount}% off Pro${pb.dealActive ? "" : " and Lifetime"}, applied at checkout.`}</span>
+          </p>
+        )}
         {/* the cards admin → Pricing & deal → Plans has switched on; Free always shows */}
         <div className={"mt-3 grid items-stretch gap-3 md:mt-6 " + (shownCards >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : shownCards === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
           {/* Option B order (owner, 2026-12-04): Free, Lifetime raised in the middle, Pro */}
           {[list.find((c) => c.key === "free")!, ...(pb.settings.plans.showLifetime ? [null] : []), ...(pb.settings.plans.showPro ? list.filter((c) => c.key === "pro") : [])].map((c) =>
             c === null ? (
-              <LifetimeCard key="lifetime" pb={pb} />
+              <LifetimeCard key="lifetime" pb={pb} offer={pb.dealActive ? null : offer} devPpp={devPpp} />
             ) : (
             <div key={c.key} id={c.key} className="ficon-card card flex scroll-mt-6 flex-col p-5">
               <div className="flex min-h-[22px] items-center justify-between gap-2">
@@ -269,13 +281,23 @@ export default async function PricingPage() {
                 <div key={i} className={c.monthly === c.yearly ? (i ? "hidden" : "") : i ? Y : M}>
                   <p className="mt-5 flex items-baseline gap-1.5">
                     {/* crossed-out "compare at" price from admin → Pricing & deal → On the cards */}
-                    {p.option && (pb.settings.display.strike[p.option as keyof Settings["display"]["strike"]] ?? 0) > 0 && (
+                    {offer && p.option === "proYearly" ? (
+                      <span className="text-[17px] text-faint tabular-nums line-through">{p.price}</span>
+                    ) : p.option && (pb.settings.display.strike[p.option as keyof Settings["display"]["strike"]] ?? 0) > 0 && (
                       <span className="text-[17px] text-faint tabular-nums line-through">{usd(pb.settings.display.strike[p.option as keyof Settings["display"]["strike"]])}</span>
                     )}
-                    <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums" {...edv("pricing", p.price)}>{p.price}</span>
+                    {offer && p.option === "proYearly" ? (
+                      <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{usd(pppPrice(pb.proYearly, offer))}</span>
+                    ) : (
+                      <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums" {...edv("pricing", p.price)}>{p.price}</span>
+                    )}
                     <span className="text-[13px] text-mute" {...edv("pricing", p.per)}>{p.per}</span>
                   </p>
-                  <p className="text-[12px] text-mute" {...edv("pricing", p.note)}>{p.note}</p>
+                  {offer && p.option === "proYearly" ? (
+                    <p className="text-[12px] text-mute">{`${offer.discount}% regional price for ${offer.name}.`}</p>
+                  ) : (
+                    <p className="text-[12px] text-mute" {...edv("pricing", p.note)}>{p.note}</p>
+                  )}
                 </div>
               ))}
 
@@ -289,6 +311,7 @@ export default async function PricingPage() {
                   (c.monthly === c.yearly ? [c.yearly] : [c.monthly, c.yearly]).map((p, i, all) => (
                     <form key={p.option} action="/api/checkout" method="post" className={"mt-5 " + (all.length === 1 ? "" : i ? Y : M)}>
                       <input type="hidden" name="option" value={p.option!} />
+                      {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
                       <button type="submit" className="btn-soft w-full" {...edv("pricing", p.cta)}>
                         {p.cta}
                       </button>
@@ -474,7 +497,7 @@ export default async function PricingPage() {
 }
 
 /** The third plan card: Lifetime, highlighted and recommended, with the deal and the same live countdown as the top bar. */
-function LifetimeCard({ pb }: { pb: PriceBook }) {
+function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | null; devPpp: string | null }) {
   const { deal } = pb;
   const closed = pb.lifetime === null;
   const after = usd(pb.settings.prices.lifetimeAfter);
@@ -482,7 +505,8 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
   // what is crossed out next to the Lifetime price (admin → Pricing & deal → On the cards)
   const d = pb.settings.display;
   const strike = d.lifetimeStrike === "none" ? 0 : d.lifetimeStrike === "custom" ? d.strike.lifetime : running ? pb.settings.prices.lifetimeAfter : 0;
-  const shown = closed ? pb.settings.prices.lifetimeAfter : pb.lifetime!;
+  const regional = !!offer && !closed && !running;
+  const shown = closed ? pb.settings.prices.lifetimeAfter : regional ? pppPrice(pb.lifetime!, offer) : pb.lifetime!;
   // Option B (owner, 2026-12-04): the recommended plan sits raised in the middle of the row. White like Free and Pro
   // (a dark card pulled too much weight), told apart by a very soft indigo stroke and glow and its full ink button.
   return (
@@ -509,17 +533,22 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
         <p className="mt-1 text-[12px] text-mute" {...ed("pricing.lifetime.fits")}>A solo founder who would rather pay once.</p>
       )}
       <p className="mt-5 flex items-baseline gap-1.5">
-        {strike > shown && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>}
-        <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(pb.lifetime!)}</span>
+        {regional ? (
+          <span className="text-[17px] text-faint tabular-nums line-through">{usd(pb.lifetime!)}</span>
+        ) : (
+          strike > shown && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>
+        )}
+        <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(shown)}</span>
         <span className="text-[13px] text-mute" {...ed("pricing.once")}>once</span>
       </p>
-      <p className="text-[12px] text-mute">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
+      <p className="text-[12px] text-mute">{closed ? "Closed for now." : regional ? `${offer!.discount}% regional price for ${offer!.name}. Pay once, keep it forever.` : "1 person. Pay once, keep it forever."}</p>
       {running && deal.showTimer && deal.endsAt ? <div><LifetimeCountdown endsAt={deal.endsAt} /></div> : null}
       {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
 
       <PlanSlot card="lifetime">
         <form action="/api/checkout" method="post" className="mt-5">
           <input type="hidden" name="option" value="lifetime" />
+          {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
           <button type="submit" disabled={closed} className="btn-ink w-full disabled:cursor-not-allowed disabled:opacity-50">
             {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(pb.lifetime!) : "Get Lifetime"}
           </button>

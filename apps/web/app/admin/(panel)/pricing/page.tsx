@@ -7,6 +7,7 @@ import { creemStatus } from "@/lib/creem";
 import { AdminHead } from "@/components/admin/ui";
 import { PricingForm } from "@/components/admin/pricing-form";
 import { savePricing } from "./actions";
+import { PppForm } from "@/components/admin/ppp-form";
 
 export const metadata: Metadata = { title: "Pricing & deal" };
 
@@ -78,6 +79,7 @@ export default async function AdminPricing() {
           ann_href: s.announcement.href,
         }}
       />
+      <PppForm initial={s.ppp} />
     </div>
   );
 }
