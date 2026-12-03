@@ -560,24 +560,26 @@ const FEATURE_ICONS: [RegExp, keyof typeof PRICING_ICONS, string?][] = [
   [/future (one|system)/i, "rocket-01", "lift"],
   [/update/i, "refresh", "spin"],
   [/loopo/i, "paint-board"],
-  [/design systems|\bsystems\b/i, "layers-01"],
+  [/design systems|\bsystems\b/i, "layers-01", "rise"],
   [/\bv0\b/i, "link-square-01"],
   [/login|key\b/i, "key-01"],
-  [/react|components in/i, "react", "spin"],
+  [/react|components in/i, "react", "orbit"],
   [/template/i, "layout-01"],
   [/figma/i, "figma"],
   [/icons/i, "shapes"],
-  [/mcp for your|ai agent/i, "ai-brain-01"],
+  [/mcp for your|ai agent/i, "ai-brain-01", "pulse"],
   [/mcp|cli/i, "command-line"],
   [/light and dark/i, "moon-02", "tilt"],
   [/personal|learning/i, "book-open-01"],
-  [/chart/i, "chart-line-data-01"],
+  [/chart/i, "chart-line-data-01", "rise"],
   [/commercial/i, "briefcase-01"],
-  [/every week|new components/i, "calendar-03"],
-  [/support/i, "mail-01"],
-  [/refund/i, "money-receive-square"],
+  [/every week|new components/i, "calendar-03", "flip"],
+  [/support/i, "mail-01", "coin"],
+  [/refund/i, "money-receive-square", "coin"],
   [/seat|people/i, "user-multiple"],
 ];
+/** Every shape gets pathLength="1", so CSS can draw the stroke on from 0 to 1 whatever its real length. */
+const DRAWABLE = Object.fromEntries(Object.entries(PRICING_ICONS).map(([k, v]) => [k, (v as string).replace(/<(path|circle|rect|line|polyline|polygon|ellipse)\b/g, '<$1 pathLength="1"')])) as Record<keyof typeof PRICING_ICONS, string>;
 function featureIcon(t: string) {
   const hit = FEATURE_ICONS.find(([re]) => re.test(t));
   return { n: hit?.[1] ?? "sparkles", motion: hit?.[2] ?? "pop" };
@@ -594,8 +596,8 @@ function FeatureLi({ pt, tone, i = 0, dark = false }: { pt: Point; tone: "free" 
   const { n, motion } = featureIcon(pt.t);
   return (
     <li className={"relative flex items-center gap-3 text-[13px] leading-[1.4] " + (dark ? "text-[#fff]/85" : "")}>
-      <span className={"ficon flex size-7 shrink-0 items-center justify-center rounded-[8px] " + tile} data-motion={motion} style={{ "--fi": i * 45 + "ms" } as React.CSSProperties} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width={15} height={15} dangerouslySetInnerHTML={{ __html: PRICING_ICONS[n] }} />
+      <span className={"ficon relative flex size-7 shrink-0 items-center justify-center rounded-[8px] " + tile} data-motion={motion} style={{ "--fi": i * 45 + "ms" } as React.CSSProperties} aria-hidden="true">
+        <svg viewBox="0 0 24 24" width={15} height={15} dangerouslySetInnerHTML={{ __html: DRAWABLE[n] }} />
       </span>
       <span className="min-w-0">
         <span {...edv("pricing", pt.t)}>{pt.t}</span>
