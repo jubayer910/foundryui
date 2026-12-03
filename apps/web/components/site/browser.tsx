@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PreviewModeContext, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
 import type { Entry } from "@/lib/library";
 const coded = (e: Entry) => e.kind === "code" || !!e.qa;
 import { ItemCard } from "./item-card";
-import { Icon } from "@/registry/components/icons";
+import { CategoryTabs, FilterPanel, SmartSearch } from "./library-filters";
 
 type Sys = { slug: string; name: string; accent: string; live: boolean };
 type Sort = "featured" | "az" | "code";
@@ -263,31 +263,38 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     <div>
       <div ref={anchor} aria-hidden="true" />
       <div data-stuck={stuck} className="sticky top-[49px] z-20 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur border-b border-transparent transition-colors data-[stuck=true]:border-hair-2 sm:-mx-6 sm:px-6 lg:top-0">
-      <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
-        <label className="field-pill flex h-9 items-center gap-2 rounded-full bg-chip px-3.5 lg:w-[320px]">
-          <Icon name="search" size={15} className="shrink-0 text-mute" />
-          <input ref={input} type="search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); toGrid(); }} placeholder="Search, e.g. invoice table, add funds" className="min-w-0 flex-1 bg-transparent text-[13px] placeholder:text-mute" aria-label="Search components" />
-          <kbd className="rounded-[4px] bg-white px-1.5 text-[11px] text-mute max-lg:hidden" aria-hidden="true">/</kbd>
-        </label>
-        <div className="flex items-center gap-1.5 [scrollbar-width:none] max-lg:-mx-4 max-lg:overflow-x-auto max-lg:px-4 max-sm:[&>*]:shrink-0 sm:max-lg:-mx-6 sm:max-lg:px-6 lg:ml-auto [&>*]:shrink-0">
-          <PillSelect label="Design system" value={sys} onChange={(v) => { setSys(v); setLimit(PAGE); toGrid(); }} options={[["all", "All systems"], ...systems.map((x): [string, string] => [x.slug, x.name])]} />
-          <PillSelect label="Plan" value={plan} onChange={(v) => { setPlan(v as typeof plan); setLimit(PAGE); toGrid(); }} options={[["all", "Free and Pro"], ["free", "Free"], ["pro", "Pro"]]} />
-          <PillSelect label="Format" value={kind} onChange={(v) => { setKind(v as typeof kind); setLimit(PAGE); toGrid(); }} options={[["all", "Code and Figma"], ["code", "With code"], ["figma", "Figma only (code coming)"]]} />
-          <PillSelect label="Theme" value={previewMode} onChange={(v) => setPm(v as PreviewMode)} options={[["light", "Light mode"], ["dark", "Dark mode"]]} />
-          <PillSelect label="Sort" value={sort} onChange={(v) => { setSort(v as Sort); toGrid(); }} options={[["featured", "Featured"], ["code", "Code first"], ["az", "A to Z"]]} />
-        </div>
+      <div className="flex items-start gap-2">
+        <SmartSearch
+          inputRef={input}
+          q={q}
+          setQ={(v) => { setQ(v); setLimit(PAGE); toGrid(); }}
+          cat={cat}
+          setCat={(v) => { setCat(v); setLimit(PAGE); toGrid(); }}
+          sys={sys}
+          setSys={(v) => { setSys(v); setLimit(PAGE); toGrid(); }}
+          plan={plan}
+          setPlan={(v) => { setPlan(v); setLimit(PAGE); toGrid(); }}
+          categories={cats.filter((c) => c !== "all")}
+          systems={systems}
+        />
+        <FilterPanel
+          systems={systems}
+          sys={sys}
+          setSys={(v) => { setSys(v); setLimit(PAGE); toGrid(); }}
+          plan={plan}
+          setPlan={(v) => { setPlan(v); setLimit(PAGE); toGrid(); }}
+          kind={kind}
+          setKind={(v) => { setKind(v); setLimit(PAGE); toGrid(); }}
+          dark={previewMode === "dark"}
+          setDark={(d) => setPm(d ? "dark" : "light")}
+          order={sort}
+          setOrder={(v) => { setSort(v); toGrid(); }}
+          result={shown.length}
+          onReset={() => { setSys(initialSystem); setPlan("all"); setKind("all"); setSort("featured"); setPm(null); setLimit(PAGE); }}
+        />
       </div>
 
-      {cats.length > 2 && (
-        <Scroller label="Category" className="mt-2">
-          {cats.map((c) => (
-            <button key={c} aria-pressed={cat === c} data-on={cat === c} onClick={reset(() => setCat(c))} className="pill shrink-0">
-              {c === "all" ? "All" : c}
-              <span className="pill-count">{count(c).toLocaleString("en-US")}</span>
-            </button>
-          ))}
-        </Scroller>
-      )}
+      {cats.length > 2 && <CategoryTabs cats={cats} cat={cat} onPick={(c) => reset(() => setCat(c))()} title={(c) => (c === "all" ? "All" : c) + " (" + count(c).toLocaleString("en-US") + ")"} />}
       </div>
 
       {shown.length ? (
@@ -316,75 +323,6 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           </button>
         </div>
       )}
-    </div>
-  );
-}
-
-/** A native select dressed as a pill: same height as the search field, custom chevron, one focus ring. */
-function PillSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: [string, string][] }) {
-  const current = options.find(([v]) => v === value)?.[1] ?? options[0]?.[1];
-  // The visible pill is just the current label and a chevron, so it is exactly as wide as its text.
-  // The native select sits on top, invisible, so keyboard, screen readers and the OS picker still work.
-  return (
-    <span className="select-pill relative inline-flex items-center gap-1.5">
-      <span className="truncate">{current}</span>
-      <Icon name="chevron-down" size={14} strokeWidth={1.75} className="pointer-events-none shrink-0 text-mute" />
-      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0">
-        {options.map(([v, t]) => (
-          <option key={v} value={v}>
-            {t}
-          </option>
-        ))}
-      </select>
-    </span>
-  );
-}
-
-/** A horizontal chip row: no visible scrollbar, edge fades only where there is more to scroll,
-    and arrow buttons on wider screens. Keyboard users tab through the chips, which scroll into view. */
-function Scroller({ label, className = "", children }: { label: string; className?: string; children: ReactNode }) {
-  const row = useRef<HTMLDivElement>(null);
-  const [edge, setEdge] = useState({ l: false, r: false });
-  useEffect(() => {
-    const el = row.current;
-    if (!el) return;
-    const upd = () => {
-      const l = el.scrollLeft > 2;
-      const r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
-      setEdge((e) => (e.l === l && e.r === r ? e : { l, r }));
-    };
-    upd();
-    el.addEventListener("scroll", upd, { passive: true });
-    const ro = new ResizeObserver(upd);
-    ro.observe(el);
-    if (el.firstElementChild) ro.observe(el.firstElementChild);
-    const mo = new MutationObserver(upd);
-    mo.observe(el, { childList: true, subtree: true, characterData: true });
-    return () => {
-      el.removeEventListener("scroll", upd);
-      ro.disconnect();
-      mo.disconnect();
-    };
-  }, []);
-  const by = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.7, behavior: "smooth" });
-  return (
-    <div className={"scroller relative " + className} data-l={edge.l} data-r={edge.r}>
-      <div ref={row} className="scroll-row" role="group" aria-label={label}>
-        {children}
-      </div>
-      {(["l", "r"] as const).map((side) => (
-        <button
-          key={side}
-          type="button"
-          tabIndex={-1}
-          aria-hidden="true"
-          onClick={() => by(side === "l" ? -1 : 1)}
-          className={"scroll-btn " + (side === "l" ? "left-0" : "right-0")}
-          data-show={edge[side]}
-        >
-          <Icon name="chevron-right" size={14} strokeWidth={1.75} className={side === "l" ? "rotate-180" : ""} />
-        </button>
-      ))}
     </div>
   );
 }
