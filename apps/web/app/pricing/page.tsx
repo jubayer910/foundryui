@@ -304,7 +304,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
               {/* Option B (owner, 2026-12-04): button right under the price, then a hairline, then the features */}
               <PlanSlot card={c.key === "free" ? "free" : "pro"}>
                 {c.key === "free" ? (
-                  <Link href="/sign-up" className="btn-soft mt-5 w-full" {...edv("pricing", c.monthly.cta)}>
+                  <Link href="/sign-up" className="btn-soft mt-5 h-10 w-full" {...edv("pricing", c.monthly.cta)}>
                     {c.monthly.cta}
                   </Link>
                 ) : (
@@ -312,7 +312,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
                     <form key={p.option} action="/api/checkout" method="post" className={"mt-5 " + (all.length === 1 ? "" : i ? Y : M)}>
                       <input type="hidden" name="option" value={p.option!} />
                       {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
-                      <button type="submit" className="btn-soft w-full" {...edv("pricing", p.cta)}>
+                      <button type="submit" className="btn-soft h-10 w-full" {...edv("pricing", p.cta)}>
                         {p.cta}
                       </button>
                     </form>
@@ -332,7 +332,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </div>
       </div>
       {/* the three worries before paying, answered right under the buttons */}
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-2" aria-label="Buying with confidence">
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-2 md:mt-8" aria-label="Buying with confidence">
         <li className="flex items-center gap-1.5"><Icon name="wallet" size={14} className="text-mute" /><Link href="/refund" className="hover:text-ink" {...ed("pricing.7-day-refund-no-questions")}>7-day refund, no questions asked</Link></li>
         <li className="flex items-center gap-1.5"><Icon name="lock" size={14} className="text-mute" />Secure checkout by Creem</li>
         <li className="flex items-center gap-1.5"><Icon name="download" size={14} className="text-mute" />Access the moment you pay</li>
@@ -523,7 +523,7 @@ function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | 
           )}
           <span className="inline-flex items-center gap-1 rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium text-ink">
             <Icon name="sparkle" size={12} />
-            Recommended
+            Popular
           </span>
         </div>
       </div>
@@ -549,7 +549,7 @@ function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | 
         <form action="/api/checkout" method="post" className="mt-5">
           <input type="hidden" name="option" value="lifetime" />
           {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
-          <button type="submit" disabled={closed} className="btn-ink w-full disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="submit" disabled={closed} className="btn-ink h-10 w-full disabled:cursor-not-allowed disabled:opacity-50">
             {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(pb.lifetime!) : "Get Lifetime"}
           </button>
         </form>
