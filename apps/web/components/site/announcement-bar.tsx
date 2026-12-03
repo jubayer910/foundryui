@@ -166,8 +166,9 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
             <DealCountdown key={countdown!} endsAt={countdown!} prefix="" onEnd={() => setCdDone(true)} className={t.strong} />
           </>
         )}
+        {/* the call to action: bold and full-strength, so it reads as the thing to do (owner, 2026-12-03) */}
         {tail && (
-          <span className={t.dim}>
+          <span className={"font-semibold " + t.strong}>
             {" "}
             <Rich text={tail} deal={deal} prices={prices} strong={t.strong} />
           </span>
