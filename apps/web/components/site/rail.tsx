@@ -2,11 +2,12 @@ import Link from "next/link";
 import { systems } from "@/lib/catalog";
 import { codeCount, entries } from "@/lib/library";
 import { HUBS } from "@/lib/hubs";
+import { isPart } from "@/lib/seo";
 import { TEMPLATES } from "./templates/data";
 import iconStats from "@/lib/icon-stats.json";
 import { AccountLink } from "./account-link";
 import { SignupCard } from "./signup-card";
-import { RailNav, type RailCounts } from "./rail-nav";
+import { RailNav, type RailCounts, type RailHub } from "./rail-nav";
 import { Logo } from "./logo";
 import { XFooterLink } from "./follow-x";
 import { DiscordFooterLink } from "./join-discord";
@@ -23,6 +24,13 @@ export const railCounts: RailCounts = {
   "/icons": iconStats.line,
 };
 
+/** Sidebar category tree: every /categories hub with how many items it holds (same rule as the hub page). */
+export const railHubs: RailHub[] = HUBS.map((h) => ({
+  slug: h.slug,
+  name: h.h1,
+  count: (h.slugs ? entries.filter((e) => h.slugs!.includes(e.slug)) : entries.filter((e) => e.category === h.category && !isPart(e.name))).length,
+}));
+
 export function Rail() {
   return (
     <aside className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col border-r border-hair px-3 py-4 lg:flex">
@@ -33,7 +41,7 @@ export function Rail() {
         <AccountLink />
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <RailNav systems={railSystems} counts={railCounts} />
+        <RailNav systems={railSystems} counts={railCounts} hubs={railHubs} />
       </div>
       <div className="mt-4 flex flex-col gap-3">
         <SignupCard />
@@ -47,6 +55,7 @@ export function Rail() {
           <Link href="/changelog" className="inline-flex min-h-6 items-center hover:text-ink">Changelog</Link>
           <Link href="/support" className="inline-flex min-h-6 items-center hover:text-ink">Support</Link>
           <Link href="/blog" className="inline-flex min-h-6 items-center hover:text-ink">Resources</Link>
+          <Link href="/wall-of-love" className="inline-flex min-h-6 items-center hover:text-ink">Wall of love</Link>
           <XFooterLink />
           <DiscordFooterLink />
         </p>

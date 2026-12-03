@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CIcon } from "./chrome-icon";
-import { RailNav, type RailCounts, type RailSystem } from "./rail-nav";
+import { RailNav, type RailCounts, type RailHub, type RailSystem } from "./rail-nav";
 import { Logo } from "./logo";
 import { AccountLink } from "./account-link";
 import { XFooterLink } from "./follow-x";
 import { DiscordFooterLink } from "./join-discord";
 import { ThemeToggle } from "./theme-toggle";
 
-export function MobileBar({ systems, counts }: { systems: RailSystem[]; counts?: RailCounts }) {
+export function MobileBar({ systems, counts, hubs }: { systems: RailSystem[]; counts?: RailCounts; hubs?: RailHub[] }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="sticky top-0 z-30 border-b border-hair bg-white/90 backdrop-blur lg:hidden">
@@ -26,7 +26,7 @@ export function MobileBar({ systems, counts }: { systems: RailSystem[]; counts?:
       </div>
       {open && (
         <div id="mobile-menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-48px)] overflow-y-auto border-y border-hair bg-white px-2 py-4 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.18)]">
-          <RailNav systems={systems} counts={counts} onNavigate={() => setOpen(false)} />
+          <RailNav systems={systems} counts={counts} hubs={hubs} onNavigate={() => setOpen(false)} />
           <div className="mt-4 flex items-center justify-between px-2">
             <span className="text-[12px] text-mute">Theme</span>
             <ThemeToggle />
@@ -36,6 +36,7 @@ export function MobileBar({ systems, counts }: { systems: RailSystem[]; counts?:
             <Link href="/changelog" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Changelog</Link>
             <Link href="/support" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Support</Link>
             <Link href="/blog" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Resources</Link>
+            <Link href="/wall-of-love" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Wall of love</Link>
             <XFooterLink onClick={() => setOpen(false)} />
             <DiscordFooterLink onClick={() => setOpen(false)} label />
           </p>
