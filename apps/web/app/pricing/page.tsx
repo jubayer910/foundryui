@@ -95,6 +95,7 @@ function cards(pb: PriceBook): Card[] {
         { t: "MCP for your AI agent, 50 calls a day", tip: "Claude Code, Cursor, Codex or any MCP client can search and pull our components while it builds your screens." },
         { t: "Open free components in v0" },
         { t: "Light and dark mode" },
+        { t: "Saved items that follow your account" },
         { t: "Personal and learning projects" },
       ],
     },
@@ -508,9 +509,9 @@ function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | 
   const regional = !!offer && !closed && !running;
   const shown = closed ? pb.settings.prices.lifetimeAfter : regional ? pppPrice(pb.lifetime!, offer) : pb.lifetime!;
   // Option B (owner, 2026-12-04): the recommended plan sits raised in the middle of the row. White like Free and Pro
-  // (a dark card pulled too much weight), told apart by a very soft indigo stroke and glow and its full ink button.
+  // (a dark card pulled too much weight), told apart by a soft black stroke, a very soft shadow and its full ink button.
   return (
-    <div id="lifetime" className="ficon-card card lc-pick relative flex scroll-mt-6 flex-col p-5 md:-my-3 md:py-8">
+    <div id="lifetime" className="ficon-card card lc-pick relative flex scroll-mt-6 flex-col p-5 md:-my-3 md:py-7">
       <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
         <h2 id="lifetime-h" className="text-[13px] font-medium" {...ed("pricing.lifetime")}>
           Lifetime
@@ -565,10 +566,13 @@ function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | 
           [
             { t: "Everything in Pro, forever" },
             { t: "All " + systems.length + " systems, plus every future one", tip: systemNames + ", and each new system we add." },
-            { t: "Every future update, no renewals" },
+            { t: fmt(STATS.coded) + " React components, checked against Figma", tip: "Each component's code is compared with its Figma frame before it ships." },
+            { t: fmt(charts) + " dashboard charts", tip: "Bars, lines, areas, donuts and more, each with its hover state." },
+            { t: "The full Figma kit for every system", tip: fmt(FIGMA_TOTAL) + " Figma components with variables, light and dark." },
+            { t: "All " + fmt(iconStats.total) + " icons in " + iconStats.styles + " styles", tip: "Stroke, Sharp, Solid, Duotone, Twotone and Bulk." },
             { t: "Unlimited MCP and the CLI" },
             { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
-            { t: "Light and dark mode for every component" },
+            { t: "Every future update, no renewals" },
             { t: "Email support" },
             { t: "7-day refund, no questions asked" },
           ] as Point[]

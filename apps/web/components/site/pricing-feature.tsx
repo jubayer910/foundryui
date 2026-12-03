@@ -26,6 +26,7 @@ const FEATURE_ICONS: [RegExp, keyof typeof PRICING_ICONS][] = [
   [/commercial/i, "briefcase-01"],
   [/every week|new components/i, "calendar-03"],
   [/support/i, "mail-01"],
+  [/saved/i, "user-account"],
   [/refund/i, "money-receive-square"],
   [/seat|people/i, "user-multiple"],
 ];
