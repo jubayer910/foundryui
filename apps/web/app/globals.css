@@ -130,7 +130,8 @@ body {
 }
 
 .btn-ink,
-.btn-line {
+.btn-line,
+.btn-soft {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -160,8 +161,17 @@ body {
 .btn-line:hover {
   background: var(--color-tile);
 }
+/* a filled button that stays quiet: the secondary plans on /pricing, next to the full ink one */
+.btn-soft {
+  background: var(--color-chip);
+  color: var(--color-ink);
+}
+.btn-soft:hover {
+  background: var(--color-chip-2);
+}
 .btn-ink:active,
 .btn-line:active,
+.btn-soft:active,
 .pill:active {
   transform: scale(0.97);
 }
@@ -864,6 +874,11 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
 :root[data-theme="dark"] .theme-light-only { display: none; }
 /* Hero ingot on dark: the navy ground shadow would read as a hole, so it becomes a faint violet ground glow */
 :root[data-theme="dark"] .streak-shadow { background: radial-gradient(closest-side, rgb(138 146 255 / 0.18), rgb(138 146 255 / 0)) !important; }
+
+/* Pricing: the recommended Lifetime card (app/pricing/page.tsx LifetimeCard). White like the others, picked out by a
+   soft black stroke (the brand colour) and a shadow so faint it is barely there. No blue, no halo. */
+.lc-pick { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .22), 0 16px 32px -20px rgb(0 0 0 / .02); }
+:root[data-theme="dark"] .lc-pick { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), 0 16px 32px -20px rgb(0 0 0 / .1); }
 
 /* Pricing feature icons (app/pricing/page.tsx FeatureLi). Only the line under the pointer moves, and each icon acts
    out what it means: the infinity loop is traced round forever, the plus turns into place, the rocket shakes and

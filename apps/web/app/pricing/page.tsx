@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CIcon } from "@/components/site/chrome-icon";
 import type { Settings } from "@/lib/settings";
 import { LoveCard } from "@/components/site/love-card";
 import { findPost } from "@/lib/wall-of-love";
@@ -13,7 +12,7 @@ import { items, systems } from "@/lib/catalog";
 import { FIGMA_TOTAL } from "@/lib/figma-library";
 import { dealAudience, dealEndText, dealRule, getPriceBook, usd, yearlySaving, type CheckoutOption, type PriceBook } from "@/lib/plans";
 import { IlloTile } from "@/components/site/illo";
-import PRICING_ICONS from "@/components/site/pricing-icons.json";
+import { FeatureLi, type Point } from "@/components/site/pricing-feature";
 import { Icon } from "@/registry/components/icons";
 import iconStats from "@/lib/icon-stats.json";
 import { PricingNotice } from "./notice";
@@ -58,7 +57,6 @@ export async function generateMetadata(): Promise<Metadata> {
 /** One price as the card shows it, monthly or yearly. */
 type Price = { option: CheckoutOption | null; price: string; per: string; note: string; badge?: string; cta: string };
 /** One line on a plan card; `tip` opens from the ⓘ next to it. Every line must be true of the product today. */
-type Point = { t: string; tip?: string };
 type Card = {
   key: "free" | "pro";
   scene: string;
@@ -284,14 +282,14 @@ export default async function PricingPage() {
               {/* Option B (owner, 2026-12-04): button right under the price, then a hairline, then the features */}
               <PlanSlot card={c.key === "free" ? "free" : "pro"}>
                 {c.key === "free" ? (
-                  <Link href="/sign-up" className="btn-line mt-5 w-full" {...edv("pricing", c.monthly.cta)}>
+                  <Link href="/sign-up" className="btn-soft mt-5 w-full" {...edv("pricing", c.monthly.cta)}>
                     {c.monthly.cta}
                   </Link>
                 ) : (
                   (c.monthly === c.yearly ? [c.yearly] : [c.monthly, c.yearly]).map((p, i, all) => (
                     <form key={p.option} action="/api/checkout" method="post" className={"mt-5 " + (all.length === 1 ? "" : i ? Y : M)}>
                       <input type="hidden" name="option" value={p.option!} />
-                      <button type="submit" className="btn-ink w-full" {...edv("pricing", p.cta)}>
+                      <button type="submit" className="btn-soft w-full" {...edv("pricing", p.cta)}>
                         {p.cta}
                       </button>
                     </form>
@@ -485,54 +483,54 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
   const d = pb.settings.display;
   const strike = d.lifetimeStrike === "none" ? 0 : d.lifetimeStrike === "custom" ? d.strike.lifetime : running ? pb.settings.prices.lifetimeAfter : 0;
   const shown = closed ? pb.settings.prices.lifetimeAfter : pb.lifetime!;
-  // Option B (owner, 2026-12-04): the recommended plan is a dark card, raised in the middle of the row. Fixed colours
-  // (not the ink token) so it stays dark-on-light and readable in both site themes.
+  // Option B (owner, 2026-12-04): the recommended plan sits raised in the middle of the row. White like Free and Pro
+  // (a dark card pulled too much weight), told apart by a very soft indigo stroke and glow and its full ink button.
   return (
-    <div id="lifetime" className="ficon-card relative flex scroll-mt-6 flex-col rounded-[16px] bg-[#111] p-5 text-[#fff] shadow-[0_0_0_1px_#262626,0_24px_48px_-20px_rgb(0_0_0/0.45)] md:-my-3 md:py-8">
+    <div id="lifetime" className="ficon-card card lc-pick relative flex scroll-mt-6 flex-col p-5 md:-my-3 md:py-8">
       <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
         <h2 id="lifetime-h" className="text-[13px] font-medium" {...ed("pricing.lifetime")}>
           Lifetime
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
           {running && (
-            <span className="rounded-full bg-[#4b55e6] px-2 py-0.5 text-[11px] font-medium" {...ed("pricing.lifetime.deal")}>
+            <span className="rounded-full bg-[#4b55e6] px-2 py-0.5 text-[11px] font-medium text-[#fff]" {...ed("pricing.lifetime.deal")}>
               Black Friday deal
             </span>
           )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#fff] px-2 py-0.5 text-[11px] font-medium text-[#111]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium text-ink">
             <Icon name="sparkle" size={12} />
             Recommended
           </span>
         </div>
       </div>
       {d.showYearsOfPro && !closed && !running && pb.settings.prices.proYearly > 0 ? (
-        <p className="mt-1 text-[12px] text-[#fff]/60">{`The price of ${(pb.settings.prices.lifetimeAfter / pb.settings.prices.proYearly).toFixed(1).replace(/\.0$/, "")} years of Pro. Yours forever.`}</p>
+        <p className="mt-1 text-[12px] text-mute">{`The price of ${(pb.settings.prices.lifetimeAfter / pb.settings.prices.proYearly).toFixed(1).replace(/\.0$/, "")} years of Pro. Yours forever.`}</p>
       ) : (
-        <p className="mt-1 text-[12px] text-[#fff]/60" {...ed("pricing.lifetime.fits")}>A solo founder who would rather pay once.</p>
+        <p className="mt-1 text-[12px] text-mute" {...ed("pricing.lifetime.fits")}>A solo founder who would rather pay once.</p>
       )}
       <p className="mt-5 flex items-baseline gap-1.5">
-        {strike > shown && <span className="text-[17px] text-[#fff]/40 tabular-nums line-through">{usd(strike)}</span>}
+        {strike > shown && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>}
         <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(pb.lifetime!)}</span>
-        <span className="text-[13px] text-[#fff]/60" {...ed("pricing.once")}>once</span>
+        <span className="text-[13px] text-mute" {...ed("pricing.once")}>once</span>
       </p>
-      <p className="text-[12px] text-[#fff]/60">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
-      {running && deal.showTimer && deal.endsAt ? <div className="text-ink"><LifetimeCountdown endsAt={deal.endsAt} /></div> : null}
+      <p className="text-[12px] text-mute">{closed ? "Closed for now." : "1 person. Pay once, keep it forever."}</p>
+      {running && deal.showTimer && deal.endsAt ? <div><LifetimeCountdown endsAt={deal.endsAt} /></div> : null}
       {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
 
       <PlanSlot card="lifetime">
         <form action="/api/checkout" method="post" className="mt-5">
           <input type="hidden" name="option" value="lifetime" />
-          <button type="submit" disabled={closed} className="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#fff] text-[14px] font-medium text-[#111] transition-colors hover:bg-[#fff]/90 disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="submit" disabled={closed} className="btn-ink w-full disabled:cursor-not-allowed disabled:opacity-50">
             {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(pb.lifetime!) : "Get Lifetime"}
           </button>
         </form>
       </PlanSlot>
       {deal.enabled && running && d.showDealRule && (
         <NotPaidOnly>
-          <p className="mt-2 text-[11px] leading-snug text-[#fff]/60">{dealRule(pb)}</p>
+          <p className="mt-2 text-[11px] leading-snug text-mute">{dealRule(pb)}</p>
         </NotPaidOnly>
       )}
-      <div className="my-5 h-px bg-[#fff]/15" />
+      <div className="my-5 h-px bg-hair" />
       <ul className="flex flex-1 flex-col gap-2.5">
         {(
           [
@@ -546,73 +544,10 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
             { t: "7-day refund, no questions asked" },
           ] as Point[]
         ).map((pt) => (
-          <FeatureLi key={pt.t} pt={pt} tone="lifetime" dark />
+          <FeatureLi key={pt.t} pt={pt} tone="lifetime" />
         ))}
       </ul>
     </div>
-  );
-}
-
-/** The icon that says what a feature line is about (Hugeicons, stroke 1.5); picked from its words so admin edits keep one. */
-const FEATURE_ICONS: [RegExp, keyof typeof PRICING_ICONS][] = [
-  [/everything in (pro|lifetime)/i, "infinity-01"],
-  [/everything in free/i, "plus-sign-circle"],
-  [/future (one|system)/i, "rocket-01"],
-  [/update/i, "refresh"],
-  [/loopo/i, "paint-board"],
-  [/design systems|\bsystems\b/i, "layers-01"],
-  [/\bv0\b/i, "link-square-01"],
-  [/login|key\b/i, "key-01"],
-  [/react|components in/i, "react"],
-  [/template/i, "layout-01"],
-  [/figma/i, "figma"],
-  [/icons/i, "shapes"],
-  [/mcp for your|ai agent/i, "ai-brain-01"],
-  [/mcp|cli/i, "command-line"],
-  [/light and dark/i, "theme"],
-  [/personal|learning/i, "book-open-02"],
-  [/chart/i, "chart-line-data-01"],
-  [/commercial/i, "briefcase-01"],
-  [/every week|new components/i, "calendar-03"],
-  [/support/i, "mail-01"],
-  [/refund/i, "money-receive-square"],
-  [/seat|people/i, "user-multiple"],
-];
-/** Every shape gets pathLength="1", so CSS can draw the stroke on from 0 to 1 whatever its real length. */
-const DRAWABLE = Object.fromEntries(Object.entries(PRICING_ICONS).map(([k, v]) => [k, (v as string).replace(/<(path|circle|rect|line|polyline|polygon|ellipse)\b/g, '<$1 pathLength="1"')])) as Record<keyof typeof PRICING_ICONS, string>;
-function featureIcon(t: string) {
-  const hit = FEATURE_ICONS.find(([re]) => re.test(t));
-  return hit?.[1] ?? "sparkles";
-}
-
-/**
- * One feature line: the feature's own icon in a tinted tile (neutral on Free, indigo on Pro, coral on Lifetime,
- * white on the dark Lifetime card), the words (editable in admin → Pages), and an ⓘ that shows a short
- * explanation on hover, focus or tap. Hovering this one line plays its icon's own motion, acted out from what the
- * icon means (globals.css .ficon[data-icon]); the rest of the card stays still, and so does reduced motion.
- */
-function FeatureLi({ pt, tone, dark = false }: { pt: Point; tone: "free" | "pro" | "lifetime"; dark?: boolean }) {
-  const tile = dark ? "bg-[#fff]/12 text-[#fff]" : tone === "lifetime" ? "bg-[#f2705a]/15 text-[#e0563d]" : tone === "pro" ? "bg-[#4b55e6]/12 text-[#4b55e6]" : "bg-chip text-ink-2";
-  const n = featureIcon(pt.t);
-  return (
-    <li className={"fli relative flex items-center gap-3 text-[13px] leading-[1.4] " + (dark ? "text-[#fff]/85" : "")}>
-      <span className={"ficon relative flex size-7 shrink-0 items-center justify-center rounded-[8px] " + tile} data-icon={n} data-dark={dark || undefined} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width={15} height={15} dangerouslySetInnerHTML={{ __html: DRAWABLE[n] }} />
-      </span>
-      <span className="min-w-0">
-        <span {...edv("pricing", pt.t)}>{pt.t}</span>
-        {pt.tip && (
-          <span className="group ml-1 inline-flex align-[-3px] sm:relative">
-            <button type="button" aria-label={"About: " + pt.t} className={dark ? "text-[#fff]/45 hover:text-[#fff] focus-visible:text-[#fff]" : "text-faint hover:text-ink focus-visible:text-ink"}>
-              <CIcon name="info-circle" size={14} />
-            </button>
-            <span role="tooltip" className={"pointer-events-none invisible absolute bottom-full left-0 right-0 z-20 mb-1.5 rounded-[8px] px-2.5 py-2 text-[12px] leading-snug opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 sm:left-1/2 sm:right-auto sm:w-[220px] sm:-translate-x-1/2 " + (dark ? "bg-[#fff] text-[#111]" : "bg-ink text-white")}>
-              <span {...edv("pricing.tip", pt.tip)}>{pt.tip}</span>
-            </span>
-          </span>
-        )}
-      </span>
-    </li>
   );
 }
 
