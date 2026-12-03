@@ -300,8 +300,8 @@ export default async function PricingPage() {
               </PlanSlot>
               <div className="my-5 h-px bg-hair" />
               <ul className="flex flex-1 flex-col gap-2.5">
-                {c.points.map((pt, i) => (
-                  <FeatureLi key={pt.t} pt={pt} tone={c.key} i={i} />
+                {c.points.map((pt) => (
+                  <FeatureLi key={pt.t} pt={pt} tone={c.key} />
                 ))}
               </ul>
             </div>
@@ -545,8 +545,8 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
             { t: "Email support" },
             { t: "7-day refund, no questions asked" },
           ] as Point[]
-        ).map((pt, i) => (
-          <FeatureLi key={pt.t} pt={pt} tone="lifetime" i={i} dark />
+        ).map((pt) => (
+          <FeatureLi key={pt.t} pt={pt} tone="lifetime" dark />
         ))}
       </ul>
     </div>
@@ -554,49 +554,49 @@ function LifetimeCard({ pb }: { pb: PriceBook }) {
 }
 
 /** The icon that says what a feature line is about (Hugeicons, stroke 1.5); picked from its words so admin edits keep one. */
-const FEATURE_ICONS: [RegExp, keyof typeof PRICING_ICONS, string?][] = [
+const FEATURE_ICONS: [RegExp, keyof typeof PRICING_ICONS][] = [
   [/everything in (pro|lifetime)/i, "infinity-01"],
   [/everything in free/i, "plus-sign-circle"],
-  [/future (one|system)/i, "rocket-01", "lift"],
-  [/update/i, "refresh", "spin"],
+  [/future (one|system)/i, "rocket-01"],
+  [/update/i, "refresh"],
   [/loopo/i, "paint-board"],
-  [/design systems|\bsystems\b/i, "layers-01", "rise"],
+  [/design systems|\bsystems\b/i, "layers-01"],
   [/\bv0\b/i, "link-square-01"],
   [/login|key\b/i, "key-01"],
-  [/react|components in/i, "react", "orbit"],
+  [/react|components in/i, "react"],
   [/template/i, "layout-01"],
   [/figma/i, "figma"],
   [/icons/i, "shapes"],
-  [/mcp for your|ai agent/i, "ai-brain-01", "pulse"],
+  [/mcp for your|ai agent/i, "ai-brain-01"],
   [/mcp|cli/i, "command-line"],
-  [/light and dark/i, "moon-02", "tilt"],
-  [/personal|learning/i, "book-open-01"],
-  [/chart/i, "chart-line-data-01", "rise"],
+  [/light and dark/i, "theme"],
+  [/personal|learning/i, "book-open-02"],
+  [/chart/i, "chart-line-data-01"],
   [/commercial/i, "briefcase-01"],
-  [/every week|new components/i, "calendar-03", "flip"],
-  [/support/i, "mail-01", "coin"],
-  [/refund/i, "money-receive-square", "coin"],
+  [/every week|new components/i, "calendar-03"],
+  [/support/i, "mail-01"],
+  [/refund/i, "money-receive-square"],
   [/seat|people/i, "user-multiple"],
 ];
 /** Every shape gets pathLength="1", so CSS can draw the stroke on from 0 to 1 whatever its real length. */
 const DRAWABLE = Object.fromEntries(Object.entries(PRICING_ICONS).map(([k, v]) => [k, (v as string).replace(/<(path|circle|rect|line|polyline|polygon|ellipse)\b/g, '<$1 pathLength="1"')])) as Record<keyof typeof PRICING_ICONS, string>;
 function featureIcon(t: string) {
   const hit = FEATURE_ICONS.find(([re]) => re.test(t));
-  return { n: hit?.[1] ?? "sparkles", motion: hit?.[2] ?? "pop" };
+  return hit?.[1] ?? "sparkles";
 }
 
 /**
  * One feature line: the feature's own icon in a tinted tile (neutral on Free, indigo on Pro, coral on Lifetime,
  * white on the dark Lifetime card), the words (editable in admin → Pages), and an ⓘ that shows a short
- * explanation on hover, focus or tap. Hovering the card plays each icon's small motion, one after another
- * (globals.css .ficon); reduced motion keeps them still.
+ * explanation on hover, focus or tap. Hovering this one line plays its icon's own motion, acted out from what the
+ * icon means (globals.css .ficon[data-icon]); the rest of the card stays still, and so does reduced motion.
  */
-function FeatureLi({ pt, tone, i = 0, dark = false }: { pt: Point; tone: "free" | "pro" | "lifetime"; i?: number; dark?: boolean }) {
+function FeatureLi({ pt, tone, dark = false }: { pt: Point; tone: "free" | "pro" | "lifetime"; dark?: boolean }) {
   const tile = dark ? "bg-[#fff]/12 text-[#fff]" : tone === "lifetime" ? "bg-[#f2705a]/15 text-[#e0563d]" : tone === "pro" ? "bg-[#4b55e6]/12 text-[#4b55e6]" : "bg-chip text-ink-2";
-  const { n, motion } = featureIcon(pt.t);
+  const n = featureIcon(pt.t);
   return (
-    <li className={"relative flex items-center gap-3 text-[13px] leading-[1.4] " + (dark ? "text-[#fff]/85" : "")}>
-      <span className={"ficon relative flex size-7 shrink-0 items-center justify-center rounded-[8px] " + tile} data-motion={motion} style={{ "--fi": i * 45 + "ms" } as React.CSSProperties} aria-hidden="true">
+    <li className={"fli relative flex items-center gap-3 text-[13px] leading-[1.4] " + (dark ? "text-[#fff]/85" : "")}>
+      <span className={"ficon relative flex size-7 shrink-0 items-center justify-center rounded-[8px] " + tile} data-icon={n} data-dark={dark || undefined} aria-hidden="true">
         <svg viewBox="0 0 24 24" width={15} height={15} dangerouslySetInnerHTML={{ __html: DRAWABLE[n] }} />
       </span>
       <span className="min-w-0">
@@ -659,8 +659,8 @@ function TeamLifetimeCard({ pb }: { pb: PriceBook }) {
             { t: "Email support" },
             { t: "7-day refund, no questions asked" },
           ] as Point[]
-        ).map((pt, i) => (
-          <FeatureLi key={pt.t} pt={pt} tone="pro" i={i} />
+        ).map((pt) => (
+          <FeatureLi key={pt.t} pt={pt} tone="pro" />
         ))}
       </ul>
     </div>
