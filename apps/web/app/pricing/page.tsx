@@ -261,7 +261,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         {offer && (
           <p className="mt-3 rounded-[8px] bg-tile px-4 py-2.5 text-[13px]">
             <span className="font-medium">{`Regional pricing for ${offer.name}:`}</span>
-            <span className="text-ink-2">{` ${offer.discount}% off Pro${pb.dealActive ? "" : " and Lifetime"}, applied at checkout.`}</span>
+            <span className="text-ink-2">{` ${offer.discount}% off ${[pb.settings.plans.showLifetime && !pb.dealActive ? "Lifetime" : "", pb.settings.plans.showTeamLifetime ? "Team Lifetime" : "", pb.settings.plans.showPro ? "Pro" : ""].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")}, applied at checkout.`}</span>
           </p>
         )}
         {/* the cards admin → Pricing & deal → Plans has switched on; Free always shows */}
@@ -328,7 +328,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             </div>
             ),
           )}
-          {pb.settings.plans.showTeamLifetime && <TeamLifetimeCard pb={pb} />}
+          {pb.settings.plans.showTeamLifetime && <TeamLifetimeCard pb={pb} offer={offer} devPpp={devPpp} />}
         </div>
       </div>
       {/* the three worries before paying, answered right under the buttons */}
@@ -584,9 +584,10 @@ function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | 
  * Team Lifetime: one payment, a set number of seats (admin → Pricing & deal → Plans). The owner invites people by
  * email from Account → Team; who they are is up to the buyer.
  */
-function TeamLifetimeCard({ pb }: { pb: PriceBook }) {
+function TeamLifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | null; devPpp: string | null }) {
   const seats = pb.teamLifetimeSeats;
-  const price = pb.teamLifetime;
+  const full = pb.teamLifetime;
+  const price = pppPrice(full, offer);
   const strike = pb.settings.display.strike.teamLifetime;
   const perSeat = price / seats;
   return (
@@ -598,15 +599,20 @@ function TeamLifetimeCard({ pb }: { pb: PriceBook }) {
         <span className="rounded-full bg-[#4b55e6]/10 px-2 py-0.5 text-[11px] font-medium text-[#4b55e6] tabular-nums">{seats} seats</span>
       </div>
       <p className="mt-5 flex items-baseline gap-1.5">
-        {strike > price && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>}
+        {offer ? (
+          <span className="text-[17px] text-faint tabular-nums line-through">{usd(full)}</span>
+        ) : (
+          strike > price && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>
+        )}
         <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{usd(price)}</span>
         <span className="text-[13px] text-mute" {...ed("pricing.teamlifetime.once")}>once</span>
       </p>
       <p className="text-[12px] text-mute">
-        <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat * 100) / 100)}</span> per seat. {seats} people, one payment.
+        <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat * 100) / 100)}</span> per seat. {seats} people, one payment.{offer ? ` ${offer.discount}% regional price for ${offer.name}.` : ""}
       </p>
       <form action="/api/checkout" method="post" className="mt-5">
         <input type="hidden" name="option" value="teamLifetime" />
+        {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
         <button type="submit" className="btn-line w-full">
           {"Get Team Lifetime for " + usd(price)}
         </button>

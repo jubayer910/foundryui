@@ -12,12 +12,12 @@ export const PPP_DEFAULT: PppSettings = {
   tiers: [
     {
       discount: 30,
-      code: "PPP30R7KQ2",
+      code: "RP30K8VW3",
       countries: ["CN", "BR", "MX", "TR", "TH", "MY", "AR", "CL", "CO", "PE", "EC", "DO", "ZA", "PL", "RO", "BG", "HU", "HR", "RS", "BA", "MK", "AL", "ME", "GE", "AM", "KZ", "JO", "LB", "IQ"],
     },
     {
       discount: 50,
-      code: "PPP50M4XT9",
+      code: "RP50H2NZ6",
       countries: ["IN", "BD", "PK", "LK", "NP", "ID", "VN", "PH", "KH", "MM", "LA", "EG", "NG", "KE", "GH", "UG", "TZ", "ET", "RW", "ZM", "ZW", "SN", "CI", "CM", "MA", "DZ", "TN", "UA", "UZ", "KG", "TJ", "AZ", "MD", "BO", "HN", "NI", "SV"],
     },
   ],

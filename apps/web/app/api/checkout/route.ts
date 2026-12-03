@@ -43,9 +43,9 @@ export async function POST(req: Request) {
   /** A Creem hosted checkout; the webhook grants the plan. */
   const creem = async (keys: CreemKeys, productId: string, key: VariantKey, buyer: { email: string; id: string } | null) => {
     try {
-      // Regional pricing: Pro yearly and the regular Lifetime get the visitor's tier code (never the deal or Team).
+      // Regional pricing: Pro yearly, the regular Lifetime and Team Lifetime get the visitor's tier code (never the deal).
       const country = countryFrom(req.headers, devCountry);
-      const tier = key === "proYearly" || key === "lifetimeAfter" ? pppTier((await getPriceBook()).settings.ppp, country) : null;
+      const tier = key === "proYearly" || key === "lifetimeAfter" || key === "teamLifetime" ? pppTier((await getPriceBook()).settings.ppp, country) : null;
       const body = checkoutBody({
         discountCode: tier?.code ?? null,
         productId,
