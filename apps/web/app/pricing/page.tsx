@@ -24,6 +24,7 @@ import { entries, getFigmaItem } from "@/lib/library";
 import { ed, edv } from "@/lib/content/edit";
 import { headers } from "next/headers";
 import { countryFrom, pppOffer, pppPrice, type PppOffer } from "@/lib/ppp";
+import { Flag } from "@/components/site/flag";
 
 /** Spots left and admin price changes show within a minute. */
 // Dynamic on purpose: the static-assets page cache never revalidates, and prices + real deal spots come from D1.
@@ -261,7 +262,9 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
 
         {offer && (
           <p className="mt-3 rounded-[8px] bg-tile px-4 py-2.5 text-[13px]">
-            <span className="font-medium">{`Regional pricing for ${offer.name}:`}</span>
+            <span className="font-medium">
+              Regional pricing for <Flag cc={offer.country} className="mx-0.5" /> {offer.name}:
+            </span>
             <span className="text-ink-2">{` ${offer.discount}% off ${[pb.settings.plans.showLifetime && !pb.dealActive ? "Lifetime" : "", pb.settings.plans.showTeamLifetime ? "Team Lifetime" : "", pb.settings.plans.showPro ? "Pro" : ""].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")}, applied at checkout.`}</span>
           </p>
         )}
@@ -295,7 +298,9 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
                     <span className="text-[13px] text-mute" {...edv("pricing", p.per)}>{p.per}</span>
                   </p>
                   {offer && p.option === "proYearly" ? (
-                    <p className="text-[12px] text-mute">{`${offer.discount}% regional price for ${offer.name}.`}</p>
+                    <p className="text-[12px] text-mute">
+                      {offer.discount}% regional price for <Flag cc={offer.country} className="mx-0.5" /> {offer.name}.
+                    </p>
                   ) : (
                     <p className="text-[12px] text-mute" {...edv("pricing", p.note)}>{p.note}</p>
                   )}
@@ -542,7 +547,7 @@ function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | 
         <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(shown)}</span>
         <span className="text-[13px] text-mute" {...ed("pricing.once")}>once</span>
       </p>
-      <p className="text-[12px] text-mute">{closed ? "Closed for now." : regional ? `${offer!.discount}% regional price for ${offer!.name}. Pay once, keep it forever.` : "1 person. Pay once, keep it forever."}</p>
+      <p className="text-[12px] text-mute">{closed ? "Closed for now." : regional ? <>{offer!.discount}% regional price for <Flag cc={offer!.country} className="mx-0.5" /> {offer!.name}. Pay once, keep it forever.</> : "1 person. Pay once, keep it forever."}</p>
       {running && deal.showTimer && deal.endsAt ? <div><LifetimeCountdown endsAt={deal.endsAt} /></div> : null}
       {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
 
@@ -612,7 +617,7 @@ function TeamLifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffe
         <span className="text-[13px] text-mute" {...ed("pricing.teamlifetime.once")}>once</span>
       </p>
       <p className="text-[12px] text-mute">
-        <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat * 100) / 100)}</span> per seat. {seats} people, one payment.{offer ? ` ${offer.discount}% regional price for ${offer.name}.` : ""}
+        <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat * 100) / 100)}</span> per seat. {seats} people, one payment.{offer ? <> {offer.discount}% regional price for <Flag cc={offer.country} className="mx-0.5" /> {offer.name}.</> : ""}
       </p>
       <form action="/api/checkout" method="post" className="mt-5">
         <input type="hidden" name="option" value="teamLifetime" />
