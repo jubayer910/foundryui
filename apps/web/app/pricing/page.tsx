@@ -600,7 +600,7 @@ function TeamLifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffe
         <h2 className="text-[13px] font-medium" {...ed("pricing.teamlifetime")}>
           Team Lifetime
         </h2>
-        <span className="rounded-full bg-[#4b55e6]/10 px-2 py-0.5 text-[11px] font-medium text-[#4b55e6] tabular-nums">{seats} seats</span>
+        <span className="rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium text-ink tabular-nums">{seats} seats</span>
       </div>
       <p className="mt-5 flex items-baseline gap-1.5">
         {offer ? (
@@ -617,7 +617,7 @@ function TeamLifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffe
       <form action="/api/checkout" method="post" className="mt-5">
         <input type="hidden" name="option" value="teamLifetime" />
         {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
-        <button type="submit" className="btn-line w-full">
+        <button type="submit" className="btn-soft h-10 w-full">
           {"Get Team Lifetime for " + usd(price)}
         </button>
       </form>
@@ -628,7 +628,11 @@ function TeamLifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffe
             { t: "Everything in Lifetime, for " + seats + " people" },
             { t: seats + " seats, the owner included", tip: "Add people by email from Account, Team. Swap a seat any time." },
             { t: "Each person gets their own login and MCP key" },
-            { t: "Every future system and update, no renewals" },
+            { t: "All " + systems.length + " systems, plus every future one", tip: systemNames + ", and each new system we add." },
+            { t: fmt(STATS.coded) + " React components, checked against Figma", tip: "Each component's code is compared with its Figma frame before it ships." },
+            { t: "The full Figma kit for every system", tip: fmt(FIGMA_TOTAL) + " Figma components with variables, light and dark." },
+            { t: "All " + fmt(iconStats.total) + " icons in " + iconStats.styles + " styles", tip: "Stroke, Sharp, Solid, Duotone, Twotone and Bulk." },
+            { t: "Every future update, no renewals" },
             { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
             { t: "Email support" },
             { t: "7-day refund, no questions asked" },
