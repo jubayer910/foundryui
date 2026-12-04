@@ -3,6 +3,8 @@ import { systems } from "@/lib/catalog";
 import { entries } from "@/lib/library";
 import { posts as codePosts } from "@/lib/blog";
 import { CATALOG_UPDATED, abs, isPart } from "@/lib/seo";
+import { thinReason } from "@/lib/index-policy";
+import { AUTHOR_PATH } from "@/lib/author";
 import { HUBS } from "@/lib/hubs";
 import { COMPARISONS } from "@/lib/compare";
 import { CHANGELOG_UPDATED } from "@/lib/changelog";
@@ -53,7 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((p) => ({ url: abs("/blog/" + p.slug), lastModified: p.updated ?? p.date, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...COMPARISONS.map((c) => ({ url: abs("/compare/" + c.slug), lastModified: c.checked, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...HUBS.map((h) => ({ url: abs("/categories/" + h.slug), lastModified: CATALOG_UPDATED, changeFrequency: "weekly" as const, priority: 0.8 })),
-    // Sub-parts (a modal's header, a table's header row) are noindex, so they stay out.
-    ...entries.filter((e) => !isPart(e.name)).map((e) => ({ url: abs("/components/" + e.slug), lastModified: CATALOG_UPDATED, changeFrequency: "monthly" as const, priority: e.kind === "code" || e.qa ? 0.6 : 0.5 })),
+    { url: abs(AUTHOR_PATH), lastModified: lastPost, changeFrequency: "monthly" as const, priority: 0.5 },
+    // Sub-parts (a modal's header, a table's header row) and thin fragments (lib/index-policy.ts) are noindex, so they stay out.
+    ...entries.filter((e) => !isPart(e.name) && !thinReason(e)).map((e) => ({ url: abs("/components/" + e.slug), lastModified: CATALOG_UPDATED, changeFrequency: "monthly" as const, priority: e.kind === "code" || e.qa ? 0.6 : 0.5 })),
   ];
 }

@@ -16,6 +16,7 @@ import { categoryHref } from "@/lib/hubs";
 import { v0Kind, v0OpenUrl } from "@/lib/v0";
 import { hasVue, vueFiles } from "@/lib/vue";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, clip, isPart, pageMeta } from "@/lib/seo";
+import { isThinSlug } from "@/lib/index-policy";
 
 /** Keyword-first component title that fits Google's ~60 characters (the brand suffix is added only when it fits). */
 function compTitle(name: string, coded: boolean) {
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: PageProps<"/components/[slug]
     description: clip(`${n} from the ${sys} dashboard design system, taken from the ${f.source.replace(/^[\d.]+ · /, "").replace(/ — .*/, "") || "product"} screen. ${coded ? "React + Tailwind code checked against Figma, plus the Figma layer." : "In Figma now; React code in progress."}${f.keywords ? " Includes " + f.keywords.split(", ").slice(0, 4).join(", ").toLowerCase() + "." : ""}`),
     path,
     image: path + "/opengraph-image",
-    noindex: isPart(f.name),
+    noindex: isPart(f.name) || isThinSlug(slug),
   });
 }
 

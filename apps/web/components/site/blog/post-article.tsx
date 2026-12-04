@@ -7,6 +7,7 @@ import { ItemCard } from "@/components/site/item-card";
 import { fmtDate, readingTime, toc, wordCount, type Post } from "@/lib/blog";
 import { entries } from "@/lib/library";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, faqLd, plain, PUBLISHER } from "@/lib/seo";
+import { AUTHOR, AUTHOR_PATH, authorLd } from "@/lib/author";
 
 const SUMMARIZE = [
   ["ChatGPT", "/logos/chatgpt.svg", (q: string) => "https://chatgpt.com/?q=" + q],
@@ -32,7 +33,7 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
     image: abs("/blog/" + p.slug + "/opengraph-image"),
     datePublished: p.date,
     dateModified: p.updated ?? p.date,
-    author: { "@id": ORG_ID },
+    author: authorLd(),
     publisher: { "@id": ORG_ID },
     articleSection: p.category,
     keywords: p.keyword,
@@ -69,7 +70,11 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
           </nav>
           <h1 className="mt-3 text-[30px] font-medium leading-[1.12] tracking-[-0.025em] sm:text-[34px]">{p.title}</h1>
           <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-mute">
-            <span>By <Link href="/" className="text-ink hover:underline">{PUBLISHER}</Link></span>
+            <span className="inline-flex items-center gap-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={AUTHOR.photo} alt="" width={20} height={20} className="size-5 rounded-full object-cover" />
+              By <Link href={AUTHOR_PATH} rel="author" className="text-ink hover:underline">{AUTHOR.name}</Link>
+            </span>
             <time dateTime={p.date}>{fmtDate(p.date)}</time>
             {p.updated && p.updated !== p.date && <span>Updated <time dateTime={p.updated}>{fmtDate(p.updated)}</time></span>}
             <span>{readingTime(p)} min read</span>
@@ -80,6 +85,12 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
           </div>
 
           {p.lede && <p className="mt-6 text-[17px] leading-[1.6] text-ink"><Rich x={p.lede} /></p>}
+
+          {(p.category === "Lists" || p.category === "Comparisons") && (
+            <p className="mt-4 rounded-[8px] border border-hair px-3 py-2 text-[13px] leading-relaxed text-ink-2">
+              <span className="font-medium text-ink">Disclosure:</span> Ingot UI is our product, so where it appears in this guide, weigh that. The other tools were checked on their own sites, and no one paid to be included. <Link href="/about#editorial" className="underline underline-offset-2">Editorial policy</Link>.
+            </p>
+          )}
 
           <p className="mt-5 flex flex-wrap items-center gap-1.5 text-[12px] text-mute">
             Summarize with
@@ -123,7 +134,22 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
             </section>
           )}
 
-          <section className="mt-14 rounded-[8px] bg-tile p-5">
+          <section className="mt-14 flex gap-4 rounded-[8px] bg-tile p-5" aria-labelledby="about-author">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={AUTHOR.photo} alt={AUTHOR.name} width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-full object-cover" />
+            <div>
+              <p id="about-author" className="text-[13px] font-medium">Written by <Link href={AUTHOR_PATH} rel="author" className="hover:underline">{AUTHOR.name}</Link></p>
+              <p className="text-[12px] text-mute">{AUTHOR.role}, {AUTHOR.roleHere}</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-ink-2">{AUTHOR.bio}</p>
+              <p className="mt-2 flex flex-wrap gap-x-3 text-[13px]">
+                <Link href={AUTHOR_PATH} className="font-medium text-ink underline underline-offset-2">All guides by {AUTHOR.short}</Link>
+                <a href={AUTHOR.site} rel="me noopener" target="_blank" className="text-ink-2 underline underline-offset-2 hover:text-ink">maniruzzamanjubayer.com</a>
+                <a href="https://www.linkedin.com/in/jubayer910" rel="me noopener" target="_blank" className="text-ink-2 underline underline-offset-2 hover:text-ink">LinkedIn</a>
+              </p>
+            </div>
+          </section>
+
+          <section className="mt-4 rounded-[8px] bg-tile p-5">
             <p className="text-[13px] font-medium">About Ingot UI</p>
             <p className="mt-1 text-[14px] leading-relaxed text-ink-2">
               Ingot UI is a library of nine dashboard design systems built from real product screens. Every generated React component is checked against its Figma original before it ships. <Link href="/about#editorial" className="font-medium text-ink underline underline-offset-2">How we write guides</Link>.

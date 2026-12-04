@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { thinReason } from "@/lib/index-policy";
 import { getSystem } from "@/lib/catalog";
 import { entries, figmaQA, isFreeTemplate, type FigmaItem } from "@/lib/library";
 import { FigmaCodePanel } from "./figma-code-panel";
@@ -42,7 +43,8 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
   // Related items walk the category list from this item onwards (wrapping round), so every component is linked from
   // the ones just before it. Taking the first four of the category made all pages link to the same four and left the
   // rest reachable only from the category page, which kept most of them out of Google's index.
-  const pool = entries.filter((e) => e.system === item.system && e.category === item.category);
+  // Only indexable neighbours go in the ring (lib/index-policy.ts), so these links point Google at the pages it can index.
+  const pool = entries.filter((e) => e.system === item.system && e.category === item.category && (e.slug === item.slug || !thinReason(e)));
   const at = pool.findIndex((e) => e.slug === item.slug);
   const ring = at < 0 ? pool : [...pool.slice(at + 1), ...pool.slice(0, at)];
   const related = ring.slice(0, 4);

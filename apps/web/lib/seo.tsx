@@ -13,7 +13,7 @@ export const PUBLISHER = "Ingot UI";
 export const abs = (path = "/") => SITE + (path.startsWith("/") ? path : "/" + path);
 
 /** Date the catalogue data last changed; used as lastmod for library URLs. Bump with a data release. */
-export const CATALOG_UPDATED = "2026-11-10";
+export const CATALOG_UPDATED = "2026-12-05";
 
 export const COMPONENT_TOTAL = items.length + FIGMA_TOTAL;
 export const fmt = (n: number) => n.toLocaleString("en-US");
@@ -46,6 +46,7 @@ export function organizationLd(): Json {
     logo: abs("/logo.png"),
     description: "Ingot UI is a web design library of dashboard UI components for SaaS products: nine dashboard design systems with React and Tailwind CSS code checked against Figma, Figma libraries, icons and an MCP server for AI coding agents such as Claude Code and Cursor.",
     knowsAbout: ["Dashboard UI design", "Design systems", "React components", "Tailwind CSS", "Figma UI kits", "Model Context Protocol (MCP)"],
+    founder: { "@type": "Person", "@id": "https://maniruzzamanjubayer.com/#person", name: "Maniruzzaman Jubayer", url: SITE + "/authors/maniruzzaman-jubayer" },
   };
 }
 
@@ -112,7 +113,7 @@ export function pageMeta({ title, description, path, absoluteTitle, noindex, typ
     alternates: { canonical: path },
     robots: noindex ? NOINDEX : undefined,
     // An explicit image wins over segment opengraph-image files, so pass the segment's own route.
-    openGraph: { type, siteName: SITE_NAME, locale: "en_US", url: path, title: full, description, images: [{ url: image, width: 1200, height: 630, alt: full }], ...(type === "article" ? { publishedTime: published, modifiedTime: modified ?? published, authors: [PUBLISHER] } : {}) },
+    openGraph: { type, siteName: SITE_NAME, locale: "en_US", url: path, title: full, description, images: [{ url: image, width: 1200, height: 630, alt: full }], ...(type === "article" ? { publishedTime: published, modifiedTime: modified ?? published, authors: [SITE + "/authors/maniruzzaman-jubayer"] } : {}) },
     twitter: { card: "summary_large_image" as const, site: "@ingotui", creator: "@ingotui", title: full, description, images: [image] },
   };
 }
