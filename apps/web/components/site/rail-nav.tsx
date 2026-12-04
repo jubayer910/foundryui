@@ -45,7 +45,8 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
   const router = useRouter();
   // Saved and recent is a personal list: only for people with an account (the hint hides it before paint on repeat visits)
   const { signedIn } = useViewer();
-  const inCats = path === "/" || path.startsWith("/components") || path.startsWith("/categories");
+  // Components stays closed by default (owner, 2026-12-05); it only opens itself on a category page, so you see where you are
+  const inCats = path.startsWith("/categories");
   const inSystems = path.startsWith("/systems");
 
   // open groups: the one you are in starts open; what you opened or closed yourself is remembered
