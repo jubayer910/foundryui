@@ -1155,4 +1155,6 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
 @keyframes rc-save { 0% { transform: translateY(-4px); opacity: 0 } 55% { transform: translateY(.4px) scaleY(.88) scaleX(1.06); opacity: 1 } 80% { transform: scaleY(1.03) } 100% { transform: none } }
 :is(a, button):is(:hover, :focus-visible) .rc .rc-tag { transform-box: view-box; transform-origin: 7.5px 7.5px; animation: rc-swing-tag .8s ease-in-out; }
 @keyframes rc-swing-tag { 0%, 100% { transform: none } 20% { transform: rotate(14deg) } 45% { transform: rotate(-9deg) } 70% { transform: rotate(4deg) } }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-love { animation: rc-pulse .7s ease-in-out; }
+@keyframes rc-pulse { 0%, 50%, 100% { transform: none } 18% { transform: scale(1.2) } 34% { transform: scale(.94) } 68% { transform: scale(1.12) } }
 @media (prefers-reduced-motion: reduce) { .rc * { animation: none !important; } }

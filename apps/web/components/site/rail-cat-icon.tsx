@@ -160,6 +160,8 @@ const ICONS: Record<string, Part[]> = {
   ],
   // bookmark (Saved and recent): the bookmark drops onto the page and squashes as it lands
   "nav-bookmark": [{ c: "rc-mark", cap: R, join: R, d: "M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4" }],
+  // heart (Wall of love): the heart beats twice, like a pulse
+  "nav-heart": [{ c: "rc-love", cap: R, join: R, d: "M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" }],
   // tag (Pricing): the price tag swings on its hole
   "nav-tag": [
     { c: "rc-tag", cap: R, join: R, d: "M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" },
@@ -170,7 +172,7 @@ const ICONS: Record<string, Part[]> = {
 /** Sidebar chrome icon name → animated icon key (layout reuses the page-templates motion) */
 export const RAIL_ANIMATED: Record<string, string> = {
   grid: "nav-grid", layers: "nav-layers", layout: "page-templates", chart: "nav-chart", shapes: "nav-shapes",
-  plug: "nav-plug", "book-open": "nav-book", "git-compare": "nav-compare", bookmark: "nav-bookmark", tag: "nav-tag",
+  plug: "nav-plug", "book-open": "nav-book", "git-compare": "nav-compare", bookmark: "nav-bookmark", tag: "nav-tag", heart: "nav-heart",
 };
 
 export function RailCatIcon({ k, size = 15 }: { k: string; size?: number }) {

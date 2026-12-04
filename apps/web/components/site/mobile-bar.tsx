@@ -36,7 +36,7 @@ export function MobileBar({ systems, counts, hubs }: { systems: RailSystem[]; co
             <Link href="/changelog" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Changelog</Link>
             <Link href="/support" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Support</Link>
             <Link href="/blog" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Resources</Link>
-            <Link href="/wall-of-love" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Wall of love</Link>
+            <Link href="/docs" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Docs and CLI</Link>
             <XFooterLink onClick={() => setOpen(false)} />
             <DiscordFooterLink onClick={() => setOpen(false)} label />
           </p>

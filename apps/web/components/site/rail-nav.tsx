@@ -28,12 +28,12 @@ const MORE: L[] = [
 ];
 const BUILD: L[] = [
   { href: "/mcp", label: "MCP for AI agents", icon: "plug" },
-  { href: "/docs", label: "Docs and CLI", icon: "book-open" },
   { href: "/compare", label: "Compare", icon: "git-compare" },
 ];
 const YOU: L[] = [
   { href: "/saved", label: "Saved and recent", icon: "bookmark" },
   { href: "/pricing", label: "Pricing", icon: "tag" },
+  { href: "/wall-of-love", label: "Wall of love", icon: "heart" },
 ];
 
 const ROW = "flex h-7 w-full items-center gap-2 rounded-[6px] px-2 text-left text-[13px] transition-colors max-lg:h-11 max-lg:text-[15px] ";
@@ -137,7 +137,7 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
           onNavigate?.();
         }}
       >
-        <label className="flex h-8 items-center gap-2 rounded-[8px] bg-chip px-2.5 text-mute focus-within:ring-1 focus-within:ring-ink/20 max-lg:h-11">
+        <label className="field-pill flex h-8 items-center gap-2 rounded-[8px] bg-chip px-2.5 text-mute max-lg:h-11">
           <CIcon name="search" size={14} />
           <input
             ref={box}

@@ -58,7 +58,8 @@ export function Rail() {
         </Link>
         <AccountLink />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      {/* full rail width (the aside pads 12px), so the search box focus ring is never clipped and the scrollbar sits on the rail edge */}
+      <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 pt-0.5 [scrollbar-width:thin]">
         <RailNav systems={railSystems} counts={railCounts} hubs={railHubs} />
       </div>
       <div className="mt-4 flex flex-col gap-3">
@@ -73,7 +74,7 @@ export function Rail() {
           <Link href="/changelog" className="inline-flex min-h-6 items-center hover:text-ink">Changelog</Link>
           <Link href="/support" className="inline-flex min-h-6 items-center hover:text-ink">Support</Link>
           <Link href="/blog" className="inline-flex min-h-6 items-center hover:text-ink">Resources</Link>
-          <Link href="/wall-of-love" className="inline-flex min-h-6 items-center hover:text-ink">Wall of love</Link>
+          <Link href="/docs" className="inline-flex min-h-6 items-center hover:text-ink">Docs and CLI</Link>
           <XFooterLink />
           <DiscordFooterLink />
         </p>
