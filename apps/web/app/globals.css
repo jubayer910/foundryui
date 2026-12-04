@@ -1032,35 +1032,117 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
   .fli .ficon { transform: none !important; }
 }
 
-/* Sidebar category icons (components/site/rail-nav.tsx CAT). Only the hovered row moves, and each motion acts
-   out its category: the card swipes through a reader, lines and charts draw themselves, the modal pops open,
-   the drawer slides in from the right, the compass needle finds north, the bell rings, the pointer clicks. */
-.rni svg { overflow: visible; transform-box: fill-box; transform-origin: center; }
-.rni svg * { transform-box: fill-box; transform-origin: center; }
-a:is(:hover, :focus-visible) .rni[data-a="pop"] svg { animation: rni-pop .5s cubic-bezier(.3, 1.6, .5, 1); }
-a:is(:hover, :focus-visible) .rni[data-a="swipe"] svg { animation: rni-swipe .6s cubic-bezier(.5, 0, .2, 1); }
-a:is(:hover, :focus-visible) .rni[data-a="draw"] svg [pathLength],
-a:is(:hover, :focus-visible) .rni[data-a="type"] svg [pathLength] { stroke-dasharray: 1; animation: rni-draw .7s cubic-bezier(.4, 0, .2, 1) both; }
-a:is(:hover, :focus-visible) .rni[data-a="type"] svg [pathLength] { animation-timing-function: steps(6, end); }
-a:is(:hover, :focus-visible) .rni[data-a="lift"] svg { animation: rni-lift .5s cubic-bezier(.3, 1.4, .5, 1) both; }
-a:is(:hover, :focus-visible) .rni[data-a="open"] svg { animation: rni-open .45s cubic-bezier(.3, 1.5, .5, 1); }
-a:is(:hover, :focus-visible) .rni[data-a="slide"] svg { animation: rni-slide .5s cubic-bezier(.2, .9, .3, 1); }
-a:is(:hover, :focus-visible) .rni[data-a="needle"] .cn-needle { animation: rni-needle .9s cubic-bezier(.3, 1.4, .5, 1); transform-origin: 50% 50%; }
-a:is(:hover, :focus-visible) .rni[data-a="drop"] svg { animation: rni-drop .5s cubic-bezier(.3, 1.4, .5, 1); }
-a:is(:hover, :focus-visible) .rni[data-a="bubble"] svg { animation: rni-bubble .5s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 20% 90%; }
-a:is(:hover, :focus-visible) .rni[data-a="pen"] svg { animation: rni-pen .7s ease-in-out; transform-origin: 20% 80%; }
-a:is(:hover, :focus-visible) .rni[data-a="ring"] svg { animation: rni-ring .8s ease-in-out; transform-origin: 50% 8%; }
-a:is(:hover, :focus-visible) .rni[data-a="click"] svg { animation: rni-click .45s ease-out; transform-origin: 30% 20%; }
-@keyframes rni-pop { 0% { transform: scale(.6) } 100% { transform: scale(1) } }
-@keyframes rni-swipe { 0% { transform: translateX(0) } 40% { transform: translateX(4px) } 55% { transform: translateX(4px) } 100% { transform: translateX(0) } }
-@keyframes rni-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
-@keyframes rni-lift { 0% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-2.5px) rotate(-6deg) } 100% { transform: translateY(-1px) rotate(-3deg) } }
-@keyframes rni-open { 0% { transform: scale(.4); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
-@keyframes rni-slide { 0% { transform: translateX(6px); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
-@keyframes rni-needle { 0% { transform: rotate(0) } 30% { transform: rotate(-70deg) } 60% { transform: rotate(25deg) } 80% { transform: rotate(-8deg) } 100% { transform: rotate(0) } }
-@keyframes rni-drop { 0% { transform: translateY(-6px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
-@keyframes rni-bubble { 0% { transform: scale(.3); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
-@keyframes rni-pen { 0%, 100% { transform: translate(0, 0) rotate(0) } 25% { transform: translate(-1.5px, 1px) rotate(-8deg) } 50% { transform: translate(1.5px, 0) rotate(4deg) } 75% { transform: translate(-1px, 1px) rotate(-6deg) } }
-@keyframes rni-ring { 0%, 100% { transform: rotate(0) } 15% { transform: rotate(16deg) } 30% { transform: rotate(-14deg) } 45% { transform: rotate(10deg) } 60% { transform: rotate(-6deg) } 75% { transform: rotate(3deg) } }
-@keyframes rni-click { 0% { transform: scale(1) } 35% { transform: scale(.78) translate(1px, 1px) } 100% { transform: scale(1) } }
-@media (prefers-reduced-motion: reduce) { .rni svg, .rni svg * { animation: none !important; } }
+/* Sidebar category icons (components/site/rail-cat-icon.tsx). Each icon is built from parts, and on hover the
+   parts act out the category (owner, 2026-12-05: "the elements animate by meaning, not a fade or a line fill"):
+   blocks snap together, the card swipes and the lock opens, KPI bars climb, table rows sort themselves, the
+   front card flicks off the deck, the page dims under a dialog, the drawer slides in, characters get typed,
+   the active nav item moves, a header assembles, a layout builds, the menu drops and its highlight runs down,
+   a popover grows out of its trigger, a vector curve is drawn, the bell rings, the button is clicked. */
+.rc * { transform-box: fill-box; transform-origin: center; }
+.rc .rc-waves, .rc .rc-ripple { opacity: 0; }
+.rc .rc-caret { opacity: .9; }
+a:is(:hover, :focus-visible) .rc {
+  --ease: cubic-bezier(.2, .9, .3, 1);
+  --spring: cubic-bezier(.3, 1.55, .5, 1);
+}
+/* All components: four blocks pull apart and snap back together, one after another */
+.rc .rc-b1 { --dx: -2px; --dy: -2px; } .rc .rc-b2 { --dx: 2px; --dy: -2px; }
+.rc .rc-b3 { --dx: -2px; --dy: 2px; } .rc .rc-b4 { --dx: 2px; --dy: 2px; }
+a:is(:hover, :focus-visible) .rc :is(.rc-b1, .rc-b2, .rc-b3, .rc-b4) { animation: rc-snap .55s var(--spring) both; }
+a:is(:hover, :focus-visible) .rc .rc-b2 { animation-delay: .05s; }
+a:is(:hover, :focus-visible) .rc .rc-b3 { animation-delay: .1s; }
+a:is(:hover, :focus-visible) .rc .rc-b4 { animation-delay: .15s; }
+@keyframes rc-snap { 0%, 100% { transform: none } 40% { transform: translate(var(--dx), var(--dy)) scale(.75) } }
+/* Auth and payments: the card swipes through, then the padlock's shackle lifts and swings open and stays open */
+a:is(:hover, :focus-visible) .rc .rc-card { animation: rc-swipe .5s var(--ease); }
+a:is(:hover, :focus-visible) .rc .rc-shackle { transform-origin: 100% 100%; animation: rc-unlock .45s .3s var(--spring) both; }
+@keyframes rc-swipe { 0%, 100% { transform: none } 45% { transform: translateX(3.5px) } 70% { transform: translateX(-.8px) } }
+@keyframes rc-unlock { 0% { transform: none } 45% { transform: translateY(-1.6px) } 100% { transform: translateY(-1.6px) rotate(32deg) } }
+/* KPI cards: the bars climb from the baseline one by one (the last overshoots) and the trend arrow shoots up */
+a:is(:hover, :focus-visible) .rc :is(.rc-bar1, .rc-bar2, .rc-bar3) { transform-origin: 50% 100%; animation: rc-grow .45s var(--spring) both; }
+a:is(:hover, :focus-visible) .rc .rc-bar2 { animation-delay: .08s; }
+a:is(:hover, :focus-visible) .rc .rc-bar3 { animation-delay: .16s; }
+a:is(:hover, :focus-visible) .rc .rc-arrow { animation: rc-shoot .45s .28s var(--ease) both; }
+@keyframes rc-grow { from { transform: scaleY(.12) } to { transform: none } }
+@keyframes rc-shoot { from { transform: translate(-3px, 3px); opacity: 0 } to { transform: none; opacity: 1 } }
+/* Tables: the rows sort themselves by length (shortest on top) and stay sorted while you hover */
+a:is(:hover, :focus-visible) .rc .rc-r1 { animation: rc-sort-r1 .6s var(--ease) both; }
+a:is(:hover, :focus-visible) .rc .rc-r2 { animation: rc-sort-up .6s .06s var(--ease) both; }
+a:is(:hover, :focus-visible) .rc .rc-r3 { animation: rc-sort-up .6s .06s var(--ease) both; }
+@keyframes rc-sort-r1 { to { transform: translateY(6px) } }
+@keyframes rc-sort-up { to { transform: translateY(-3px) } }
+/* Cards: the front card is flicked off the deck, the back card comes forward, and the flicked one returns behind */
+a:is(:hover, :focus-visible) .rc .rc-front { animation: rc-flick .8s var(--ease); }
+a:is(:hover, :focus-visible) .rc .rc-back { animation: rc-forward .8s var(--ease); }
+@keyframes rc-flick {
+  0% { transform: none; opacity: 1 }
+  40% { transform: translate(-6px, 3px) rotate(-22deg); opacity: 0 }
+  41% { transform: translate(4px, -4px); opacity: 0 }
+  100% { transform: none; opacity: 1 }
+}
+@keyframes rc-forward { 0%, 100% { transform: none; opacity: .55 } 45% { transform: translate(-4px, 4px); opacity: 1 } }
+/* Modals: the page behind dims, the dialog opens from the middle with a little overshoot, then its button appears */
+a:is(:hover, :focus-visible) .rc .rc-page { animation: rc-dim .3s ease-out both; }
+a:is(:hover, :focus-visible) .rc .rc-dialog { animation: rc-open .45s .08s var(--spring) both; }
+a:is(:hover, :focus-visible) .rc .rc-dialog-btn { animation: rc-pop .3s .4s var(--spring) both; }
+@keyframes rc-dim { to { opacity: .35 } }
+@keyframes rc-open { from { transform: scale(.45); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes rc-pop { from { transform: scale(0); opacity: 0 } to { transform: none; opacity: 1 } }
+/* Drawers: the side panel slides out of the page's right edge and back in */
+a:is(:hover, :focus-visible) .rc .rc-panel { animation: rc-drawer .7s var(--ease); }
+@keyframes rc-drawer { 0%, 100% { transform: none } 35% { transform: translateX(9.5px) } }
+/* Forms: three characters are typed one at a time, the caret steps after each, then the field checks out */
+a:is(:hover, :focus-visible) .rc :is(.rc-c1, .rc-c2, .rc-c3) { animation: rc-type .01s steps(1, end) both; }
+a:is(:hover, :focus-visible) .rc .rc-c1 { animation-delay: .12s; }
+a:is(:hover, :focus-visible) .rc .rc-c2 { animation-delay: .26s; }
+a:is(:hover, :focus-visible) .rc .rc-c3 { animation-delay: .4s; }
+a:is(:hover, :focus-visible) .rc .rc-caret { animation: rc-caret .56s steps(1, end) both; }
+a:is(:hover, :focus-visible) .rc .rc-ok { stroke-dasharray: 1; animation: rc-draw .3s .55s ease-out both; }
+@keyframes rc-type { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rc-caret { 0% { transform: translateX(-7.8px) } 21% { transform: translateX(-5.2px) } 46% { transform: translateX(-2.6px) } 71%, 100% { transform: none } }
+@keyframes rc-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+/* Navigation: the active highlight moves down the items, one stop at a time */
+a:is(:hover, :focus-visible) .rc .rc-pill { animation: rc-nav .8s var(--ease) both; }
+@keyframes rc-nav { 0% { transform: none } 40%, 55% { transform: translateY(5.5px) } 100% { transform: translateY(11px) } }
+/* Page headers: the title writes itself, the action button pops in, the divider rules across */
+a:is(:hover, :focus-visible) .rc .rc-title { transform-origin: 0 50%; animation: rc-write .35s ease-out both; }
+a:is(:hover, :focus-visible) .rc .rc-action { animation: rc-pop .35s .25s var(--spring) both; }
+a:is(:hover, :focus-visible) .rc .rc-rule { stroke-dasharray: 1; animation: rc-draw .35s .4s ease-out both; }
+@keyframes rc-write { from { transform: scaleX(0) } to { transform: none } }
+/* Page templates: the layout assembles: sidebar, then header, then the content blocks one by one */
+a:is(:hover, :focus-visible) .rc .rc-side { transform-origin: 50% 0; animation: rc-grow-down .3s ease-out both; }
+a:is(:hover, :focus-visible) .rc .rc-head { transform-origin: 0 50%; animation: rc-write .3s .15s ease-out both; }
+a:is(:hover, :focus-visible) .rc :is(.rc-k1, .rc-k2, .rc-k3) { animation: rc-pop .35s var(--spring) both; }
+a:is(:hover, :focus-visible) .rc .rc-k1 { animation-delay: .3s; }
+a:is(:hover, :focus-visible) .rc .rc-k2 { animation-delay: .38s; }
+a:is(:hover, :focus-visible) .rc .rc-k3 { animation-delay: .46s; }
+@keyframes rc-grow-down { from { transform: scaleY(0) } to { transform: none } }
+/* Menus: the dropdown unfolds under its trigger, then the hover highlight runs down to the last item */
+a:is(:hover, :focus-visible) .rc .rc-drop { transform-origin: 50% 0; animation: rc-unfold .35s var(--ease) both; }
+a:is(:hover, :focus-visible) .rc .rc-hl { animation: rc-hl .6s .3s var(--ease) both; }
+@keyframes rc-unfold { from { transform: translateY(-2px) scaleY(.3); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes rc-hl { 0% { transform: none } 45%, 60% { transform: translateY(3.2px) } 100% { transform: translateY(6.4px) } }
+/* Popovers: the trigger is pressed and the bubble grows out of it from its tail */
+a:is(:hover, :focus-visible) .rc .rc-trigger { animation: rc-press .25s ease-out; }
+a:is(:hover, :focus-visible) .rc .rc-bubble { transform-origin: 21% 100%; animation: rc-open .45s .12s var(--spring) both; }
+@keyframes rc-press { 50% { transform: scale(.86) } }
+/* Editors: the anchor drops, the curve is drawn to the second anchor, and the bezier handle swings into place */
+a:is(:hover, :focus-visible) .rc .rc-a1 { animation: rc-pop .25s var(--spring) both; }
+a:is(:hover, :focus-visible) .rc .rc-curve { stroke-dasharray: 1; animation: rc-draw .45s .1s ease-in-out both; }
+a:is(:hover, :focus-visible) .rc .rc-a2 { animation: rc-pop .25s .5s var(--spring) both; }
+a:is(:hover, :focus-visible) .rc .rc-handle { transform-origin: 100% 100%; animation: rc-swing .5s .55s var(--spring) both; }
+@keyframes rc-swing { from { transform: rotate(-55deg); opacity: 0 } to { transform: none; opacity: 1 } }
+/* Feedback: the bell swings, the clapper lags the other way, and sound waves go out */
+a:is(:hover, :focus-visible) .rc .rc-bell { transform-origin: 50% 0; animation: rc-ring .8s ease-in-out; }
+a:is(:hover, :focus-visible) .rc .rc-clapper { animation: rc-clap .8s .05s ease-in-out; }
+a:is(:hover, :focus-visible) .rc .rc-waves { animation: rc-waves .8s ease-out; }
+@keyframes rc-ring { 0%, 100% { transform: none } 15% { transform: rotate(14deg) } 35% { transform: rotate(-12deg) } 55% { transform: rotate(8deg) } 75% { transform: rotate(-4deg) } }
+@keyframes rc-clap { 0%, 100% { transform: none } 20% { transform: translateX(-2px) } 40% { transform: translateX(2px) } 60% { transform: translateX(-1.2px) } 80% { transform: translateX(.6px) } }
+@keyframes rc-waves { 0%, 100% { opacity: 0; transform: scale(.7) } 25%, 60% { opacity: 1; transform: none } }
+/* Buttons and badges: the pointer comes in, the button presses down under it and a ripple spreads */
+a:is(:hover, :focus-visible) .rc .rc-pointer { animation: rc-point .35s var(--ease) both; }
+a:is(:hover, :focus-visible) .rc .rc-btn { animation: rc-press .3s .32s ease-out; }
+a:is(:hover, :focus-visible) .rc .rc-ripple { animation: rc-ripple .55s .35s ease-out; }
+@keyframes rc-point { from { transform: translate(4px, 5px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes rc-ripple { 0% { opacity: 1; transform: scale(.2) } 100% { opacity: 0; transform: scale(1.5) } }
+@media (prefers-reduced-motion: reduce) { .rc * { animation: none !important; } }
