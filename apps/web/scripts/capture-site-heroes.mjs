@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+/**
+ * Screenshot the hero (first screen) of each tool named in a comparison guide, from its official site, for the
+ * "site" blog block. Our own site is captured in light and dark. Rules: docs/SEO-SYSTEM.md, "Visuals and tables".
+ *
+ *   PUPPETEER_CORE=/path/to/node_modules/puppeteer-core node scripts/capture-site-heroes.mjs [id ...]
+ *
+ * Writes public/blog/sites/<id>.webp (1440x900 viewport, WebP q80) and public/blog/sites/captured.json with the
+ * capture date per id, which the block prints as "captured Mon YYYY". Re-run when a guide is updated.
+ */
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const puppeteer = require(process.env.PUPPETEER_CORE || "puppeteer-core");
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const OUT = path.resolve("public/blog/sites");
+
+/** id -> official URL. Add a tool here before using it in a post. */
+export const SITES = {
+  // ours: OUR_BASE=http://localhost:3217 captures the current build (dark mode before it is live)
+  "ingotui-light": process.env.OUR_BASE || "https://ingotui.com",
+  "ingotui-dark": process.env.OUR_BASE || "https://ingotui.com",
+  shadcn: "https://ui.shadcn.com",
+  untitledui: "https://www.untitledui.com",
+  "tailwind-plus": "https://tailwindcss.com", // /plus redirects to sign-in since it closed to new customers
+  tremor: "https://tremor.so",
+  mui: "https://mui.com",
+  "ant-design": "https://ant.design",
+  "ant-design-pro": "https://pro.ant.design",
+  mantine: "https://mantine.dev",
+  tailadmin: "https://tailadmin.com",
+  flowbite: "https://flowbite.com",
+  material: "https://m3.material.io",
+  chakra: "https://chakra-ui.com",
+  daisyui: "https://daisyui.com",
+  refine: "https://refine.dev",
+  "base-ui": "https://base-ui.com",
+  radix: "https://www.radix-ui.com",
+};
+
+const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SITES);
+mkdirSync(OUT, { recursive: true });
+const logFile = path.join(OUT, "captured.json");
+const log = existsSync(logFile) ? JSON.parse(readFileSync(logFile, "utf8")) : {};
+
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--hide-scrollbars"] });
+for (const id of ids) {
+  const url = SITES[id];
+  if (!url) { console.log("unknown id", id); continue; }
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+  const dark = id.endsWith("-dark");
+  if (id.startsWith("ingotui")) await page.evaluateOnNewDocument((d) => { localStorage.setItem("ingot-theme", d ? "dark" : "light"); }, dark);
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }]);
+  try {
+    await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
+  } catch (e) { console.log("slow load", id, String(e).slice(0, 80)); }
+  await new Promise((r) => setTimeout(r, 2500));
+  // Close cookie and promo banners: prefer the privacy-preserving button, then hide what is left.
+  await page.evaluate(() => {
+    const btns = [...document.querySelectorAll("button, a[role=button]")];
+    const pick = (re) => btns.find((b) => re.test((b.textContent || "").trim()) && b.offsetParent);
+    if (!/^(localhost|ingotui\.com)$/.test(location.hostname)) (pick(/^(reject all|decline|reject|only necessary|necessary only)$/i) || pick(/^(accept all|accept|got it|ok|i agree|agree)$/i))?.click();
+    for (const el of document.querySelectorAll("body *")) {
+      const s = getComputedStyle(el);
+      if ((s.position === "fixed" || s.position === "sticky") && /cookie|consent|gdpr/i.test((el.id || "") + " " + (el.className?.toString?.() || "") + " " + (el.textContent || "").slice(0, 300)) && el.getBoundingClientRect().top > 200) el.style.display = "none"; // hide, never remove: frameworks own these nodes
+    }
+    // our own shot: no dev badge and no dated promo bar
+    if (location.hostname === "localhost" || location.hostname === "ingotui.com") {
+      document.querySelectorAll("nextjs-portal").forEach((e) => e.remove());
+      const bar = [...document.querySelectorAll("body *")].find((e) => { const r = e.getBoundingClientRect(); return r.top < 2 && r.height > 20 && r.height < 70 && r.width > 1000 && /Lifetime|deal|% off/i.test(e.textContent || ""); });
+      if (bar) bar.style.display = "none"; // hide, not remove: React still owns the node
+    }
+    window.scrollTo(0, 0);
+  });
+  await new Promise((r) => setTimeout(r, 800));
+  await page.screenshot({ path: path.join(OUT, id + ".webp"), type: "webp", quality: 80 });
+  log[id] = { url, at: new Date().toISOString().slice(0, 10) };
+  console.log("ok", id);
+  await page.close();
+}
+await browser.close();
+writeFileSync(logFile, JSON.stringify(log, null, 1) + "\n");

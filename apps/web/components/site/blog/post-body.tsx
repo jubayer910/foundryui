@@ -9,6 +9,7 @@ import { Rich } from "./rich";
 import { basicBlock } from "./basic-blocks";
 import { CARD, cardSrc, fitFor, midSrc, shotAlt } from "@/app/systems/fit";
 import { SystemLogo } from "@/components/site/system-logo";
+import { SiteShot } from "./site-shot";
 
 const bySlug = new Map(entries.map((e) => [e.slug, e]));
 
@@ -182,6 +183,8 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
           }
           case "systems":
             return <Systems key={i} b={b} />;
+          case "site":
+            return <SiteShot key={i} b={b} />;
           case "pick":
             return <Pick key={i} b={b} />;
           case "cta":

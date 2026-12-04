@@ -182,6 +182,9 @@ export function blocksToMarkdown(lede: string, blocks: Block[]): string {
       case "systems":
         if (b.slugs.length) parts.push(b.slugs.map((s) => `- [${s}](/systems/${s})`).join("\n") + (b.caption ? "\n\n" + b.caption : ""));
         break;
+      case "site":
+        parts.push(`[${b.name}](${b.url})` + (b.caption ? " " + b.caption : ""));
+        break;
       case "cta":
         parts.push(`**${b.h ?? "Build your dashboard from a finished system"}** ${b.x ?? ""} [${b.label ?? "Browse components"}](${b.href ?? "/"})`.replace(/\s+/g, " ").trim());
         break;

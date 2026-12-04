@@ -16,7 +16,12 @@ export type Block =
   | { t: "systems"; slugs: string[]; caption?: string }
   /** one ranked component in a "best examples" list: a large preview, why it works and when to use it */
   | { t: "pick"; slug: string; rank: number; title: string; why: string[]; use: string }
-  | { t: "cta"; h?: string; x?: string; href?: string; label?: string };
+  | { t: "cta"; h?: string; x?: string; href?: string; label?: string }
+  /**
+   * The first screen of a tool's official homepage, captured by scripts/capture-site-heroes.mjs into
+   * public/blog/sites/<id>.webp. Set ours on Ingot UI: it shows the light and dark captures with a switch.
+   */
+  | { t: "site"; id: string; name: string; url: string; caption?: string; ours?: boolean };
 
 export type Post = {
   slug: string;
