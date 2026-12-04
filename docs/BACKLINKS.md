@@ -25,8 +25,8 @@ Copy for every form: `docs/backlinks/listing-kit.md`.
 
 | # | Target | How | Who | Status |
 |---|---|---|---|---|
-| 1 | GitHub repo README and npm README | committed e4914ea; needs `git push`, and the npm README needs the next `npm publish` of packages/cli | Claude pushes on OK; owner publishes npm | ready |
-| 2 | Official MCP Registry (`com.ingotui/ingot-ui`) | Domain proof already live at /.well-known/mcp-registry-auth. Run `brew install mcp-publisher`, then `MCP_PRIVATE_KEY=$(cat ~/.config/ingotui/mcp-registry-key.hex) mcp-publisher login http --domain ingotui.com`, then `mcp-publisher publish` in apps/mcp | Claude on OK | ready |
+| 1 | GitHub repo README and npm README | committed e4914ea; needs `git push`, and the npm README needs the next `npm publish` of packages/cli | Claude pushes on OK; owner publishes npm | GitHub done 2026-12-05; npm on next publish |
+| 2 | Official MCP Registry (`com.ingotui/ingot-ui`) | Domain proof already live at /.well-known/mcp-registry-auth. Run `brew install mcp-publisher`, then `MCP_PRIVATE_KEY=$(cat ~/.config/ingotui/mcp-registry-key.hex) mcp-publisher login http --domain ingotui.com`, then `mcp-publisher publish` in apps/mcp | Claude on OK | done 2026-12-05 (com.ingotui/ingot-ui 1.0.0) |
 | 3 | Glama connectors | Imported from the registry within an hour, automatically. Then claim it with a token in /.well-known/glama.json | automatic, then Claude | after #2 |
 | 4 | PulseMCP | New submissions paused; it imports from the registry when it reopens | automatic | after #2 |
 | 5 | awesome-shadcn-ui | Form at awesomeshadcn.dev (opens a PR). Section Registries. Row: `\| ingot-ui \| Dashboard design systems installable with the shadcn CLI; Loopo is free, other systems are paid. \| [Link](https://ingotui.com) \|` | owner (GitHub sign-in) | ready |
@@ -93,3 +93,5 @@ Add Ingot UI to this site as a real project of mine, so people and search engine
 | Date | Link | Status |
 |---|---|---|
 | 2026-11-24 | Figma Community Loopo file | live (check that the description link is present) |
+| 2026-12-05 | GitHub repo README (github.com/jubayer910/foundryui) | live |
+| 2026-12-05 | Official MCP Registry, com.ingotui/ingot-ui | live |
