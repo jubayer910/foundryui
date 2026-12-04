@@ -108,6 +108,69 @@ const ICONS: Record<string, Part[]> = {
     { c: "rc-ring1", fill: true, d: "M10.858 7.083a.75.75 0 0 0 1.284-.774zm-4.549 5.06a.75.75 0 1 0 .774-1.285zM5.75 8.5A2.75 2.75 0 0 1 8.5 5.75v-1.5A4.25 4.25 0 0 0 4.25 8.5zM8.5 5.75c1 0 1.875.533 2.358 1.333l1.284-.774A4.25 4.25 0 0 0 8.5 4.25zm-1.417 5.108A2.75 2.75 0 0 1 5.75 8.5h-1.5c0 1.547.827 2.9 2.06 3.642z" },
     { c: "rc-ring2", fill: true, d: "M14.252 8.135a.75.75 0 0 0 1.496-.095zm-6.21 7.614a.75.75 0 0 0 .094-1.498zM2.75 8.506A5.757 5.757 0 0 1 8.507 2.75v-1.5A7.257 7.257 0 0 0 1.25 8.507zM8.507 2.75a5.757 5.757 0 0 1 5.745 5.385l1.496-.095a7.257 7.257 0 0 0-7.241-6.79zm-.37 11.502A5.757 5.757 0 0 1 2.75 8.506h-1.5c0 3.851 3 7.001 6.791 7.242z" },
   ],
+  // ---- The rest of the sidebar (chrome-icons.json, same paths) ----
+  // grid (Components): the four tiles pull apart and snap back together
+  "nav-grid": [
+    { c: "rc-b1", cap: R, join: R, d: "M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" },
+    { c: "rc-b2", cap: R, join: R, d: "M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" },
+    { c: "rc-b3", cap: R, join: R, d: "M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" },
+    { c: "rc-b4", cap: R, join: R, d: "M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" },
+  ],
+  // layers (Design systems): the stack fans open layer by layer and settles back
+  "nav-layers": [
+    { c: "rc-l1", cap: R, join: R, d: "m8.643 3.146l-1.705.788C4.313 5.147 3 5.754 3 6.75s1.313 1.603 3.938 2.816l1.705.788c1.652.764 2.478 1.146 3.357 1.146s1.705-.382 3.357-1.146l1.705-.788C19.687 8.353 21 7.746 21 6.75s-1.313-1.603-3.938-2.816l-1.705-.788C13.705 2.382 12.879 2 12 2s-1.705.382-3.357 1.146" },
+    { c: "rc-l2", cap: R, join: R, d: "M20.788 11.097c.141.199.212.406.212.634c0 .982-1.313 1.58-3.938 2.776l-1.705.777c-1.652.753-2.478 1.13-3.357 1.13s-1.705-.377-3.357-1.13l-1.705-.777C4.313 13.311 3 12.713 3 11.731c0-.228.07-.435.212-.634" },
+    { cap: R, join: R, d: "M20.377 16.266c.415.331.623.661.623 1.052c0 .981-1.313 1.58-3.938 2.776l-1.705.777C13.705 21.624 12.879 22 12 22s-1.705-.376-3.357-1.13l-1.705-.776C4.313 18.898 3 18.299 3 17.318c0-.391.208-.72.623-1.052" },
+  ],
+  // chart (Charts): the three bars grow up from the baseline one after another
+  "nav-chart": [
+    { c: "rc-bar1", cap: R, join: R, d: "M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6" },
+    { c: "rc-bar3", cap: R, join: R, d: "M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10" },
+    { c: "rc-bar2", cap: R, join: R, d: "M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14" },
+    { cap: R, join: R, d: "M4 20h14" },
+  ],
+  // shapes (Icons): circle, triangle, cross and square pop in one by one
+  "nav-shapes": [
+    { c: "rc-s1", cap: R, join: R, d: "M3 6.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0" },
+    { c: "rc-s3", cap: R, join: R, d: "M2.5 21h8l-4 -7l-4 7" },
+    { c: "rc-s2", cap: R, join: R, d: "M14 3l7 7M14 10l7 -7" },
+    { c: "rc-s4", cap: R, join: R, d: "M14 14h7v7h-7l0 -7" },
+  ],
+  // plug (MCP for AI agents): the plug pushes into its socket and the cord follows
+  "nav-plug": [
+    { c: "rc-plug", cap: R, join: R, d: "M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054" },
+    { c: "rc-cord", cap: R, join: R, d: "M4 20l3.5 -3.5" },
+    { c: "rc-prong", cap: R, join: R, d: "M15 4l-3.5 3.5M20 9l-3.5 3.5" },
+  ],
+  // book-open (Docs and CLI): the text lines are written onto the page and the page corner flips
+  "nav-book": [
+    { c: "rc-t1", cap: R, join: R, d: "M15.5 7h-7" },
+    { c: "rc-t2", cap: R, join: R, d: "M12.499 11h-4" },
+    { cap: R, join: R, d: "M20 22H6a2 2 0 0 1-2-2m0 0a2 2 0 0 1 2-2h14V6c0-1.886 0-2.828-.586-3.414S17.886 2 16 2h-6c-2.828 0-4.243 0-5.121.879C4 3.757 4 5.172 4 8z" },
+    { c: "rc-curl", cap: R, join: R, d: "M19.5 18s-1 .763-1 2s1 2 1 2" },
+  ],
+  // git-compare (Compare): the two arrows trade places across, the end points pulse
+  "nav-compare": [
+    { c: "rc-n1", cap: R, join: R, d: "M4 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" },
+    { c: "rc-n2", cap: R, join: R, d: "M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" },
+    { cap: R, join: R, d: "M11 6h5a2 2 0 0 1 2 2v8" },
+    { c: "rc-h1", cap: R, join: R, d: "M14 9l-3 -3l3 -3" },
+    { cap: R, join: R, d: "M13 18h-5a2 2 0 0 1 -2 -2v-8" },
+    { c: "rc-h2", cap: R, join: R, d: "M10 15l3 3l-3 3" },
+  ],
+  // bookmark (Saved and recent): the bookmark drops onto the page and squashes as it lands
+  "nav-bookmark": [{ c: "rc-mark", cap: R, join: R, d: "M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4" }],
+  // tag (Pricing): the price tag swings on its hole
+  "nav-tag": [
+    { c: "rc-tag", cap: R, join: R, d: "M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" },
+    { c: "rc-tag", cap: R, join: R, d: "M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3" },
+  ],
+};
+
+/** Sidebar chrome icon name → animated icon key (layout reuses the page-templates motion) */
+export const RAIL_ANIMATED: Record<string, string> = {
+  grid: "nav-grid", layers: "nav-layers", layout: "page-templates", chart: "nav-chart", shapes: "nav-shapes",
+  plug: "nav-plug", "book-open": "nav-book", "git-compare": "nav-compare", bookmark: "nav-bookmark", tag: "nav-tag",
 };
 
 export function RailCatIcon({ k, size = 15 }: { k: string; size?: number }) {

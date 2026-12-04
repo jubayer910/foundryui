@@ -1122,4 +1122,37 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
 :is(a, button):is(:hover, :focus-visible) .rc .rc-ring2 { transform-box: view-box; transform-origin: 8.5px 8.5px; animation: rc-ripple .45s .25s ease-out; }
 @keyframes rc-press { 45% { transform: translate(-1.6px, -1.6px) scale(.88) } }
 @keyframes rc-ripple { 0% { transform: scale(.5); opacity: 0 } 50% { transform: scale(1.15); opacity: 1 } 100% { transform: none; opacity: 1 } }
+/* The rest of the sidebar: Design systems, Charts, Icons, MCP, Docs, Compare, Saved, Pricing */
+:is(a, button):is(:hover, :focus-visible) .rc .rc-l1 { animation: rc-fan1 .6s var(--spring); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-l2 { animation: rc-fan2 .6s .04s var(--spring); }
+@keyframes rc-fan1 { 0%, 100% { transform: none } 40% { transform: translateY(-2.6px) } }
+@keyframes rc-fan2 { 0%, 100% { transform: none } 40% { transform: translateY(-1.2px) } }
+.rc :is(.rc-bar1, .rc-bar2, .rc-bar3) { transform-origin: 50% 100%; }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-bar1, .rc-bar2, .rc-bar3) { animation: rc-grow .45s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-bar2 { animation-delay: .08s; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-bar3 { animation-delay: .16s; }
+@keyframes rc-grow { from { transform: scaleY(.15) } to { transform: none } }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-s1, .rc-s2, .rc-s3, .rc-s4) { animation: rc-shape .4s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-s2 { animation-delay: .07s; } :is(a, button):is(:hover, :focus-visible) .rc .rc-s3 { animation-delay: .14s; } :is(a, button):is(:hover, :focus-visible) .rc .rc-s4 { animation-delay: .21s; }
+@keyframes rc-shape { from { transform: scale(.3) rotate(-30deg); opacity: 0 } to { transform: none; opacity: 1 } }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-plug, .rc-prong) { animation: rc-plugin .7s var(--ease); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-prong { animation-name: rc-plugin-prong; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-cord { animation: rc-plugin .7s .03s var(--ease); }
+@keyframes rc-plugin { 0%, 100% { transform: none } 40%, 60% { transform: translate(1.4px, -1.4px) } }
+@keyframes rc-plugin-prong { 0%, 100% { transform: none } 40%, 60% { transform: translate(2.2px, -2.2px) } }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-t1 { animation: rc-draw .3s ease-out both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-t2 { animation: rc-draw .25s .25s ease-out both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-curl { transform-origin: 100% 50%; animation: rc-flip .5s .2s var(--spring); }
+@keyframes rc-flip { 0%, 100% { transform: none } 45% { transform: scaleX(-1.4) } }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-n1, .rc-n2) { animation: rc-node .4s var(--spring); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-n2 { animation-delay: .15s; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-h1 { animation: rc-trade-l .6s var(--ease); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-h2 { animation: rc-trade-r .6s var(--ease); }
+@keyframes rc-node { 50% { transform: scale(.6) } }
+@keyframes rc-trade-l { 0%, 100% { transform: none } 45% { transform: translateX(-2px) } }
+@keyframes rc-trade-r { 0%, 100% { transform: none } 45% { transform: translateX(2px) } }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-mark { transform-origin: 50% 100%; animation: rc-save .55s var(--ease); }
+@keyframes rc-save { 0% { transform: translateY(-4px); opacity: 0 } 55% { transform: translateY(.4px) scaleY(.88) scaleX(1.06); opacity: 1 } 80% { transform: scaleY(1.03) } 100% { transform: none } }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-tag { transform-box: view-box; transform-origin: 7.5px 7.5px; animation: rc-swing-tag .8s ease-in-out; }
+@keyframes rc-swing-tag { 0%, 100% { transform: none } 20% { transform: rotate(14deg) } 45% { transform: rotate(-9deg) } 70% { transform: rotate(4deg) } }
 @media (prefers-reduced-motion: reduce) { .rc * { animation: none !important; } }

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CIcon, type ChromeIconName } from "./chrome-icon";
 import { NewMark } from "./new-mark";
 import { SystemLogo } from "./system-logo";
-import { RailCatIcon } from "./rail-cat-icon";
+import { RAIL_ANIMATED, RailCatIcon } from "./rail-cat-icon";
 import { useViewer } from "@/lib/viewer";
 
 /*
@@ -41,6 +41,8 @@ const tone = (on: boolean) => (on ? "bg-tile text-ink" : "text-mute hover:text-i
 const Count = ({ n }: { n?: number }) => (n ? <span className="ml-auto text-[11px] tabular-nums text-mute/60">{n.toLocaleString("en-US")}</span> : null);
 const KEY = "ingot-rail-open";
 
+/* Every sidebar icon moves by its meaning on hover (rail-cat-icon.tsx); any icon without a motion stays static */
+const navIcon = (n: ChromeIconName, size = 15) => (RAIL_ANIMATED[n] ? <RailCatIcon k={RAIL_ANIMATED[n]} size={size} /> : <CIcon name={n} size={size} />);
 /* Each category's icon is drawn from parts that act out the category on hover (components/site/rail-cat-icon.tsx) */
 const catIcon = (k: string) => <RailCatIcon k={k} size={15} />;
 
@@ -91,7 +93,7 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
   const link = (l: L) => (
     <li key={l.href}>
       <Link href={l.href} onClick={onNavigate} aria-current={on(l.href) ? "page" : undefined} className={ROW + tone(on(l.href))}>
-        <CIcon name={l.icon} size={15} />
+        {navIcon(l.icon)}
         {l.label}
         {l.badge && <NewMark />}
         <Count n={counts?.[l.href]} />
@@ -101,7 +103,7 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
   const group = (k: "c" | "s", icon: ChromeIconName, label: string, n: number, children: ReactNode) => (
     <li>
       <button type="button" onClick={() => toggle(k)} aria-expanded={open[k]} className={ROW + "text-mute hover:text-ink"}>
-        <CIcon name={icon} size={15} />
+        {navIcon(icon)}
         {label}
         <span className="ml-auto flex items-center gap-1 text-[11px] tabular-nums text-mute/60">
           {n.toLocaleString("en-US")}
