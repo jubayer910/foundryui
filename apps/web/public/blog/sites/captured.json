@@ -70,5 +70,77 @@
  "radix": {
   "url": "https://www.radix-ui.com",
   "at": "2026-12-04"
+ },
+ "echarts": {
+  "url": "https://echarts.apache.org/en/index.html",
+  "at": "2026-12-04"
+ },
+ "chartjs": {
+  "url": "https://www.chartjs.org",
+  "at": "2026-12-04"
+ },
+ "highcharts": {
+  "url": "https://www.highcharts.com",
+  "at": "2026-12-04"
+ },
+ "nivo": {
+  "url": "https://nivo.rocks",
+  "at": "2026-12-04"
+ },
+ "recharts": {
+  "url": "https://recharts.org",
+  "at": "2026-12-04"
+ },
+ "victory": {
+  "url": "https://commerce.nearform.com/open-source/victory",
+  "at": "2026-12-04"
+ },
+ "visx": {
+  "url": "https://airbnb.io/visx",
+  "at": "2026-12-04"
+ },
+ "preline": {
+  "url": "https://preline.co",
+  "at": "2026-12-04"
+ },
+ "wunderui": {
+  "url": "https://wunderui.com",
+  "at": "2026-12-04"
+ },
+ "shadcnstudio": {
+  "url": "https://shadcnstudio.com",
+  "at": "2026-12-04"
+ },
+ "tailgrids": {
+  "url": "https://tailgrids.com",
+  "at": "2026-12-04"
+ },
+ "figma-mcp": {
+  "url": "https://developers.figma.com/docs/figma-mcp-server/",
+  "at": "2026-12-04"
+ },
+ "21st": {
+  "url": "https://21st.dev",
+  "at": "2026-12-04"
+ },
+ "playwright-mcp": {
+  "url": "https://github.com/microsoft/playwright-mcp",
+  "at": "2026-12-04"
+ },
+ "chrome-devtools-mcp": {
+  "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "at": "2026-12-04"
+ },
+ "storybook-mcp": {
+  "url": "https://storybook.js.org/docs/ai/mcp/overview",
+  "at": "2026-12-04"
+ },
+ "context7": {
+  "url": "https://context7.com",
+  "at": "2026-12-04"
+ },
+ "framer-mcp": {
+  "url": "https://www.framer.com/developers/mcp",
+  "at": "2026-12-04"
  }
 }

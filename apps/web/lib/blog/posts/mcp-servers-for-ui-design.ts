@@ -81,6 +81,7 @@ export const post: Post = {
     { t: "h2", x: "The 10 best MCP servers for UI design" },
     { t: "h3", x: "1. Ingot UI MCP" },
     { t: "p", x: "**Best for:** founders and developers building SaaS dashboards who want the agent to use one finished design system in code and in Figma. It is built for dashboards and admin screens, so it is not the right pick for marketing sites. The [Ingot UI MCP server](/mcp) gives your agent {coded} React + Tailwind v4 components checked against Figma, the tokens for {systems} design systems, charts, icons and an audit." },
+    { t: "site", id: "ingotui", name: "Ingot UI", url: "https://ingotui.com", ours: true, caption: "Ingot UI homepage in light and dark mode." },
     { t: "ul", items: [
       "`init_project` writes the tokens, the globals.css lines and rules files (CLAUDE.md, AGENTS.md, .cursor/rules/ingot.mdc) so later sessions stay on the system.",
       "`search_components`, `get_component_code` and `add_components` find components and return every file they need plus the install command; `scaffold_screen` turns a screen description into a page built from library parts.",
@@ -90,6 +91,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "2. Figma MCP server" },
     { t: "p", x: "**Best for:** teams whose designs live in Figma and want the agent to read frames, variables and components instead of a screenshot. The [official Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/) runs remotely at `https://mcp.figma.com/mcp` (a desktop version exists for some organization and enterprise setups). If you searched for “Figma MCP”, this is the one Figma maintains." },
+    { t: "site", id: "figma-mcp", name: "Figma MCP server", url: "https://developers.figma.com/docs/figma-mcp-server/", caption: "The Figma MCP server documentation." },
     { t: "ul", items: [
       "`get_design_context` returns design context and code for a selected layer; `get_screenshot`, `get_metadata` and `get_variable_defs` add an image, a layer outline and the variables in use.",
       "`use_figma` creates and edits content in Figma files (remote server only; writing outside your drafts needs a Full seat).",
@@ -98,6 +100,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "3. shadcn MCP" },
     { t: "p", x: "**Best for:** Tailwind projects already on shadcn/ui that want the agent to browse and install from any registry in `components.json`. The [shadcn MCP server](https://ui.shadcn.com/docs/mcp) runs locally with `npx shadcn@latest mcp`, and `pnpm dlx shadcn@latest mcp init --client claude` sets it up for Claude Code." },
+    { t: "site", id: "shadcn", name: "shadcn/ui", url: "https://ui.shadcn.com" },
     { t: "ul", items: [
       "Search, browse and install components with plain requests such as “add a login form from the shadcn registry”.",
       "Works with any shadcn-compatible registry, including third-party ones you add to `components.json` (Ingot UI’s free components install this way too).",
@@ -105,6 +108,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "4. Untitled UI MCP" },
     { t: "p", x: "**Best for:** teams using Untitled UI React who want the agent to pick from a large, neutral component and page-template library. The [Untitled UI MCP server](https://www.untitledui.com/react/integrations/mcp) is remote at `https://www.untitledui.com/react/api/mcp`." },
+    { t: "site", id: "untitledui", name: "Untitled UI", url: "https://www.untitledui.com" },
     { t: "ul", items: [
       "Seven tools, including `search_components`, `get_component_bundle`, `get_page_templates` and `search_icons`.",
       "It does not write files itself: it returns an Untitled UI CLI command that the agent runs, so the project must be set up with `npx untitledui init` first.",
@@ -112,6 +116,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "5. 21st MCP (formerly Magic MCP)" },
     { t: "p", x: "**Best for:** quickly finding or generating standalone React + Tailwind pieces such as hero sections, pricing tables and animated buttons. The [21st MCP](https://github.com/21st-dev/magic-mcp) is a hosted server; install it with `npx @21st-dev/cli@latest init --client claude` (or `cursor`, `vscode`, `codex`)." },
+    { t: "site", id: "21st", name: "21st.dev", url: "https://21st.dev" },
     { t: "ul", items: [
       "`search` and `get_component` pull from the 21st.dev community catalogue; `generate` and `iterate_generation` create new components when AI access is enabled on your account.",
       "Needs an API key from 21st.dev; older Magic keys were reset, so old guides may not work.",
@@ -119,6 +124,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "6. Playwright MCP" },
     { t: "p", x: "**Best for:** letting the agent open what it built, click through flows and confirm a screen actually works. [Playwright MCP](https://github.com/microsoft/playwright-mcp), from Microsoft, drives a real browser and reads structured accessibility snapshots instead of relying on screenshots." },
+    { t: "site", id: "playwright-mcp", name: "Playwright MCP", url: "https://github.com/microsoft/playwright-mcp", caption: "The Playwright MCP repository on GitHub." },
     { t: "ul", items: [
       "Navigate, click, type and fill forms, so the agent can test a modal, a filter or a drawer end to end.",
       "Accessibility snapshots double as a quick check that buttons and inputs have names.",
@@ -126,6 +132,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "7. Chrome DevTools MCP" },
     { t: "p", x: "**Best for:** debugging and performance work on real pages: layout bugs, console errors, slow loads. [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) gives the agent DevTools in a live Chrome." },
+    { t: "site", id: "chrome-devtools-mcp", name: "Chrome DevTools MCP", url: "https://github.com/ChromeDevTools/chrome-devtools-mcp", caption: "The Chrome DevTools MCP repository on GitHub." },
     { t: "ul", items: [
       "Takes screenshots, reads console messages with source-mapped stack traces and inspects network requests.",
       "Records performance traces and pulls out insights, useful when a dashboard chart makes the page janky.",
@@ -133,6 +140,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "8. Storybook MCP" },
     { t: "p", x: "**Best for:** teams with their own component library in Storybook who want agents to reuse those components rather than write new ones. The [Storybook MCP addon](https://storybook.js.org/docs/ai/mcp/overview) is installed with `npx storybook add @storybook/addon-mcp` and serves at `http://localhost:6006/mcp` while Storybook runs." },
+    { t: "site", id: "storybook-mcp", name: "Storybook MCP", url: "https://storybook.js.org/docs/ai/mcp/overview", caption: "The Storybook MCP documentation." },
     { t: "ul", items: [
       "A docs toolset lists components and shows their docs and stories; a development toolset writes and previews stories; a testing toolset runs story tests and accessibility checks.",
       "The docs toolset reads a components manifest, which you enable in `.storybook/main.ts`; component API details are best supported in React projects.",
@@ -140,6 +148,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "9. Context7" },
     { t: "p", x: "**Best for:** keeping the agent on current framework APIs (Tailwind v4, Next.js, React 19, Base UI) instead of what was true in its training data. [Context7](https://github.com/upstash/context7) serves up-to-date, version-specific docs and code examples." },
+    { t: "site", id: "context7", name: "Context7", url: "https://context7.com" },
     { t: "ul", items: [
       "Two tools: `resolve-library-id` finds the library and `query-docs` fetches the relevant docs.",
       "Remote at `https://mcp.context7.com/mcp` with an API key; `npx ctx7 setup --claude` or `--cursor` configures it for you.",
@@ -147,6 +156,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "10. Framer MCP" },
     { t: "p", x: "**Best for:** marketing sites built in Framer, where the agent should edit the real site instead of writing code you then rebuild. The [official Framer MCP server](https://www.framer.com/developers/mcp) is remote at `https://mcp.framer.com/mcp` and signs in with OAuth." },
+    { t: "site", id: "framer-mcp", name: "Framer MCP", url: "https://www.framer.com/developers/mcp", caption: "The Framer MCP page." },
     { t: "ul", items: [
       "The agent can work on the canvas, components, supported project settings and CMS in projects your account can access.",
       "Changes stay in your project or a branch until you publish, so you can review them first.",

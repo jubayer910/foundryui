@@ -70,8 +70,10 @@ export const post: Post = {
     ], examples: ["kpi-card", "capsule-bars", "data-table", "loopo-audience-growth-card-18844909", "loopo-add-funds-modal-18843352"] },
     { t: "p", x: "Where it falls short: there is no dark mode yet (it is the first planned update), no marketing-site kit, and the code is React only. The Free plan covers personal and non-commercial work: the Loopo system, the free components, 15 templates, stroke icons and 50 MCP calls a day. [Pro, Lifetime and team plans](/pricing) cover commercial products and unlock every system. For the full picture, read [why Ingot UI](/why-ingot-ui) or compare the kits on the [dashboard UI kit page](/dashboard-ui-kit)." },
     { t: "systems", slugs: ["loopo", "mailpulse", "auton", "axon", "veriq", "vantage", "montra", "spendix", "abotix"], caption: "The {systems} Ingot UI design systems. Each one works the same way through MCP; the agent picks the system you name." },
+    { t: "site", id: "ingotui", name: "Ingot UI", url: "https://ingotui.com", ours: true, caption: "Ingot UI homepage in light and dark mode." },
     { t: "h3", x: "2. WunderUI" },
     { t: "p", x: "**Best for:** AI-native products that want one general design system with dark mode, a Figma file and agent files in one package. [WunderUI](https://wunderui.com) is the closest match to the question in this post: it sells itself as a React and Figma kit for building with agents." },
+    { t: "site", id: "wunderui", name: "WunderUI", url: "https://wunderui.com" },
     { t: "ul", items: [
       "Per its site: 194 React components (89 free) and a Figma library of 211 components with 2,736 variants.",
       "An MCP server, `wunderui-mcp`, for looking up components, props and tokens.",
@@ -81,6 +83,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "3. Untitled UI" },
     { t: "p", x: "**Best for:** design teams that want a very large Figma kit and a matching React library across marketing pages and app screens. [Untitled UI React](https://www.untitledui.com/react) says its components are kept in step with the Untitled UI Figma file." },
+    { t: "site", id: "untitledui", name: "Untitled UI", url: "https://www.untitledui.com" },
     { t: "ul", items: [
       "A remote [MCP server](https://www.untitledui.com/react/integrations/mcp) at `https://www.untitledui.com/react/api/mcp` with seven tools, including `search_components`, `get_component_bundle` and `get_page_templates`. Setup is documented for Claude Code, Cursor, Codex, Gemini CLI and OpenCode.",
       "The server returns CLI commands rather than writing files, so the project needs `npx untitledui init` first.",
@@ -89,6 +92,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "4. shadcn/ui" },
     { t: "p", x: "**Best for:** developers who want open-source React primitives and are happy to design the dashboard look themselves. [shadcn/ui](https://ui.shadcn.com) is code first and free." },
+    { t: "site", id: "shadcn", name: "shadcn/ui", url: "https://ui.shadcn.com" },
     { t: "ul", items: [
       "The [shadcn MCP server](https://ui.shadcn.com/docs/mcp) runs locally with `npx shadcn@latest mcp` and installs from any registry in `components.json`, including third-party ones such as Ingot UI’s.",
       "A [shadcn skill](https://ui.shadcn.com/docs/skills) (`pnpm dlx skills add shadcn/ui`) teaches the agent your project’s shadcn setup.",
@@ -97,6 +101,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "5. shadcn/studio" },
     { t: "p", x: "**Best for:** shadcn projects that want ready blocks and a Figma kit, with commands to install blocks from a Figma design. [shadcn/studio](https://shadcnstudio.com) is a separate company built on shadcn/ui." },
+    { t: "site", id: "shadcnstudio", name: "shadcn/studio", url: "https://shadcnstudio.com" },
     { t: "ul", items: [
       "Its [MCP server](https://shadcnstudio.com/docs/getting-started/shadcn-studio-mcp-server) works with Claude Code, Cursor, VS Code, Codex and Cline, and asks you to add an instruction file (CLAUDE.md or AGENTS.md) plus command files.",
       "Commands create, refine and install blocks; the Figma-to-code command needs the Figma MCP server and designs built from unmodified block instances.",
@@ -104,6 +109,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "6. Flowbite" },
     { t: "p", x: "**Best for:** Tailwind projects that want a broad, framework-flexible component set and a Figma system that follows Tailwind’s scale. [Flowbite](https://flowbite.com) has a free Figma edition and paid Pro files." },
+    { t: "site", id: "flowbite", name: "Flowbite", url: "https://flowbite.com" },
     { t: "ul", items: [
       "An official [Flowbite MCP server](https://github.com/themesberg/flowbite-mcp) from Themesberg runs with `npx -y flowbite-mcp`. It gives access to the component library, a theme generator from a hex colour, and a Figma-to-code tool that needs a Figma access token.",
       "React components through Flowbite React. Pro includes application pages with a dashboard layout, charts and a kanban board.",
@@ -111,6 +117,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "7. TailGrids" },
     { t: "p", x: "**Best for:** teams that want React and Tailwind components plus a large Figma file, with an MCP server for VS Code, Cursor and Windsurf. [TailGrids](https://tailgrids.com) says it has 600+ free and pro React components and 900+ Figma components, per its site." },
+    { t: "site", id: "tailgrids", name: "TailGrids", url: "https://tailgrids.com" },
     { t: "ul", items: [
       "The [TailGrids MCP](https://tailgrids.com/docs/mcp) runs with `npx -y @tailgrids/mcp@latest`. The docs page does not list its tools.",
       "It links an llms.txt and a DESIGN.md for agents.",
@@ -118,6 +125,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "8. Chakra UI" },
     { t: "p", x: "**Best for:** existing Chakra UI apps, including teams moving from v2 to v3. The [Chakra UI MCP server](https://www.chakra-ui.com/docs/get-started/ai/mcp-server) runs locally with `npx -y @chakra-ui/react-mcp`." },
+    { t: "site", id: "chakra", name: "Chakra UI", url: "https://chakra-ui.com" },
     { t: "ul", items: [
       "Tools for component props and examples, the theme, theme customisation and a v2 to v3 code review.",
       "Two template tools need a Chakra UI Pro licence and API key.",
@@ -125,6 +133,7 @@ export const post: Post = {
     ] },
     { t: "h3", x: "9. Mantine" },
     { t: "p", x: "**Best for:** Mantine apps that want the agent on current docs and props. [Mantine](https://mantine.dev/guides/llms) publishes llms.txt files and an experimental MCP server, `@mantine/mcp-server`, with tools to list components, read docs and props, and search." },
+    { t: "site", id: "mantine", name: "Mantine", url: "https://mantine.dev" },
     { t: "ul", items: [
       "Free and open source.",
       "Docs and props, not a finished dashboard look. Pair it with your own design work.",

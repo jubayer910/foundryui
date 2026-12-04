@@ -38,6 +38,27 @@ export const SITES = {
   refine: "https://refine.dev",
   "base-ui": "https://base-ui.com",
   radix: "https://www.radix-ui.com",
+  // chart libraries
+  echarts: "https://echarts.apache.org/en/index.html",
+  chartjs: "https://www.chartjs.org",
+  highcharts: "https://www.highcharts.com",
+  nivo: "https://nivo.rocks",
+  recharts: "https://recharts.org",
+  victory: "https://commerce.nearform.com/open-source/victory",
+  visx: "https://airbnb.io/visx",
+  // Tailwind and AI-agent kits
+  preline: "https://preline.co",
+  wunderui: "https://wunderui.com",
+  shadcnstudio: "https://shadcnstudio.com",
+  tailgrids: "https://tailgrids.com",
+  // MCP servers (each one's official page)
+  "figma-mcp": "https://developers.figma.com/docs/figma-mcp-server/",
+  "21st": "https://21st.dev",
+  "playwright-mcp": "https://github.com/microsoft/playwright-mcp",
+  "chrome-devtools-mcp": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "storybook-mcp": "https://storybook.js.org/docs/ai/mcp/overview",
+  context7: "https://context7.com",
+  "framer-mcp": "https://www.framer.com/developers/mcp",
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SITES);
