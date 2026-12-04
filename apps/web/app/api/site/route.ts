@@ -31,6 +31,8 @@ export async function GET() {
       planPrices: [...new Set([book.lifetime ?? 0, book.settings.prices.lifetimeAfter, book.settings.prices.teamLifetime, book.settings.prices.proYearly, ...Object.values(book.settings.display.strike)].filter((n) => n > 0))],
       // what {price} and {after} stand for in the bar text
       lifetime: { price: book.lifetime ?? book.settings.prices.lifetimeAfter, after: book.settings.prices.lifetimeAfter },
+      // Lifetime on sale at all (the home hero's Buy Lifetime button hides when it is closed)
+      lifetimeOpen: book.lifetime !== null,
       // Only while the deal is really on sale (enabled, spots left, before the end date).
       deal: book.dealActive
         ? { price: book.settings.prices.lifetimeDeal, left: d.left, total: d.total, endsAt: d.endsAt, showSpots: d.showSpots, showTimer: d.showTimer }

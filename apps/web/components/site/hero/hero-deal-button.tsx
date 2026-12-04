@@ -1,38 +1,46 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { pppPrice } from "@/lib/ppp";
+import { usePppDiscount } from "@/lib/use-ppp-offer";
+import { useViewer } from "@/lib/viewer";
+
+type SiteLife = { lifetime?: { price: number }; lifetimeOpen?: boolean; deal?: { price: number } | null };
 
 /**
- * Secondary hero CTA. The home page is prerendered, so the live deal price comes from /api/site (admin-controlled).
- * While the Lifetime deal runs it goes straight to checkout (POST /api/checkout, option lifetime), the same as the
- * Lifetime button on /pricing: signed-out visitors land on the Creem checkout, no sign-up first.
- * With no deal it opens the component library.
+ * Secondary hero CTA: "Buy Lifetime at $X", straight to checkout (POST /api/checkout, option lifetime), the same as
+ * the Lifetime button on /pricing. The home page is prerendered, so the live price comes from /api/site and the
+ * visitor's regional percent from /api/ppp: X is the same whole-dollar price the pricing page and the top bar show
+ * for their country (owner, 2026-12-05). Buyers, and everyone while Lifetime is closed, get Browse components.
  */
 export function HeroDealButton({ fallbackPrice }: { fallbackPrice: number }) {
-  const [deal, setDeal] = useState<{ price: number } | null | undefined>(undefined);
+  const [site, setSite] = useState<SiteLife | null | undefined>(undefined);
+  const off = usePppDiscount();
+  const { paid } = useViewer();
   useEffect(() => {
     let alive = true;
     fetch("/api/site")
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { deal?: { price: number } | null } | null) => alive && setDeal(d?.deal ?? null))
-      .catch(() => alive && setDeal(null));
+      .then((d: SiteLife | null) => alive && setSite(d))
+      .catch(() => alive && setSite(null));
     return () => {
       alive = false;
     };
   }, []);
-  const price = deal === undefined ? fallbackPrice : deal?.price;
-  if (!price) {
+  const full = site === undefined ? fallbackPrice : site?.lifetimeOpen === false ? 0 : (site?.deal?.price ?? site?.lifetime?.price ?? 0);
+  if (!full || paid) {
     return (
       <Link href="/components" className="hero-btn hero-btn-line">
         Browse components
       </Link>
     );
   }
+  const price = pppPrice(full, off ? { discount: off } : null);
   return (
     <form action="/api/checkout" method="post" className="contents">
       <input type="hidden" name="option" value="lifetime" />
       <button type="submit" className="hero-btn hero-btn-line cursor-pointer">
-        Buy lifetime deal at <span className="text-[#4b55e6]">${price}</span>
+        {site?.deal ? "Buy lifetime deal at" : "Buy Lifetime at"} <span className="tabular-nums text-[#4b55e6]">${price}</span>
       </button>
     </form>
   );

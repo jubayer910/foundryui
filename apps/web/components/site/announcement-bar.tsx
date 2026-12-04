@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CIcon } from "./chrome-icon";
 import { DealCountdown, msLeft } from "./deal-countdown";
 import { useViewer } from "@/lib/viewer";
+import { pppPrice } from "@/lib/ppp";
+import { usePppDiscount } from "@/lib/use-ppp-offer";
 
 /** Price and deal talk: not shown to people who already bought (Pro, Lifetime, Team). */
 const DEALISH = /\$\s?\d|\bdeals?\b|lifetime|discount|% off|\bsale\b|spots left|pric(e|ing)/i;
@@ -50,17 +52,7 @@ export function AnnouncementBar() {
 
   useEffect(() => load(false), [load]);
   // regional pricing: the bar's plan prices follow the pricing page (same country, same percent)
-  const [pppOff, setPppOff] = useState(0);
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/ppp" + (typeof location !== "undefined" ? location.search.match(/[?&](ppp=[A-Za-z]{2})/)?.[0].replace(/^&/, "?") ?? "" : ""))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { offer?: { discount: number } | null } | null) => alive && setPppOff(d?.offer?.discount ?? 0))
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const pppOff = usePppDiscount();
 
   // The end date passed while the page was open: say so, then ask the server again (it no longer returns the deal).
   const onEnd = useCallback(() => {
@@ -121,9 +113,35 @@ const TONE: Record<BarTone, { bar: string; dim: string; strong: string }> = {
   paper: { bar: "bg-[#f6f3ee] text-ink border-b border-black/[.06]", dim: "text-black/60", strong: "text-[#4b55e6]" },
 };
 const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
-const scale = (n: number, ppp?: BarPpp) => (ppp ? Math.round(n * (100 - ppp.discount)) / 100 : n);
+/** Regional prices are whole dollars (lib/ppp.ts pppPrice): never $49.50 or $74.50 in the bar. */
+const scale = (n: number, ppp?: BarPpp) => (ppp ? pppPrice(n, ppp) : n);
+/**
+ * A price in the bar. With regional pricing the Lifetime price the visitor pays now is shown as the full price crossed
+ * out, then their price ("~~$99~~ $50", owner 2026-12-05); other plan prices just take the regional price.
+ */
+function Price({ n, ppp, now }: { n: number; ppp?: BarPpp; now?: number }) {
+  if (!ppp) return <>{money(n)}</>;
+  if (n !== now) return <>{money(scale(n, ppp))}</>;
+  return (
+    <>
+      <s className="opacity-60">{money(n)}</s> {money(scale(n, ppp))}
+    </>
+  );
+}
 /** Plan prices written in the text ("$99", "$149") follow the visitor's regional price; other amounts stay. */
-const regional = (t: string, ppp?: BarPpp) => (ppp ? t.replace(/\$\s?(\d+(?:\.\d{1,2})?)(?!\d)/g, (m, v) => (ppp.prices.includes(Number(v)) ? money(scale(Number(v), ppp)) : m)) : t);
+function regional(t: string, ppp?: BarPpp, now?: number): React.ReactNode {
+  if (!ppp) return t;
+  const out: React.ReactNode[] = [];
+  let last = 0;
+  for (const m of t.matchAll(/\$\s?(\d+(?:\.\d{1,2})?)(?!\d)/g)) {
+    const v = Number(m[1]);
+    if (!ppp.prices.includes(v)) continue;
+    out.push(t.slice(last, m.index), <Price key={m.index} n={v} ppp={ppp} now={now} />);
+    last = m.index! + m[0].length;
+  }
+  out.push(t.slice(last));
+  return out;
+}
 
 /**
  * The bar text with the owner's placeholders filled in: {price} (Lifetime price now), {after} (price after the deal),
@@ -133,14 +151,14 @@ function Rich({ text, deal, prices, strong, onEnd, ppp }: { text: string; deal: 
   const parts = text.split(/(\*\*[^*]+\*\*|\{price\}|\{after\}|\{timer\}|\{spots\})/g).filter(Boolean);
   const fill = (t: string): React.ReactNode =>
     t === "{price}"
-      ? prices ? money(scale(prices.price, ppp)) : ""
+      ? prices ? <Price n={prices.price} ppp={ppp} now={prices.price} /> : ""
       : t === "{after}"
-        ? prices ? money(scale(prices.after, ppp)) : ""
+        ? prices ? <Price n={prices.after} ppp={ppp} /> : ""
         : t === "{spots}"
           ? deal ? String(deal.left) : ""
           : t === "{timer}"
             ? deal?.endsAt && msLeft(deal.endsAt) > 0 ? <DealCountdown key={deal.endsAt} endsAt={deal.endsAt} prefix="" onEnd={onEnd} className="font-medium" /> : ""
-            : regional(t, ppp);
+            : regional(t, ppp, prices?.price);
   return (
     <>
       {parts.map((t, i) =>

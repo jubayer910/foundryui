@@ -4,6 +4,7 @@ import { audit, requireStaff } from "@/lib/admin";
 import { dealEndMs, getDeal } from "@/lib/plans";
 import { getSettings, setSetting, type Settings } from "@/lib/settings";
 import { PRODUCT_ID_RE } from "@/lib/creem";
+import type { PppPlan } from "@/lib/ppp";
 
 export type PricingState = { ok?: string; errors?: Record<string, string> };
 
@@ -145,11 +146,18 @@ export async function savePpp(_prev: PppState, f: FormData): Promise<PppState> {
     const discount = Math.round(Number(f.get(`t${i}_discount`) ?? 0));
     const code = String(f.get(`t${i}_code`) ?? "").trim().toUpperCase();
     const countries = [...new Set(String(f.get(`t${i}_countries`) ?? "").toUpperCase().split(/[^A-Z]+/).filter((c) => /^[A-Z]{2}$/.test(c)))];
-    return { discount, code, countries };
+    // fixed-amount codes per plan (lib/ppp.ts pppCode); empty = the percent code
+    const codes: Partial<Record<PppPlan, string>> = {};
+    for (const plan of ["lifetimeAfter", "proYearly", "teamLifetime"] as PppPlan[]) {
+      const c = String(f.get(`t${i}_${plan}`) ?? "").trim().toUpperCase();
+      if (c) codes[plan] = c;
+    }
+    return { discount, code, codes, countries };
   }).filter((t) => t.code || t.countries.length);
   for (const t of tiers) {
     if (!(t.discount > 0 && t.discount < 100)) return { err: "Each tier needs a discount between 1 and 99 percent.", at: Date.now() };
     if (!/^[A-Z0-9]{3,14}$/.test(t.code)) return { err: "Each tier needs its Creem discount code (uppercase letters and numbers).", at: Date.now() };
+    if (Object.values(t.codes).some((c) => !/^[A-Z0-9]{3,14}$/.test(c))) return { err: "Fixed codes are uppercase letters and numbers, up to 14.", at: Date.now() };
     if (!t.countries.length) return { err: "Each tier needs at least one country code, like IN or BR.", at: Date.now() };
   }
   const seen = new Set<string>();

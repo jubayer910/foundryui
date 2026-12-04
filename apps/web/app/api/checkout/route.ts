@@ -4,7 +4,7 @@ import { getDb, getEnv, schema } from "@/lib/db";
 import { audit } from "@/lib/admin";
 import { checkoutKeys, createCheckout } from "@/lib/lemonsqueezy";
 import { checkoutBody, createCheckout as createCreemCheckout, pickCheckout, type CreemKeys } from "@/lib/creem";
-import { countryFrom, pppTier } from "@/lib/ppp";
+import { countryFrom, pppCode, pppTier, type PppPlan } from "@/lib/ppp";
 import { getEffectivePlan, getPriceBook, isCheckoutOption, isPaid, isTeamActive, isTeamOption, variantKeyFor, type CheckoutOption, type VariantKey, isMonthlyOff } from "@/lib/plans";
 
 /**
@@ -47,7 +47,8 @@ export async function POST(req: Request) {
       const country = countryFrom(req.headers, devCountry);
       const tier = key === "proYearly" || key === "lifetimeAfter" || key === "teamLifetime" ? pppTier((await getPriceBook()).settings.ppp, country) : null;
       const body = checkoutBody({
-        discountCode: tier?.code ?? null,
+        // the plan's fixed-amount code, so Creem charges the whole-dollar price the page shows
+        discountCode: tier ? pppCode(tier, key as PppPlan) : null,
         productId,
         variantKey: key,
         option,
@@ -58,7 +59,7 @@ export async function POST(req: Request) {
       });
       const { url } = await createCreemCheckout(keys, body);
       try {
-        await audit(buyer?.email ?? "guest", "checkout.creem", key, { option, userId: buyer?.id ?? null, requestId: body.request_id, ...(tier ? { ppp: { country, discount: tier.discount } } : {}) });
+        await audit(buyer?.email ?? "guest", "checkout.creem", key, { option, userId: buyer?.id ?? null, requestId: body.request_id, ...(tier ? { ppp: { country, discount: tier.discount, code: pppCode(tier, key as PppPlan) } } : {}) });
       } catch {}
       return go(url);
     } catch (e) {

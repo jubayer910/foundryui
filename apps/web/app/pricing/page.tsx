@@ -32,7 +32,7 @@ export const dynamic = "force-dynamic";
 
 const free = items.filter((i) => i.tier === "free").length;
 const fmt = (n: number) => n.toLocaleString("en-US");
-const cents = (n: number) => usd(Math.round(n * 100) / 100);
+const cents = (n: number) => usd(Math.round(n)); // whole dollars only: "about $5 a month"
 
 export async function generateMetadata(): Promise<Metadata> {
   const pb = await getPriceBook();

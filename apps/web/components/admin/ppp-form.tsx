@@ -2,7 +2,9 @@
 import { useActionState, useState } from "react";
 import { savePpp, type PppState } from "@/app/admin/(panel)/pricing/actions";
 import { input } from "@/components/admin/ui";
-import type { PppSettings } from "@/lib/ppp";
+import type { PppPlan, PppSettings } from "@/lib/ppp";
+
+const PLANS: [PppPlan, string][] = [["lifetimeAfter", "Lifetime"], ["proYearly", "Pro yearly"], ["teamLifetime", "Team Lifetime"]];
 
 /** Admin: regional pricing tiers. Each tier is a percent, its Creem discount code and the countries it covers. */
 export function PppForm({ initial, visitorShare }: { initial: PppSettings; visitorShare?: string }) {
@@ -37,9 +39,17 @@ export function PppForm({ initial, visitorShare }: { initial: PppSettings; visit
             Countries (two-letter codes)
             <textarea name={`t${i}_countries`} defaultValue={t.countries.join(", ")} rows={2} spellCheck={false} className={input + " mt-1 !h-auto py-2 font-fu-mono text-[12px]"} />
           </label>
+          <div className="grid gap-3 sm:grid-cols-3 md:col-span-3">
+            {PLANS.map(([plan, label]) => (
+              <label key={plan} className="text-[12px] text-mute">
+                {label} fixed code
+                <input name={`t${i}_${plan}`} defaultValue={t.codes?.[plan] ?? ""} placeholder="optional" spellCheck={false} className={input + " mt-1 font-fu-mono text-[12px]"} />
+              </label>
+            ))}
+          </div>
         </fieldset>
       ))}
-      <p className="text-[12px] text-faint">Make each code in Creem first (Discounts → New discount, percent, forever, on Pro and Lifetime), then paste it here. Leave a tier empty to drop it.</p>
+      <p className="text-[12px] text-faint">Make each code in Creem first, then paste it here. The percent code covers any plan without its own code. The fixed codes make the checkout charge the same whole-dollar price the page shows ($99 at 50% = $49): in Creem, Discounts → New discount, $ in USD, one product each, forever on Pro. A fixed code is tied to today&rsquo;s price, so after changing a plan&rsquo;s price make new fixed codes. Leave a tier empty to drop it.</p>
       <div className="flex flex-wrap items-center gap-3">
         <button disabled={pending} className="btn-ink">{pending ? "Saving" : "Save regional pricing"}</button>
         {state.ok && <span className="text-[12.5px] text-[#18794e]">{state.ok}</span>}
