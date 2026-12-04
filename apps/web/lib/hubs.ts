@@ -29,7 +29,7 @@ export const HUBS: Hub[] = [
   {
     slug: "auth-and-payments",
     category: "Auth and payments",
-    title: "Sign in page, wallet and credit card components for React and Figma",
+    title: "Sign in, wallet and credit card components (React + Figma)",
     h1: "Auth and payments",
     intro: "Sign in, sign up and password reset pages, plus wallet, credit card, payment method and add card widgets, in all nine systems. Each system has its own layouts, built from its own components.",
     card: "Sign in pages, wallets and card widgets.",

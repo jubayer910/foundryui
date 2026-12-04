@@ -2,8 +2,8 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "untitled-ui-alternatives",
-  title: "Untitled UI alternatives in 2027: 7 options and when each fits better",
-  metaTitle: "Untitled UI alternatives (2027): 7 options compared",
+  title: "Untitled UI alternatives in 2026: 7 options and when each fits better",
+  metaTitle: "Untitled UI alternatives (2026): 7 options compared",
   description: "Untitled UI alternatives compared fairly: Ingot UI, shadcn/ui, Ant Design, Material 3, Flowbite, Mantine and Tailwind Plus, by Figma, code and price.",
   date: "2026-11-10",
   updated: "2026-11-24",

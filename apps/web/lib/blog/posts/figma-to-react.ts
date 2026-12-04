@@ -3,7 +3,7 @@ import type { Post } from "../types";
 export const post: Post = {
   slug: "figma-to-react-code",
   title: "Figma to React: how to turn designs into production code, and prove it matches",
-  metaTitle: "Figma to React code in 2027: tools, workflow and visual QA",
+  metaTitle: "Figma to React code in 2026: tools, workflow and visual QA",
   description: "How to convert Figma designs to React and Tailwind code that actually matches: the three kinds of tools, a workflow that works, and the visual QA step most teams skip. With real pass rates from {figma} components.",
   date: "2026-11-10",
   category: "Comparisons",

@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "sidebar-design-examples",
-  title: "10 best sidebar design examples for dashboards (2027)",
-  metaTitle: "Sidebar design: 10 best dashboard sidebar examples (2027)",
-  description: "Sidebar design examples for SaaS dashboards: 10 ranked sidebars with Figma layers and React code, plus widths, states, collapse rules and accessibility.",
+  title: "Sidebar design examples: 10 dashboard sidebars with Figma and code",
+  metaTitle: "Sidebar design: 10 dashboard sidebar examples (Figma + code)",
+  description: "Sidebar design examples for SaaS dashboards: 10 sidebars with Figma layers and React code, plus widths, states, collapse rules and accessibility.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "sidebar design",
@@ -23,7 +23,7 @@ export const post: Post = {
       "**Keyboard and screen-reader support built in.** A `nav` landmark with a label, real links or buttons, `aria-current=\"page\"` on the active item and a visible focus ring.",
     ] },
     { t: "takeaway", x: "A sidebar is good when a new user can say where they are and where the settings live after one look. Everything else is styling." },
-    { t: "h2", x: "The 10 best sidebar design examples" },
+    { t: "h2", x: "10 sidebar design examples" },
     { t: "pick", slug: "auton-sidebar-16932267", rank: 1, title: "Collapsible sidebar with approvals badge and access card", why: [
       "A double-chevron button sits next to the Auton logo, so the collapse control is where the eye already is, not hidden at the bottom.",
       "Two short groups (Workspace with six items, Manage with three) leave room below for a contextual card: a “deploy-agent” in Production with GitHub Read, AWS Deploy and Scoped access rows, then an “Upgrade to Pro” block.",

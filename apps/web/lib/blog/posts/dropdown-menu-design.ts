@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "dropdown-menu-design",
-  title: "10 best dropdown menu design examples for dashboards (2027)",
-  metaTitle: "Dropdown menu design: 10 best dashboard examples (2027)",
-  description: "Dropdown menu design examples from real dashboards: action menus, select menus, pickers, filters and popovers, with sizes, states and keyboard specs.",
+  title: "Dropdown menu design: 10 dashboard menu examples with Figma and code",
+  metaTitle: "Dropdown menu design: 10 dashboard menu examples",
+  description: "Dropdown menu design examples from nine dashboard design systems: action menus, select menus, pickers, filters and popovers, with sizes, states and keyboard specs.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "dropdown menu design",
@@ -23,7 +23,7 @@ export const post: Post = {
       "**It works from the keyboard.** Arrow keys move, Enter selects, Escape closes and focus returns to the trigger.",
     ] },
     { t: "takeaway", x: "Order by frequency, show the selected value, put destructive actions last, and add search before the list gets long." },
-    { t: "h2", x: "The 10 best dropdown menu design examples" },
+    { t: "h2", x: "10 dropdown menu design examples" },
     { t: "pick", slug: "mailpulse-campaign-actions-menu-13831581", rank: 1, title: "Campaign actions menu with shortcuts and a safe delete", why: [
       "A small caps header, “Holiday Gift Guide”, names the campaign the menu acts on.",
       "Eight actions split into three groups: everyday edits (Preview, Edit content, Duplicate, Send test email, Reschedule), status changes (Move to drafts, Archive) and Delete.",

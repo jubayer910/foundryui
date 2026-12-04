@@ -4,7 +4,7 @@ export const post: Post = {
   slug: "tailwind-dashboard-components",
   title: "Tailwind dashboard components: 8 sources for Tailwind CSS v4 projects",
   metaTitle: "Tailwind dashboard components for Tailwind v4 (8 sources)",
-  description: "Where to get Tailwind CSS dashboard components in 2027: Ingot UI, Tailwind Plus, shadcn/ui, Flowbite, Preline, daisyUI, Tremor and TailAdmin, with what each covers and how they handle tokens.",
+  description: "Where to get Tailwind CSS dashboard components in 2026: Ingot UI, Tailwind Plus, shadcn/ui, Flowbite, Preline, daisyUI, Tremor and TailAdmin, with what each covers and how they handle tokens.",
   date: "2026-11-10",
   category: "Lists",
   keyword: "tailwind dashboard components",

@@ -2,8 +2,8 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "free-figma-dashboard-ui-kit",
-  title: "Free Figma dashboard UI kits in 2027: 7 worth opening",
-  metaTitle: "Free Figma dashboard UI kits (2027): 7 honest picks",
+  title: "Free Figma dashboard UI kits in 2026: 7 worth opening",
+  metaTitle: "Free Figma dashboard UI kits (2026): 7 honest picks",
   description: "Free Figma dashboard UI kits compared: what each includes, which have matching code, plus a free Figma login page UI kit with sign in and sign up pages.",
   date: "2026-11-10",
   updated: "2026-11-27",

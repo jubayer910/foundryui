@@ -19,10 +19,16 @@ import { JsonLd, ORG_ID, abs, breadcrumbLd, clip, isPart, pageMeta } from "@/lib
 import { isThinSlug } from "@/lib/index-policy";
 
 /** Keyword-first component title that fits Google's ~60 characters (the brand suffix is added only when it fits). */
-function compTitle(name: string, coded: boolean) {
-  const opts = coded
-    ? [name + " React component for dashboards (Figma + code)", name + " React component (Figma + code)", name + " React + Figma component", name]
-    : [name + " Figma component for dashboards", name + " Figma component", name];
+function compTitle(name: string, coded: boolean, sys?: string) {
+  // With the system name, so "Sidebar" in Auton and "Sidebar" in Veriq do not share one title (Google reads duplicate
+  // titles at scale as templated pages).
+  const opts = sys
+    ? coded
+      ? [`${name}: ${sys} React component (Figma + code)`, `${name}: ${sys} React + Figma component`, `${name} (${sys}) React + Figma`, `${name} (${sys})`]
+      : [`${name}: ${sys} Figma component for dashboards`, `${name}: ${sys} Figma component`, `${name} (${sys})`]
+    : coded
+      ? [name + " React component for dashboards (Figma + code)", name + " React component (Figma + code)", name + " React + Figma component", name]
+      : [name + " Figma component for dashboards", name + " Figma component", name];
   return opts.find((t) => t.length <= 60) ?? opts[opts.length - 1];
 }
 
@@ -45,7 +51,7 @@ export async function generateMetadata({ params }: PageProps<"/components/[slug]
   const path = "/components/" + slug;
   if (it) {
     const entry = entries.find((e) => e.slug === slug)!;
-    return pageMeta({ title: compTitle(named(it.name, entry.category), true), description: clip(`${it.description} Free React + Tailwind v4 code from the Loopo design system, plus a Figma copy and PNG/SVG export. Install with npx ingotui add ${slug}.`), path, image: path + "/opengraph-image" });
+    return pageMeta({ title: compTitle(named(it.name, entry.category), true), description: clip(`${it.description} Free React + Tailwind v4 code from the Loopo design system, plus a Figma copy and PNG/SVG export. Install with npx ingotui add ${slug}.`), path, image: path + "/opengraph-image", noindex: isThinSlug(slug) });
   }
   const f = getFigmaItem(slug);
   if (!f) return {};
@@ -53,7 +59,7 @@ export async function generateMetadata({ params }: PageProps<"/components/[slug]
   const coded = !!figmaQA(slug);
   const n = named(f.name, f.category);
   return pageMeta({
-    title: compTitle(n, coded),
+    title: compTitle(n, coded, sys),
     description: clip(`${n} from the ${sys} dashboard design system, taken from the ${f.source.replace(/^[\d.]+ · /, "").replace(/ — .*/, "") || "product"} screen. ${coded ? "React + Tailwind code checked against Figma, plus the Figma layer." : "In Figma now; React code in progress."}${f.keywords ? " Includes " + f.keywords.split(", ").slice(0, 4).join(", ").toLowerCase() + "." : ""}`),
     path,
     image: path + "/opengraph-image",

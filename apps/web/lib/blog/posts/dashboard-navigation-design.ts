@@ -2,8 +2,8 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "dashboard-navigation-design",
-  title: "10 best dashboard navigation design examples: tabs, filters and toolbars (2027)",
-  metaTitle: "Dashboard navigation design: 10 best examples (2027)",
+  title: "Dashboard navigation design: 10 examples of tabs, filters and toolbars",
+  metaTitle: "Dashboard navigation design: tabs, filters and toolbars",
   description: "Dashboard navigation design: 10 examples of tabs, segmented controls, breadcrumbs, filter bars and bulk actions, with sizes, states and keyboard rules.",
   date: "2026-11-24",
   category: "Lists",
@@ -23,7 +23,7 @@ export const post: Post = {
       "**It works from the keyboard.** Arrow keys move between tabs, `/` focuses search, Esc clears a selection, and every control has a visible focus ring.",
     ] },
     { t: "takeaway", x: "Navigation inside a page is a set of answers: where am I, what is here, how do I narrow it, and what did I get." },
-    { t: "h2", x: "The 10 best dashboard navigation design examples" },
+    { t: "h2", x: "10 dashboard navigation design examples" },
     { t: "pick", slug: "axon-all-toolbar-all-73244010", rank: 1, title: "Run status tabs with counts, search and filters", why: [
       "Five status tabs carry real counts: All 18,402, Succeeded 17,945, Failed 331, Running 12, Queued 14. You can see the size of each bucket before you click.",
       "The tabs sit in a soft grey track with the active tab on a white chip, so the current view is clear without a heavy colour.",

@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "chart-design-examples",
-  title: "10 best chart design examples for dashboards (2027)",
-  metaTitle: "Chart design examples: 10 best dashboard charts (2027)",
-  description: "Ten chart design examples from real dashboards, ranked: annotated lines, stacked bars with targets, heatmaps, funnels, retention grids, donuts and gauges.",
+  title: "Chart design examples: 10 dashboard charts with Figma and code",
+  metaTitle: "Chart design examples: 10 dashboard charts, Figma + code",
+  description: "Ten chart design examples from nine dashboard design systems: annotated lines, stacked bars with targets, heatmaps, funnels, retention grids, donuts and gauges.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "chart design examples",
@@ -23,7 +23,7 @@ export const post: Post = {
       "**A header that does work.** A plain title, a subtitle that states the unit and period, and one control (period, metric or compare) placed top right.",
     ] },
     { t: "takeaway", x: "If you removed the title and the legend, could someone still tell what is good, what is bad and what changed? That is the test for chart design." },
-    { t: "h2", x: "The 10 best chart design examples" },
+    { t: "h2", x: "10 chart design examples" },
     { t: "pick", slug: "loopo-audience-growth-card-18844909", rank: 1, title: "Audience growth line with goal and annotations", why: [
       "Three layers share one plot without fighting: total contacts as a bold orange line, last year as a faint line under it, and weekly signups as thin bars along the bottom with their own small axis on the right.",
       "A dashed “Year goal 18,000” line runs across the plot, and the moment it is crossed is marked with a dark “Goal reached, Dec 2” pill and an open circle.",

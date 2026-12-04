@@ -3,7 +3,7 @@ import type { Post } from "../types";
 export const post: Post = {
   slug: "claude-code-frontend-ui",
   title: "Building frontend UI with Claude Code: a workflow that produces a real product look",
-  metaTitle: "Claude Code for frontend UI: workflow, rules and MCP (2027)",
+  metaTitle: "Claude Code for frontend UI: workflow, rules and MCP (2026)",
   description: "How to use Claude Code for dashboard and frontend UI without the generic AI look: set up tokens and a rules file, connect a design-system MCP server, prompt screen by screen, and review with screenshots.",
   date: "2026-11-10",
   category: "AI agents",

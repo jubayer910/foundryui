@@ -58,8 +58,8 @@ http_headers = { Authorization = "Bearer YOUR_API_KEY" }`;
 
 export const post: Post = {
   slug: "mcp-servers-for-ui-design",
-  title: "10 best MCP servers for UI design and frontend work (2027)",
-  metaTitle: "MCP servers for UI design: the 10 best in 2027",
+  title: "10 best MCP servers for UI design and frontend work (2026)",
+  metaTitle: "MCP servers for UI design: the 10 best in 2026",
   description: "The 10 best MCP servers for UI design: Figma MCP, Ingot UI, shadcn, Untitled UI, Playwright and more. What each does and how to set it up in Claude Code.",
   date: "2026-11-24",
   category: "AI agents",

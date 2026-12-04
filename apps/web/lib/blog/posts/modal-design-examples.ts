@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "modal-design-examples",
-  title: "10 best modal design examples for dashboards (2027)",
-  metaTitle: "Modal design: 10 best dashboard dialog examples (2027)",
-  description: "Modal design examples from real dashboards: confirm, destructive, create, multi-step, invite and payment dialogs, plus sizes, states and accessibility specs.",
+  title: "Modal design examples: 10 dashboard dialogs with Figma and code",
+  metaTitle: "Modal design: 10 dashboard dialog examples (Figma + code)",
+  description: "Modal design examples from nine dashboard design systems: confirm, destructive, create, multi-step, invite and payment dialogs, plus sizes, states and accessibility specs.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "modal design",
@@ -23,7 +23,7 @@ export const post: Post = {
       "**It fits the job.** Short forms stay short. Anything longer than a few fields gets steps, a preview column or moves to a full page.",
     ] },
     { t: "takeaway", x: "If a user can read only the title and the primary button and still know exactly what will happen, the modal works." },
-    { t: "h2", x: "The 10 best modal design examples" },
+    { t: "h2", x: "10 modal design examples" },
     { t: "pick", slug: "auton-delete-the-acme-workspace-modal-16949904", rank: 1, title: "Delete workspace dialog with typed confirm and 2FA", why: [
       "The title asks the real question, “Delete the Acme workspace?”, and the subtitle says data is kept for 7 days before it is erased.",
       "A grey “This will” panel lists four concrete losses with icons and numbers: 128 live credentials, 8 integrations, 12 members and 2 invites, 48,213 audit events.",

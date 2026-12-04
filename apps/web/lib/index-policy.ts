@@ -17,25 +17,29 @@ import { entries, getFigmaItem, hasCode, type Entry } from "./library";
  *  - a second item with the same name in the same system (the largest one is kept).
  * Loopo's hand-written code components are always indexable.
  */
+/** "Flows" and "Flows table" are one thing: drop a trailing type word before comparing names. */
+const nameKey = (e: Entry) => e.system + "|" + e.name.toLowerCase().replace(/\s+(table|card|chart|modal|drawer|menu|popover|panel|list|page)$/, "");
+/** Hand-written code entries that are helpers, not components anyone searches for. */
+const HELPERS = new Set(["cx"]);
 const largest = new Map<string, { slug: string; area: number }>();
 for (const e of entries) {
   const f = getFigmaItem(e.slug);
   if (!f) continue;
-  const k = e.system + "|" + e.name.toLowerCase();
+  const k = nameKey(e);
   const area = f.w * f.h;
   const cur = largest.get(k);
   if (!cur || area > cur.area) largest.set(k, { slug: e.slug, area });
 }
 
 export function thinReason(e: Entry): string | null {
-  if (e.kind === "code") return null;
+  if (e.kind === "code") return HELPERS.has(e.slug) ? "helper" : null;
   const f = getFigmaItem(e.slug);
   if (!f) return null;
   if (!hasCode(e)) return "no code";
   if (/, /.test(e.name)) return "instance";
   if (f.h < 60 || f.w < 120) return "strip";
   if (f.w * f.h < (e.category === "KPI and stats" ? 25000 : 40000)) return "small";
-  if (largest.get(e.system + "|" + e.name.toLowerCase())?.slug !== e.slug) return "duplicate";
+  if (largest.get(nameKey(e))?.slug !== e.slug) return "duplicate";
   return null;
 }
 

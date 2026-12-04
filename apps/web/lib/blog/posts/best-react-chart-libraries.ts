@@ -2,8 +2,8 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "best-react-chart-libraries",
-  title: "Best React chart libraries for dashboards in 2027, compared honestly",
-  metaTitle: "Best React chart libraries for dashboards (2027 comparison)",
+  title: "Best React chart libraries for dashboards in 2026, compared honestly",
+  metaTitle: "Best React chart libraries for dashboards (2026 comparison)",
   description: "Recharts, Visx, ECharts, Nivo, Chart.js, Tremor, Victory and Highcharts compared for dashboards: rendering, bundle approach, licence, styling with Tailwind, and when you need no chart library at all.",
   date: "2026-11-10",
   category: "Comparisons",

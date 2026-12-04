@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "dashboard-header-design",
-  title: "Dashboard header design: 10 best page header examples (2027)",
-  metaTitle: "Dashboard header design: 10 best examples (2027)",
-  description: "Dashboard header design examples: 10 ranked page headers with titles, date ranges, filters and actions, plus sizes, states and accessibility rules.",
+  title: "Dashboard header design: 10 page header examples with Figma and code",
+  metaTitle: "Dashboard header design: 10 page header examples",
+  description: "Dashboard header design examples: 10 page headers with titles, date ranges, filters and actions, plus sizes, states and accessibility rules.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "dashboard header design",
@@ -22,7 +22,7 @@ export const post: Post = {
       "**Consistent order on every page.** Title on the left; on the right, scope controls first, secondary actions next, the primary action last.",
     ] },
     { t: "takeaway", x: "If someone took a screenshot of only the header, they should still know the page, the period and the main thing to do." },
-    { t: "h2", x: "The 10 best dashboard header design examples" },
+    { t: "h2", x: "10 dashboard header design examples" },
     { t: "pick", slug: "axon-page-header-review-queue-73242920", rank: 1, title: "Review queue header with workload summary and bulk approve", why: [
       "The subtitle is a live workload line: “12 pending, 3 urgent, median handle time 1m 42s”, with the time set in a monospace face so the digits stay steady as they update.",
       "The primary button names its exact effect, “Approve 4 high-confidence”, so the user knows the count before clicking.",

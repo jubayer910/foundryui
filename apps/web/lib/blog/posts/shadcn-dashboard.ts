@@ -3,7 +3,7 @@ import type { Post } from "../types";
 export const post: Post = {
   slug: "shadcn-dashboard",
   title: "How to build a shadcn dashboard that doesn’t look like every other one",
-  metaTitle: "shadcn dashboard: build one that looks like your product (2027)",
+  metaTitle: "shadcn dashboard: build one that looks like your product (2026)",
   description: "A practical guide to building a dashboard on shadcn/ui: the app shell, KPI row, charts, tables and overlays, plus how to replace the default look with real tokens and finished dashboard components.",
   date: "2026-11-10",
   category: "Guides",

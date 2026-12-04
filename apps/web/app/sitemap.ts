@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: abs("/compare"), lastModified: CATALOG_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: abs("/theme"), lastModified: CATALOG_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: abs("/license"), lastModified: "2026-11-15", changeFrequency: "yearly", priority: 0.5 },
+    { url: abs("/wall-of-love"), lastModified: CATALOG_UPDATED, changeFrequency: "weekly", priority: 0.4 },
     { url: abs("/accessibility"), lastModified: CATALOG_UPDATED, changeFrequency: "monthly", priority: 0.4 },
     { url: abs("/blog"), lastModified: lastPost, changeFrequency: "weekly", priority: 0.8 },
   ];

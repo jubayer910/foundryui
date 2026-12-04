@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { authorLd } from "@/lib/author";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { COMPARISONS, getComparison, type Comparison } from "@/lib/compare";
@@ -55,7 +56,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
             url: abs(url),
             datePublished: c.checked,
             dateModified: c.checked,
-            author: { "@id": ORG_ID },
+            author: authorLd(),
             publisher: { "@id": ORG_ID },
             citation: c.sources.map((s) => s.url),
           },

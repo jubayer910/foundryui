@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "dashboard-design-examples",
-  title: "10 best dashboard design examples for 2027 (full screens)",
-  metaTitle: "Dashboard design examples: 10 best full screens (2027)",
-  description: "Ten dashboard design examples across analytics, finance, security, email, AI agents, workflow and admin products, ranked on layout and hierarchy.",
+  title: "Dashboard design examples: 10 full screens with Figma and code",
+  metaTitle: "Dashboard design examples: 10 full screens (Figma + code)",
+  description: "Ten dashboard design examples across analytics, finance, security, email, AI agents, workflow and admin products with notes on layout and hierarchy.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "dashboard design examples",
@@ -24,7 +24,7 @@ export const post: Post = {
       "**Designed states.** Live, empty, loading, error and “nothing to review” are part of the layout, not an afterthought.",
     ] },
     { t: "takeaway", x: "Judge a dashboard by the first five seconds: can you say what is wrong and what to do about it without scrolling?" },
-    { t: "h2", x: "The 10 best dashboard design examples" },
+    { t: "h2", x: "10 dashboard design examples" },
     { t: "pick", slug: "loopo-overview-page-18743155", rank: 1, title: "Analytics performance overview", why: [
       "A textbook reading order: page title and subtitle, then four KPI cards (total revenue $48,290, net cash flow, net revenue retention 132%, active customers), each with a dotted progress strip and “vs. prior period” change.",
       "The second row pairs a wide 12-month comparison line (your business vs similar businesses) with a narrower gross volume card that splits $55,400 into three channels.",

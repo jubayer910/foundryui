@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "login-page-design",
-  title: "Login page design: 10 sign-in page examples for SaaS (2027)",
-  metaTitle: "Login page design: 10 SaaS sign-in page examples (2027)",
-  description: "Login page design examples from real SaaS dashboards: split screen, centered card, SSO, 2FA and password reset, plus field specs and accessibility.",
+  title: "Login page design: 10 SaaS sign-in page examples with Figma and code",
+  metaTitle: "Login page design: 10 SaaS sign-in page examples",
+  description: "Login page design examples from nine SaaS dashboard design systems: split screen, centered card, SSO, 2FA and password reset, plus field specs and accessibility.",
   date: "2026-11-27",
   category: "Lists",
   keyword: "login page design",
@@ -23,7 +23,7 @@ export const post: Post = {
       "**Recovery is one step away.** Password reset, 2FA fallback and “Create an account” are visible without scrolling.",
     ] },
     { t: "takeaway", x: "If a returning user can sign in without reading anything but the button labels, the login page works. Everything else on the screen is for the first visit." },
-    { t: "h2", x: "The 10 best login page design examples" },
+    { t: "h2", x: "10 login page design examples" },
     { t: "pick", slug: "abotix-sign-in-page-2722779", rank: 1, title: "Stepped sign-in with passkey first and a workspace SSO panel", why: [
       "A left rail lists the three steps of the flow (Sign in, Two-factor check, Choose a workspace), so users know a second factor is coming before they start.",
       "The first method is a full-width “Sign in with a passkey” row (“Touch ID or a security key, no password needed”), followed by Google, Apple and Okta SSO buttons in one row.",

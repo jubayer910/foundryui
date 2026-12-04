@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "kpi-card-examples",
-  title: "10 KPI card examples from real dashboards (2027)",
-  metaTitle: "KPI card examples: 10 from real dashboards (2027)",
-  description: "KPI card examples from real dashboards: 10 stat cards with sparklines, deltas, progress bars, breakdowns and targets, and what each one does well.",
+  title: "KPI card examples: 10 dashboard stat cards with Figma and code",
+  metaTitle: "KPI card examples: 10 dashboard stat cards (Figma + code)",
+  description: "KPI card examples from nine dashboard design systems: 10 stat cards with sparklines, deltas, progress bars, breakdowns and targets, and what each one does well.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "kpi card examples",
@@ -22,7 +22,7 @@ export const post: Post = {
       "**It leads somewhere.** Context such as “$1,120/mo could be saved” or “2 credentials, oldest 112 days” tells people what to look at next.",
     ] },
     { t: "takeaway", x: "Pick the card by the question it answers. Trend questions want a sparkline, goal questions want progress, triage questions want a breakdown." },
-    { t: "h2", x: "The 10 best KPI card examples" },
+    { t: "h2", x: "10 KPI card examples" },
     { t: "pick", slug: "loopo-kpi-strip-18744127", rank: 1, title: "KPI strip with dotted progress bars", why: [
       "Four cards (Total revenue $48,290, Net cash flow $12,840, Net revenue retention 132%, Active customers 2,847) with the same layout, so the eye compares values straight across.",
       "Each card has a dotted progress bar in its own colour (orange, blue, green, yellow), which ties the card to its series in the chart below without a legend.",

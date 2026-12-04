@@ -27,7 +27,7 @@ npx shadcn add https://ingotui.com/r/kpi-card.json   # or through the shadcn CLI
 
 export const post: Post = {
   slug: "ui-kits-for-ai-coding-agents",
-  title: "Best UI kits for AI coding agents: Figma, React and MCP compared (2027)",
+  title: "Best UI kits for AI coding agents: Figma, React and MCP compared (2026)",
   metaTitle: "Best UI kits for AI coding agents (Claude Code, Cursor)",
   description: "Which UI kits give Claude Code and Cursor Figma files, React code and an MCP server? We compare Ingot UI, WunderUI, Untitled UI, shadcn/ui and more.",
   date: "2026-11-26",

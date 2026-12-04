@@ -2,8 +2,8 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "shadcn-ui-alternatives",
-  title: "shadcn/ui alternatives in 2027: what to use instead, and when to stay",
-  metaTitle: "shadcn/ui alternatives (2027): honest comparison for dashboards",
+  title: "shadcn/ui alternatives in 2026: what to use instead, and when to stay",
+  metaTitle: "shadcn/ui alternatives (2026): honest comparison for dashboards",
   description: "Looking for a shadcn/ui alternative? A fair comparison of Base UI, Radix, MUI, Mantine, Chakra, daisyUI, Flowbite and Ingot UI for dashboards, with when each one is the right call.",
   date: "2026-11-10",
   category: "Comparisons",

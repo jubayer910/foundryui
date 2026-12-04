@@ -2,9 +2,9 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "card-ui-design",
-  title: "Card UI design: 10 best card design examples for dashboards (2027)",
-  metaTitle: "Card UI design: 10 best dashboard card examples (2027)",
-  description: "Card UI design done well: 10 real dashboard cards ranked (content, list, profile, integration and summary cards), plus sizes, states and accessibility.",
+  title: "Card UI design: 10 dashboard card examples with Figma and code",
+  metaTitle: "Card UI design: 10 dashboard card examples (Figma + code)",
+  description: "Card UI design done well: 10 dashboard cards (content, list, profile, integration and summary cards), plus sizes, states and accessibility.",
   date: "2026-11-24",
   category: "Lists",
   keyword: "card ui design",
@@ -23,7 +23,7 @@ export const post: Post = {
       "**Real states.** Empty, loading, disconnected and error versions are designed, not left to the developer.",
     ] },
     { t: "takeaway", x: "A card is a sentence, not a paragraph. If you cannot name its one job in five words, split it." },
-    { t: "h2", x: "The 10 best card UI design examples" },
+    { t: "h2", x: "10 card UI design examples" },
     { t: "pick", slug: "loopo-plan-card-18965711", rank: 1, title: "Plan and usage card with three limit meters", why: [
       "The current plan sits in its own inset row with a “Current plan” badge and the price ($79/mo) right-aligned, so what you pay is separate from what you use.",
       "Three usage meters (contacts, sends this cycle, team seats) each show used over limit, a percentage and what is left or when it resets, written in words.",
