@@ -68,6 +68,12 @@ These follow Google Search Essentials, the spam policies and the helpful-content
 - Every description is unique, 70 to 160 characters, and says what the page actually holds.
 - One H1 per page.
 
+**Visuals and tables** (owner rule, Dec 5 2026)
+- Comparisons and lists show a screenshot of each other tool's homepage header, captured by us from its official site. Each shot has a "Source: vendor.com, captured Mon YYYY" caption and a link, and is re-captured when the post is updated.
+- Compare options in a `table` block, not paragraphs. Tables must stand out: a header fill, 14px text, check and cross icons, a sticky first column on mobile.
+- Custom images (diagrams, mockups, illustrations) are made in our design system, from Ingot tokens and components, and rendered to PNG or WebP. No stock images or off-style AI images. Every image has descriptive alt text.
+- Link each third-party tool to its official site on its first mention (an editorial link, not nofollow). Cite sources for facts. Don't repeat Ingot UI links all through a post. Paid or affiliate links use `rel="sponsored"`.
+
 **Links**
 - Never buy links, swap links or use link networks or PBNs. No paid guest posts without `rel="sponsored"`.
 - Earn links: the author's own site, GitHub, npm, Figma Community, Product Hunt, honest directory listings (G2, Capterra), useful guest articles, and open-source work people cite.
