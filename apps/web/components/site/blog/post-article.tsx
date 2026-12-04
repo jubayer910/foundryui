@@ -8,6 +8,9 @@ import { fmtDate, readingTime, toc, wordCount, type Post } from "@/lib/blog";
 import { entries } from "@/lib/library";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, faqLd, plain, PUBLISHER } from "@/lib/seo";
 import { AUTHOR, AUTHOR_PATH, authorLd } from "@/lib/author";
+import { BlogToc } from "@/components/site/blog/blog-toc";
+import { SharePost } from "@/components/site/blog/share-post";
+import { PostCard } from "@/components/site/blog/post-card";
 
 const SUMMARIZE = [
   ["ChatGPT", "/logos/chatgpt.svg", (q: string) => "https://chatgpt.com/?q=" + q],
@@ -43,7 +46,7 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
   };
 
   return (
-    <div className="max-w-[1100px]">
+    <article className="max-w-[1100px]">
       {p.draft && (
         <p role="status" className="mb-5 flex items-center gap-2 rounded-[8px] bg-[#fff4dc] px-3 py-2 text-[13px] text-[#8a5a00]">
           <Icon name="lock" size={15} />
@@ -51,40 +54,55 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
         </p>
       )}
       <JsonLd data={[article, breadcrumbLd([["Ingot UI", "/"], ["Resources", "/blog"], [p.title, "/blog/" + p.slug]]), ...(p.faq.length ? [faqLd(p.faq.map((f) => ({ q: plain(f.q), a: plain(f.a) })))] : [])]} />
-      <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,680px)]">
-        <aside className="hidden lg:block">
-          <nav className="sticky top-5 flex flex-col text-[13px]" aria-label="On this page">
-            <p className="eyebrow mb-1 px-2">On this page</p>
-            {contents.map((h) => (
-              <a key={h.id} href={"#" + h.id} className="rounded-[6px] px-2 py-1 leading-snug text-mute hover:bg-tile hover:text-ink">{h.label}</a>
-            ))}
-            {p.faq.length > 0 && <a href="#faq" className="rounded-[6px] px-2 py-1 text-mute hover:bg-tile hover:text-ink">FAQ</a>}
-          </nav>
-        </aside>
-
-        <article className="min-w-0">
-          <nav className="flex items-center gap-1 text-[12px] text-mute" aria-label="Breadcrumb">
-            <Link href="/blog" className="hover:text-ink">Resources</Link>
-            <span aria-hidden="true">/</span>
-            <span>{p.category}</span>
-          </nav>
-          <h1 className="mt-3 text-[30px] font-medium leading-[1.12] tracking-[-0.025em] sm:text-[34px]">{p.title}</h1>
-          <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-mute">
-            <span className="inline-flex items-center gap-1.5">
+      <header className="max-w-[1000px]">
+        <nav className="flex items-center gap-1 text-[12px] text-mute" aria-label="Breadcrumb">
+          <Link href="/blog" className="hover:text-ink">Resources</Link>
+          <span aria-hidden="true">/</span>
+          <span>{p.category}</span>
+        </nav>
+        <h1 className="mt-4 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-balance sm:text-[44px]">{p.title}</h1>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-mute">
+            <span className="inline-flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={AUTHOR.photo} alt="" width={20} height={20} className="size-5 rounded-full object-cover" />
-              By <Link href={AUTHOR_PATH} rel="author" className="text-ink hover:underline">{AUTHOR.name}</Link>
+              <img src={AUTHOR.photo} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
+              <Link href={AUTHOR_PATH} rel="author" className="font-medium text-ink hover:underline">{AUTHOR.name}</Link>
             </span>
-            <time dateTime={p.date}>{fmtDate(p.date)}</time>
+            <span>Published <time dateTime={p.date}>{fmtDate(p.date)}</time></span>
             {p.updated && p.updated !== p.date && <span>Updated <time dateTime={p.updated}>{fmtDate(p.updated)}</time></span>}
             <span>{readingTime(p)} min read</span>
           </p>
+          <SharePost url={url} title={p.title} />
+        </div>
+      </header>
 
-          <div className="mt-6">
-            <PostCover slug={p.slug} category={p.category} title={p.title} size="hero" scene={p.cover} />
+      <div className="mt-7">
+        <PostCover slug={p.slug} category={p.category} title={p.title} size="wide" scene={p.cover} />
+      </div>
+
+      <div className="mt-10 grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <aside className="hidden lg:block">
+          <div className="sticky top-5 flex flex-col gap-3">
+            <BlogToc items={[...contents.map((h) => ({ id: h.id, label: h.label })), ...(p.faq.length ? [{ id: "faq", label: "FAQ" }] : [])]} />
+            <div className="flex items-center gap-3 rounded-[10px] bg-tile p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={AUTHOR.photo} alt="" width={52} height={52} loading="lazy" className="size-[52px] shrink-0 rounded-full object-cover" />
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-[14px] font-medium">{AUTHOR.name}<span className="rounded-full border border-hair px-1.5 text-[10px] font-normal uppercase tracking-wide text-mute">Author</span></p>
+                <p className="text-[12px] text-mute">{AUTHOR.role}</p>
+                <Link href={AUTHOR_PATH} className="text-[12px] font-medium text-ink underline underline-offset-2">Read all guides</Link>
+              </div>
+            </div>
+            <div className="rounded-[10px] bg-ink p-4 text-paper">
+              <p className="text-[15px] font-medium leading-snug">Build it with real components</p>
+              <p className="mt-1 text-[12px] leading-relaxed opacity-75">The Loopo system is free in Figma and React, with code checked against the design.</p>
+              <Link href="/systems/loopo" className="mt-3 inline-flex rounded-full bg-paper px-3 py-1.5 text-[12px] font-medium text-ink hover:opacity-90">Get Loopo free</Link>
+            </div>
           </div>
+        </aside>
 
-          {p.lede && <p className="mt-6 text-[17px] leading-[1.6] text-ink"><Rich x={p.lede} /></p>}
+        <div className="min-w-0 max-w-[680px]">
+          {p.lede && <p className="text-[18px] leading-[1.6] text-ink"><Rich x={p.lede} /></p>}
 
           {(p.category === "Lists" || p.category === "Comparisons") && (
             <p className="mt-4 rounded-[8px] border border-hair px-3 py-2 text-[13px] leading-relaxed text-ink-2">
@@ -155,7 +173,7 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
               Ingot UI is a library of nine dashboard design systems built from real product screens. Every generated React component is checked against its Figma original before it ships. <Link href="/about#editorial" className="font-medium text-ink underline underline-offset-2">How we write guides</Link>.
             </p>
           </section>
-        </article>
+        </div>
       </div>
 
       {comps.length > 0 && (
@@ -166,20 +184,15 @@ export function PostArticle({ p, more }: { p: Post; more: Post[] }) {
       )}
 
       {more.length > 0 && (
-        <section className="mt-14" aria-labelledby="keep-reading">
-          <h2 id="keep-reading" className="text-[13px] font-medium">Keep reading</h2>
-          <ul className="mt-3 grid gap-3 md:grid-cols-3">
+        <section className="mt-20 border-t border-hair pt-10" aria-labelledby="keep-reading">
+          <h2 id="keep-reading" className="text-[22px] font-medium tracking-[-0.02em]">Keep reading</h2>
+          <ul className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-3">
             {more.map((o) => (
-              <li key={o.slug}>
-                <Link href={"/blog/" + o.slug} className="card flex h-full flex-col p-4 hover:bg-tile">
-                  <span className="text-[12px] text-mute">{o.category}</span>
-                  <span className="mt-1 text-[14px] font-medium leading-snug">{o.title}</span>
-                </Link>
-              </li>
+              <li key={o.slug}><PostCard p={{ slug: o.slug, title: o.title, category: o.category, date: o.updated ?? o.date, minutes: readingTime(o), cover: o.cover }} /></li>
             ))}
           </ul>
         </section>
       )}
-    </div>
+    </article>
   );
 }
