@@ -1031,3 +1031,36 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
   .ficon, .ficon * { animation: none !important; transition: none !important; }
   .fli .ficon { transform: none !important; }
 }
+
+/* Sidebar category icons (components/site/rail-nav.tsx CAT). Only the hovered row moves, and each motion acts
+   out its category: the card swipes through a reader, lines and charts draw themselves, the modal pops open,
+   the drawer slides in from the right, the compass needle finds north, the bell rings, the pointer clicks. */
+.rni svg { overflow: visible; transform-box: fill-box; transform-origin: center; }
+.rni svg * { transform-box: fill-box; transform-origin: center; }
+a:is(:hover, :focus-visible) .rni[data-a="pop"] svg { animation: rni-pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+a:is(:hover, :focus-visible) .rni[data-a="swipe"] svg { animation: rni-swipe .6s cubic-bezier(.5, 0, .2, 1); }
+a:is(:hover, :focus-visible) .rni[data-a="draw"] svg [pathLength],
+a:is(:hover, :focus-visible) .rni[data-a="type"] svg [pathLength] { stroke-dasharray: 1; animation: rni-draw .7s cubic-bezier(.4, 0, .2, 1) both; }
+a:is(:hover, :focus-visible) .rni[data-a="type"] svg [pathLength] { animation-timing-function: steps(6, end); }
+a:is(:hover, :focus-visible) .rni[data-a="lift"] svg { animation: rni-lift .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+a:is(:hover, :focus-visible) .rni[data-a="open"] svg { animation: rni-open .45s cubic-bezier(.3, 1.5, .5, 1); }
+a:is(:hover, :focus-visible) .rni[data-a="slide"] svg { animation: rni-slide .5s cubic-bezier(.2, .9, .3, 1); }
+a:is(:hover, :focus-visible) .rni[data-a="needle"] .cn-needle { animation: rni-needle .9s cubic-bezier(.3, 1.4, .5, 1); transform-origin: 50% 50%; }
+a:is(:hover, :focus-visible) .rni[data-a="drop"] svg { animation: rni-drop .5s cubic-bezier(.3, 1.4, .5, 1); }
+a:is(:hover, :focus-visible) .rni[data-a="bubble"] svg { animation: rni-bubble .5s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 20% 90%; }
+a:is(:hover, :focus-visible) .rni[data-a="pen"] svg { animation: rni-pen .7s ease-in-out; transform-origin: 20% 80%; }
+a:is(:hover, :focus-visible) .rni[data-a="ring"] svg { animation: rni-ring .8s ease-in-out; transform-origin: 50% 8%; }
+a:is(:hover, :focus-visible) .rni[data-a="click"] svg { animation: rni-click .45s ease-out; transform-origin: 30% 20%; }
+@keyframes rni-pop { 0% { transform: scale(.6) } 100% { transform: scale(1) } }
+@keyframes rni-swipe { 0% { transform: translateX(0) } 40% { transform: translateX(4px) } 55% { transform: translateX(4px) } 100% { transform: translateX(0) } }
+@keyframes rni-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes rni-lift { 0% { transform: translateY(0) rotate(0) } 50% { transform: translateY(-2.5px) rotate(-6deg) } 100% { transform: translateY(-1px) rotate(-3deg) } }
+@keyframes rni-open { 0% { transform: scale(.4); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes rni-slide { 0% { transform: translateX(6px); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
+@keyframes rni-needle { 0% { transform: rotate(0) } 30% { transform: rotate(-70deg) } 60% { transform: rotate(25deg) } 80% { transform: rotate(-8deg) } 100% { transform: rotate(0) } }
+@keyframes rni-drop { 0% { transform: translateY(-6px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes rni-bubble { 0% { transform: scale(.3); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes rni-pen { 0%, 100% { transform: translate(0, 0) rotate(0) } 25% { transform: translate(-1.5px, 1px) rotate(-8deg) } 50% { transform: translate(1.5px, 0) rotate(4deg) } 75% { transform: translate(-1px, 1px) rotate(-6deg) } }
+@keyframes rni-ring { 0%, 100% { transform: rotate(0) } 15% { transform: rotate(16deg) } 30% { transform: rotate(-14deg) } 45% { transform: rotate(10deg) } 60% { transform: rotate(-6deg) } 75% { transform: rotate(3deg) } }
+@keyframes rni-click { 0% { transform: scale(1) } 35% { transform: scale(.78) translate(1px, 1px) } 100% { transform: scale(1) } }
+@media (prefers-reduced-motion: reduce) { .rni svg, .rni svg * { animation: none !important; } }

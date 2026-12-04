@@ -40,6 +40,36 @@ const tone = (on: boolean) => (on ? "bg-tile text-ink" : "text-mute hover:text-i
 const Count = ({ n }: { n?: number }) => (n ? <span className="ml-auto text-[11px] tabular-nums text-mute/60">{n.toLocaleString("en-US")}</span> : null);
 const KEY = "ingot-rail-open";
 
+/* Each category's icon and how it moves on hover (globals.css "Sidebar category icons"): the motion acts out
+   what the category is, e.g. the card swipes, the chart line draws upward, the modal pops open, the drawer
+   slides in, the bell rings. */
+const CAT: Record<string, [ChromeIconName, string]> = {
+  all: ["c-grid-view", "pop"],
+  "auth-and-payments": ["c-credit-card", "swipe"],
+  "kpi-cards": ["c-chart-increase", "draw"],
+  tables: ["c-table-01", "draw"],
+  cards: ["c-cards-02", "lift"],
+  modals: ["c-browser", "open"],
+  drawers: ["c-sidebar-right", "slide"],
+  forms: ["c-input-short-text", "type"],
+  navigation: ["c-compass", "needle"],
+  "page-headers": ["c-heading-01", "drop"],
+  "page-templates": ["c-layout-01", "draw"],
+  menus: ["c-menu-01", "draw"],
+  popovers: ["c-bubble-chat", "bubble"],
+  editors: ["c-pen-tool-03", "pen"],
+  feedback: ["c-notification-03", "ring"],
+  "buttons-badges": ["c-cursor-pointer-02", "click"],
+};
+const catIcon = (k: string) => {
+  const c = CAT[k];
+  return c ? (
+    <span className="rni flex shrink-0" data-a={c[1]} aria-hidden="true">
+      <CIcon name={c[0]} size={15} />
+    </span>
+  ) : null;
+};
+
 export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: RailSystem[]; counts?: RailCounts; hubs?: RailHub[]; onNavigate?: () => void }) {
   const path = usePathname();
   const router = useRouter();
@@ -153,8 +183,8 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
           "Components",
           counts?.["/"] ?? 0,
           <ul className="relative my-0.5 before:absolute before:inset-y-1 before:left-[15px] before:w-px before:bg-hair">
-            {sub("/", "All components", null, undefined, true)}
-            {hubs.map((h) => sub("/categories/" + h.slug, h.name, null, h.count))}
+            {sub("/", "All components", catIcon("all"), undefined, true)}
+            {hubs.map((h) => sub("/categories/" + h.slug, h.name, catIcon(h.slug), h.count))}
           </ul>,
         )}
         {group(

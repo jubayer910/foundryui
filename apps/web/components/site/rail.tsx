@@ -25,9 +25,27 @@ export const railCounts: RailCounts = {
 };
 
 /** Sidebar category tree: every /categories hub with how many items it holds (same rule as the hub page). */
+// short names so every row fits next to its icon; the category page keeps its full title
+const SHORT: Record<string, string> = {
+  "auth-and-payments": "Auth & payments",
+  "kpi-cards": "KPI cards",
+  tables: "Tables",
+  cards: "Cards",
+  modals: "Modals",
+  drawers: "Drawers",
+  forms: "Forms",
+  navigation: "Navigation",
+  "page-headers": "Page headers",
+  "page-templates": "Page templates",
+  menus: "Menus",
+  popovers: "Popovers",
+  editors: "Editors",
+  feedback: "Feedback",
+  "buttons-badges": "Buttons & badges",
+};
 export const railHubs: RailHub[] = HUBS.map((h) => ({
   slug: h.slug,
-  name: h.h1,
+  name: SHORT[h.slug] ?? h.h1,
   count: (h.slugs ? entries.filter((e) => h.slugs!.includes(e.slug)) : entries.filter((e) => e.category === h.category && !isPart(e.name))).length,
 }));
 
