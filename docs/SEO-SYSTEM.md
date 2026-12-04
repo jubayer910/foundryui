@@ -138,4 +138,5 @@ These follow Google Search Essentials, the spam policies and the helpful-content
 |---|---|---|
 | 2026-11-24 | robots.txt blocks previews and share images (reverted Dec 5) | 34112b7 |
 | 2026-12-05 | Author, thin-page noindex, robots fix, disclosure | 5d2863b |
-| 2026-12-05 | Fair lists, honest titles and years, unique component titles, audit script, this document | (this commit) |
+| 2026-12-05 | Fair lists, honest titles and years, unique component titles, audit script, this document | 830507b |
+| 2026-12-05 | Blog meta author is the Person. Deployed (live audit PASS), sitemap resubmitted, IndexNow 1,403 URLs, indexing requested for best-dashboard-ui-kits, admin-dashboard-templates-nextjs, sidebar-design-examples, kpi-card-examples and the author page | aad9906 |
