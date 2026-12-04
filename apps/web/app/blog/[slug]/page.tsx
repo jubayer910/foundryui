@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostArticle } from "@/components/site/blog/post-article";
 import { getPost, posts, relatedPosts } from "@/lib/blog";
-import { pageMeta } from "@/lib/seo";
+import { abs, pageMeta } from "@/lib/seo";
+import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
 
 /**
  * Code posts (lib/blog/posts) only: prerendered at build time and served from the static-assets cache.
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  return pageMeta({ title: p.metaTitle ?? p.title, description: p.description, path: "/blog/" + p.slug, type: "article", published: p.date, modified: p.updated, image: "/blog/" + p.slug + "/opengraph-image" });
+  return { ...pageMeta({ title: p.metaTitle ?? p.title, description: p.description, path: "/blog/" + p.slug, type: "article", published: p.date, modified: p.updated, image: "/blog/" + p.slug + "/opengraph-image" }), authors: [{ name: AUTHOR.name, url: abs(AUTHOR_PATH) }] };
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {

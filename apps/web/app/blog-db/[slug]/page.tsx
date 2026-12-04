@@ -5,7 +5,8 @@ import { PostArticle } from "@/components/site/blog/post-article";
 import { getPost, relatedPosts, type Post } from "@/lib/blog";
 import { allPosts, dbPost } from "@/lib/blog/db";
 import { can, getStaff } from "@/lib/admin";
-import { pageMeta } from "@/lib/seo";
+import { abs, pageMeta } from "@/lib/seo";
+import { AUTHOR, AUTHOR_PATH } from "@/lib/author";
 
 /**
  * Database posts (admin editor), served at /blog/<slug> through the rewrite in next.config.ts: any slug that is not
@@ -28,7 +29,7 @@ async function load(slug: string, searchParams: PageProps<"/blog-db/[slug]">["se
 export async function generateMetadata({ params, searchParams }: PageProps<"/blog-db/[slug]">): Promise<Metadata> {
   const p = await load((await params).slug, searchParams);
   if (!p) return {};
-  return pageMeta({ title: p.metaTitle ?? p.title, description: p.description, path: "/blog/" + p.slug, type: "article", published: p.date, modified: p.updated, image: "/blog/" + p.slug + "/opengraph-image", noindex: p.draft });
+  return { ...pageMeta({ title: p.metaTitle ?? p.title, description: p.description, path: "/blog/" + p.slug, type: "article", published: p.date, modified: p.updated, image: "/blog/" + p.slug + "/opengraph-image", noindex: p.draft }), authors: [{ name: AUTHOR.name, url: abs(AUTHOR_PATH) }] };
 }
 
 export default async function DbPostPage({ params, searchParams }: PageProps<"/blog-db/[slug]">) {
