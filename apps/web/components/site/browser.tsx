@@ -174,6 +174,18 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
+  // the sidebar search (rail-nav.tsx) on this page: the URL is only read once on load, so it tells us directly
+  useEffect(() => {
+    const onSearch = (e: Event) => {
+      setQ((e as CustomEvent<string>).detail);
+      setCat("all");
+      setLimit(PAGE);
+      toGrid();
+    };
+    window.addEventListener("ingot:search", onSearch);
+    return () => window.removeEventListener("ingot:search", onSearch);
+  });
+
   // and every filter change is written back to the address bar, so the link can be shared as is.
   // replaceState: no history entry per keystroke and no navigation; the page still canonicalises
   // to its clean path, so search engines keep indexing one URL.

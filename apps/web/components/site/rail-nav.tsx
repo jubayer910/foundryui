@@ -133,7 +133,9 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
         onSubmit={(e) => {
           e.preventDefault();
           const words = q.trim();
-          router.push(words ? "/?q=" + encodeURIComponent(words) : "/");
+          // already on the library: hand the words to its grid (browser.tsx), which only reads ?q= on load
+          if (path === "/") window.dispatchEvent(new CustomEvent("ingot:search", { detail: words }));
+          else router.push(words ? "/?q=" + encodeURIComponent(words) : "/");
           onNavigate?.();
         }}
       >
