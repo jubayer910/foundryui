@@ -117,10 +117,13 @@ const money = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 const scale = (n: number, ppp?: BarPpp) => (ppp ? pppPrice(n, ppp) : n);
 /**
  * A price in the bar. With regional pricing the Lifetime price the visitor pays now is shown as the full price crossed
- * out, then their price ("~~$99~~ $50", owner 2026-12-05); other plan prices just take the regional price.
+ * out, then their price ("~~$99~~ $49", owner 2026-12-05). A higher price in the text ("goes up to $149") reads as the
+ * full Lifetime price now for regional visitors ("goes up to $99"); only visitors with no regional offer see $149.
+ * Other plan prices just take the regional price.
  */
 function Price({ n, ppp, now }: { n: number; ppp?: BarPpp; now?: number }) {
   if (!ppp) return <>{money(n)}</>;
+  if (now !== undefined && n > now) return <>{money(now)}</>;
   if (n !== now) return <>{money(scale(n, ppp))}</>;
   return (
     <>
@@ -135,7 +138,7 @@ function regional(t: string, ppp?: BarPpp, now?: number): React.ReactNode {
   let last = 0;
   for (const m of t.matchAll(/\$\s?(\d+(?:\.\d{1,2})?)(?!\d)/g)) {
     const v = Number(m[1]);
-    if (!ppp.prices.includes(v)) continue;
+    if (!ppp.prices.includes(v) && !(now !== undefined && v > now)) continue;
     out.push(t.slice(last, m.index), <Price key={m.index} n={v} ppp={ppp} now={now} />);
     last = m.index! + m[0].length;
   }
