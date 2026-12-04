@@ -146,3 +146,4 @@ These follow Google Search Essentials, the spam policies and the helpful-content
 | 2026-12-05 | Author, thin-page noindex, robots fix, disclosure | 5d2863b |
 | 2026-12-05 | Fair lists, honest titles and years, unique component titles, audit script, this document | 830507b |
 | 2026-12-05 | Blog meta author is the Person. Deployed (live audit PASS), sitemap resubmitted, IndexNow 1,403 URLs, indexing requested for best-dashboard-ui-kits, admin-dashboard-templates-nextjs, sidebar-design-examples, kpi-card-examples and the author page | aad9906 |
+| 2026-12-05 | Blog redesign (Musemind-style index and post), stronger tables, official-site hero screenshots in all 9 comparison posts. Live audit PASS, IndexNow for /blog and the 9 posts | cc48a2c |
