@@ -8,6 +8,7 @@ import { ItemCard } from "../item-card";
 import { Rich } from "./rich";
 import { basicBlock } from "./basic-blocks";
 import { CARD, cardSrc, fitFor, midSrc, shotAlt } from "@/app/systems/fit";
+import { SystemLogo } from "@/components/site/system-logo";
 
 const bySlug = new Map(entries.map((e) => [e.slug, e]));
 
@@ -25,7 +26,7 @@ function Pack({ b }: { b: Extract<Block, { t: "pack" }> }) {
   return (
     <section className="card not-prose my-8 overflow-hidden" aria-labelledby={"pack-" + s.slug}>
       <div className="flex items-center gap-3 px-5 pt-5">
-        <span className="size-9 shrink-0 rounded-[8px]" style={{ background: s.accent }} aria-hidden="true" />
+        <SystemLogo slug={s.slug} size={36} className="shrink-0" />
         <div className="min-w-0">
           <h3 id={"pack-" + s.slug} className="text-[16px] font-medium tracking-[-0.01em]">{b.rank}. {s.name}</h3>
           <p className="text-[13px] text-mute">{s.tagline}</p>
@@ -134,12 +135,12 @@ function Systems({ b }: { b: Extract<Block, { t: "systems" }> }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={cardSrc(s.slug)} width={CARD.w} height={CARD.h} alt={`${s.name} dashboard UI kit: ${shotAlt(s.name, f)}`} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
                   ) : (
-                    <span className="absolute inset-0" style={{ background: s.accent + "14" }} aria-hidden="true" />
+                    <span className="absolute inset-0 grid place-items-center" style={{ background: s.accent + "14" }} aria-hidden="true"><SystemLogo slug={s.slug} size={56} /></span>
                   )}
                 </div>
                 <div className="p-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="size-3 shrink-0 rounded-[3px]" style={{ background: s.accent }} aria-hidden="true" />
+                    <SystemLogo slug={s.slug} size={16} />
                     <span className="text-[14px] font-medium">{s.name}</span>
                     <span className="ml-auto text-[12px] text-mute">{s.tier === "free" ? "Free" : "Pro"}</span>
                   </div>

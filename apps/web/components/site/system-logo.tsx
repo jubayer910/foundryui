@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /**
  * Glass app-icon logos for the nine systems (owner brief, 2026-12-04): a blurred mesh gradient in the system's
  * colours, the system's own mark (or its first letter when it has none) as frosted glass on top, with a soft
@@ -118,12 +120,14 @@ const SPECS: Record<string, Spec> = {
 
 export const SYSTEM_LOGO_SLUGS = Object.keys(SPECS);
 
+/** Decorative by default (the system's name is always written next to it); ids are per instance so two logos on a page never share defs. */
 export function SystemLogo({ slug, size = 64, className }: { slug: string; size?: number; className?: string }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const s = SPECS[slug];
   if (!s) return null;
-  const id = "sl-" + slug;
+  const id = "sl-" + slug + uid;
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} className={className} role="img" aria-label={slug}>
+    <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-hidden="true">
       <defs>
         <clipPath id={id + "-c"}>
           <rect width="100" height="100" rx="26" />

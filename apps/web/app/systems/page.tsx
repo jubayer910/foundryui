@@ -10,6 +10,7 @@ import { Icon } from "@/registry/components/icons";
 import { CARD, PRODUCT_TYPES, cardSrc, fitFor, lc, shotAlt, shotSrc } from "./fit";
 import { NewMark } from "@/components/site/new-mark";
 import { NEW_SYSTEMS } from "@/lib/new-systems";
+import { SystemLogo } from "@/components/site/system-logo";
 
 export const metadata: Metadata = pageMeta({
   title: "Dashboard templates for React and Figma: 9 systems",
@@ -78,12 +79,12 @@ export default function SystemsPage() {
                       className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                   ) : (
-                    <span className="absolute inset-0" style={{ background: s.accent + "14" }} aria-hidden="true" />
+                    <span className="absolute inset-0 grid place-items-center" style={{ background: s.accent + "14" }} aria-hidden="true"><SystemLogo slug={s.slug} size={56} /></span>
                   )}
                 </div>
                 <div className="p-4">
                   <div className="flex items-center gap-2">
-                    <span className="size-3 shrink-0 rounded-[3px]" style={{ background: s.accent }} aria-hidden="true" />
+                    <SystemLogo slug={s.slug} size={16} />
                     <h3 className="text-[14px] font-medium" {...edv("systems", s.name)}>{s.name}</h3>
                     {NEW_SYSTEMS[s.slug] && <NewMark until={NEW_SYSTEMS[s.slug]} />}
                     <span className={"rounded-full px-2 py-0.5 text-[11px] " + (live ? "bg-ink text-white" : "bg-chip text-mute")}>{live ? "Code + Figma" : "Figma ready, code soon"}</span>
@@ -133,7 +134,7 @@ export default function SystemsPage() {
                   <p className="mt-0.5 text-[12px] text-mute">For example: {p.example}</p>
                   <p className="mt-3 flex items-center gap-2 text-[13px]">
                     <span className="text-mute" {...ed("systems.use")}>Use</span>
-                    <span className="size-3 shrink-0 rounded-[3px]" style={{ background: s.accent }} aria-hidden="true" />
+                    <SystemLogo slug={s.slug} size={16} />
                     <span className="font-medium" {...edv("systems", s.name)}>{s.name}</span>
                     <span className="text-[12px] text-mute">{s.tier === "free" ? "Free" : "Pro"}</span>
                     <Icon name="chevron-right" size={14} className="ml-auto text-mute transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />

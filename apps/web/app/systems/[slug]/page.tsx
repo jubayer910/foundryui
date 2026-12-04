@@ -16,6 +16,7 @@ import { SystemShowcase } from "@/components/showcase/system-showcase";
 import { fitFor, lc, shotSrc } from "../fit";
 import { NewMark } from "@/components/site/new-mark";
 import { NEW_SYSTEMS } from "@/lib/new-systems";
+import { SystemLogo } from "@/components/site/system-logo";
 
 /** Day the page was rendered: seeds the library order so server HTML and first client render match. */
 const BUILD_DAY = Math.floor(Date.now() / 86_400_000);
@@ -96,7 +97,7 @@ export default async function SystemPage({ params }: PageProps<"/systems/[slug]"
             <span>{s.name}</span>
           </nav>
           <div className="mt-3 flex items-center gap-2.5">
-            <span className="size-8 rounded-[8px]" style={{ background: s.accent }} aria-hidden="true" />
+            <SystemLogo slug={s.slug} size={32} className="shrink-0" />
             <div>
               <h1 className="flex items-center text-[20px] font-medium tracking-[-0.02em]">{s.name} <span className="sr-only">dashboard design system</span>{NEW_SYSTEMS[s.slug] && <NewMark until={NEW_SYSTEMS[s.slug]} />}</h1>
               <p className="text-[12px] text-mute">{s.tagline}</p>

@@ -9,6 +9,7 @@ import { JsonLd, ORG_ID, STATS, abs, breadcrumbLd, faqLd, fmt, pageMeta, plain }
 import { Crumbs, Faq, LinkCards, P, Section, Steps } from "../for/_ui";
 import { CARD, cardSrc, fitFor, midSrc, shotAlt } from "../systems/fit";
 import { ed } from "@/lib/content/edit";
+import { SystemLogo } from "@/components/site/system-logo";
 
 const PATH = "/dashboard-ui-kit";
 
@@ -138,12 +139,12 @@ export default function DashboardUiKit() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={cardSrc(s.slug)} width={CARD.w} height={CARD.h} alt={`${s.name} dashboard UI kit: ${shotAlt(s.name, f)}`} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full object-cover" />
                     ) : (
-                      <span className="absolute inset-0" style={{ background: s.accent + "14" }} aria-hidden="true" />
+                      <span className="absolute inset-0 grid place-items-center" style={{ background: s.accent + "14" }} aria-hidden="true"><SystemLogo slug={s.slug} size={56} /></span>
                     )}
                   </div>
                   <div className="p-4">
                     <div className="flex items-center gap-2">
-                      <span className="size-3 shrink-0 rounded-[3px]" style={{ background: s.accent }} aria-hidden="true" />
+                      <SystemLogo slug={s.slug} size={16} />
                       <h3 className="text-[14px] font-medium">{s.name} dashboard UI kit</h3>
                       <span className="ml-auto text-[12px] text-mute">{s.tier === "free" ? "Free" : "Pro"}</span>
                     </div>

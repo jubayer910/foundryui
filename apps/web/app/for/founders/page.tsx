@@ -11,6 +11,7 @@ import { IlloTile } from "@/components/site/illo";
 import { JsonLd, ORG_ID, STATS, abs, breadcrumbLd, faqLd, fmt, pageMeta } from "@/lib/seo";
 import { Crumbs, Faq, LinkCards, P, PillLinks, Section, Steps } from "../_ui";
 import { ed, edv } from "@/lib/content/edit";
+import { SystemLogo } from "@/components/site/system-logo";
 
 const PATH = "/for/founders";
 
@@ -137,7 +138,7 @@ export default function ForFounders() {
             return (
               <li key={s.slug}>
                 <Link href={"/systems/" + s.slug} className="card flex h-full items-start gap-3 p-4 transition-colors hover:bg-tile">
-                  <span aria-hidden="true" className="mt-0.5 size-5 shrink-0 rounded-[5px]" style={{ background: s.accent }} />
+                  <SystemLogo slug={s.slug} size={20} className="mt-0.5 shrink-0" />
                   <span className="min-w-0">
                     <span className="flex items-baseline gap-2">
                       <span className="text-[13px] font-medium" {...edv("founders", s.name)}>{s.name}</span>

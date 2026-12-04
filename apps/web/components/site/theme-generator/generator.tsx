@@ -5,6 +5,7 @@ import { Icon } from "@/registry/components/icons";
 import { DENSITIES, FONTS, NEUTRALS, RADII, DEFAULT_INPUT, fromQuery, generateTheme, normHex, toQuery, toStyleVars, type FontId, type ThemeInput, type Vision } from "@/lib/theme-gen";
 import { ThemePreview } from "./preview";
 import { ThemeExports, CopyButton } from "./exports";
+import { SystemLogo } from "@/components/site/system-logo";
 
 // Preview fonts load only when the tool loads (the page text never waits for them).
 const geist = Geist({ subsets: ["latin"], variable: "--font-tg-geist", preload: false, display: "swap" });
@@ -118,7 +119,7 @@ export default function ThemeGenerator({ systems }: { systems: BaseSystem[] }) {
               id: s.slug,
               label: (
                 <>
-                  <span className="size-3 rounded-full" style={{ background: s.accent }} aria-hidden="true" />
+                  <SystemLogo slug={s.slug} size={16} className="shrink-0" />
                   {s.name}
                 </>
               ),

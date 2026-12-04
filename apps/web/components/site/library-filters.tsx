@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import ICONS from "./filter-icons.json";
 import { RailCatIcon } from "./rail-cat-icon";
+import { SystemLogo } from "@/components/site/system-logo";
 
 /**
  * The library filter bar (owner pick, 2026-12-04: "Option A" with the smart search from "Option C").
@@ -35,9 +36,7 @@ export const shortCat = (c: string) => (c === "all" ? "All" : (SHORT[c] ?? c));
 /** A system's own colour as a small rounded square with its first letter, so systems are told apart at a glance. */
 export function Swatch({ s, size = 18 }: { s: FSys; size?: number }) {
   return (
-    <span className="inline-flex shrink-0 items-center justify-center rounded-[5px] text-[10px] font-semibold text-white" style={{ width: size, height: size, background: s.accent }} aria-hidden="true">
-      {s.name[0]}
-    </span>
+    <SystemLogo slug={s.slug} size={size} className="shrink-0" />
   );
 }
 

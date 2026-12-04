@@ -5,6 +5,7 @@ import type { Template } from "./data";
 import { TemplateCopy } from "./template-copy";
 import { FigmaCopy } from "./figma-copy";
 import { figmaPath } from "@/lib/code-paths";
+import { SystemLogo } from "@/components/site/system-logo";
 
 
 /** Fixed preview box: every screen is scaled to the card width and cropped at the bottom, so all cards line up. */
@@ -30,7 +31,7 @@ export function TemplateCard({ t, eager = false }: { t: Template; eager?: boolea
               </Link>
             </h2>
             <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-mute">
-              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-[3px]" style={{ background: t.accent }} />
+              <SystemLogo slug={t.system} size={14} className="shrink-0" />
               {t.systemName}
             </p>
           </div>
