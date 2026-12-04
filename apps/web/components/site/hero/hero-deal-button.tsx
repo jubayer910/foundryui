@@ -35,7 +35,8 @@ export function HeroDealButton({ fallbackPrice }: { fallbackPrice: number }) {
       </Link>
     );
   }
-  const price = pppPrice(full, off ? { discount: off } : null);
+  // The launch deal never takes the regional percent (checkout sends no code for it, /pricing shows it full).
+  const price = pppPrice(full, off && !site?.deal ? { discount: off } : null);
   return (
     <form action="/api/checkout" method="post" className="contents">
       <input type="hidden" name="option" value="lifetime" />

@@ -87,7 +87,7 @@ export function AnnouncementBar() {
   const m = msgs[i % msgs.length];
   return (
     <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
-      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} ppp={pppOff && site.planPrices ? { discount: pppOff, prices: site.planPrices } : null} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
+      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} ppp={pppOff && site.planPrices && !site.deal ? { discount: pppOff, prices: site.planPrices } : null} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
         try {
           localStorage.setItem("ingot:bar", barKey(site.announcement!));
         } catch {}
