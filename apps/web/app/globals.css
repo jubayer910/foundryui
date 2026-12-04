@@ -1032,94 +1032,94 @@ a:hover > .logo-anim .logo-l, .logo-anim:hover .logo-l { animation: logo-wave .5
   .fli .ficon { transform: none !important; }
 }
 
-/* Sidebar category icons (components/site/rail-cat-icon.tsx): the library's own Hugeicons split into their parts;
+/* Category icons in the sidebar and the library tabs (components/site/rail-cat-icon.tsx): the library's own Hugeicons split into their parts;
    on hover the parts move by the category's meaning (owner, 2026-12-05). At rest each icon is the library icon. */
 .rc * { transform-box: fill-box; transform-origin: center; }
-a:is(:hover, :focus-visible) .rc { --ease: cubic-bezier(.2, .9, .3, 1); --spring: cubic-bezier(.3, 1.55, .5, 1); }
+:is(a, button):is(:hover, :focus-visible) .rc { --ease: cubic-bezier(.2, .9, .3, 1); --spring: cubic-bezier(.3, 1.55, .5, 1); }
 @keyframes rc-draw { 0% { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0 } 8% { opacity: 1 } 100% { stroke-dasharray: 1; stroke-dashoffset: 0 } }
 @keyframes rc-pop { from { transform: scale(0); opacity: 0 } to { transform: none; opacity: 1 } }
 /* All components: the four blocks pull apart and snap back together, one after another */
 .rc .rc-b1 { --dx: -1.8px; --dy: -1.8px; } .rc .rc-b2 { --dx: 1.8px; --dy: -1.8px; }
 .rc .rc-b3 { --dx: -1.8px; --dy: 1.8px; } .rc .rc-b4 { --dx: 1.8px; --dy: 1.8px; }
-a:is(:hover, :focus-visible) .rc :is(.rc-b1, .rc-b2, .rc-b3, .rc-b4) { animation: rc-snap .55s var(--spring) both; }
-a:is(:hover, :focus-visible) .rc .rc-b2 { animation-delay: .05s; } a:is(:hover, :focus-visible) .rc .rc-b3 { animation-delay: .1s; } a:is(:hover, :focus-visible) .rc .rc-b4 { animation-delay: .15s; }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-b1, .rc-b2, .rc-b3, .rc-b4) { animation: rc-snap .55s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-b2 { animation-delay: .05s; } :is(a, button):is(:hover, :focus-visible) .rc .rc-b3 { animation-delay: .1s; } :is(a, button):is(:hover, :focus-visible) .rc .rc-b4 { animation-delay: .15s; }
 @keyframes rc-snap { 0%, 100% { transform: none } 40% { transform: translate(var(--dx), var(--dy)) scale(.8) } }
 /* Auth & payments: the card swipes; its magnetic strip reads across, then the number line is written */
-a:is(:hover, :focus-visible) .rc .rc-card { animation: rc-swipe .55s var(--ease); }
-a:is(:hover, :focus-visible) .rc .rc-strip { animation: rc-swipe .55s var(--ease), rc-draw .35s .2s ease-out both; }
-a:is(:hover, :focus-visible) .rc .rc-num { animation: rc-swipe .55s var(--ease), rc-draw .25s .45s ease-out both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-card { animation: rc-swipe .55s var(--ease); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-strip { animation: rc-swipe .55s var(--ease), rc-draw .35s .2s ease-out both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-num { animation: rc-swipe .55s var(--ease), rc-draw .25s .45s ease-out both; }
 @keyframes rc-swipe { 0%, 100% { transform: none } 40% { transform: translateX(3px) } 70% { transform: translateX(-.6px) } }
 /* KPI cards: the trend line climbs from the axis, then the arrow head lands at its tip */
-a:is(:hover, :focus-visible) .rc .rc-trend { animation: rc-draw .5s cubic-bezier(.5, 0, .3, 1) both; }
-a:is(:hover, :focus-visible) .rc .rc-head { animation: rc-land .35s .42s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-trend { animation: rc-draw .5s cubic-bezier(.5, 0, .3, 1) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-head { animation: rc-land .35s .42s var(--spring) both; }
 @keyframes rc-land { from { transform: translate(-2.5px, 2.5px); opacity: 0 } to { transform: none; opacity: 1 } }
 /* Tables: something is set down on the table: the top dips, the legs flex out, the drawer slides out and back */
-a:is(:hover, :focus-visible) .rc .rc-top { animation: rc-dip .5s var(--spring); }
-a:is(:hover, :focus-visible) .rc .rc-legr { transform-origin: 0 0; animation: rc-flex-r .5s var(--spring); }
-a:is(:hover, :focus-visible) .rc .rc-legl { transform-origin: 100% 0; animation: rc-flex-l .5s var(--spring); }
-a:is(:hover, :focus-visible) .rc .rc-handle { animation: rc-dip .5s var(--spring), rc-pull .5s .3s var(--ease); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-top { animation: rc-dip .5s var(--spring); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-legr { transform-origin: 0 0; animation: rc-flex-r .5s var(--spring); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-legl { transform-origin: 100% 0; animation: rc-flex-l .5s var(--spring); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-handle { animation: rc-dip .5s var(--spring), rc-pull .5s .3s var(--ease); }
 @keyframes rc-dip { 0%, 100% { transform: none } 35% { transform: translateY(1.2px) } }
 @keyframes rc-flex-r { 0%, 100% { transform: none } 35% { transform: translateY(1.2px) rotate(-10deg) } }
 @keyframes rc-flex-l { 0%, 100% { transform: none } 35% { transform: translateY(1.2px) rotate(10deg) } }
 @keyframes rc-pull { 0%, 100% { translate: 0 0 } 45% { translate: 0 1.6px } }
 /* Cards: the back card slides away, the front card lifts toward you and its heart beats twice */
-a:is(:hover, :focus-visible) .rc .rc-back { animation: rc-away .6s var(--ease); }
-a:is(:hover, :focus-visible) .rc :is(.rc-front, .rc-heart) { animation: rc-lift .6s var(--spring); }
-a:is(:hover, :focus-visible) .rc .rc-heart { animation: rc-lift .6s var(--spring), rc-beat .6s .15s ease-in-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-back { animation: rc-away .6s var(--ease); }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-front, .rc-heart) { animation: rc-lift .6s var(--spring); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-heart { animation: rc-lift .6s var(--spring), rc-beat .6s .15s ease-in-out; }
 @keyframes rc-away { 0%, 100% { transform: none } 40% { transform: translate(1.8px, -1.2px) rotate(5deg) } }
 @keyframes rc-lift { 0%, 100% { transform: none } 40% { transform: translate(-.6px, -.8px) rotate(-5deg) } }
 @keyframes rc-beat { 0%, 50%, 100% { scale: 1 } 25%, 75% { scale: 1.3 } }
 /* Modals: the window opens from the centre with an overshoot, then its title bar is drawn */
-a:is(:hover, :focus-visible) .rc .rc-win { animation: rc-open .45s var(--spring) both; }
-a:is(:hover, :focus-visible) .rc .rc-bar { animation: rc-draw .3s .3s ease-out both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-win { animation: rc-open .45s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-bar { animation: rc-draw .3s .3s ease-out both; }
 @keyframes rc-open { from { transform: scale(.4); opacity: 0 } to { transform: none; opacity: 1 } }
 /* Drawers: the side panel (its edge and its items) slides out to the right and comes back in */
-a:is(:hover, :focus-visible) .rc :is(.rc-edge, .rc-items) { animation: rc-drawer .65s var(--ease); }
-a:is(:hover, :focus-visible) .rc .rc-items { animation-delay: .04s; }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-edge, .rc-items) { animation: rc-drawer .65s var(--ease); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-items { animation-delay: .04s; }
 @keyframes rc-drawer { 0%, 100% { transform: none } 35% { transform: translateX(6.5px); opacity: 0 } 45% { opacity: 0 } }
 /* Forms: the letter is typed in, the caret jumps after it and blinks */
-a:is(:hover, :focus-visible) .rc .rc-letter { transform-origin: 50% 100%; animation: rc-type .3s .1s var(--spring) both; }
-a:is(:hover, :focus-visible) .rc .rc-caret { animation: rc-caret .9s both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-letter { transform-origin: 50% 100%; animation: rc-type .3s .1s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-caret { animation: rc-caret .9s both; }
 @keyframes rc-type { from { transform: scale(.2); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes rc-caret { 0% { transform: translateX(-8px) } 15% { transform: translateX(-8px) } 35% { transform: none; opacity: 1 } 55% { opacity: 0 } 75%, 100% { opacity: 1 } }
 /* Navigation: the needle spins to find its heading and settles; the crown clicks */
-a:is(:hover, :focus-visible) .rc .rc-needle { animation: rc-needle .9s var(--spring); }
-a:is(:hover, :focus-visible) .rc .rc-crown { animation: rc-click .25s ease-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-needle { animation: rc-needle .9s var(--spring); }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-crown { animation: rc-click .25s ease-out; }
 @keyframes rc-needle { 0% { transform: none } 35% { transform: rotate(-200deg) } 65% { transform: rotate(25deg) } 85% { transform: rotate(-8deg) } 100% { transform: none } }
 @keyframes rc-click { 50% { transform: translateY(.8px) } }
-/* Page headers: the a:is(:hover, :focus-visible) .rc rises from the baseline, its crossbar is drawn, then the 1 drops in */
-a:is(:hover, :focus-visible) .rc .rc-stem { transform-origin: 50% 100%; animation: rc-rise .35s var(--ease) both; }
-a:is(:hover, :focus-visible) .rc .rc-cross { animation: rc-draw .25s .25s ease-out both; }
-a:is(:hover, :focus-visible) .rc .rc-one { animation: rc-drop .35s .4s var(--spring) both; }
+/* Page headers: the :is(a, button):is(:hover, :focus-visible) .rc rises from the baseline, its crossbar is drawn, then the 1 drops in */
+:is(a, button):is(:hover, :focus-visible) .rc .rc-stem { transform-origin: 50% 100%; animation: rc-rise .35s var(--ease) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-cross { animation: rc-draw .25s .25s ease-out both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-one { animation: rc-drop .35s .4s var(--spring) both; }
 @keyframes rc-rise { from { transform: scaleY(0) } to { transform: none } }
 @keyframes rc-drop { from { transform: translateY(-4px); opacity: 0 } to { transform: none; opacity: 1 } }
 /* Page templates: the layout assembles: the header row comes down, then the sidebar grows under it */
-a:is(:hover, :focus-visible) .rc .rc-header { animation: rc-drop .35s var(--spring) both; }
-a:is(:hover, :focus-visible) .rc .rc-side { transform-origin: 50% 0; animation: rc-grow-down .3s .25s var(--ease) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-header { animation: rc-drop .35s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-side { transform-origin: 50% 0; animation: rc-grow-down .3s .25s var(--ease) both; }
 @keyframes rc-grow-down { from { transform: scaleY(0) } to { transform: none } }
 /* Menus: the menu items drop in one after another */
-a:is(:hover, :focus-visible) .rc :is(.rc-m1, .rc-m2, .rc-m3) { animation: rc-drop .35s var(--spring) both; }
-a:is(:hover, :focus-visible) .rc .rc-m2 { animation-delay: .08s; } a:is(:hover, :focus-visible) .rc .rc-m3 { animation-delay: .16s; }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-m1, .rc-m2, .rc-m3) { animation: rc-drop .35s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-m2 { animation-delay: .08s; } :is(a, button):is(:hover, :focus-visible) .rc .rc-m3 { animation-delay: .16s; }
 /* Popovers: the bubble pops out of its tail, then its typing dots bounce in turn */
-a:is(:hover, :focus-visible) .rc .rc-bubble { transform-origin: 0 100%; animation: rc-open .45s var(--spring) both; }
-a:is(:hover, :focus-visible) .rc :is(.rc-d1, .rc-d2, .rc-d3) { animation: rc-pop .2s .25s ease-out both, rc-bounce .4s .35s ease-in-out both; }
-a:is(:hover, :focus-visible) .rc .rc-d2 { animation-delay: .3s, .45s; } a:is(:hover, :focus-visible) .rc .rc-d3 { animation-delay: .35s, .55s; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-bubble { transform-origin: 0 100%; animation: rc-open .45s var(--spring) both; }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-d1, .rc-d2, .rc-d3) { animation: rc-pop .2s .25s ease-out both, rc-bounce .4s .35s ease-in-out both; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-d2 { animation-delay: .3s, .45s; } :is(a, button):is(:hover, :focus-visible) .rc .rc-d3 { animation-delay: .35s, .55s; }
 @keyframes rc-bounce { 0%, 100% { transform: none } 40% { transform: translateY(-2px) } }
 /* Editors: the pen writes, rocking on its tip, and its cap clicks down */
-a:is(:hover, :focus-visible) .rc .rc-pen { transform-box: view-box; transform-origin: 2.5px 21.5px; animation: rc-write .7s ease-in-out; }
-a:is(:hover, :focus-visible) .rc .rc-cap { animation: rc-write .7s ease-in-out, rc-capclick .3s .1s ease-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-pen { transform-box: view-box; transform-origin: 2.5px 21.5px; animation: rc-write .7s ease-in-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-cap { animation: rc-write .7s ease-in-out, rc-capclick .3s .1s ease-out; }
 @keyframes rc-write { 0%, 100% { transform: none } 25% { transform: rotate(-7deg) } 50% { transform: rotate(4deg) } 75% { transform: rotate(-4deg) } }
 @keyframes rc-capclick { 50% { translate: -.9px .9px } }
 /* Feedback: the bell swings from its top, the rim follows, the clapper swings the other way */
-a:is(:hover, :focus-visible) .rc :is(.rc-bell, .rc-rim) { transform-box: view-box; transform-origin: 12px 2.5px; animation: rc-ring .8s ease-in-out; }
-a:is(:hover, :focus-visible) .rc .rc-rim { animation-delay: .03s; }
-a:is(:hover, :focus-visible) .rc .rc-clapper { animation: rc-clap .8s .06s ease-in-out; }
+:is(a, button):is(:hover, :focus-visible) .rc :is(.rc-bell, .rc-rim) { transform-box: view-box; transform-origin: 12px 2.5px; animation: rc-ring .8s ease-in-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-rim { animation-delay: .03s; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-clapper { animation: rc-clap .8s .06s ease-in-out; }
 @keyframes rc-ring { 0%, 100% { transform: none } 15% { transform: rotate(13deg) } 35% { transform: rotate(-11deg) } 55% { transform: rotate(7deg) } 75% { transform: rotate(-3deg) } }
 @keyframes rc-clap { 0%, 100% { transform: none } 20% { transform: translateX(-2px) } 40% { transform: translateX(2px) } 60% { transform: translateX(-1.2px) } 80% { transform: translateX(.5px) } }
 /* Buttons & badges: the pointer presses in, then the inner and outer click rings ripple out */
-a:is(:hover, :focus-visible) .rc .rc-pointer { animation: rc-press .35s ease-out; }
-a:is(:hover, :focus-visible) .rc .rc-ring1 { transform-box: view-box; transform-origin: 8.5px 8.5px; animation: rc-ripple .45s .15s ease-out; }
-a:is(:hover, :focus-visible) .rc .rc-ring2 { transform-box: view-box; transform-origin: 8.5px 8.5px; animation: rc-ripple .45s .25s ease-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-pointer { animation: rc-press .35s ease-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-ring1 { transform-box: view-box; transform-origin: 8.5px 8.5px; animation: rc-ripple .45s .15s ease-out; }
+:is(a, button):is(:hover, :focus-visible) .rc .rc-ring2 { transform-box: view-box; transform-origin: 8.5px 8.5px; animation: rc-ripple .45s .25s ease-out; }
 @keyframes rc-press { 45% { transform: translate(-1.6px, -1.6px) scale(.88) } }
 @keyframes rc-ripple { 0% { transform: scale(.5); opacity: 0 } 50% { transform: scale(1.15); opacity: 1 } 100% { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .rc * { animation: none !important; } }

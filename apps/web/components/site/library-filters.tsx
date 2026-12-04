@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import ICONS from "./filter-icons.json";
+import { RailCatIcon } from "./rail-cat-icon";
 
 /**
  * The library filter bar (owner pick, 2026-12-04: "Option A" with the smart search from "Option C").
@@ -21,6 +22,12 @@ export const CAT_ICON: Record<string, keyof typeof ICONS> = {
   Templates: "layout-01", Navigation: "navigation-03", Headers: "heading", "KPI and stats": "dashboard-speed-02", Charts: "chart-line-data-01",
   "Tables and lists": "table-01", "Cards and panels": "cards-01", Forms: "check-list", Editors: "pen-tool-03", Modals: "square-arrow-expand-01",
   Drawers: "sidebar-right", Menus: "menu-square", Popovers: "message-02", Feedback: "notification-03", Atoms: "atom-01", Foundations: "paint-board",
+};
+/** Categories that have a sidebar icon: the tabs use the same icon and the same hover motion (rail-cat-icon.tsx) */
+const MOVING: Record<string, string> = {
+  "Auth and payments": "auth-and-payments", "KPI and stats": "kpi-cards", "Tables and lists": "tables", "Cards and panels": "cards",
+  Modals: "modals", Drawers: "drawers", Forms: "forms", Navigation: "navigation", Headers: "page-headers", Templates: "page-templates",
+  Menus: "menus", Popovers: "popovers", Editors: "editors", Feedback: "feedback", Atoms: "buttons-badges",
 };
 const SHORT: Record<string, string> = { "KPI and stats": "KPIs", "Tables and lists": "Tables", "Cards and panels": "Cards", Foundations: "Tokens" };
 export const shortCat = (c: string) => (c === "all" ? "All" : (SHORT[c] ?? c));
@@ -208,7 +215,7 @@ export function CategoryTabs({ cats, cat, onPick, title }: { cats: string[]; cat
     <div role="tablist" aria-label="Category" className="mt-2 flex gap-5 overflow-x-auto border-b border-hair [scrollbar-width:none]">
       {cats.map((c) => (
         <button key={c} type="button" role="tab" aria-selected={cat === c} title={title(c)} onClick={() => onPick(c)} className={"-mb-px inline-flex h-10 shrink-0 items-center gap-1.5 border-b-2 text-[13px] transition-colors " + (cat === c ? "border-ink text-ink" : "border-transparent text-mute hover:text-ink")}>
-          {c !== "all" && <I n={CAT_ICON[c] ?? "layout-01"} />}
+          {c !== "all" && (MOVING[c] ? <RailCatIcon k={MOVING[c]} size={16} /> : <I n={CAT_ICON[c] ?? "layout-01"} />)}
           {shortCat(c)}
         </button>
       ))}
