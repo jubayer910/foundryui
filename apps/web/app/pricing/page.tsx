@@ -617,7 +617,7 @@ function TeamLifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffe
         <span className="text-[13px] text-mute" {...ed("pricing.teamlifetime.once")}>once</span>
       </p>
       <p className="text-[12px] text-mute">
-        <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat * 100) / 100)}</span> per seat. {seats} people, one payment.{offer ? <> {offer.discount}% regional price for <Flag cc={offer.country} className="mx-0.5" /> {offer.name}.</> : ""}
+        About <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat))}</span> per seat. {seats} people, one payment.{offer ? <> {offer.discount}% regional price for <Flag cc={offer.country} className="mx-0.5" /> {offer.name}.</> : ""}
       </p>
       <form action="/api/checkout" method="post" className="mt-5">
         <input type="hidden" name="option" value="teamLifetime" />
