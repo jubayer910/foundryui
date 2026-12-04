@@ -17,38 +17,39 @@ Tick an item when it is live, and log the date in the table at the end.
 | 7 | Behance and Dribbble profiles | Website field; a short Ingot UI project linking to the site | owner |
 | 8 | dev.to and Indie Hackers profiles | Website field; Indie Hackers product page | owner |
 
-## B. Earned links (one or two a week, never in a batch)
+## B. Earned links (researched 2026-12-05; one or two a week, never in a batch)
 
-**MCP directories.** These are real, relevant, and people use them.
-- the official MCP Registry (publish is pending)
-- mcp.so
-- glama.ai/mcp
-- smithery.ai
-- PulseMCP
-- the awesome-mcp-servers list on GitHub (a PR with a one-line entry)
+Copy for every form: `docs/backlinks/listing-kit.md`.
 
-**Curated GitHub lists.** Use a PR that follows each list's rules, and only where Ingot UI fits the list's scope.
-- awesome-shadcn-ui
-- awesome-tailwindcss
-- awesome-react-components
-- awesome-design-systems
+**Submission queue, in order**
 
-**Product directories.** Each listing should be honest, with real screenshots.
-- Product Hunt launch
-- G2 (approval pending)
-- Capterra
-- AlternativeTo (as an alternative to shadcn/ui, Untitled UI and Tailwind Plus)
-- SaaSHub
-- Uneed
+| # | Target | How | Who | Status |
+|---|---|---|---|---|
+| 1 | GitHub repo README and npm README | committed e4914ea; needs `git push`, and the npm README needs the next `npm publish` of packages/cli | Claude pushes on OK; owner publishes npm | ready |
+| 2 | Official MCP Registry (`com.ingotui/ingot-ui`) | Domain proof already live at /.well-known/mcp-registry-auth. Run `brew install mcp-publisher`, then `MCP_PRIVATE_KEY=$(cat ~/.config/ingotui/mcp-registry-key.hex) mcp-publisher login http --domain ingotui.com`, then `mcp-publisher publish` in apps/mcp | Claude on OK | ready |
+| 3 | Glama connectors | Imported from the registry within an hour, automatically. Then claim it with a token in /.well-known/glama.json | automatic, then Claude | after #2 |
+| 4 | PulseMCP | New submissions paused; it imports from the registry when it reopens | automatic | after #2 |
+| 5 | awesome-shadcn-ui | Form at awesomeshadcn.dev (opens a PR). Section Registries. Row: `\| ingot-ui \| Dashboard design systems installable with the shadcn CLI; Loopo is free, other systems are paid. \| [Link](https://ingotui.com) \|` | owner (GitHub sign-in) | ready |
+| 6 | Smithery | smithery.ai/new with the endpoint URL. OAuth returns 401, which is what it expects | owner (account) | ready |
+| 7 | mcp.so | mcp.so/submit, type Remote Server. Free review; don't pay the $39 | owner | ready |
+| 8 | mcpservers.org | mcpservers.org/submit, tick remote, registry name com.ingotui/ingot-ui. Free; don't pay | owner | ready |
+| 9 | AlternativeTo | Suggest new application, as an alternative to shadcn/ui, Untitled UI and Tailwind Plus. No links in the description | owner (account) | ready |
+| 10 | Uneed, SaaSHub | Free queue. Uneed keeps the link only if the launch gets upvotes | owner | later |
+| 11 | awesome-remote-mcp-servers | PR after the Glama badge exists. Its CI needs `initialize` to answer; our server returns 401 without auth, so check this before opening the PR | Claude on OK | blocked: check CI |
 
-**Community posts.** Each one must be useful by itself, with the link as the source, never as spam.
-- Show HN, when there is something new to show
-- r/webdev or r/reactjs, only where the self-promotion rules allow it
-- a dev.to article with `canonical_url` set to the ingotui.com guide
+**Stay off (their rules exclude us):**
+- aniftyco/awesome-tailwindcss: no freemium products, no AI-assisted PRs.
+- punkpeye/awesome-mcp-servers: remote-only servers go to the sister list.
 
-**Guest articles.** Two or three a quarter, on sites that pay or invite authors, such as LogRocket blog, Smashing Magazine, SitePoint and UX Collective. The topic is a first-hand build story, for example "Checking generated React against Figma pixel by pixel". One link in the author bio, and at most one in the body where it helps the reader.
+**Weak fit, skip for now:**
+- awesome-react-components: a PR must also remove a stale entry, and paid kits are unclear.
+- awesome-design-systems: lists company design systems.
 
-**Expert quotes.** Qwoted and Featured.com: answer design and dev questions as the author, and the published quote links the author or the site.
+**Community and guest posts** (as before):
+- Show HN only with something new to show.
+- A dev.to article with `canonical_url`.
+- Guest articles on LogRocket, Smashing or SitePoint, with first-hand build stories.
+- Qwoted or Featured.com expert quotes.
 
 ## C. Prompt for the maniruzzamanjubayer.com project
 
