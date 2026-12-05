@@ -51,7 +51,8 @@ export function AnnouncementBar() {
   }, []);
 
   useEffect(() => load(false), [load]);
-  // regional pricing: the bar's plan prices follow the pricing page (same country, same percent)
+  // regional pricing: the bar's plan prices follow the pricing page (same country, same percent), but only while the
+  // bar runs an offer (its countdown is on). Otherwise the bar reads as written for every country (owner 2026-12-05).
   const pppOff = usePppDiscount();
 
   // The end date passed while the page was open: say so, then ask the server again (it no longer returns the deal).
@@ -87,7 +88,7 @@ export function AnnouncementBar() {
   const m = msgs[i % msgs.length];
   return (
     <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
-      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} ppp={pppOff && site.planPrices && !site.deal ? { discount: pppOff, prices: site.planPrices } : null} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
+      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} ppp={pppOff && site.planPrices && !site.deal && site.announcement.countdown ? { discount: pppOff, prices: site.planPrices } : null} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
         try {
           localStorage.setItem("ingot:bar", barKey(site.announcement!));
         } catch {}
