@@ -123,8 +123,9 @@ const scale = (n: number, ppp?: BarPpp) => (ppp ? pppPrice(n, ppp) : n);
  */
 function Price({ n, ppp, now }: { n: number; ppp?: BarPpp; now?: number }) {
   if (!ppp) return <>{money(n)}</>;
+  if (n !== now && ppp.prices.includes(n)) return <>{money(scale(n, ppp))}</>;
   if (now !== undefined && n > now) return <>{money(now)}</>;
-  if (n !== now) return <>{money(scale(n, ppp))}</>;
+  if (n !== now) return <>{money(n)}</>;
   return (
     <>
       <s className="opacity-60">{money(n)}</s> {money(scale(n, ppp))}
@@ -138,7 +139,9 @@ function regional(t: string, ppp?: BarPpp, now?: number): React.ReactNode {
   let last = 0;
   for (const m of t.matchAll(/\$\s?(\d+(?:\.\d{1,2})?)(?!\d)/g)) {
     const v = Number(m[1]);
-    if (!ppp.prices.includes(v) && !(now !== undefined && v > now)) continue;
+    // plan prices, plus the raised Lifetime price ("goes up to $149", at most twice today's price).
+    // Any other amount ("$600+ value") is not a price and stays as written.
+    if (!ppp.prices.includes(v) && !(now !== undefined && v > now && v <= now * 2)) continue;
     out.push(t.slice(last, m.index), <Price key={m.index} n={v} ppp={ppp} now={now} />);
     last = m.index! + m[0].length;
   }
