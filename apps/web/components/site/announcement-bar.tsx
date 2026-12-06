@@ -1,5 +1,6 @@
 "use client";
-import Link from "next/link";
+import { sharedJson } from "@/lib/shared-fetch";
+import { HoverLink as Link } from "./hover-link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CIcon } from "./chrome-icon";
 import { DealCountdown, msLeft } from "./deal-countdown";
@@ -28,8 +29,8 @@ export function AnnouncementBar() {
 
   const load = useCallback((fresh: boolean) => {
     let alive = true;
-    fetch("/api/site", fresh ? { cache: "no-store" } : undefined)
-      .then((r) => (r.ok ? r.json() : null))
+    // first load shares the page's one /api/site call; the re-check at countdown zero goes around every cache
+    (fresh ? fetch("/api/site", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<Site>) : null)) : sharedJson<Site>("/api/site"))
       .then((d: Site | null) => {
         if (!alive || !d?.announcement) return;
         let dismissed = false;

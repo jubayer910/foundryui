@@ -1,4 +1,5 @@
 "use client";
+import { sharedJson } from "@/lib/shared-fetch";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/registry/components/icons";
@@ -42,10 +43,7 @@ export function IconBrowser({ initialQuery = "" }: { initialQuery?: string }) {
     fetch("/icons/index.json").then((r) => r.json()).then(setMeta);
   }, []);
   useEffect(() => {
-    fetch("/api/usage")
-      .then((r) => r.json())
-      .then((u: { paid?: boolean }) => setPaid(!!u.paid))
-      .catch(() => setPaid(false));
+    sharedJson<{ paid?: boolean }>("/api/usage").then((u) => setPaid(!!u?.paid));
   }, []);
   useEffect(() => {
     if (bodies[style]) return;

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useState } from "react";
+import { sharedJson } from "@/lib/shared-fetch";
 
 /**
  * Who is looking at this page, read in the browser so prerendered pages stay static.
@@ -17,9 +18,8 @@ const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 let pending: Promise<Viewer | null> | null = null;
 function load() {
-  pending ??= fetch("/api/usage", { credentials: "include" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d: { user?: { name?: string } | null; plan?: string; paid?: boolean; agent?: boolean } | null) => {
+  pending ??= sharedJson<{ user?: { name?: string } | null; plan?: string; paid?: boolean; agent?: boolean }>("/api/usage")
+    .then((d) => {
       const v = d?.user ? { name: d.user.name || "", plan: d.plan || "free", paid: !!d.paid, agent: !!d.agent } : null;
       try {
         if (v) localStorage.setItem(HINT, "1");

@@ -1,4 +1,5 @@
 "use client";
+import { sharedJson } from "@/lib/shared-fetch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { pppPrice } from "@/lib/ppp";
@@ -19,10 +20,7 @@ export function HeroDealButton({ fallbackPrice }: { fallbackPrice: number }) {
   const { paid } = useViewer();
   useEffect(() => {
     let alive = true;
-    fetch("/api/site")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: SiteLife | null) => alive && setSite(d))
-      .catch(() => alive && setSite(null));
+    sharedJson<SiteLife>("/api/site").then((d) => alive && setSite(d));
     return () => {
       alive = false;
     };

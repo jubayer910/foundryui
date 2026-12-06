@@ -1,5 +1,6 @@
 import "server-only";
 import paths from "./code-paths.generated.json";
+import { staticHtml } from "./static-html";
 
 /** Unguessable URL of a generated component's code (see scripts/code-gate.mjs). Hand it out only after the plan check. */
 export function codePath(slug: string): string | null {
@@ -10,7 +11,7 @@ export function codePath(slug: string): string | null {
 /** Unguessable URL of a template's Figma clipboard payload (paste = editable layers). Hand it out only after the plan check. */
 export function figmaPath(slug: string): string | null {
   const token = (paths as Record<string, string>)["figma:" + slug];
-  return token ? "/c/" + token + ".html" : null;
+  return token ? staticHtml("/c/" + token + ".html") : null;
 }
 
 /** Paid icon styles. Free plans get the stroke styles only, public at /icons/<style>.json. */

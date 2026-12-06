@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { HoverLink as Link } from "./hover-link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CIcon, type ChromeIconName } from "./chrome-icon";

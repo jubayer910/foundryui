@@ -1,4 +1,5 @@
 "use client";
+import { sharedJson } from "@/lib/shared-fetch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FreeMeter } from "./free-meter";
@@ -16,8 +17,8 @@ export function SignupCard() {
   useEffect(() => {
     let alive = true;
     Promise.all([
-      fetch("/api/site").then((r) => (r.ok ? r.json() : null)),
-      fetch("/api/usage", { credentials: "include" }).then((r) => (r.ok ? r.json() : null)),
+      sharedJson<{ signupCard?: Card | null }>("/api/site"),
+      sharedJson<{ user?: unknown }>("/api/usage"),
     ])
       .then(([site, usage]: [{ signupCard?: Card | null } | null, { user?: unknown } | null]) => {
         if (alive && site?.signupCard && !usage?.user) setCard(site.signupCard);

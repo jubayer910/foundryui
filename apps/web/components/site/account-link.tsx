@@ -1,6 +1,7 @@
 "use client";
-import Link from "next/link";
+import { HoverLink as Link } from "./hover-link";
 import { useEffect, useState } from "react";
+import { sharedJson } from "@/lib/shared-fetch";
 
 type State = { name: string; image?: string | null } | null | undefined;
 
@@ -12,13 +13,11 @@ export function AccountLink() {
   const [user, setUser] = useState<State>(undefined);
   const [admin, setAdmin] = useState(false);
   useEffect(() => {
-    if (user) fetch("/admin/me", { credentials: "include" }).then((r) => (r.ok ? r.json() : null)).then((d: { admin?: boolean } | null) => setAdmin(!!d?.admin)).catch(() => {});
+    if (user) sharedJson<{ admin?: boolean }>("/admin/me").then((d) => setAdmin(!!d?.admin));
   }, [user]);
   useEffect(() => {
-    fetch("/api/auth/get-session", { credentials: "include" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { user?: { name?: string; image?: string | null } } | null) => setUser(d?.user ? { name: d.user.name || "?", image: d.user.image ?? null } : null))
-      .catch(() => setUser(null));
+    // same /api/usage call as useViewer (shared), so the rail adds no session request of its own
+    sharedJson<{ user?: { name?: string; image?: string | null } | null }>("/api/usage").then((d) => setUser(d?.user ? { name: d.user.name || "?", image: d.user.image ?? null } : null));
   }, []);
   if (user === undefined) return <span className="h-7 w-16" aria-hidden="true" />;
   if (user)

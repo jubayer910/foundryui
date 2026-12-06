@@ -2,6 +2,7 @@
 import { useEffect, useState, createContext, useContext } from "react";
 import dark from "./dark-previews.json";
 import darkThumbs from "./dark-thumbs.json";
+import { staticHtml } from "./static-html";
 
 export type PreviewMode = "light" | "dark";
 const DARK = dark as Record<string, boolean>;
@@ -15,7 +16,7 @@ export const darkThumb = (slug: string) => THUMBS[slug] as string | undefined;
 
 /** Preview page for a slug in a mode; falls back to the light page when no dark one exists yet. */
 export const previewSrc = (system: string, slug: string, mode: PreviewMode) =>
-  `/library-preview/${system}/${slug}${mode === "dark" && hasDarkPreview(slug) ? ".dark" : ""}.html`;
+  staticHtml(`/library-preview/${system}/${slug}${mode === "dark" && hasDarkPreview(slug) ? ".dark" : ""}.html`);
 
 /** The site theme (light | dark), kept in sync with the theme switch. */
 export function useSiteTheme(): PreviewMode {

@@ -1,4 +1,5 @@
 "use client";
+import { sharedJson } from "@/lib/shared-fetch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -11,10 +12,7 @@ const planLabel = (p: string) => (p === "lifetime" ? "Lifetime" : p === "team" ?
 export function PlanCta({ href, label, pro }: { href: string; label: string; pro: boolean }) {
   const [plan, setPlan] = useState<string | null | undefined>(undefined);
   useEffect(() => {
-    fetch("/api/usage", { credentials: "include" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { paid?: boolean; plan?: string } | null) => setPlan(d?.paid ? d.plan ?? "pro" : null))
-      .catch(() => setPlan(null));
+    sharedJson<{ paid?: boolean; plan?: string }>("/api/usage").then((d) => setPlan(d?.paid ? d.plan ?? "pro" : null));
   }, []);
   if (plan) return <p className="flex h-9 items-center justify-center rounded-full bg-tile text-[13px] text-ink-2">Included in your {planLabel(plan)} plan</p>;
   // free items stay a sign-up prompt; Pro items wait for the plan check so a paid viewer never sees "Unlock"

@@ -1,4 +1,5 @@
 "use client";
+import { sharedJson } from "@/lib/shared-fetch";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { useViewer } from "@/lib/viewer";
@@ -26,10 +27,7 @@ function WelcomeStrip({ name, paid, agent }: { name: string; paid?: boolean; age
   useEffect(() => {
     if (paid !== false) return;
     let alive = true;
-    fetch("/api/site")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { deal?: { price: number } | null } | null) => alive && setDeal(d?.deal?.price ?? null))
-      .catch(() => {});
+    sharedJson<{ deal?: { price: number } | null }>("/api/site").then((d) => alive && setDeal(d?.deal?.price ?? null));
     return () => {
       alive = false;
     };

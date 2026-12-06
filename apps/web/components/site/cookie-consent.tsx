@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { HoverLink as Link } from "./hover-link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 /* Cookie consent. Google Analytics and Microsoft Clarity set cookies, so neither loads until the visitor

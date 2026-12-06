@@ -6,6 +6,7 @@ import { FrameworkSwitch, useFramework } from "./framework-switch";
 import { VueVote } from "./vue-vote";
 import { CIcon } from "./chrome-icon";
 import { darkThumb, hasDarkPreview, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
+import { staticHtml } from "@/lib/static-html";
 
 /**
  * Preview and code for a component generated from Figma, laid out like the hand-built workbench:
@@ -21,7 +22,7 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
   const mode = pick ?? site;
   const darkReady = src ? hasDarkPreview(slug) : !!darkThumb(slug);
   const dark = mode === "dark" && darkReady;
-  const shown = src && dark ? `/library-preview/${system}/${slug}.dark.html` : src;
+  const shown = src && dark ? staticHtml(`/library-preview/${system}/${slug}.dark.html`) : src && staticHtml(src);
   const [code, setCode] = useState<string | null>(null);
   const [locked, setLocked] = useState<null | "login_required" | "upgrade_required">(null);
   const [codeFw, setCodeFw] = useState(fw);

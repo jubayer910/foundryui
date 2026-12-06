@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HoverLink as Link } from "./hover-link";
 import { systems } from "@/lib/catalog";
 import { codeCount, entries } from "@/lib/library";
 import { HUBS } from "@/lib/hubs";

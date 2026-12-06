@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { HoverLink as Link } from "./hover-link";
 import { useState } from "react";
 import { CIcon } from "./chrome-icon";
 import { RailNav, type RailCounts, type RailHub, type RailSystem } from "./rail-nav";

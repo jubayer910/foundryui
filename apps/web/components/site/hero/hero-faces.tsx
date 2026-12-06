@@ -1,4 +1,5 @@
 "use client";
+import { sharedJson } from "@/lib/shared-fetch";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ed } from "@/lib/content/edit";
@@ -14,10 +15,7 @@ export function HeroFaces({ initial }: { initial: Face[] }) {
   const [faces, setFaces] = useState(initial);
   useEffect(() => {
     let alive = true;
-    fetch("/api/site")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { heroFaces?: Face[] } | null) => alive && d?.heroFaces && setFaces(d.heroFaces))
-      .catch(() => {});
+    sharedJson<{ heroFaces?: Face[] }>("/api/site").then((d) => alive && d?.heroFaces && setFaces(d.heroFaces));
     return () => {
       alive = false;
     };

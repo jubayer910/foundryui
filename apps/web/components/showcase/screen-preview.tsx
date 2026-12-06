@@ -6,6 +6,7 @@ import type { ShowcaseScreen } from "./data";
 import generated from "./generated.json";
 import dark from "@/lib/dark-previews.json";
 import { useSiteTheme } from "@/lib/preview-mode";
+import { staticHtml } from "@/lib/static-html";
 import { ensureFonts, loadMarkup } from "@/components/site/card-live";
 
 // The generated screens use Geist (the systems' typeface); the site itself runs on Inter.
@@ -79,7 +80,7 @@ export function ScreenPreview({ screen, eager = false }: { screen: ShowcaseScree
     if (!darkSlug || !near || !sized) return;
     let live = true;
     ensureFonts();
-    loadMarkup(`/library-preview/${screen.system}/${darkSlug}.dark.html`)
+    loadMarkup(staticHtml(`/library-preview/${screen.system}/${darkSlug}.dark.html`))
       .then((markup) => {
         const h = host.current;
         if (!live || !h) return;
