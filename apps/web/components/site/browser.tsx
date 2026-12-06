@@ -5,6 +5,7 @@ import type { Entry } from "@/lib/library";
 const coded = (e: Entry) => e.kind === "code" || !!e.qa;
 import { ItemCard } from "./item-card";
 import { CategoryTabs, FilterPanel, SmartSearch } from "./library-filters";
+import { RequestComponent } from "./request-component";
 
 type Sys = { slug: string; name: string; accent: string; live: boolean };
 type Sort = "featured" | "az" | "code";
@@ -356,13 +357,7 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           )}
         </>
       ) : (
-        <div className="mt-2 rounded-[8px] bg-tile px-6 py-16 text-center">
-          <p className="text-[14px] font-medium">{q.trim() ? <>Nothing matches “{q.trim()}” yet</> : "Nothing matches these filters yet"}</p>
-          <p className="mt-1 text-[13px] text-mute">Try a broader word such as chart, table or modal, or switch to all systems.</p>
-          <button onClick={() => { setQ(""); setCat("all"); setSys("all"); setKind("all"); setPlan("all"); setLimit(PAGE); }} className="btn-line mt-4">
-            Clear search and filters
-          </button>
-        </div>
+        <RequestComponent key={q} query={q} context={{ system: sys, category: cat }} onClear={() => { setQ(""); setCat("all"); setSys("all"); setKind("all"); setPlan("all"); setLimit(PAGE); }} />
       )}
     </div>
   );

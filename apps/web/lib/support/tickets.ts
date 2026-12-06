@@ -11,7 +11,7 @@ export const ticketInput = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   subject: z.string().trim().max(140).optional().default(""),
   message: z.string().trim().min(10, "Tell us a little more (10 characters or more).").max(5000),
-  source: z.enum(["form", "widget"]).default("form"),
+  source: z.enum(["form", "widget", "request"]).default("form"),
   /** honeypot: a hidden field people never fill in */
   website: z.string().optional().default(""),
 });

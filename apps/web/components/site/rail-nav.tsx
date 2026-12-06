@@ -133,9 +133,10 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
         onSubmit={(e) => {
           e.preventDefault();
           const words = q.trim();
-          // already on the library: hand the words to its grid (browser.tsx), which only reads ?q= on load
-          if (path === "/") window.dispatchEvent(new CustomEvent("ingot:search", { detail: words }));
-          else router.push(words ? "/?q=" + encodeURIComponent(words) : "/");
+          // Results open on /components (the library without the home hero, owner 2026-12-07). Already there: hand the
+          // words to its grid (browser.tsx), which only reads ?q= on load.
+          if (path === "/components") window.dispatchEvent(new CustomEvent("ingot:search", { detail: words }));
+          else router.push(words ? "/components?q=" + encodeURIComponent(words) : "/components");
           onNavigate?.();
         }}
       >

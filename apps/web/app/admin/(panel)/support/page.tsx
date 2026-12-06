@@ -17,13 +17,16 @@ export default async function AdminSupport({ searchParams }: PageProps<"/admin/s
   const q = await searchParams;
   const status = (STATUSES as readonly string[]).includes(sp(q.status)) ? sp(q.status) : "open";
   const search = sp(q.q).trim();
+  // ?source=request: component and icon requests from empty library searches (components/site/request-component.tsx)
+  const onlyRequests = sp(q.source) === "request";
   const open = sp(q.view);
   const db = await getDb();
   const T = schema.ticket;
   const w: SQL[] = [eq(T.status, status)];
+  if (onlyRequests) w.push(eq(T.source, "request"));
   if (search) w.push(or(like(T.email, `%${search}%`), like(T.subject, `%${search}%`), like(T.name, `%${search}%`))!);
   const [counts, tickets] = await Promise.all([
-    db.select({ status: T.status, n: count() }).from(T).groupBy(T.status),
+    db.select({ status: T.status, n: count() }).from(T).where(onlyRequests ? eq(T.source, "request") : undefined).groupBy(T.status),
     db.select().from(T).where(and(...w)).orderBy(status === "open" ? T.createdAt : desc(T.updatedAt)).limit(200),
   ]);
   const ids = tickets.map((t) => t.id);
@@ -42,7 +45,10 @@ export default async function AdminSupport({ searchParams }: PageProps<"/admin/s
       <AdminHead title="Inbox" info="Tickets from the widget, the contact form and email." />
       <Flash ok={q.ok} err={q.err} />
       <Toolbar>
-        <LinkTabs tabs={STATUSES.map((s) => ({ href: `/admin/support?status=${s}`, label: s[0].toUpperCase() + s.slice(1), count: c[s] ?? 0, on: s === status }))} />
+        <LinkTabs tabs={STATUSES.map((s) => ({ href: `/admin/support?status=${s}` + (onlyRequests ? "&source=request" : ""), label: s[0].toUpperCase() + s.slice(1), count: c[s] ?? 0, on: s === status }))} />
+        <Link href={onlyRequests ? `/admin/support?status=${status}` : `/admin/support?status=${status}&source=request`} aria-pressed={onlyRequests} className={"rounded-full px-3 py-1 text-[13px] " + (onlyRequests ? "bg-ink text-white" : "bg-chip text-ink-2")}>
+          Component requests
+        </Link>
         <form method="get" className="w-full sm:ml-auto sm:w-auto max-sm:order-first" role="search">
           <input type="hidden" name="status" value={status} />
           <label className="relative block w-full sm:w-[260px]">
@@ -59,7 +65,7 @@ export default async function AdminSupport({ searchParams }: PageProps<"/admin/s
           return (
             <li key={t.id}>
               <Link
-                href={`/admin/support?${new URLSearchParams({ status, ...(search ? { q: search } : {}), view: t.id }).toString()}`}
+                href={`/admin/support?${new URLSearchParams({ status, ...(search ? { q: search } : {}), ...(onlyRequests ? { source: "request" } : {}), view: t.id }).toString()}`}
                 scroll={false}
                 aria-current={t.id === open ? "true" : undefined}
                 className="flex flex-col gap-1 px-4 py-3 transition-colors duration-150 hover:bg-wash active:bg-wash aria-[current]:bg-tile sm:flex-row sm:items-center sm:gap-4"
@@ -67,7 +73,7 @@ export default async function AdminSupport({ searchParams }: PageProps<"/admin/s
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
                     <span className="truncate font-medium max-sm:text-[15px]">{t.subject}</span>
-                    <span className="shrink-0 text-[12px] text-faint max-sm:hidden">{t.source}</span>
+                    {t.source === "request" ? <Tag tone="warn">Request</Tag> : <span className="shrink-0 text-[12px] text-faint max-sm:hidden">{t.source}</span>}
                     <span className="ml-auto shrink-0 text-[13px] text-mute tabular-nums sm:hidden">{day(status === "open" ? t.createdAt : t.updatedAt).replace(/, \d{4}$/, "")}</span>
                   </span>
                   <span className="mt-0.5 block truncate text-[12px] text-mute max-sm:text-[13px]">{t.name ? `${t.name}, ${t.email}` : t.email}</span>

@@ -159,7 +159,7 @@ export const ticket = sqliteTable(
     subject: text("subject").notNull(),
     /** "open" | "answered" | "closed" */
     status: text("status").notNull().default("open"),
-    /** "widget" | "form" | "email" */
+    /** "widget" | "form" | "email" | "request" (a component or icon asked for from an empty library search) */
     source: text("source").notNull().default("form"),
     createdAt: ts("createdAt").notNull(),
     updatedAt: ts("updatedAt").notNull(),
