@@ -121,9 +121,14 @@ function engine() {
 
 /** Plays a preset. Call only from inside a user gesture (click / pointerdown handler). */
 export function playClickSound(name: SoundName) {
-  const e = engine();
-  if (!e) return;
-  SOUNDS[name].play(e.ctx, e.out, e.ctx.currentTime + 0.002, e.noise);
+  const play = () => {
+    const e = engine();
+    if (e) SOUNDS[name].play(e.ctx, e.out, e.ctx.currentTime + 0.002, e.noise);
+  };
+  if (ctx) return play();
+  // First press: building the AudioContext takes 100–200 ms of main thread, so do it after the click's paint
+  // (the page's user activation is still valid then) instead of inside the click, where it delayed every first click.
+  requestAnimationFrame(() => setTimeout(play, 0));
 }
 
 /** Visitor preference: localStorage "ingot:sound" = "on" | "off". Absent means the default. */

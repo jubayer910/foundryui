@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
  * Home hero background: an isometric ingot made of thin vertical streaks, indigo at the top dissolving into
  * particles, coral at the base. Same geometry and colours as the Figma frame "Hero · 2 · Ingot of streaks"
  * (UwaYzhrLo0wwH61PauTGSw, node 18:12432), drawn on one canvas in a 1440 × 709 design space.
- * Motion: streaks shimmer in 8 groups, particles rise and fade, the base glow breathes (CSS); it does not follow the cursor. Paused off-screen; drawn once and left still under prefers-reduced-motion.
+ * Motion: streaks shimmer in 8 groups, particles rise and fade, the base glow breathes (CSS); it does not follow the cursor. Paused off-screen, 30 fps, paths built once; drawn once and left still under prefers-reduced-motion.
  */
 
 const DW = 1440;
@@ -106,15 +106,26 @@ export function StreakIngot({ className = "", size }: { className?: string; size
     const topsGrad = (P: typeof C | typeof C_DARK) => grad(489, 756, [[0, P.indigo, 0.1], [0.5, P.indigo, 0.6], [1, P.violet, 0.9]]);
     const dotsGrad = (P: typeof C | typeof C_DARK) => grad(403, 692, [[0, P.indigo, 0], [0.55, P.indigo, 0.45], [1, P.navy, 0.9]]);
 
-    const strokeGroups = (segs: Seg[], style: CanvasGradient, base: number, t: number) => {
+    // one Path2D per shimmer group, built once: the loop then strokes 16 paths instead of walking ~thousands of segments 8× a frame
+    const paths = (segs: Seg[]) => {
+      const ps = Array.from({ length: 8 }, () => new Path2D());
+      for (const s of segs) { ps[s.g].moveTo(s.x, s.y1); ps[s.g].lineTo(s.x, s.y2); }
+      return ps;
+    };
+    const facePaths = paths(faces), topPaths = paths(tops);
+    let grads: { dark: boolean; f: CanvasGradient; t: CanvasGradient; d: CanvasGradient } | null = null;
+    const gradsFor = (dark: boolean) => {
+      if (!grads || grads.dark !== dark) { const P = dark ? C_DARK : C; grads = { dark, f: facesGrad(P), t: topsGrad(P), d: dotsGrad(P) }; }
+      return grads;
+    };
+
+    const strokeGroups = (ps: Path2D[], style: CanvasGradient, base: number, t: number) => {
       ctx.strokeStyle = style;
       ctx.lineWidth = 1;
       ctx.lineCap = "round";
       for (let g = 0; g < 8; g++) {
         ctx.globalAlpha = base * (still ? 1 : 0.78 + 0.22 * Math.sin(t * 0.0011 + g * 0.9));
-        ctx.beginPath();
-        for (const s of segs) if (s.g === g) { ctx.moveTo(s.x, s.y1); ctx.lineTo(s.x, s.y2); }
-        ctx.stroke();
+        ctx.stroke(ps[g]);
       }
       ctx.globalAlpha = 1;
     };
@@ -126,10 +137,10 @@ export function StreakIngot({ className = "", size }: { className?: string; size
       ctx.restore();
       ctx.save();
       const dark = isDark();
-      const P = dark ? C_DARK : C;
-      strokeGroups(faces, facesGrad(P), dark ? 0.9 : 0.7, t);
-      strokeGroups(tops, topsGrad(P), dark ? 0.8 : 0.55, t + 400);
-      ctx.fillStyle = dotsGrad(P);
+      const G = gradsFor(dark);
+      strokeGroups(facePaths, G.f, dark ? 0.9 : 0.7, t);
+      strokeGroups(topPaths, G.t, dark ? 0.8 : 0.55, t + 400);
+      ctx.fillStyle = G.d;
       for (const d of dots) {
         const rise = still ? 0 : ((t * 0.001 * d.speed + d.h0 / 60) % 1) * d.range;
         const y = d.base - d.h0 - rise;
@@ -140,8 +151,10 @@ export function StreakIngot({ className = "", size }: { className?: string; size
       ctx.restore();
     };
 
+    // the shimmer is slow, so 30 fps looks the same and halves the main-thread time
+    let last = -1e9;
     const loop = (t: number) => {
-      draw(t);
+      if (t - last >= 32) { last = t; draw(t); }
       if (visible) raf = requestAnimationFrame(loop);
     };
 
@@ -153,7 +166,7 @@ export function StreakIngot({ className = "", size }: { className?: string; size
     }
 
     const ro = new ResizeObserver(() => { fit(); if (still) draw(0); });
-    const onTheme = () => { if (still) draw(0); };
+    const onTheme = () => { grads = null; if (still) draw(0); };
     window.addEventListener("ingot-theme", onTheme);
     ro.observe(box);
     const io = new IntersectionObserver(([e]) => {

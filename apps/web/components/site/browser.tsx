@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewModeContext, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
 import type { Entry } from "@/lib/library";
 const coded = (e: Entry) => e.kind === "code" || !!e.qa;
@@ -53,10 +53,23 @@ function rnd(key: string, seed: number) {
  */
 function mixSystems(list: Entry[], part: RegExp, base: (e: Entry) => number, seed: number): Entry[] {
   // up to ±25% per item per day: neighbours trade places, a small part never jumps above a big chart
-  const weight = (e: Entry) => base(e) * (0.75 + 0.5 * rnd(e.slug, seed));
-  const parts = list.filter((e) => part.test(e.name));
+  // weights computed once per item (the hash used to run inside every sort comparison: ~60k hashes per filter)
+  const w = new Map<Entry, number>();
+  const weight = (e: Entry) => {
+    let v = w.get(e);
+    if (v === undefined) w.set(e, (v = base(e) * (0.75 + 0.5 * rnd(e.slug, seed))));
+    return v;
+  };
+  const parts: Entry[] = [];
   const by = new Map<string, Entry[]>();
-  for (const e of list) if (!part.test(e.name)) by.set(e.system, [...(by.get(e.system) ?? []), e]);
+  for (const e of list) {
+    if (part.test(e.name)) parts.push(e);
+    else {
+      const xs = by.get(e.system);
+      if (xs) xs.push(e);
+      else by.set(e.system, [e]);
+    }
+  }
   for (const xs of by.values()) xs.sort((a, b) => weight(b) - weight(a));
   const out: Entry[] = [];
   for (let i = 0; ; i++) {
@@ -111,8 +124,14 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   // the page is prerendered: start from the build day (matches the server HTML), then switch to today once mounted
   const [seed, setSeed] = useState(seedDay ?? today());
   useEffect(() => {
-    const t = setTimeout(() => setSeed(today()), 0);
+    // low priority and only when the day changed: re-sorting remounts every card, and doing it right after
+    // hydration stacked on top of the hydration work (multi-second frozen frame on slow devices)
+    const t = setTimeout(() => {
+      const d = today();
+      if (d !== seed) startTransition(() => setSeed(d));
+    }, 0);
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Light / Dark filter: which version of every preview to show (starts on the site theme)
   const siteTheme = useSiteTheme();
@@ -220,13 +239,18 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     return () => window.removeEventListener("keydown", k);
   }, []);
 
-  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  // The input and the tabs update at once; the grid follows from these deferred copies, so React can render the
+  // new cards in the background and drop a stale render when the next key arrives instead of freezing the field.
+  const dq = useDeferredValue(q);
+  const dcat = useDeferredValue(cat);
+  const words = dq.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const base = useMemo(
     () => entries.filter((e) => (sys === "all" || e.system === sys) && (plan === "all" || e.tier === plan) && (kind === "all" || (kind === "code" ? coded(e) : !coded(e))) && words.every((w) => e.text.includes(w) || e.category.toLowerCase().includes(w))),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [entries, sys, kind, plan, q],
+    [entries, sys, kind, plan, dq],
   );
   const shown = useMemo(() => {
+    const cat = dcat;
     const list = base.filter((e) => cat === "all" || e.category === cat);
     if (sort === "az") return [...list].sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "code") return [...list].sort((a, b) => Number(coded(b)) - Number(coded(a)));
@@ -242,8 +266,13 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     const head = showcase(list, part, seed);
     const taken = new Set(head.map((e) => e.slug));
     return [...head, ...mixSystems(list.filter((e) => !taken.has(e.slug)), part, weight, seed)];
-  }, [base, cat, sort, sys, words.length, seed]);
-  const count = (c: string) => (c === "all" ? base.length : base.filter((e) => e.category === c).length);
+  }, [base, dcat, sort, sys, words.length, seed]);
+  const counts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const e of base) m.set(e.category, (m.get(e.category) ?? 0) + 1);
+    return m;
+  }, [base]);
+  const count = (c: string) => (c === "all" ? base.length : counts.get(c) ?? 0);
   const cats = ["all", ...categories.filter((c) => base.some((e) => e.category === c))];
 
   useEffect(() => {

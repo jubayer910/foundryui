@@ -485,6 +485,8 @@ html[data-sheet] .admin-bottombar,
 @media (prefers-reduced-motion: reduce) {
   .illo * { animation: none !important; }
 }
+/* Loops run only while the illustration is on screen (components/site/illo-play.tsx sets data-play). */
+.illo:not([data-play]) * { animation-play-state: paused !important; }
 /* Hover scenes (H groups, class .hv): calm at rest, they act out their category while the
    card (.group) is hovered or holds keyboard focus. Transform and opacity only. */
 .illo .hv {

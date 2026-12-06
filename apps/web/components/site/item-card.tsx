@@ -1,7 +1,7 @@
 "use client";
 import { HoverLink as Link } from "./hover-link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import type { Entry } from "@/lib/library";
 import { pushRecent, toggleSaved, useLibrary } from "@/lib/local-library";
 import { Preview } from "./preview";
@@ -98,8 +98,12 @@ function ToolButton({ tip, aria, onClick, pressed, children }: { tip: string; ar
 
 const SYSTEM_NAMES: Record<string, string> = { loopo: "Loopo", mailpulse: "MailPulse", auton: "Auton", axon: "Axon", veriq: "Veriq", vantage: "Vantage", montra: "Montra", spendix: "Spendix", abotix: "Abotix" };
 
-/** Library card: the preview is the product. Quick actions on hover let people copy without opening. */
-export function ItemCard({ item }: { item: Entry }) {
+/**
+ * Library card: the preview is the product. Quick actions on hover let people copy without opening.
+ * Memoised: the grid re-renders on scroll (sticky bar), paging and every filter change, and each card holds a
+ * live preview, so re-rendering 48-144 unchanged cards made clicks and typing lag (Dec 2026, lead report).
+ */
+export const ItemCard = memo(function ItemCard({ item }: { item: Entry }) {
   const router = useRouter();
   const mode = usePreviewMode();
   const [note, setNote] = useState<string | null>(null);
@@ -258,4 +262,4 @@ export function ItemCard({ item }: { item: Entry }) {
       </div>
     </div>
   );
-}
+});

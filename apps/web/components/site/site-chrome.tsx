@@ -1,4 +1,5 @@
 "use client";
+import { IlloPlay } from "./illo-play";
 import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { SupportWidget } from "./support-widget";
@@ -29,7 +30,13 @@ export function SiteChrome({ rail, mobileBar, children }: { rail: ReactNode; mob
     w[`ga-disable-${GA_ID}`] = true;
     if (typeof w.clarity === "function" || typeof w.gtag === "function") window.location.reload();
   }, [admin]);
-  if (admin) return <>{children}</>;
+  if (admin)
+    return (
+      <>
+        {children}
+        <IlloPlay />
+      </>
+    );
   return (
     <>
       <AnnouncementBar />
@@ -44,6 +51,7 @@ export function SiteChrome({ rail, mobileBar, children }: { rail: ReactNode; mob
       <TrackBeacon />
       <CookieConsent />
       <ContentPatch />
+      <IlloPlay />
     </>
   );
 }
