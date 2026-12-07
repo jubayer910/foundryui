@@ -18,7 +18,7 @@ const DARK_STAGE = { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #26
  * window, since a whole 1300px dashboard shrunk to 280px is unreadable.
  * Dark site theme → the component's dark preview on the dark stage, as ItemCard does.
  */
-export function CategoryPreview({ system, slug, alt, crop, frame = false, index = 0 }: { system: string; slug: string; alt: string; crop?: number; frame?: boolean; index?: number }) {
+export function CategoryPreview({ system, slug, alt, crop, frame = false, animate = true, index = 0 }: { system: string; slug: string; alt: string; crop?: number; frame?: boolean; animate?: boolean; index?: number }) {
   const mode = usePreviewMode();
   const dark = mode === "dark" && hasDarkPreview(slug);
   const src = previewSrc(system, slug, dark ? "dark" : "light");
@@ -35,8 +35,8 @@ export function CategoryPreview({ system, slug, alt, crop, frame = false, index 
   // numbers count up, then a cursor tries a control; staggered per tile so the grid doesn't move in lockstep
   useEffect(() => {
     const el = stage.current;
-    return el ? attachLiveAnim(el, 300 + index * 220) : undefined;
-  }, [index]);
+    return el && animate ? attachLiveAnim(el, 300 + index * 220) : undefined;
+  }, [index, animate]);
 
   // the padded area the component may fill
   useEffect(() => {
@@ -89,7 +89,7 @@ export function CategoryPreview({ system, slug, alt, crop, frame = false, index 
       ref={stage}
       data-light-stage={dark ? undefined : ""}
       data-theme={dark ? "dark" : undefined}
-      className={"relative block h-[236px] overflow-hidden rounded-[14px] p-[26px] transition-colors duration-150 " + (dark ? "" : "bg-tile group-hover:bg-chip")}
+      className={"relative block h-[256px] overflow-hidden rounded-[14px] p-[22px] transition-colors duration-150 " + (dark ? "" : "bg-tile group-hover:bg-chip")}
       style={dark ? DARK_STAGE : surfaceStyle(system)}
     >
       <span ref={box} role="img" aria-label={alt} className="relative flex size-full items-center justify-center">
@@ -104,7 +104,10 @@ export function CategoryPreview({ system, slug, alt, crop, frame = false, index 
             />
           </span>
         ) : (
-          <span className="relative block shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100" style={{ width: (size?.w ?? 0) * scale, height: (size?.h ?? 0) * scale }}>
+          <span
+            className={"relative block shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100" + (frame ? " overflow-hidden rounded-[6px]" : "")}
+            style={{ width: (size?.w ?? 0) * scale, height: (size?.h ?? 0) * scale, boxShadow: frame ? (dark ? "0 0 0 1px #262626" : "0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 14px rgb(0 0 0 / 0.06)") : undefined }}
+          >
             <div
               ref={host}
               aria-hidden="true"

@@ -173,7 +173,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <div id="plans" data-billing={pb.monthly ? "monthly" : "yearly"} className="group/plans mt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {!pb.settings.plans.showPro ? <span /> : pb.monthly ? <BillingToggle save={maxSave} /> : <p className="text-[13px] text-ink-2" {...ed("pricing.billed-yearly-cancel-any-time")}>Billed yearly. Cancel any time.</p>}
-          <p className="text-[12px] text-mute" {...ed("pricing.prices-in-usd-7-day")}>Prices in USD. 7-day refund on every paid plan.</p>
         </div>
 
         {offer && (
@@ -307,18 +306,19 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="faq-h">
-        <h2 id="faq-h" className="text-[13px] font-medium" {...ed("pricing.faq.h")}>
+      {/* a narrow centred column (owner, 2026-12-08: the full-width rows were too wide to read) */}
+      <section className="mx-auto mt-14 max-w-[720px]" aria-labelledby="faq-h">
+        <h2 id="faq-h" className="text-[24px] font-medium leading-[1.15] tracking-[-0.03em]" {...ed("pricing.faq.h")}>
           Questions
         </h2>
-        <div className="mt-3 border-t border-hair">
+        <div className="mt-5 border-t border-hair">
           {questions.map(([q, a]) => (
             <details key={q} className="group border-b border-hair">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 text-[13px] font-medium">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-[14px] font-medium">
                 <span {...ed(`pricing.faq.${faqId(q)}.q`)}>{q}</span>
                 <Icon name="plus" size={14} className="shrink-0 text-mute transition-transform group-open:rotate-45 motion-reduce:transition-none" />
               </summary>
-              <p className="pb-3 pr-8 text-[13px] leading-snug text-mute" {...ed(`pricing.faq.${faqId(q)}.a`)}>{a}</p>
+              <p className="pb-4 pr-8 text-[13px] leading-[1.55] text-mute" {...ed(`pricing.faq.${faqId(q)}.a`)}>{a}</p>
             </details>
           ))}
         </div>
