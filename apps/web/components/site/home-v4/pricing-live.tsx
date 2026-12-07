@@ -6,7 +6,7 @@ import { sharedJson } from "@/lib/shared-fetch";
 import { pppPrice } from "@/lib/ppp";
 import { usePppDiscount } from "@/lib/use-ppp-offer";
 import { useViewer } from "@/lib/viewer";
-import { DealCountdown } from "@/components/site/deal-countdown";
+import { ChipCountdown } from "@/components/site/deal-countdown";
 import { NotPaidOnly } from "@/components/site/viewer-gate";
 
 /**
@@ -283,15 +283,20 @@ export function LifetimeLive({ initial, o, rule }: { initial: PlanBook; o: LiveO
     <>
       <Price value={usd(shown)} unit="once" strike={strike} dark />
       {running && (book.deal!.showTimer && book.deal!.endsAt ? true : book.deal!.showSpots) && (
-        <p className="mt-1 text-[13px] leading-[18px] text-[#fff]/60">
-          {book.deal!.showTimer && book.deal!.endsAt ? <DealCountdown endsAt={book.deal!.endsAt} prefix="Deal ends in" onEnd={() => setTimeout(() => router.refresh(), 400)} /> : null}
-          {book.deal!.showTimer && book.deal!.endsAt && book.deal!.showSpots ? ", " : null}
+        // the countdown in the top bar's white chips (owner, 2026-12-08), a size down to sit under the price
+        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[12px] leading-[18px] text-[#fff]/60">
+          {book.deal!.showTimer && book.deal!.endsAt ? (
+            <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1.5">
+              <span className="whitespace-nowrap">Deal ends in</span>
+              <ChipCountdown key={book.deal!.endsAt} endsAt={book.deal!.endsAt} onEnd={() => setTimeout(() => router.refresh(), 400)} />
+            </span>
+          ) : null}
           {book.deal!.showSpots ? (
             <span className="tabular-nums">
               {book.deal!.left.toLocaleString("en-US")} of {book.deal!.total.toLocaleString("en-US")} spots left
             </span>
           ) : null}
-        </p>
+        </div>
       )}
       <div className="mt-7">
         <Slot card="lifetime" dark>
