@@ -304,7 +304,7 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   return (
     <div>
       <div ref={anchor} aria-hidden="true" />
-      <div data-stuck={stuck} className="sticky top-[49px] z-20 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur border-b border-transparent transition-colors data-[stuck=true]:border-hair-2 sm:-mx-6 sm:px-6 lg:top-0">
+      <div data-stuck={stuck} className="sticky top-[calc(49px+var(--bar-h,0px))] z-20 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur border-b border-transparent transition-colors data-[stuck=true]:border-hair-2 sm:-mx-6 sm:px-6 lg:top-[var(--bar-h,0px)]">
       <div className="flex items-start gap-2">
         <SmartSearch
           inputRef={input}

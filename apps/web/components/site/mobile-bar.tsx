@@ -12,7 +12,7 @@ import { ThemeToggle } from "./theme-toggle";
 export function MobileBar({ systems, counts, hubs }: { systems: RailSystem[]; counts?: RailCounts; hubs?: RailHub[] }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="sticky top-0 z-30 border-b border-hair bg-white/90 backdrop-blur lg:hidden">
+    <div className="sticky top-[var(--bar-h,0px)] z-30 border-b border-hair bg-white/90 backdrop-blur lg:hidden">
       <div className="flex h-12 items-center justify-between px-4">
         <Link href="/" aria-label="Ingot UI home">
           <Logo animated />

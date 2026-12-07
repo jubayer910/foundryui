@@ -100,7 +100,7 @@ export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, in
 
   return (
     <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-      <aside className="flex flex-col gap-4 lg:sticky lg:top-5 lg:self-start">
+      <aside className="flex flex-col gap-4 lg:sticky lg:top-[calc(1.25rem+var(--bar-h,0px))] lg:self-start">
         {facts}
         <div className="flex flex-col gap-1.5">
           <button className="btn-ink w-full !justify-start !px-3" onClick={() => run("copy_code")} disabled={busy !== null}>

@@ -52,7 +52,7 @@ export const railHubs: RailHub[] = HUBS.map((h) => ({
 
 export function Rail() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col border-r border-hair px-3 py-4 lg:flex">
+    <aside className="sticky top-[var(--bar-h,0px)] hidden h-[calc(100dvh-var(--bar-h,0px))] w-[232px] shrink-0 flex-col border-r border-hair px-3 py-4 lg:flex">
       <div className="mb-6 flex items-center justify-between px-2">
         <Link href="/" aria-label="Ingot UI home">
           <Logo animated />

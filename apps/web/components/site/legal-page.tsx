@@ -15,7 +15,7 @@ export function LegalPage({ title, sub, sections, edit }: { title: string; sub: 
       <PageHead edit={edit} title={title} sub={sub} />
       <div className="mt-6 grid gap-10 lg:grid-cols-[180px_1fr]">
         <aside className="hidden lg:block">
-          <nav className="sticky top-5 flex flex-col text-[13px]" aria-label="On this page">
+          <nav className="sticky top-[calc(1.25rem+var(--bar-h,0px))] flex flex-col text-[13px]" aria-label="On this page">
             {sections.map((s) => (
               <a key={s.id} href={"#" + s.id} className="rounded-[6px] px-2 py-1 leading-snug text-mute hover:bg-tile hover:text-ink">{s.h}</a>
             ))}

@@ -77,6 +77,23 @@ export function AnnouncementBar() {
   const msgs = paid ? all.filter((m) => !DEALISH.test(m.text + " " + (m.deal ? (site?.announcement?.tail ?? "") : "")) && !(m.deal && site?.deal)) : all;
   const [i, setI] = useState(0);
   const paused = useRef(false);
+  // The bar stays on top while scrolling (owner, 2026-12-08, like jiggicons). Its height goes to --bar-h so the
+  // other sticky things (rail, mobile bar, filter bars) sit below it; 0 when the bar is gone.
+  const stick = useCallback((el: HTMLDivElement | null) => {
+    const root = document.documentElement;
+    // anchor jumps (#pricing) land below the bar too
+    const set = (h: number) => {
+      root.style.setProperty("--bar-h", h + "px");
+      root.style.scrollPaddingTop = h ? h + "px" : "";
+    };
+    if (!el) return set(0);
+    const ro = new ResizeObserver(() => set(el.offsetHeight));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      set(0);
+    };
+  }, []);
   useEffect(() => {
     if (msgs.length < 2) return;
     const t = setInterval(() => {
@@ -88,7 +105,7 @@ export function AnnouncementBar() {
   if (!site?.announcement || hidden || !msgs.length) return null;
   const m = msgs[i % msgs.length];
   return (
-    <div onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
+    <div ref={stick} className="sticky top-0 z-40" onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
       <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} ppp={pppOff && site.planPrices && !site.deal && site.announcement.countdown ? { discount: pppOff, prices: site.planPrices } : null} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
         try {
           localStorage.setItem("ingot:bar", barKey(site.announcement!));

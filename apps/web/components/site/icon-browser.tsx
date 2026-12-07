@@ -93,7 +93,7 @@ export function IconBrowser({ initialQuery = "" }: { initialQuery?: string }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_1fr]">
-      <aside className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
+      <aside className="min-w-0 lg:sticky lg:top-[calc(6rem+var(--bar-h,0px))] lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
         <p className="eyebrow mb-3 hidden lg:block">Categories</p>
         <ul className="no-scrollbar fade-end flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
           {[["All", meta?.length ?? 0] as [string, number], ...cats].map(([c, n]) => (
@@ -108,7 +108,7 @@ export function IconBrowser({ initialQuery = "" }: { initialQuery?: string }) {
       </aside>
 
       <div className="min-w-0">
-        <div className="sticky top-14 z-10 -mx-1 mb-4 flex flex-wrap items-center gap-3 bg-paper/90 px-1 py-2 backdrop-blur">
+        <div className="sticky top-[calc(3.5rem+var(--bar-h,0px))] z-10 -mx-1 mb-4 flex flex-wrap items-center gap-3 bg-paper/90 px-1 py-2 backdrop-blur">
           <label className="field-pill flex h-11 min-w-0 flex-1 basis-full items-center gap-2.5 rounded-[12px] bg-card px-3.5 shadow-[inset_0_0_0_1px_var(--color-hair-2)] xl:basis-0 xl:min-w-[240px]">
             <Icon name="search" size={16} className="text-mute" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${meta ? meta.length.toLocaleString("en-US") : "16,000+"} icons, e.g. invoice`} className="w-full bg-transparent text-[14px] placeholder:text-faint" aria-label="Search icons" />

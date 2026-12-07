@@ -6,7 +6,6 @@ import { sharedJson } from "@/lib/shared-fetch";
 import { pppPrice } from "@/lib/ppp";
 import { usePppDiscount } from "@/lib/use-ppp-offer";
 import { useViewer } from "@/lib/viewer";
-import { ChipCountdown } from "@/components/site/deal-countdown";
 import { NotPaidOnly } from "@/components/site/viewer-gate";
 
 /**
@@ -274,6 +273,15 @@ export function LifetimeLive({ initial, o, rule }: { initial: PlanBook; o: LiveO
   const router = useRouter();
   const closed = book.lifetime === null;
   const running = !closed && !!book.deal;
+  // the card shows no timer, but still swaps to the full price the moment the deal ends while the page is open
+  const endsAt = running ? book.deal!.endsAt : null;
+  useEffect(() => {
+    if (!endsAt) return;
+    const left = new Date(endsAt).getTime() - Date.now();
+    if (left <= 0 || left > 2_000_000_000) return; // setTimeout's limit is ~24.8 days
+    const t = setTimeout(() => router.refresh(), left + 400);
+    return () => clearTimeout(t);
+  }, [endsAt, router]);
   // regional pricing never applies to the deal price, the same as /pricing and the hero button
   const regional = off > 0 && !closed && !running;
   const shown = closed ? book.lifetimeAfter : regional ? pppPrice(book.lifetime!, { discount: off }) : book.lifetime!;
@@ -282,21 +290,11 @@ export function LifetimeLive({ initial, o, rule }: { initial: PlanBook; o: LiveO
   return (
     <>
       <Price value={usd(shown)} unit="once" strike={strike} dark />
-      {running && (book.deal!.showTimer && book.deal!.endsAt ? true : book.deal!.showSpots) && (
-        // the countdown in the top bar's white chips (owner, 2026-12-08), a size down to sit under the price
-        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[12px] leading-[18px] text-[#fff]/60">
-          {book.deal!.showTimer && book.deal!.endsAt ? (
-            <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1.5">
-              <span className="whitespace-nowrap">Deal ends in</span>
-              <ChipCountdown key={book.deal!.endsAt} endsAt={book.deal!.endsAt} onEnd={() => setTimeout(() => router.refresh(), 400)} />
-            </span>
-          ) : null}
-          {book.deal!.showSpots ? (
-            <span className="tabular-nums">
-              {book.deal!.left.toLocaleString("en-US")} of {book.deal!.total.toLocaleString("en-US")} spots left
-            </span>
-          ) : null}
-        </div>
+      {/* no countdown on the card (owner, 2026-12-08): the top bar carries it; the real spots count stays when it's on */}
+      {running && book.deal!.showSpots && (
+        <p className="mt-2 text-[12px] leading-[18px] text-[#fff]/60 tabular-nums">
+          {book.deal!.left.toLocaleString("en-US")} of {book.deal!.total.toLocaleString("en-US")} spots left
+        </p>
       )}
       <div className="mt-7">
         <Slot card="lifetime" dark>

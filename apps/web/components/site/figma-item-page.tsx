@@ -53,7 +53,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
   return (
     <div className="max-w-[1400px]">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-5 lg:self-start">
+        <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[calc(1.25rem+var(--bar-h,0px))] lg:self-start">
           <div>
             <nav className="flex items-center gap-1 text-[12px] text-mute" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-ink">Components</Link>
