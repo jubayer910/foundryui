@@ -18,7 +18,7 @@ import { HomeFooter } from "./footer";
 
 /**
  * Home page v4, in the owner's Figma order (file efvgIldqsQLd6AtXUFGUJd, page "Home v4 · Sidebar", frame 2060:7211):
- * hero, agent strip, MCP, components, wall of love, categories, free, complete screens, comparison, pricing, FAQ,
+ * hero, agent strip, components, MCP (owner, 2026-12-08: components second), wall of love, categories, free, complete screens, comparison, pricing, FAQ,
  * community, newsletter, final CTA, footer.
  */
 export function HomePageV4() {
@@ -31,8 +31,8 @@ export function HomePageV4() {
         <ShowcaseBand />
         <FeatureRow />
       </div>
-      <HomeMcp />
       <HomeComponents />
+      <HomeMcp />
       <HomeWall />
       <HomeCategories />
       <HomeFree />
