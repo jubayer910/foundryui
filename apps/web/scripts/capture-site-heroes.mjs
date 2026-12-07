@@ -38,6 +38,11 @@ export const SITES = {
   refine: "https://refine.dev",
   "base-ui": "https://base-ui.com",
   radix: "https://www.radix-ui.com",
+  // email marketing platforms (their reporting pages)
+  "mailchimp-reports": "https://mailchimp.com/features/reports-and-analytics/",
+  "klaviyo-reporting": "https://www.klaviyo.com/features/reporting",
+  "brevo-email": "https://www.brevo.com/features/email-marketing/",
+  "hubspot-analytics": "https://www.hubspot.com/products/marketing/analytics",
   // chart libraries
   echarts: "https://echarts.apache.org/en/index.html",
   chartjs: "https://www.chartjs.org",
@@ -87,6 +92,14 @@ for (const id of ids) {
     for (const el of document.querySelectorAll("body *")) {
       const s = getComputedStyle(el);
       if ((s.position === "fixed" || s.position === "sticky") && /cookie|consent|gdpr/i.test((el.id || "") + " " + (el.className?.toString?.() || "") + " " + (el.textContent || "").slice(0, 300)) && el.getBoundingClientRect().top > 200) el.style.display = "none"; // hide, never remove: frameworks own these nodes
+    }
+    // common consent managers (OneTrust, Cookiebot, Osano): hide, don't accept
+    document.querySelectorAll("#onetrust-consent-sdk, #onetrust-banner-sdk, #CybotCookiebotDialog, .osano-cm-window").forEach((e) => (e.style.display = "none"));
+    // anything fixed at the bottom of the first screen that talks about cookies or consent
+    for (const y of [880, 820, 760]) {
+      let el = document.elementFromPoint(720, y), top = null;
+      while (el && el !== document.body) { if (getComputedStyle(el).position === "fixed") top = el; el = el.parentElement; }
+      if (top && /cookie|consent|privacy/i.test(top.textContent || "")) top.style.display = "none";
     }
     // our own shot: no dev badge and no dated promo bar
     if (location.hostname === "localhost" || location.hostname === "ingotui.com") {

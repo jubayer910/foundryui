@@ -142,5 +142,21 @@
  "framer-mcp": {
   "url": "https://www.framer.com/developers/mcp",
   "at": "2026-12-04"
+ },
+ "mailchimp-reports": {
+  "url": "https://mailchimp.com/features/reports-and-analytics/",
+  "at": "2026-12-07"
+ },
+ "klaviyo-reporting": {
+  "url": "https://www.klaviyo.com/features/reporting",
+  "at": "2026-12-07"
+ },
+ "brevo-email": {
+  "url": "https://www.brevo.com/features/email-marketing/",
+  "at": "2026-12-07"
+ },
+ "hubspot-analytics": {
+  "url": "https://www.hubspot.com/products/marketing/analytics",
+  "at": "2026-12-07"
  }
 }
