@@ -180,7 +180,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
 
       <div id="plans" data-billing={pb.monthly ? "monthly" : "yearly"} className="group/plans mt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {pb.monthly ? <BillingToggle save={maxSave} /> : <p className="text-[13px] text-ink-2" {...ed("pricing.billed-yearly-cancel-any-time")}>Billed yearly. Cancel any time.</p>}
+          {!pb.settings.plans.showPro ? <span /> : pb.monthly ? <BillingToggle save={maxSave} /> : <p className="text-[13px] text-ink-2" {...ed("pricing.billed-yearly-cancel-any-time")}>Billed yearly. Cancel any time.</p>}
           <p className="text-[12px] text-mute" {...ed("pricing.prices-in-usd-7-day")}>Prices in USD. 7-day refund on every paid plan.</p>
         </div>
 
@@ -321,7 +321,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
                 <th className="px-4 py-2.5 font-normal" scope="col">
                   <span className="sr-only" {...ed("pricing.feature")}>Feature</span>
                 </th>
-                {["Free", "Pro", "Lifetime"].map((h) => (
+                {/* the Pro column only while Pro is on sale (admin → Pricing & deal → Plans) */}
+                {["Free", "Pro", "Lifetime"].filter((h) => h !== "Pro" || pb.settings.plans.showPro).map((h) => (
                   <th key={h} scope="col" className="px-4 py-2.5 font-medium text-ink" {...edv("pricing", h)}>
                     {h}
                   </th>
@@ -334,7 +335,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
                   <th scope="row" className="px-4 py-2.5 text-left font-normal text-mute" {...edv("pricing", r[0])}>
                     {r[0]}
                   </th>
-                  {r.slice(1).map((c, i) => (
+                  {r.slice(1).filter((_, i) => i !== 1 || pb.settings.plans.showPro).map((c, i) => (
                     <td key={i} className="px-4 py-2.5">
                       {c || <span className="text-faint" {...ed("pricing.not-included")}>Not included</span>}
                     </td>

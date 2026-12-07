@@ -1,5 +1,5 @@
 import { Hi, type HiName } from "./pricing-icons";
-import { FreeLive, LifetimeLive, ProLive, TeamLifetimeLive, type LiveOpts, type PlanBook } from "./pricing-live";
+import { FreeLive, LifetimeLive, LiveGrid, ProLive, TeamLifetimeLive, type LiveOpts, type PlanBook } from "./pricing-live";
 import type { PriceBook } from "@/lib/plans";
 import { STATS } from "@/lib/seo";
 import { entries } from "@/lib/library";
@@ -45,8 +45,14 @@ const PLANS: Plan[] = [
           { icon: "plug-socket", t: "MCP server, 50 calls a day" },
         ],
       },
-      { h: "In Figma", rows: [{ icon: "figma", t: "Copy to Figma as real layers" }] },
-      { h: "Licence", rows: [{ icon: "user", t: "Personal and non-commercial use" }] },
+      {
+        h: "In Figma",
+        rows: [{ icon: "figma", t: "Copy to Figma as real layers" }],
+      },
+      {
+        h: "Licence",
+        rows: [{ icon: "user", t: "Personal and non-commercial use" }],
+      },
     ],
   },
   {
@@ -60,7 +66,10 @@ const PLANS: Plan[] = [
         h: "In your code",
         rows: [
           { icon: "plug-socket", t: "Unlimited MCP with your agent" },
-          { icon: "checkmark-badge-01", t: "Every component checked against Figma" },
+          {
+            icon: "checkmark-badge-01",
+            t: "Every component checked against Figma",
+          },
           { icon: "source-code", t: "Pro code on every component page" },
         ],
       },
@@ -78,7 +87,10 @@ const PLANS: Plan[] = [
           { icon: "briefcase-01", t: "Client and commercial work" },
         ],
       },
-      { h: "Billing", rows: [{ icon: "cancel-circle", t: "Cancel any time from Account" }] },
+      {
+        h: "Billing",
+        rows: [{ icon: "cancel-circle", t: "Cancel any time from Account" }],
+      },
     ],
   },
   {
@@ -147,6 +159,9 @@ function Features({ plan }: { plan: Plan }) {
   );
 }
 
+/** Grid columns for n plan cards (the same rule as LiveGrid in pricing-live.tsx, which is a client file). */
+const gridCols = (n: number) => (n >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : n === 3 ? "md:grid-cols-3" : n === 2 ? "md:grid-cols-2" : "");
+
 /** The live-price seed for the client cards, from the server's price book. */
 export function planBook(pb: PriceBook): PlanBook {
   const d = pb.settings.display;
@@ -162,7 +177,16 @@ export function planBook(pb: PriceBook): PlanBook {
     lifetimeAfter: pb.settings.prices.lifetimeAfter,
     lifetimeStrikeMode: d.lifetimeStrike,
     lifetimeStrikeCustom: d.strike.lifetime,
-    deal: pb.dealActive ? { price: pb.settings.prices.lifetimeDeal, left: pb.deal.left, total: pb.deal.total, endsAt: pb.deal.endsAt, showSpots: pb.deal.showSpots, showTimer: pb.deal.showTimer } : null,
+    deal: pb.dealActive
+      ? {
+          price: pb.settings.prices.lifetimeDeal,
+          left: pb.deal.left,
+          total: pb.deal.total,
+          endsAt: pb.deal.endsAt,
+          showSpots: pb.deal.showSpots,
+          showTimer: pb.deal.showTimer,
+        }
+      : null,
   };
 }
 
@@ -182,7 +206,10 @@ function teamPlan(seats: number): Plan {
           { icon: "mail-01", t: "Add people by email from Account, Team" },
         ],
       },
-      { h: "Licence", rows: [{ icon: "briefcase-01", t: "Client and commercial work" }] },
+      {
+        h: "Licence",
+        rows: [{ icon: "briefcase-01", t: "Client and commercial work" }],
+      },
       {
         h: "Support",
         rows: [
@@ -200,44 +227,67 @@ function teamPlan(seats: number): Plan {
  * #team-lifetime links, monthly Pro behind its billing toggle (`billing`), the Team Lifetime card when switched on
  * and the deal rule under the Lifetime button.
  */
-export function PricingCards({ pb, opts, anchors = false, team = false, billing = false, dealRule, className = "" }: { pb: PriceBook; opts: LiveOpts; anchors?: boolean; team?: boolean; billing?: boolean; dealRule?: string; className?: string }) {
+export function PricingCards({
+  pb,
+  opts,
+  anchors = false,
+  team = false,
+  billing = false,
+  dealRule,
+  className = "",
+}: {
+  pb: PriceBook;
+  opts: LiveOpts;
+  anchors?: boolean;
+  team?: boolean;
+  billing?: boolean;
+  dealRule?: string;
+  className?: string;
+}) {
   // monthly Pro needs the page's billing toggle (/pricing); without it the card sells yearly only
   const book = { ...planBook(pb), ...(billing ? {} : { proMonthly: null }) };
-  // the cards admin → Pricing & deal → Plans has switched on; Free always shows
-  const shown: Plan[] = PLANS.filter((p) => p.key === "free" || (p.key === "pro" ? pb.settings.plans.showPro : pb.settings.plans.showLifetime)).map((p) =>
-    p.key === "pro" && book.proMonthly !== null ? { ...p, line: "One person, cancel any time." } : p,
-  );
-  if (team && pb.settings.plans.showTeamLifetime) shown.push(teamPlan(book.teamLifetimeSeats));
-  const cols = shown.length >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : shown.length === 3 ? "md:grid-cols-3" : shown.length === 2 ? "md:grid-cols-2" : "";
-  return (
-    <div className={"grid gap-x-4 gap-y-12 " + cols + " " + className}>
-      {shown.map((p) => {
-        const dark = p.key === "lifetime";
-        return (
-          <div key={p.key} id={anchors ? (p.key === "team" ? "team-lifetime" : p.key) : undefined} className="flex min-w-0 scroll-mt-6 flex-col gap-7">
-            <div className={"flex flex-col rounded-[24px] p-6 " + (dark ? "bg-[#111] text-[#fff] [:root[data-theme=dark]_&]:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]" : "bg-tile text-ink")}>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h3 id={anchors ? (p.key === "team" ? "team-lifetime" : p.key) + "-h" : undefined} className="text-[28px] font-medium leading-8 tracking-[-0.02em]">{p.name}</h3>
-                {dark && <span className="rounded-full bg-[#fff]/[.14] px-2.5 py-1 text-[13px] font-medium leading-[18px]">Pay once</span>}
-                {p.key === "team" && <span className="rounded-full bg-chip px-2.5 py-1 text-[13px] font-medium leading-[18px] tabular-nums">{book.teamLifetimeSeats} seats</span>}
-              </div>
-              <p className={"text-[15px] leading-6 " + (dark ? "text-[#fff]/60" : "text-ink/60")}>{p.line}</p>
-              <div className="mt-9">
-                {p.key === "free" ? (
-                  <FreeLive />
-                ) : p.key === "pro" ? (
-                  <ProLive initial={book} o={opts} />
-                ) : p.key === "lifetime" ? (
-                  <LifetimeLive initial={book} o={opts} rule={dealRule} />
-                ) : (
-                  <TeamLifetimeLive initial={book} o={opts} />
-                )}
-              </div>
-            </div>
-            <Features plan={p} />
+  const card = (p: Plan) => {
+    const dark = p.key === "lifetime";
+    return (
+      <div key={p.key} id={anchors ? (p.key === "team" ? "team-lifetime" : p.key) : undefined} className="flex min-w-0 scroll-mt-6 flex-col gap-7">
+        <div className={"flex flex-col rounded-[24px] p-6 " + (dark ? "bg-[#111] text-[#fff] [:root[data-theme=dark]_&]:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]" : "bg-tile text-ink")}>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h3 id={anchors ? (p.key === "team" ? "team-lifetime" : p.key) + "-h" : undefined} className="text-[28px] font-medium leading-8 tracking-[-0.02em]">
+              {p.name}
+            </h3>
+            {dark && <span className="rounded-full bg-[#fff]/[.14] px-2.5 py-1 text-[13px] font-medium leading-[18px]">Pay once</span>}
+            {p.key === "team" && <span className="rounded-full bg-chip px-2.5 py-1 text-[13px] font-medium leading-[18px] tabular-nums">{book.teamLifetimeSeats} seats</span>}
           </div>
-        );
-      })}
-    </div>
-  );
+          <p className={"text-[15px] leading-6 " + (dark ? "text-[#fff]/60" : "text-ink/60")}>{p.line}</p>
+          <div className="mt-9">
+            {p.key === "free" ? (
+              <FreeLive />
+            ) : p.key === "pro" ? (
+              <ProLive initial={book} o={opts} />
+            ) : p.key === "lifetime" ? (
+              <LifetimeLive initial={book} o={opts} rule={dealRule} />
+            ) : (
+              <TeamLifetimeLive initial={book} o={opts} />
+            )}
+          </div>
+        </div>
+        <Features plan={p} />
+      </div>
+    );
+  };
+  const withLine = (p: Plan) => (p.key === "pro" && book.proMonthly !== null ? { ...p, line: "One person, cancel any time." } : p);
+  const flags = {
+    pro: pb.settings.plans.showPro,
+    lifetime: pb.settings.plans.showLifetime,
+    team: pb.settings.plans.showTeamLifetime,
+  };
+  const on = (k: Plan["key"]) => k === "free" || flags[k];
+  // every card this grid can show (Team only where the page asks for it)
+  const all: Plan[] = [...PLANS.map(withLine), ...(team ? [teamPlan(book.teamLifetimeSeats)] : [])];
+  // the prerendered home can't trust build-time switches: it renders every card and the browser keeps the ones
+  // admin → Pricing & deal → Plans has on (/api/site plans). /pricing is per request, so the server filters.
+  if (opts.live) return <LiveGrid cards={all.map((p) => ({ key: p.key, node: card(p) }))} initial={flags} className={"grid gap-x-4 gap-y-12 " + className} />;
+  const shown = all.filter((p) => on(p.key));
+  const cols = gridCols(shown.length);
+  return <div className={"grid gap-x-4 gap-y-12 " + cols + " " + className}>{shown.map((p) => card(p))}</div>;
 }

@@ -33,6 +33,9 @@ export async function GET() {
       lifetime: { price: book.lifetime ?? book.settings.prices.lifetimeAfter, after: book.settings.prices.lifetimeAfter },
       // Pro yearly list price (before regional pricing): the prerendered home pricing cards read it live
       proYearly: book.proYearly,
+      // which plan cards are on sale (admin → Pricing & deal → Plans): the prerendered home filters its cards by this
+      plans: { pro: book.settings.plans.showPro, lifetime: book.settings.plans.showLifetime, team: book.settings.plans.showTeamLifetime },
+      teamLifetime: { price: book.teamLifetime, strike: book.settings.display.strike.teamLifetime, seats: book.teamLifetimeSeats },
       // Lifetime on sale at all (the home hero's Buy Lifetime button hides when it is closed)
       lifetimeOpen: book.lifetime !== null,
       // Only while the deal is really on sale (enabled, spots left, before the end date).

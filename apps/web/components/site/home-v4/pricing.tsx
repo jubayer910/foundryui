@@ -36,7 +36,7 @@ export async function HomePricing() {
         </div>
       </div>
 
-      <PricingCards pb={pb} opts={{ live: true }} className="mt-10" />
+      <PricingCards pb={pb} opts={{ live: true }} team className="mt-10" />
     </Section>
   );
 }

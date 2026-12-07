@@ -39,21 +39,48 @@ export type PlanBook = {
   lifetimeAfter: number;
   lifetimeStrikeMode: "after" | "custom" | "none";
   lifetimeStrikeCustom: number;
-  deal: { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean } | null;
+  deal: {
+    price: number;
+    left: number;
+    total: number;
+    endsAt: string | null;
+    showSpots: boolean;
+    showTimer: boolean;
+  } | null;
 };
 
 type Site = {
   lifetime?: { price: number; after: number };
   lifetimeOpen?: boolean;
-  deal?: { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean } | null;
+  deal?: {
+    price: number;
+    left: number;
+    total: number;
+    endsAt: string | null;
+    showSpots: boolean;
+    showTimer: boolean;
+  } | null;
   /** read when /api/site exposes it; until then the server book's Pro price is used */
   proYearly?: number;
+  /** which plan cards admin → Pricing & deal → Plans has on (Free always shows) */
+  plans?: { pro: boolean; lifetime: boolean; team: boolean };
+  teamLifetime?: { price: number; strike: number; seats: number };
 };
 
 type Card = "free" | "pro" | "lifetime";
-const NAME: Record<string, string> = { free: "Free", pro: "Pro", team: "Team", lifetime: "Lifetime" };
+const NAME: Record<string, string> = {
+  free: "Free",
+  pro: "Pro",
+  team: "Team",
+  lifetime: "Lifetime",
+};
 // same as components/site/plan-slot.tsx: Team counts as Pro, Lifetime covers Pro and Free
-const COVERS: Record<string, Card[]> = { free: ["free"], pro: ["free", "pro"], team: ["free", "pro"], lifetime: ["free", "pro", "lifetime"] };
+const COVERS: Record<string, Card[]> = {
+  free: ["free"],
+  pro: ["free", "pro"],
+  team: ["free", "pro"],
+  lifetime: ["free", "pro", "lifetime"],
+};
 
 /** The live book: server values first, then /api/site once it answers. */
 function useBook(initial: PlanBook, live: boolean): PlanBook {
@@ -74,20 +101,56 @@ function useBook(initial: PlanBook, live: boolean): PlanBook {
     proYearly: typeof site.proYearly === "number" && site.proYearly > 0 ? site.proYearly : initial.proYearly,
     lifetime: !open ? null : (deal?.price ?? site.lifetime?.price ?? initial.lifetime),
     lifetimeAfter: site.lifetime?.after ?? initial.lifetimeAfter,
+    ...(site.teamLifetime
+      ? {
+          teamLifetime: site.teamLifetime.price,
+          teamLifetimeStrike: site.teamLifetime.strike,
+          teamLifetimeSeats: site.teamLifetime.seats,
+        }
+      : {}),
     deal,
   };
+}
+
+/** Grid columns for n plan cards (pricing-cards.tsx keeps the same rule for the server grid). */
+function gridCols(n: number) {
+  return n >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : n === 3 ? "md:grid-cols-3" : n === 2 ? "md:grid-cols-2" : "";
+}
+
+type Flags = { pro: boolean; lifetime: boolean; team: boolean };
+
+/**
+ * The prerendered home's plan grid: every card is in the HTML, and the browser keeps the ones admin has switched on
+ * (/api/site plans), so a build-time setting never shows a hidden plan.
+ */
+export function LiveGrid({ cards, initial, className }: { cards: { key: "free" | "pro" | "lifetime" | "team"; node: ReactNode }[]; initial: Flags; className: string }) {
+  const [flags, setFlags] = useState<Flags>(initial);
+  useEffect(() => {
+    let alive = true;
+    sharedJson<Site>("/api/site").then((d) => alive && d?.plans && setFlags(d.plans));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const shown = cards.filter((c) => c.key === "free" || flags[c.key]);
+  return <div className={gridCols(shown.length) + " " + className}>{shown.map((c) => c.node)}</div>;
 }
 
 /** ?ppp=IN on localhost stands in for the country, the same as on /pricing (checkout ignores it in production). */
 const noSub = () => () => {};
 function useDevPpp() {
-  return useSyncExternalStore(noSub, () => location.search.match(/[?&]ppp=([A-Za-z]{2})/)?.[1] ?? null, () => null);
+  return useSyncExternalStore(
+    noSub,
+    () => location.search.match(/[?&]ppp=([A-Za-z]{2})/)?.[1] ?? null,
+    () => null,
+  );
 }
 
 const usd = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 
 const PRICE = "text-[36px] font-medium leading-[1.06] tracking-[-0.04em] tabular-nums sm:text-[44px]";
-const BTN = "inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium leading-6 transition-[background-color,transform] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50";
+const BTN =
+  "inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium leading-6 transition-[background-color,transform] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50";
 const BTN_INK = BTN + " bg-ink text-on-ink hover:bg-ink-hover";
 // the Lifetime card stays #111 in both themes, so its button stays white
 const BTN_WHITE = BTN + " bg-[#fff] text-[#0a0a0a] hover:bg-[#fff]/90";
@@ -223,7 +286,11 @@ export function LifetimeLive({ initial, o, rule }: { initial: PlanBook; o: LiveO
         <p className="mt-1 text-[13px] leading-[18px] text-[#fff]/60">
           {book.deal!.showTimer && book.deal!.endsAt ? <DealCountdown endsAt={book.deal!.endsAt} prefix="Deal ends in" onEnd={() => setTimeout(() => router.refresh(), 400)} /> : null}
           {book.deal!.showTimer && book.deal!.endsAt && book.deal!.showSpots ? ", " : null}
-          {book.deal!.showSpots ? <span className="tabular-nums">{book.deal!.left.toLocaleString("en-US")} of {book.deal!.total.toLocaleString("en-US")} spots left</span> : null}
+          {book.deal!.showSpots ? (
+            <span className="tabular-nums">
+              {book.deal!.left.toLocaleString("en-US")} of {book.deal!.total.toLocaleString("en-US")} spots left
+            </span>
+          ) : null}
         </p>
       )}
       <div className="mt-7">
@@ -246,13 +313,14 @@ export function LifetimeLive({ initial, o, rule }: { initial: PlanBook; o: LiveO
   );
 }
 
-/** Team Lifetime: one payment for a set number of seats. Server values only (shown on /pricing, which is per request). */
+/** Team Lifetime: one payment for a set number of seats. On the prerendered home the price refreshes from /api/site. */
 export function TeamLifetimeLive({ initial, o }: { initial: PlanBook; o: LiveOpts }) {
   const off = useOff(o);
-  const full = initial.teamLifetime;
+  const book = useBook(initial, !!o.live);
+  const full = book.teamLifetime;
   // checkout applies the regional code to teamLifetime, deal or not (same as the old /pricing card)
   const shown = pppPrice(full, off > 0 ? { discount: off } : null);
-  const strike = off > 0 ? usd(full) : initial.teamLifetimeStrike > shown ? usd(initial.teamLifetimeStrike) : null;
+  const strike = off > 0 ? usd(full) : book.teamLifetimeStrike > shown ? usd(book.teamLifetimeStrike) : null;
   return (
     <>
       <Price value={usd(shown)} unit="once" strike={strike} />
