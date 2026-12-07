@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { LoveCard } from "@/components/site/love-card";
 import { findPost } from "@/lib/wall-of-love";
-import { PageHero } from "@/components/site/hero/page-hero";
 import { Suspense } from "react";
 import Link from "next/link";
 import { JsonLd, ORG_ID, abs, faqLd, pageMeta } from "@/lib/seo";
@@ -10,13 +9,15 @@ import { FIGMA_TOTAL } from "@/lib/figma-library";
 import { dealAudience, dealEndText, dealRule, getPriceBook, usd, yearlySaving, type PriceBook } from "@/lib/plans";
 import { IlloTile } from "@/components/site/illo";
 import { PricingCards } from "@/components/site/home-v4/pricing-cards";
+import { ComparisonTable } from "@/components/site/home-v4/comparison";
+import { Chip } from "@/components/site/home-v4/pricing";
 import { Icon } from "@/registry/components/icons";
 import iconStats from "@/lib/icon-stats.json";
 import { PricingNotice } from "./notice";
 import { BillingToggle } from "./billing-toggle";
 import { Payback } from "./payback";
 import { TEMPLATES } from "@/components/site/templates/data";
-import { entries, getFigmaItem } from "@/lib/library";
+import { getFigmaItem } from "@/lib/library";
 import { ed, edv } from "@/lib/content/edit";
 import { headers } from "next/headers";
 import { countryFrom, pppOffer } from "@/lib/ppp";
@@ -98,21 +99,6 @@ const TABLE = (pb: PriceBook): [string, string, string, string][] => [
   ["Commercial use", "", "Yes", "Yes"],
 ];
 
-/** Ingot vs two kits, from their own pricing pages (Nov 2026). "+" = they list it (with a check), else muted text. */
-const VERSUS: [string, string, string, string][] = [
-  ["React code", "every component", "+separate $349", "+included"],
-  ["Figma", "matched one to one", "+separate $129", "not listed"],
-  ["Icons", fmt(iconStats.line) + ", " + iconStats.styles + " styles", "+4,600+, separate $59", "not listed"],
-  ["Charts", fmt(entries.filter((e) => e.category === "Charts").length) + " dashboard charts", "+line and bar", "not listed"],
-  ["Design systems", String(systems.length), "+1", "+theme generator"],
-  ["MCP for AI agents", "code and Figma", "not listed", "+included"],
-  ["Paste into Figma", "real layers, most components", "not listed", "not listed"],
-];
-const VS = [
-  { name: "Ingot UI Lifetime", logo: "/icon.svg", price: "", note: "One payment, everything", href: "" },
-  { name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$537", note: "Three separate purchases", href: "https://www.untitledui.com/pricing" },
-  { name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One license", href: "https://shadcnstudio.com/pricing" },
-];
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const pb = await getPriceBook();
@@ -122,7 +108,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const offer = pppOffer(pb.settings.ppp, countryFrom(await headers(), devPpp));
   // quotes and buyer faces from admin → Wall of love
   const wall = pb.settings.wall;
-  const quote = findPost(wall, wall.pricingQuote);
   const strip = wall.pricingStrip.map((id) => findPost(wall, id)).filter((p): p is NonNullable<typeof p> => !!p);
   const questions = faq(pb);
   const lifeClosed = pb.lifetime === null;
@@ -167,13 +152,20 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           faqLd(questions.map(([q, a]) => ({ q, a }))),
         ]}
       />
-      <PageHero width={1180}
-        edit="pricing"
-        art="pricing"
-        title="Pricing"
-        sub="Start free. Go Pro, or pay once with Lifetime."
-        aside={quote ? <LoveCard p={quote} variant="cover" /> : undefined}
-      />
+      {/* the home page's pricing title (owner, 2026-12-08): one line, the two chips on the right */}
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-4 sm:pt-8">
+        <h1 id="page-title" className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] sm:text-[32px]">
+          One price, every system
+        </h1>
+        <div className="flex flex-wrap gap-2">
+          <Chip href="/refund" icon="money-receive-02">
+            7-day refund
+          </Chip>
+          <Chip href="/pricing#team" icon="user">
+            Team plans
+          </Chip>
+        </div>
+      </header>
       <Suspense fallback={null}>
         <PricingNotice labels={labels} />
       </Suspense>
@@ -225,44 +217,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="worth-h">
-        <h2 id="worth-h" className="text-[13px] font-medium" {...ed("pricing.worth.h")}>
-          What the same thing costs elsewhere
+      {/* the home page's comparison tray, in its detailed form (owner, 2026-12-08) */}
+      <section className="mt-14" aria-labelledby="worth-h">
+        <h2 id="worth-h" className="text-[24px] font-medium leading-[1.15] tracking-[-0.03em]">
+          Everything, in one purchase
         </h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {VS.map((c, ci) => (
-            <div key={c.name} className={"card flex flex-col p-4 " + (ci === 0 ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "")}>
-              <div className="flex items-center gap-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.logo} alt="" width={20} height={20} className="size-5 shrink-0 rounded-[5px] object-contain" />
-                <span className="text-[13px] font-medium" {...edv("pricing", c.name)}>{c.name}</span>
-              </div>
-              <p className="mt-3 text-[24px] font-medium tracking-[-0.02em] tabular-nums">{ci === 0 ? usd(lifeNow) : c.price}</p>
-              <p className="text-[12px] text-mute" {...edv("pricing", c.note)}>{c.note}</p>
-              <ul className="mt-4 flex flex-1 flex-col gap-2 border-t border-hair pt-4">
-                {VERSUS.map((r) => {
-                  const v = r[ci + 1];
-                  const has = ci === 0 || v.startsWith("+");
-                  return (
-                    <li key={r[0]} className={"flex items-start gap-2 text-[12.5px] leading-snug " + (has ? (ci === 0 ? "text-ink" : "text-ink-2") : "text-faint")}>
-                      <Icon name={has ? "check" : "x"} size={14} className={"mt-0.5 shrink-0 " + (has ? (ci === 0 ? "" : "text-mute") : "")} />
-                      <span>
-                        <span className={has && ci === 0 ? "font-medium" : ""} {...edv("pricing", r[0])}>{r[0]}</span>
-                        {(ci === 0 ? v : has ? v.slice(1) : "") && <span className="text-mute">{": " + (ci === 0 ? v : v.slice(1))}</span>}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              {c.href && (
-                <a href={c.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-3 text-[11.5px] text-faint underline underline-offset-2 hover:text-ink" {...ed("pricing.source")}>
-                  Source
-                </a>
-              )}
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 text-[11.5px] text-faint" {...ed("pricing.one-person-pay-once-from")}>One person, pay once. From each pricing page, November 2026. A cross means their pricing page doesn&rsquo;t list it.</p>
+        <ComparisonTable detailed fallback={lifeNow} className="mt-6" />
       </section>
 
       <section id="team" aria-labelledby="team-h" className="card mt-12 flex scroll-mt-6 flex-wrap items-center gap-4 p-5">

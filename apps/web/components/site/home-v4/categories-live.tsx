@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ensureFonts, loadMarkup } from "@/components/site/card-live";
 import { surfaceStyle } from "@/lib/system-surface";
 import { hasDarkPreview, previewSrc, usePreviewMode } from "@/lib/preview-mode";
+import { attachLiveAnim } from "./live-anim";
 
 /** Stage behind dark previews, as on the library cards: the dark page grey, so the components' #161616 cards stand off it. */
 const DARK_STAGE = { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #262626" };
@@ -17,7 +18,7 @@ const DARK_STAGE = { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #26
  * window, since a whole 1300px dashboard shrunk to 280px is unreadable.
  * Dark site theme → the component's dark preview on the dark stage, as ItemCard does.
  */
-export function CategoryPreview({ system, slug, alt, crop }: { system: string; slug: string; alt: string; crop?: number }) {
+export function CategoryPreview({ system, slug, alt, crop, frame = false, index = 0 }: { system: string; slug: string; alt: string; crop?: number; frame?: boolean; index?: number }) {
   const mode = usePreviewMode();
   const dark = mode === "dark" && hasDarkPreview(slug);
   const src = previewSrc(system, slug, dark ? "dark" : "light");
@@ -28,6 +29,14 @@ export function CategoryPreview({ system, slug, alt, crop }: { system: string; s
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [ready, setReady] = useState<string | null>(null);
   const [room, setRoom] = useState<{ w: number; h: number } | null>(null);
+  const stage = useRef<HTMLSpanElement>(null);
+
+  // the same build-in loop as the "Real components" cards (live-anim.ts): bars grow, lines draw, rows stagger,
+  // numbers count up, then a cursor tries a control; staggered per tile so the grid doesn't move in lockstep
+  useEffect(() => {
+    const el = stage.current;
+    return el ? attachLiveAnim(el, 300 + index * 220) : undefined;
+  }, [index]);
 
   // the padded area the component may fill
   useEffect(() => {
@@ -72,28 +81,31 @@ export function CategoryPreview({ system, slug, alt, crop }: { system: string; s
 
   const scale = size && room ? (crop ? crop : Math.min(1, room.w / size.w, room.h / size.h)) : 0;
   const shown = ready === src && scale > 0;
+  // a cropped component narrower than the window sits centred; a wide page keeps its top-left corner
+  const cropLeft = crop && size && room ? Math.max(0, (room.w - size.w * crop) / 2) : 0;
 
   return (
     <span
+      ref={stage}
       data-light-stage={dark ? undefined : ""}
       data-theme={dark ? "dark" : undefined}
-      className={"block h-[236px] overflow-hidden rounded-[14px] p-[26px] transition-colors duration-150 " + (dark ? "" : "bg-tile group-hover:bg-chip")}
+      className={"relative block h-[236px] overflow-hidden rounded-[14px] p-[26px] transition-colors duration-150 " + (dark ? "" : "bg-tile group-hover:bg-chip")}
       style={dark ? DARK_STAGE : surfaceStyle(system)}
     >
       <span ref={box} role="img" aria-label={alt} className="relative flex size-full items-center justify-center">
         {crop ? (
-          // template: a framed window onto the page's top-left
-          <span className="relative block size-full overflow-hidden rounded-[8px]" style={{ boxShadow: dark ? "0 0 0 1px #262626" : "0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 14px rgb(0 0 0 / 0.06)" }}>
-            <span
+          // a window onto the top of a big component (framed for full-page templates)
+          <span className="relative block size-full overflow-hidden rounded-[8px]" style={frame ? { boxShadow: dark ? "0 0 0 1px #262626" : "0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 14px rgb(0 0 0 / 0.06)" } : undefined}>
+            <div
               ref={host}
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 origin-top-left"
-              style={{ width: "max-content", transform: `scale(${scale})`, opacity: shown ? 1 : 0, transition: "opacity .2s" }}
+              className="pointer-events-none absolute top-0 origin-top-left"
+              style={{ width: "max-content", left: cropLeft, transform: `scale(${scale})`, opacity: shown ? 1 : 0, transition: "opacity .2s" }}
             />
           </span>
         ) : (
           <span className="relative block shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100" style={{ width: (size?.w ?? 0) * scale, height: (size?.h ?? 0) * scale }}>
-            <span
+            <div
               ref={host}
               aria-hidden="true"
               className="pointer-events-none absolute left-0 top-0 origin-top-left"

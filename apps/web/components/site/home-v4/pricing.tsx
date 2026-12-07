@@ -9,7 +9,7 @@ import { getPriceBook } from "@/lib/plans";
  * The home page is prerendered, so the cards refresh their prices in the browser (`live`).
  */
 
-function Chip({ href, icon, children }: { href: string; icon: HiName; children: string }) {
+export function Chip({ href, icon, children }: { href: string; icon: HiName; children: string }) {
   return (
     <Link href={href} className="inline-flex h-[34px] items-center gap-1.5 rounded-full bg-chip pl-3 pr-3.5 text-[13px] font-medium leading-[18px] text-ink transition-colors duration-150 hover:bg-chip-2">
       <Hi name={icon} size={16} />

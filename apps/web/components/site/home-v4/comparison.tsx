@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { entries } from "@/lib/library";
+import iconStats from "@/lib/icon-stats.json";
 import { systems } from "@/lib/catalog";
 import { Logo } from "../logo";
 import { FigmaGlyph, ReactGlyph } from "../item-card";
@@ -18,7 +19,7 @@ const SYSTEMS = systems.length;
 
 type Mark = "yes" | "no";
 type Cell = { mark: Mark; text: string };
-type Row = { label: string; icon?: ReactNode; ingot: string; untitled: Cell; shadcn: Cell };
+type Row = { label: string; icon?: ReactNode; ingot: string; untitled: Cell; shadcn: Cell; /** second line under the Ingot cell, shown on /pricing */ more?: string };
 
 const yes = (text: string): Cell => ({ mark: "yes", text });
 const no: Cell = { mark: "no", text: "not listed" };
@@ -29,18 +30,18 @@ const TailwindGlyph = () => (
 );
 
 const ROWS: Row[] = [
-  { label: "React code", icon: <><ReactGlyph size={16} /><TailwindGlyph /></>, ingot: "every component", untitled: yes("separate $349"), shadcn: yes("included") },
-  { label: "Figma", icon: <span className="flex w-4 justify-center"><FigmaGlyph size={16} /></span>, ingot: "matched one to one", untitled: yes("separate $129"), shadcn: no },
-  { label: "Icons", ingot: "16,395, 6 styles", untitled: yes("4,600+, separate $59"), shadcn: no },
-  { label: "Charts", ingot: `${CHARTS.toLocaleString("en-US")} dashboard charts`, untitled: yes("line and bar"), shadcn: no },
-  { label: "Design systems", ingot: String(SYSTEMS), untitled: yes("1"), shadcn: yes("theme generator") },
-  { label: "MCP for AI agents", ingot: "code and Figma", untitled: no, shadcn: yes("included") },
-  { label: "Paste into Figma", icon: <span className="flex w-4 justify-center"><FigmaGlyph size={16} /></span>, ingot: "real layers, most components", untitled: no, shadcn: no },
+  { label: "React code", icon: <><ReactGlyph size={16} /><TailwindGlyph /></>, ingot: "every component", untitled: yes("separate $349"), shadcn: yes("included"), more: "React + Tailwind v4, copy or add with the CLI" },
+  { label: "Figma", icon: <span className="flex w-4 justify-center"><FigmaGlyph size={16} /></span>, ingot: "matched one to one", untitled: yes("separate $129"), shadcn: no, more: "A Figma library per system, checked against the code" },
+  { label: "Icons", ingot: `${iconStats.line.toLocaleString("en-US")} in ${iconStats.styles} styles`, untitled: yes("4,600+, separate $59"), shadcn: no, more: "Stroke, solid, bulk, duotone and twotone" },
+  { label: "Charts", ingot: `${CHARTS.toLocaleString("en-US")} dashboard charts`, untitled: yes("line and bar"), shadcn: no, more: "Bars, lines, donuts, funnels, heatmaps and more" },
+  { label: "Design systems", ingot: String(SYSTEMS), untitled: yes("1"), shadcn: yes("theme generator"), more: "Each with its own look, in light and dark" },
+  { label: "MCP for AI agents", ingot: "code and Figma", untitled: no, shadcn: yes("included"), more: "Claude Code, Cursor or any MCP client" },
+  { label: "Paste into Figma", icon: <span className="flex w-4 justify-center"><FigmaGlyph size={16} /></span>, ingot: "real layers, most components", untitled: no, shadcn: no, more: "Copy on the site, paste as editable layers" },
 ];
 
 const OTHERS = [
-  { key: "untitled" as const, name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$537", note: "Three separate purchases" },
-  { key: "shadcn" as const, name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One license" },
+  { key: "untitled" as const, name: "Untitled UI", logo: "/logos/untitled-ui.png", price: "$537", note: "Three separate purchases", href: "https://www.untitledui.com/pricing" },
+  { key: "shadcn" as const, name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One license", href: "https://shadcnstudio.com/pricing" },
 ];
 
 /** Hugeicons tick-02 / minus-sign, 12px at 1.5 stroke. */
@@ -80,7 +81,19 @@ const DIV_LAST = LINE + " before:left-0 before:right-8";
 export function HomeComparison() {
   return (
     <Section id="home-compare" title="Everything, in one purchase">
-      <div className="-mx-4 mt-10 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0">
+      <ComparisonTable />
+    </Section>
+  );
+}
+
+/**
+ * The comparison tray. `detailed` (the /pricing version): a second line of detail under every Ingot cell,
+ * a source link under each other kit's price, and the note on where the figures come from.
+ */
+export function ComparisonTable({ detailed = false, fallback = 99, className = "mt-10" }: { detailed?: boolean; fallback?: number; className?: string }) {
+  return (
+    <>
+      <div className={"-mx-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] sm:-mx-6 sm:px-6 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0 " + className}>
         <div className="relative min-w-[880px] rounded-[20px] bg-tile py-2 shadow-[inset_0_0_0_1px_var(--color-hair)]">
           {/* the raised Ingot column, 7px wider than its cells on the left and 5px on the right */}
           <div
@@ -107,7 +120,7 @@ export function HomeComparison() {
                     <span className="text-[13px] font-medium leading-[18px] text-ink/55">Lifetime</span>
                   </span>
                   <span className="mt-2.5 block text-[28px] font-medium leading-8 tracking-[-0.02em] text-ink tabular-nums">
-                    <LifetimePrice fallback={99} />
+                    <LifetimePrice fallback={fallback} />
                   </span>
                   <span className="mt-2.5 block text-[12px] leading-[16.8px] text-ink/50">One payment, everything</span>
                 </th>
@@ -120,6 +133,11 @@ export function HomeComparison() {
                     </span>
                     <span className="mt-2.5 block text-[28px] font-medium leading-8 tracking-[-0.02em] text-ink/85 tabular-nums">{o.price}</span>
                     <span className="mt-2.5 block text-[12px] leading-[16.8px] text-ink/50">{o.note}</span>
+                    {detailed && (
+                      <a href={o.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-block text-[12px] leading-[16.8px] text-ink/40 underline underline-offset-2 hover:text-ink">
+                        Their pricing page
+                      </a>
+                    )}
                   </th>
                 ))}
               </tr>
@@ -133,11 +151,12 @@ export function HomeComparison() {
                       {r.label}
                     </span>
                   </th>
-                  <td className={"h-16 whitespace-nowrap py-5 pl-7 pr-1 " + DIV_MID}>
-                    <span className="flex items-center gap-3 text-[15px] font-medium leading-6 text-ink">
+                  <td className={"h-16 py-5 pl-7 pr-3 " + DIV_MID}>
+                    <span className="flex items-center gap-3 whitespace-nowrap text-[15px] font-medium leading-6 text-ink">
                       <Badge kind="ingot" />
                       {r.ingot}
                     </span>
+                    {detailed && r.more && <span className="mt-1 block pl-8 text-[12.5px] leading-[18px] text-ink/50">{r.more}</span>}
                   </td>
                   {OTHERS.map((o, i) => {
                     const c = r[o.key];
@@ -164,6 +183,11 @@ export function HomeComparison() {
           </table>
         </div>
       </div>
-    </Section>
+      {detailed && (
+        <p className="mt-3 text-[12px] leading-[16.8px] text-ink/45">
+          One person, pay once. Their figures are from each pricing page, November 2026; &ldquo;not listed&rdquo; means their pricing page doesn&rsquo;t list it.
+        </p>
+      )}
+    </>
   );
 }
