@@ -103,10 +103,10 @@ const rebrand = (s) =>
 // page headers, navigation) and small rows keep their bare look. Figma is not changed yet (owner will do it).
 const SURFACE = {
   loopo: { background: "#fefefe", borderRadius: "24px", boxShadow: "inset 0 0 0 1.1px #eaeaea", padding: 23 },
-  auton: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #eff1f2, 0px 2px 4px 0px rgba(0, 0, 0, 0.02)", padding: 17 },
+  auton: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #eff1f2", padding: 17 },
   mailpulse: { background: "#ffffff", borderRadius: "12.8px", boxShadow: "inset 0 0 0 0.9px #ededed", padding: 16 },
   axon: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #ededed", padding: 19 },
-  veriq: { background: "#ffffff", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #e8e8e8, 0px 12px 28px -8px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.05)", padding: 21 },
+  veriq: { background: "#ffffff", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #e8e8e8", padding: 21 },
   vantage: { background: "#232323", borderRadius: "10px", boxShadow: "inset 0 0 0 1px #2e2e2e", padding: 16 },
   montra: { background: "#fefefe", borderRadius: "11px", boxShadow: "inset 0 0 0 0.9px #ededed", padding: 16 },
   spendix: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #e2e8f0", padding: 16 },
@@ -149,6 +149,58 @@ function addSurface(code, sys, slug, card = SURFACE[sys]) {
   return code.slice(0, start) + `    <div ${SURFACE_MARK}="" style={${style}}>\n  ` + body + "\n    </div>" + code.slice(end);
 }
 
+// --- flat cards (owner, 2026-12-07): component cards carry no outer drop shadow, like Axon's: a fill and an inset
+// hairline only. Strips the outer shadows from the outermost card (and the card inside an Ingot surface), keeping inset
+// hairlines and inner shadows, spread-only rings (outside borders, focus rings), small controls and atoms, and every
+// floating overlay (menus, popovers, modals, drawers, toasts, tooltips, floating bars and widgets), which needs its shadow.
+// Figma still has the shadows (owner will fix Figma later).
+const OVERLAY_CATS = new Set(["Modals", "Menus", "Popovers", "Drawers", "Atoms"]);
+const CARD_CATS = new Set(["Cards and panels", "KPI and stats", "Tables and lists"]);
+const OVERLAY_NAME = /(?:^|-)(?:menu|submenu|popover|modal|drawer|toast|tooltip|dialog|picker|peek|hover-card|dropdown|switcher|notifications|search-results|bulk-action-bar|unsaved|save-bar|copilot|chat|command|palette|filter|select|lightbox|flyout|combobox|autocomplete|pill|zoom-controls?|format-toolbar|confirm|minimap|reset-link|sign-in|signup|login)(?:-|$)/;
+const splitTop = (s) => { const o = []; let d = 0, cur = ""; for (const ch of s) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && !d) { o.push(cur.trim()); cur = ""; } else cur += ch; } if (cur.trim()) o.push(cur.trim()); return o; };
+/** an outer shadow with an offset or a blur (a drop shadow), not a spread-only ring */
+const isDrop = (p) => !/^inset\b/.test(p) && (p.replace(/rgba?\([^)]*\)|#\w+/g, "").match(/-?[\d.]+(?:px)?/g) || []).slice(0, 3).some((v) => parseFloat(v) !== 0);
+/** The code with its card's outer drop shadow removed, or null when there is none to remove. */
+function flattenRoot(code, slug) {
+  const it = ITEM.get(slug);
+  const name = slug.replace(/-\d+$/, "");
+  // the Ingot card surface (addSurface) is always flat; the component's own root only when it is a card, not an overlay
+  const own = !!it && !OVERLAY_CATS.has(it.category) && !OVERLAY_NAME.test(name) && (it.h ?? 0) >= 44 && (it.w ?? 0) >= 120;
+  const fnAt = code.search(/^export function /m);
+  if (fnAt < 0) return null;
+  const open = code.indexOf("  return (\n", fnAt);
+  if (open < 0) return null;
+  let at = open + "  return (\n".length;
+  const lines = [];
+  for (let i = 0; i < 2; i++) {
+    const nl = code.indexOf("\n", at);
+    lines.push([at, nl]);
+    if (i === 0 && !code.slice(at, nl).includes(SURFACE_MARK)) break;
+    at = nl + 1;
+  }
+  let out = code, changed = false;
+  for (const [a, b] of lines.reverse()) {
+    const line = out.slice(a, b);
+    if (!own && !line.includes(SURFACE_MARK)) continue;
+    // only the root tag's own style (a one-line root can hold children after it)
+    const sm = line.match(/^\s*<\w+[^>]*?style=\{\{(.*?)\}\}/);
+    if (!sm) continue;
+    const head = sm[0];
+    const next = head.replace(/(, )?boxShadow: "([^"]*)"(, )?/, (m, pre, v, post) => {
+      const drops = splitTop(v).filter(isDrop);
+      // a dialog-sized shadow (blur 20px or more) on the component's own root marks a floating overlay (dialogs filed
+      // under Charts or Editors): keep it. Cards, KPIs and lists are cards whatever their shadow.
+      if (!head.includes(SURFACE_MARK) && !CARD_CATS.has(it?.category) && drops.some((p) => parseFloat(p.replace(/rgba?\([^)]*\)|#\w+/g, "").trim().split(/\s+/)[2]) >= 20)) return m;
+      const keep = splitTop(v).filter((p) => !isDrop(p));
+      if (keep.length === splitTop(v).length) return m;
+      changed = true;
+      return keep.length ? m.replace(v, keep.join(", ")) : pre && post ? ", " : "";
+    });
+    out = out.slice(0, a) + next + line.slice(head.length) + out.slice(b);
+  }
+  return changed ? out : null;
+}
+
 // --- preview page
 const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Inter:wght@300..700&display=swap";
 const page = (title, body, script = "", pad = 32, dark = false) => `<!doctype html>
@@ -189,7 +241,7 @@ if (DARK) {
   process.exit(0);
 }
 
-let finalized = 0, rendered = 0, skipped = 0, surfaced = 0;
+let finalized = 0, rendered = 0, skipped = 0, surfaced = 0, flattened = 0;
 const failed = [];
 for (const sys of await readdir(CODE)) {
   const dir = join(CODE, sys);
@@ -215,6 +267,14 @@ for (const sys of await readdir(CODE)) {
       code = wrapped;
       await writeFile(path, code);
       surfaced++;
+    }
+
+    // 1c. flat cards: no outer drop shadow on the component's card
+    const flat = flattenRoot(code, slug);
+    if (flat) {
+      code = flat;
+      await writeFile(path, code);
+      flattened++;
     }
 
     // 2. live preview
@@ -279,6 +339,7 @@ for (const sys of await readdir(CODE)) {
 await writeFile(join(WEB, "lib/component-specs.generated.json"), JSON.stringify(specs));
 console.log(`library-finalize: specs for ${Object.keys(specs).length} components`);
 console.log(`library-finalize: ${surfaced} bare composites given their system's card surface`);
+console.log(`library-finalize: ${flattened} cards made flat (outer drop shadow removed)`);
 console.log(`library-finalize: ${finalized} code files made self-contained, ${rendered} previews rendered, ${skipped} up to date, ${failed.length} failed`);
 if (failed.length) console.log("  failed: " + failed.slice(0, 20).join("; ") + (failed.length > 20 ? " …" : ""));
 
@@ -334,6 +395,7 @@ async function finalizeDark() {
         const wrapped = addSurface(code, sys, r.slug, card || undefined);
         if (wrapped && !card) throw new Error("no dark card surface for " + sys);
         if (wrapped) code = wrapped;
+        code = flattenRoot(code, r.slug) ?? code;
         await writeFile(src, code); // copy-ready dark code, like library-code/<sys>/<slug>.txt for light
         const fn = code.match(/^export function (\w+)/m)?.[1];
         if (!fn) throw new Error("no exported component");
