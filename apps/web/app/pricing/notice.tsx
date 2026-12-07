@@ -19,7 +19,7 @@ export function PricingNotice({ labels }: { labels: Labels }) {
   if (sp.get("closed"))
     return (
       <Box icon="lock" title="Lifetime is closed right now.">
-        All launch spots are taken. Pro and Team, monthly or yearly, are still open.
+        All deal spots are taken. Pro and Team, monthly or yearly, are still open.
       </Box>
     );
   if (sp.get("error"))

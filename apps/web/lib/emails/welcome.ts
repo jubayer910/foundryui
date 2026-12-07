@@ -39,13 +39,13 @@ export async function welcomeEmail(user: { name?: string | null; email: string }
   if (deal) {
     const price = usd(pb.lifetime!);
     const end = pb.deal.endsAt ? endText(pb.deal.endsAt) : null;
-    preheader = `Your free account is ready. Lifetime is ${price} instead of ${after}` + (end ? ` until ${end.day.split(", ")[1]}.` : " while launch seats last.");
+    preheader = `Your free account is ready. Lifetime is ${price} instead of ${after}` + (end ? ` until ${end.day.split(", ")[1]}.` : " while deal seats last.");
     html = html
       .replaceAll("{{price}}", price)
       .replaceAll("{{normal}}", after)
-      .replaceAll("{{endsDay}}", end ? "Ends " + end.day : "Launch price")
-      .replaceAll("{{endsRest}}", (end ? end.rest : " while launch seats last.") + ` Then Lifetime goes back to ${after}.`);
-    dealText = `\nLaunch deal: Lifetime for ${price} instead of ${after}, one payment, every system and every future update.` + (end ? ` Ends ${end.day}${end.rest}` : "") + `\nGet it: ${SITE}/pricing#lifetime-h\n`;
+      .replaceAll("{{endsDay}}", end ? "Ends " + end.day : "Year-end price")
+      .replaceAll("{{endsRest}}", (end ? end.rest : " while deal seats last.") + ` Then Lifetime goes back to ${after}.`);
+    dealText = `\nYear-end deal: Lifetime for ${price} instead of ${after}, one payment, every system and every future update.` + (end ? ` Ends ${end.day}${end.rest}` : "") + `\nGet it: ${SITE}/pricing#lifetime-h\n`;
   } else {
     html = html.replace(/<!--DEAL-->[\s\S]*?<!--\/DEAL-->/, "");
   }

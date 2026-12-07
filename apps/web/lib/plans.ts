@@ -229,18 +229,18 @@ export function dealRule(pb: PriceBook) {
   if (!deal.enabled) return "";
   const after = usd(settings.prices.lifetimeAfter);
   if (deal.reason === "sold_out") {
-    const taken = deal.showSpots ? "All " + deal.total + " launch spots are taken" : "The launch seats are filled";
+    const taken = deal.showSpots ? "All " + deal.total + " deal spots are taken" : "The deal seats are filled";
     return deal.after === "closed" ? taken + ", so Lifetime is closed." : taken + ". Lifetime is still available for " + after + ", paid once.";
   }
   // Say "launch price", not "deal": "the Lifetime deal has ended" reads as if Lifetime itself is gone.
   const was = usd(settings.prices.lifetimeDeal);
   const until = deal.endsAt ? " ended on " + dealEndText(deal.endsAt).replace(/,.*$/, "") : " has ended";
-  if (deal.reason === "ended") return deal.after === "closed" ? "The " + was + " launch price" + until + ", so Lifetime is closed." : "The " + was + " launch price" + until + ". Lifetime is still available for " + after + ", paid once.";
+  if (deal.reason === "ended") return deal.after === "closed" ? "The " + was + " year-end price" + until + ", so Lifetime is closed." : "The " + was + " year-end price" + until + ". Lifetime is still available for " + after + ", paid once.";
   const end = deal.endsAt ? " or on " + dealEndText(deal.endsAt) : "";
   const when = deal.showSpots
     ? "When all " + deal.total + " spots are taken" + end
     : deal.endsAt
-      ? "When the launch deal ends on " + dealEndText(deal.endsAt) + ", or earlier if the seats fill up"
+      ? "When the year-end deal ends on " + dealEndText(deal.endsAt) + ", or earlier if the seats fill up"
       : "When the limited seats fill up";
   return deal.after === "closed" ? when + ", Lifetime closes." : when + ", Lifetime goes to " + after + ".";
 }

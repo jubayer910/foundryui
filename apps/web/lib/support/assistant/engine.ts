@@ -600,11 +600,11 @@ function mergeEntities(prev: Entities, e: Extracted, intent: string, lastIntent?
 function pricingText(p: PricingInfo, intent: string, focus?: "lifetime" | "team" | "pro", yesNo = false): string {
   const pro = (p.monthly ? `${usd(p.proMonthly)} a month or ` : "") + `${usd(p.proYearly)} a year`;
   const team = (p.monthly ? `${usd(p.teamMonthly)} a month or ` : "") + `${usd(p.teamYearly)} a year for ${p.teamSeats} people`;
-  const life = p.lifetime === null ? "Lifetime is closed right now." : `**Lifetime** is one payment of ${usd(p.lifetime)}${p.dealActive && p.lifetimeAfter !== p.lifetime ? ` (launch deal, normally ${usd(p.lifetimeAfter)})` : ""}: every system and every future update, forever.`;
+  const life = p.lifetime === null ? "Lifetime is closed right now." : `**Lifetime** is one payment of ${usd(p.lifetime)}${p.dealActive && p.lifetimeAfter !== p.lifetime ? ` (year-end deal, normally ${usd(p.lifetimeAfter)})` : ""}: every system and every future update, forever.`;
   const deal = p.dealRule ? " " + p.dealRule : "";
   if (focus === "lifetime") {
     if (p.lifetime === null) return "Lifetime is closed right now." + deal + ` **Pro** is ${pro}.`;
-    return `${yesNo ? "Yes, " : ""}Lifetime is one payment, not a subscription: ${usd(p.lifetime)}${p.dealActive && p.lifetimeAfter !== p.lifetime ? ` during the launch deal (normally ${usd(p.lifetimeAfter)})` : ""}, with every system and every future update, forever.${deal}`;
+    return `${yesNo ? "Yes, " : ""}Lifetime is one payment, not a subscription: ${usd(p.lifetime)}${p.dealActive && p.lifetimeAfter !== p.lifetime ? ` during the year-end deal (normally ${usd(p.lifetimeAfter)})` : ""}, with every system and every future update, forever.${deal}`;
   }
   if (focus === "team") return `**Team** is ${team}, on one bill: everything in Pro for each person.` + ` **Pro** for one person is ${pro}.`;
   const lead = intent === "buy" ? "Pick a plan on [Pricing](/pricing) and pay with the same email you use here, so the plan lands on your account. Live prices:" : "Live prices:";

@@ -133,14 +133,14 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     { "@type": "Offer", name: "Pro yearly", price: String(pb.proYearly), priceCurrency: "USD", url: abs("/pricing"), description: "One person. All systems, unlimited MCP.", priceSpecification: unit(pb.proYearly, "P1Y") },
     ...(lifeClosed
       ? []
-      : [{ "@type": "Offer", name: pb.dealActive ? "Lifetime deal" : "Lifetime", price: String(pb.lifetime), priceCurrency: "USD", url: abs("/pricing"), availability: "https://schema.org/LimitedAvailability", description: "One person, one payment. Every system and every future update, forever." + (pb.dealActive ? " Launch price for " + dealAudience(pb) + "." : "") }]),
+      : [{ "@type": "Offer", name: pb.dealActive ? "Lifetime deal" : "Lifetime", price: String(pb.lifetime), priceCurrency: "USD", url: abs("/pricing"), availability: "https://schema.org/LimitedAvailability", description: "One person, one payment. Every system and every future update, forever." + (pb.dealActive ? " Year-end price for " + dealAudience(pb) + "." : "") }]),
   ];
   const labels = {
     proMonthly: { name: "Pro monthly", price: usd(pb.proMonthly) + " a month" },
     proYearly: { name: "Pro yearly", price: usd(pb.proYearly) + " a year" },
     teamMonthly: { name: "Team monthly", price: usd(pb.teamMonthly) + " a month" },
     teamYearly: { name: "Team yearly", price: usd(pb.teamYearly) + " a year" },
-    lifetime: { name: "Lifetime", price: lifeClosed ? "the launch price" : usd(pb.lifetime!) + " once" },
+    lifetime: { name: "Lifetime", price: lifeClosed ? "the year-end price" : usd(pb.lifetime!) + " once" },
   };
   const maxSave = yearlySaving(pb);
   const lifeNow = pb.lifetime ?? pb.settings.prices.lifetimeAfter;

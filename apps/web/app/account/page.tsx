@@ -36,7 +36,7 @@ type Tab = (typeof TABS)[number][0];
 
 export const metadata: Metadata = { title: "Account", robots: NOINDEX };
 
-const VARIANT_LABEL: Record<string, string> = { monthly: "Pro monthly", yearly: "Pro yearly", lifetimeDeal: "Lifetime (launch deal)", lifetimeAfter: "Lifetime", lifetime: "Lifetime", manual: "Manual", proMonthly: "Pro monthly", proYearly: "Pro yearly", teamMonthly: "Team monthly", teamYearly: "Team yearly" };
+const VARIANT_LABEL: Record<string, string> = { monthly: "Pro monthly", yearly: "Pro yearly", lifetimeDeal: "Lifetime (deal price)", lifetimeAfter: "Lifetime", lifetime: "Lifetime", manual: "Manual", proMonthly: "Pro monthly", proYearly: "Pro yearly", teamMonthly: "Team monthly", teamYearly: "Team yearly" };
 
 function receiptUrl(raw: string | null) {
   try {

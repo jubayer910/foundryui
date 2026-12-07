@@ -56,7 +56,7 @@ export function grantOf(option: string): { plan: PlanId; interval: "monthly" | "
 }
 
 /** Name buyers and staff read, e.g. "Lifetime (launch deal)". */
-export const productName = (variantKey: string) => (variantKey === "lifetimeDeal" ? "Lifetime (launch deal)" : optionName(variantKey));
+export const productName = (variantKey: string) => (variantKey === "lifetimeDeal" ? "Lifetime (deal price)" : optionName(variantKey));
 
 export const priceCents = (settings: Settings, key: VariantKey) => Math.round((settings.prices[key] ?? 0) * 100);
 

@@ -495,7 +495,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             missing={!v.variant_proYearly && !v.creem_proYearly && !v.ext_proYearly}
           />
           {closed ? (
-            <PreviewCard name="Lifetime" price="Closed" per="" note={ended ? "The launch deal has ended" : "All launch spots are taken"} muted />
+            <PreviewCard name="Lifetime" price="Closed" per="" note={ended ? "The year-end deal has ended" : "All deal spots are taken"} muted />
           ) : dealActive ? (
             <PreviewCard
               name="Lifetime deal"
@@ -509,7 +509,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
               missing={!v.variant_lifetimeDeal && !v.creem_lifetimeDeal && !v.ext_lifetimeDeal}
             />
           ) : (
-            <PreviewCard name="Lifetime" price={usd(v.price_lifetimeAfter)} per="once" note={ended ? "The launch deal has ended" : v.deal_enabled ? "Launch spots are gone" : "Pay once, keep every update"} missing={!v.variant_lifetimeAfter && !v.creem_lifetimeAfter && !v.ext_lifetimeAfter} />
+            <PreviewCard name="Lifetime" price={usd(v.price_lifetimeAfter)} per="once" note={ended ? "The year-end deal has ended" : v.deal_enabled ? "Launch spots are gone" : "Pay once, keep every update"} missing={!v.variant_lifetimeAfter && !v.creem_lifetimeAfter && !v.ext_lifetimeAfter} />
           )}
         </div>
         <p className="mt-2 text-[12px] text-faint">
