@@ -1,29 +1,25 @@
 import type { Metadata } from "next";
-import type { Settings } from "@/lib/settings";
 import { LoveCard } from "@/components/site/love-card";
 import { findPost } from "@/lib/wall-of-love";
 import { PageHero } from "@/components/site/hero/page-hero";
-import { PlanSlot } from "@/components/site/plan-slot";
-import { NotPaidOnly } from "@/components/site/viewer-gate";
 import { Suspense } from "react";
 import Link from "next/link";
-import { JsonLd, ORG_ID, STATS, abs, faqLd, pageMeta } from "@/lib/seo";
+import { JsonLd, ORG_ID, abs, faqLd, pageMeta } from "@/lib/seo";
 import { items, systems } from "@/lib/catalog";
 import { FIGMA_TOTAL } from "@/lib/figma-library";
-import { dealAudience, dealEndText, dealRule, getPriceBook, usd, yearlySaving, type CheckoutOption, type PriceBook } from "@/lib/plans";
+import { dealAudience, dealEndText, dealRule, getPriceBook, usd, yearlySaving, type PriceBook } from "@/lib/plans";
 import { IlloTile } from "@/components/site/illo";
-import { FeatureLi, type Point } from "@/components/site/pricing-feature";
+import { PricingCards } from "@/components/site/home-v4/pricing-cards";
 import { Icon } from "@/registry/components/icons";
 import iconStats from "@/lib/icon-stats.json";
 import { PricingNotice } from "./notice";
 import { BillingToggle } from "./billing-toggle";
-import { LifetimeCountdown } from "./countdown";
 import { Payback } from "./payback";
 import { TEMPLATES } from "@/components/site/templates/data";
 import { entries, getFigmaItem } from "@/lib/library";
 import { ed, edv } from "@/lib/content/edit";
 import { headers } from "next/headers";
-import { countryFrom, pppOffer, pppPrice, type PppOffer } from "@/lib/ppp";
+import { countryFrom, pppOffer } from "@/lib/ppp";
 import { Flag } from "@/components/site/flag";
 
 /** Spots left and admin price changes show within a minute. */
@@ -55,72 +51,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: desc.join(" "),
     path: "/pricing", image: "/pricing/opengraph-image",
   });
-}
-
-/** One price as the card shows it, monthly or yearly. */
-type Price = { option: CheckoutOption | null; price: string; per: string; note: string; badge?: string; cta: string };
-/** One line on a plan card; `tip` opens from the ⓘ next to it. Every line must be true of the product today. */
-type Card = {
-  key: "free" | "pro";
-  scene: string;
-  name: string;
-  fits: string;
-  monthly: Price;
-  yearly: Price;
-  points: Point[];
-};
-
-const charts = entries.filter((e) => e.category === "Charts").length;
-const systemNames = systems.map((s) => s.name).join(", ");
-
-function cards(pb: PriceBook): Card[] {
-  const save = yearlySaving(pb);
-  // Monthly switched off in admin (price 0): each card shows its yearly price only.
-  const m = (monthly: Price, yearly: Price) => (pb.monthly ? monthly : yearly);
-  const PRO_Y: Price = { option: "proYearly", price: usd(pb.proYearly), per: "a year", note: "1 person. About " + cents(pb.proYearly / 12) + " a month.", badge: save > 0 ? "Save " + save + "%" : undefined, cta: pb.monthly ? "Get Pro yearly" : "Get Pro" };
-  const freeP: Price = { option: null, price: "$0", per: "forever", note: "No card needed", cta: "Create free account" };
-  return [
-    {
-      key: "free",
-      scene: "seed",
-      name: "Free",
-      fits: "Personal, learning and non-commercial projects.",
-      monthly: freeP,
-      yearly: freeP,
-      points: [
-        { t: "The Loopo design system, free forever", tip: "A complete system: its components in React + Tailwind and its Figma kit, yours to use on personal projects." },
-        { t: fmt(free) + " free components in React + Tailwind" },
-        { t: TEMPLATES.length + " full dashboard templates", tip: "Whole screens (overview, analytics, settings and more) from all " + systems.length + " systems, ready to copy as code or paste into Figma." },
-        { t: "Copy to Figma as editable layers", tip: "Paste any free item into Figma as real auto-layout layers, not a picture." },
-        { t: fmt(iconStats.line) + " icons in Stroke and Sharp" },
-        { t: "MCP for your AI agent, 50 calls a day", tip: "Claude Code, Cursor, Codex or any MCP client can search and pull our components while it builds your screens." },
-        { t: "Open free components in v0" },
-        { t: "Light and dark mode" },
-        { t: "Saved items that follow your account" },
-        { t: "Personal and learning projects" },
-      ],
-    },
-    {
-      key: "pro",
-      scene: "six",
-      name: "Pro",
-      fits: "A solo founder shipping a product without a designer.",
-      monthly: m({ option: "proMonthly", price: usd(pb.proMonthly), per: "a month", note: "1 person. Cancel any time.", cta: "Get Pro monthly" }, PRO_Y),
-      yearly: PRO_Y,
-      points: [
-        { t: "Everything in Free" },
-        { t: "All " + systems.length + " design systems", tip: systemNames + "." },
-        { t: fmt(STATS.coded) + " React components, checked against Figma", tip: "Each component's code is compared with its Figma frame before it ships." },
-        { t: fmt(charts) + " dashboard charts", tip: "Bars, lines, areas, donuts and more, each with its hover state." },
-        { t: "The full Figma kit for every system", tip: fmt(FIGMA_TOTAL) + " Figma components with variables, light and dark." },
-        { t: "All " + fmt(iconStats.total) + " icons in " + iconStats.styles + " styles", tip: "Stroke, Sharp, Solid, Duotone, Twotone and Bulk." },
-        { t: "Unlimited MCP and the CLI" },
-        { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
-        { t: "New components every week" },
-        { t: "Email support" },
-      ],
-    },
-  ];
 }
 
 function faq(pb: PriceBook): [string, string][] {
@@ -184,18 +114,12 @@ const VS = [
   { name: "shadcn/studio", logo: "/logos/shadcn-studio.png", price: "$249", note: "One license", href: "https://shadcnstudio.com/pricing" },
 ];
 
-/** Shown only for the billing period that is switched on. Monthly is the no-JS default. */
-const M = "group-data-[billing=yearly]/plans:hidden";
-const Y = "hidden group-data-[billing=yearly]/plans:block";
-
 export default async function PricingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const pb = await getPriceBook();
   // Regional pricing (lib/ppp.ts): the visitor's country from Cloudflare; ?ppp=IN only works on localhost.
   const sp = await searchParams;
   const devPpp = typeof sp.ppp === "string" && process.env.NODE_ENV !== "production" ? sp.ppp : null;
   const offer = pppOffer(pb.settings.ppp, countryFrom(await headers(), devPpp));
-  const list = cards(pb);
-  const shownCards = 1 + (pb.settings.plans.showPro ? 1 : 0) + (pb.settings.plans.showLifetime ? 1 : 0) + (pb.settings.plans.showTeamLifetime ? 1 : 0);
   // quotes and buyer faces from admin → Wall of love
   const wall = pb.settings.wall;
   const quote = findPost(wall, wall.pricingQuote);
@@ -268,74 +192,17 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             <span className="text-ink-2">{` ${offer.discount}% off ${[pb.settings.plans.showLifetime && !pb.dealActive ? "Lifetime" : "", pb.settings.plans.showTeamLifetime ? "Team Lifetime" : "", pb.settings.plans.showPro ? "Pro" : ""].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")}, applied at checkout.`}</span>
           </p>
         )}
-        {/* the cards admin → Pricing & deal → Plans has switched on; Free always shows */}
-        <div className={"mt-3 grid items-stretch gap-3 md:mt-6 " + (shownCards >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : shownCards === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
-          {/* Option B order (owner, 2026-12-04): Free, Lifetime raised in the middle, Pro */}
-          {[list.find((c) => c.key === "free")!, ...(pb.settings.plans.showLifetime ? [null] : []), ...(pb.settings.plans.showPro ? list.filter((c) => c.key === "pro") : [])].map((c) =>
-            c === null ? (
-              <LifetimeCard key="lifetime" pb={pb} offer={pb.dealActive ? null : offer} devPpp={devPpp} />
-            ) : (
-            <div key={c.key} id={c.key} className="ficon-card card flex scroll-mt-6 flex-col p-5">
-              <div className="flex min-h-[22px] items-center justify-between gap-2">
-                <h2 className="text-[13px] font-medium" {...edv("pricing", c.name)}>{c.name}</h2>
-                {c.yearly.badge && <span className={"rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium " + (c.monthly === c.yearly ? "" : Y)} {...edv("pricing", c.yearly.badge)}>{c.yearly.badge}</span>}
-              </div>
-              <p className="mt-1 text-[12px] text-mute" {...edv("pricing", c.fits)}>{c.fits}</p>
-              {[c.monthly, c.yearly].map((p, i) => (
-                <div key={i} className={c.monthly === c.yearly ? (i ? "hidden" : "") : i ? Y : M}>
-                  <p className="mt-5 flex items-baseline gap-1.5">
-                    {/* crossed-out "compare at" price from admin → Pricing & deal → On the cards */}
-                    {offer && p.option === "proYearly" ? (
-                      <span className="text-[17px] text-faint tabular-nums line-through">{p.price}</span>
-                    ) : p.option && (pb.settings.display.strike[p.option as keyof Settings["display"]["strike"]] ?? 0) > 0 && (
-                      <span className="text-[17px] text-faint tabular-nums line-through">{usd(pb.settings.display.strike[p.option as keyof Settings["display"]["strike"]])}</span>
-                    )}
-                    {offer && p.option === "proYearly" ? (
-                      <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{usd(pppPrice(pb.proYearly, offer))}</span>
-                    ) : (
-                      <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums" {...edv("pricing", p.price)}>{p.price}</span>
-                    )}
-                    <span className="text-[13px] text-mute" {...edv("pricing", p.per)}>{p.per}</span>
-                  </p>
-                  {offer && p.option === "proYearly" ? (
-                    <p className="text-[12px] text-mute">
-                      {offer.discount}% regional price for <Flag cc={offer.country} className="mx-0.5" /> {offer.name}.
-                    </p>
-                  ) : (
-                    <p className="text-[12px] text-mute" {...edv("pricing", p.note)}>{p.note}</p>
-                  )}
-                </div>
-              ))}
-
-              {/* Option B (owner, 2026-12-04): button right under the price, then a hairline, then the features */}
-              <PlanSlot card={c.key === "free" ? "free" : "pro"}>
-                {c.key === "free" ? (
-                  <Link href="/sign-up" className="btn-soft mt-5 h-10 w-full" {...edv("pricing", c.monthly.cta)}>
-                    {c.monthly.cta}
-                  </Link>
-                ) : (
-                  (c.monthly === c.yearly ? [c.yearly] : [c.monthly, c.yearly]).map((p, i, all) => (
-                    <form key={p.option} action="/api/checkout" method="post" className={"mt-5 " + (all.length === 1 ? "" : i ? Y : M)}>
-                      <input type="hidden" name="option" value={p.option!} />
-                      {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
-                      <button type="submit" className="btn-soft h-10 w-full" {...edv("pricing", p.cta)}>
-                        {p.cta}
-                      </button>
-                    </form>
-                  ))
-                )}
-              </PlanSlot>
-              <div className="my-5 h-px bg-hair" />
-              <ul className="flex flex-1 flex-col gap-2.5">
-                {c.points.map((pt) => (
-                  <FeatureLi key={pt.t} pt={pt} tone={c.key} />
-                ))}
-              </ul>
-            </div>
-            ),
-          )}
-          {pb.settings.plans.showTeamLifetime && <TeamLifetimeCard pb={pb} offer={offer} devPpp={devPpp} />}
-        </div>
+        {/* the plan cards (owner, 2026-12-07): the home page's jiggicons cards, shared from home-v4/pricing-cards.tsx.
+            The page is per request, so the server's price book and regional percent go straight in (no refetch). */}
+        <PricingCards
+          pb={pb}
+          opts={{ live: false, off: offer?.discount ?? 0 }}
+          anchors
+          team
+          billing={pb.monthly}
+          dealRule={pb.deal.enabled && pb.settings.display.showDealRule ? dealRule(pb) : undefined}
+          className="mt-5 md:mt-8"
+        />
       </div>
       {/* the three worries before paying, answered right under the buttons */}
       <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-2 md:mt-8" aria-label="Buying with confidence">
@@ -498,154 +365,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           More questions? <Link href="/docs" className="font-medium text-ink underline underline-offset-2" {...ed("pricing.read-the-docs")}>Read the docs</Link> or <Link href="/support" className="font-medium text-ink underline underline-offset-2" {...ed("pricing.ask-support")}>ask support</Link>.
         </p>
       </section>
-    </div>
-  );
-}
-
-/** The third plan card: Lifetime, highlighted and recommended, with the deal and the same live countdown as the top bar. */
-function LifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | null; devPpp: string | null }) {
-  const { deal } = pb;
-  const closed = pb.lifetime === null;
-  const after = usd(pb.settings.prices.lifetimeAfter);
-  const running = !closed && pb.dealActive;
-  // what is crossed out next to the Lifetime price (admin → Pricing & deal → On the cards)
-  const d = pb.settings.display;
-  const strike = d.lifetimeStrike === "none" ? 0 : d.lifetimeStrike === "custom" ? d.strike.lifetime : running ? pb.settings.prices.lifetimeAfter : 0;
-  const regional = !!offer && !closed && !running;
-  const shown = closed ? pb.settings.prices.lifetimeAfter : regional ? pppPrice(pb.lifetime!, offer) : pb.lifetime!;
-  // Option B (owner, 2026-12-04): the recommended plan sits raised in the middle of the row. White like Free and Pro
-  // (a dark card pulled too much weight), told apart by a soft black stroke, a very soft shadow and its full ink button.
-  return (
-    <div id="lifetime" className="ficon-card card lc-pick relative flex scroll-mt-6 flex-col p-5 md:-my-3 md:py-7">
-      <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
-        <h2 id="lifetime-h" className="text-[13px] font-medium" {...ed("pricing.lifetime")}>
-          Lifetime
-        </h2>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {running && (
-            <span className="rounded-full bg-[#4b55e6] px-2 py-0.5 text-[11px] font-medium text-[#fff]" {...ed("pricing.lifetime.deal")}>
-              Black Friday deal
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium text-ink">
-            <Icon name="sparkle" size={12} />
-            Popular
-          </span>
-        </div>
-      </div>
-      {d.showYearsOfPro && !closed && !running && pb.settings.prices.proYearly > 0 ? (
-        <p className="mt-1 text-[12px] text-mute">{`The price of ${(pb.settings.prices.lifetimeAfter / pb.settings.prices.proYearly).toFixed(1).replace(/\.0$/, "")} years of Pro. Yours forever.`}</p>
-      ) : (
-        <p className="mt-1 text-[12px] text-mute" {...ed("pricing.lifetime.fits")}>A solo founder who would rather pay once.</p>
-      )}
-      <p className="mt-5 flex items-baseline gap-1.5">
-        {regional ? (
-          <span className="text-[17px] text-faint tabular-nums line-through">{usd(pb.lifetime!)}</span>
-        ) : (
-          strike > shown && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>
-        )}
-        <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{closed ? after : usd(shown)}</span>
-        <span className="text-[13px] text-mute" {...ed("pricing.once")}>once</span>
-      </p>
-      <p className="text-[12px] text-mute">{closed ? "Closed for now." : regional ? <>{offer!.discount}% regional price for <Flag cc={offer!.country} className="mx-0.5" /> {offer!.name}. Pay once, keep it forever.</> : "1 person. Pay once, keep it forever."}</p>
-      {running && deal.showTimer && deal.endsAt ? <div><LifetimeCountdown endsAt={deal.endsAt} /></div> : null}
-      {running && deal.showSpots && <p className="mt-2 text-[12px] font-medium tabular-nums">{deal.left.toLocaleString("en-US")} of {deal.total.toLocaleString("en-US")} spots left</p>}
-
-      <PlanSlot card="lifetime">
-        <form action="/api/checkout" method="post" className="mt-5">
-          <input type="hidden" name="option" value="lifetime" />
-          {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
-          <button type="submit" disabled={closed} className="btn-ink h-10 w-full disabled:cursor-not-allowed disabled:opacity-50">
-            {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(pb.lifetime!) : "Get Lifetime"}
-          </button>
-        </form>
-      </PlanSlot>
-      {deal.enabled && running && d.showDealRule && (
-        <NotPaidOnly>
-          <p className="mt-2 text-[11px] leading-snug text-mute">{dealRule(pb)}</p>
-        </NotPaidOnly>
-      )}
-      <div className="my-5 h-px bg-hair" />
-      <ul className="flex flex-1 flex-col gap-2.5">
-        {(
-          [
-            { t: "Everything in Pro, forever" },
-            { t: "All " + systems.length + " systems, plus every future one", tip: systemNames + ", and each new system we add." },
-            { t: fmt(STATS.coded) + " React components, checked against Figma", tip: "Each component's code is compared with its Figma frame before it ships." },
-            { t: fmt(charts) + " dashboard charts", tip: "Bars, lines, areas, donuts and more, each with its hover state." },
-            { t: "The full Figma kit for every system", tip: fmt(FIGMA_TOTAL) + " Figma components with variables, light and dark." },
-            { t: "All " + fmt(iconStats.total) + " icons in " + iconStats.styles + " styles", tip: "Stroke, Sharp, Solid, Duotone, Twotone and Bulk." },
-            { t: "Unlimited MCP and the CLI" },
-            { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
-            { t: "Every future update, no renewals" },
-            { t: "Email support" },
-            { t: "7-day refund, no questions asked" },
-          ] as Point[]
-        ).map((pt) => (
-          <FeatureLi key={pt.t} pt={pt} tone="lifetime" />
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/**
- * Team Lifetime: one payment, a set number of seats (admin → Pricing & deal → Plans). The owner invites people by
- * email from Account → Team; who they are is up to the buyer.
- */
-function TeamLifetimeCard({ pb, offer, devPpp }: { pb: PriceBook; offer: PppOffer | null; devPpp: string | null }) {
-  const seats = pb.teamLifetimeSeats;
-  const full = pb.teamLifetime;
-  const price = pppPrice(full, offer);
-  const strike = pb.settings.display.strike.teamLifetime;
-  const perSeat = price / seats;
-  return (
-    <div id="team-lifetime" className="ficon-card card relative flex scroll-mt-6 flex-col p-5">
-      <div className="flex min-h-[22px] flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[13px] font-medium" {...ed("pricing.teamlifetime")}>
-          Team Lifetime
-        </h2>
-        <span className="rounded-full bg-chip px-2 py-0.5 text-[11px] font-medium text-ink tabular-nums">{seats} seats</span>
-      </div>
-      <p className="mt-5 flex items-baseline gap-1.5">
-        {offer ? (
-          <span className="text-[17px] text-faint tabular-nums line-through">{usd(full)}</span>
-        ) : (
-          strike > price && <span className="text-[17px] text-faint tabular-nums line-through">{usd(strike)}</span>
-        )}
-        <span className="text-[32px] font-medium tracking-[-0.03em] tabular-nums">{usd(price)}</span>
-        <span className="text-[13px] text-mute" {...ed("pricing.teamlifetime.once")}>once</span>
-      </p>
-      <p className="text-[12px] text-mute">
-        About <span className="font-medium text-ink tabular-nums">{usd(Math.round(perSeat))}</span> per seat. {seats} people, one payment.{offer ? <> {offer.discount}% regional price for <Flag cc={offer.country} className="mx-0.5" /> {offer.name}.</> : ""}
-      </p>
-      <form action="/api/checkout" method="post" className="mt-5">
-        <input type="hidden" name="option" value="teamLifetime" />
-        {devPpp && <input type="hidden" name="ppp" value={devPpp} />}
-        <button type="submit" className="btn-soft h-10 w-full">
-          {"Get Team Lifetime for " + usd(price)}
-        </button>
-      </form>
-      <div className="my-5 h-px bg-hair" />
-      <ul className="flex flex-1 flex-col gap-2.5">
-        {(
-          [
-            { t: "Everything in Lifetime, for " + seats + " people" },
-            { t: seats + " seats, the owner included", tip: "Add people by email from Account, Team. Swap a seat any time." },
-            { t: "Each person gets their own login and MCP key" },
-            { t: "All " + systems.length + " systems, plus every future one", tip: systemNames + ", and each new system we add." },
-            { t: fmt(STATS.coded) + " React components, checked against Figma", tip: "Each component's code is compared with its Figma frame before it ships." },
-            { t: "The full Figma kit for every system", tip: fmt(FIGMA_TOTAL) + " Figma components with variables, light and dark." },
-            { t: "All " + fmt(iconStats.total) + " icons in " + iconStats.styles + " styles", tip: "Stroke, Sharp, Solid, Duotone, Twotone and Bulk." },
-            { t: "Every future update, no renewals" },
-            { t: "Commercial use", tip: "Your SaaS, client work and products you sell." },
-            { t: "Email support" },
-            { t: "7-day refund, no questions asked" },
-          ] as Point[]
-        ).map((pt) => (
-          <FeatureLi key={pt.t} pt={pt} tone="pro" />
-        ))}
-      </ul>
     </div>
   );
 }

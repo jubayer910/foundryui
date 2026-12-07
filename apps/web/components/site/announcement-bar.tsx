@@ -3,7 +3,7 @@ import { sharedJson } from "@/lib/shared-fetch";
 import { HoverLink as Link } from "./hover-link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CIcon } from "./chrome-icon";
-import { DealCountdown, msLeft } from "./deal-countdown";
+import { ChipCountdown, msLeft } from "./deal-countdown";
 import { useViewer } from "@/lib/viewer";
 import { pppPrice } from "@/lib/ppp";
 import { usePppDiscount } from "@/lib/use-ppp-offer";
@@ -103,7 +103,8 @@ export function AnnouncementBar() {
 const barKey = (a: Msg & { more?: Msg[] }) => [a.text, ...(a.more ?? []).map((x) => x.text)].join("\n");
 
 const TONE: Record<BarTone, { bar: string; dim: string; strong: string }> = {
-  ink: { bar: "bg-ink text-white", dim: "text-white/70", strong: "text-white" },
+  // ink: the jiggicons bar (owner 2026-12-07): near-black, soft white text, bold white call to action
+  ink: { bar: "bg-[#161617] text-white/[.72]", dim: "text-white/[.72]", strong: "text-white" },
   brand: { bar: "bg-[#1b1d4a] text-[#c9ccff]", dim: "text-[#c9ccff]/75", strong: "text-white" },
   plum: { bar: "bg-[#2a1220] text-[#f39ac6]", dim: "text-[#f39ac6]/80", strong: "text-[#ff8cc6]" },
   // the illustration colours (streak art: indigo, violet, coral, orange, navy)
@@ -165,7 +166,7 @@ function Rich({ text, deal, prices, strong, onEnd, ppp }: { text: string; deal: 
         : t === "{spots}"
           ? deal ? String(deal.left) : ""
           : t === "{timer}"
-            ? deal?.endsAt && msLeft(deal.endsAt) > 0 ? <DealCountdown key={deal.endsAt} endsAt={deal.endsAt} prefix="" onEnd={onEnd} className="font-medium" /> : ""
+            ? deal?.endsAt && msLeft(deal.endsAt) > 0 ? <ChipCountdown key={deal.endsAt} endsAt={deal.endsAt} onEnd={onEnd} /> : ""
             : regional(t, ppp, prices?.price);
   return (
     <>
@@ -204,16 +205,16 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
           <Rich text={text} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
         )}
         {ownTimer && (
-          <>
-            {" "}
-            <DealCountdown key={countdown!} endsAt={countdown!} prefix="" onEnd={() => setCdDone(true)} className={t.strong} />
-          </>
+          <span className="ml-3 inline-flex items-center gap-2 align-middle max-sm:ml-0">
+            <span className={t.dim}>Ends in</span>
+            <ChipCountdown key={countdown!} endsAt={countdown!} onEnd={() => setCdDone(true)} />
+          </span>
         )}
         {/* the call to action: bold and full-strength, so it reads as the thing to do (owner, 2026-12-03) */}
         {tail && (
-          <span className={"font-semibold " + t.strong}>
-            {" "}
+          <span className={"ml-3 whitespace-nowrap font-semibold " + t.strong}>
             <Rich text={tail} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
+            {href && !preview && <span aria-hidden="true"> →</span>}
           </span>
         )}
       </span>
@@ -226,9 +227,9 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
             </span>
           ) : (
             timer && (
-              <span className={"inline-flex items-center gap-1 " + t.strong}>
-                <CIcon name="clock" size={13} />
-                <DealCountdown key={deal!.endsAt} endsAt={deal!.endsAt!} />
+              <span className="inline-flex items-center gap-2">
+                <span className={t.dim}>Ends in</span>
+                <ChipCountdown key={deal!.endsAt} endsAt={deal!.endsAt!} />
               </span>
             )
           )}
@@ -239,12 +240,12 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
           )}
         </span>
       )}
-      {href && !preview && <span aria-hidden="true" className="max-sm:hidden">→</span>}
+      {href && !preview && !tail && <span aria-hidden="true" className="max-sm:hidden">→</span>}
     </>
   );
   const wrap = "inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-0.5 motion-safe:animate-[bar-in_300ms_ease-out]";
   return (
-    <div className={"relative px-9 py-2 text-center text-[12px] leading-snug " + t.bar + (preview ? " rounded-[8px]" : "")}>
+    <div className={"relative px-9 py-2 text-center text-[13px] leading-snug tracking-[-0.01em] " + t.bar + (preview ? " rounded-[8px]" : "")}>
       {href && !preview ? (
         <Link href={href} className={wrap + " hover:underline"}>
           {body}

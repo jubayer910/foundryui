@@ -12,6 +12,7 @@ import { Logo } from "./logo";
 import { XFooterLink } from "./follow-x";
 import { DiscordFooterLink } from "./join-discord";
 import { ThemeToggle } from "./theme-toggle";
+import { RailFooterLinks } from "./rail-footer-links";
 
 export const railSystems = systems.map((s) => ({ slug: s.slug, name: s.name, accent: s.accent, live: s.status === "live" || codeCount(s.slug) > 0 }));
 
@@ -70,11 +71,7 @@ export function Rail() {
         </div>
         <p className="flex flex-wrap gap-x-3 border-t border-hair px-2 pt-3 text-[12px] text-mute">
           {/* footer links only; Roadmap, License, Accessibility, Terms and Privacy live at the end of /about */}
-          <Link href="/about" className="inline-flex min-h-6 items-center hover:text-ink">About</Link>
-          <Link href="/changelog" className="inline-flex min-h-6 items-center hover:text-ink">Changelog</Link>
-          <Link href="/support" className="inline-flex min-h-6 items-center hover:text-ink">Support</Link>
-          <Link href="/blog" className="inline-flex min-h-6 items-center hover:text-ink">Resources</Link>
-          <Link href="/docs" className="inline-flex min-h-6 items-center hover:text-ink">Docs and CLI</Link>
+          <RailFooterLinks />
           <XFooterLink />
           <DiscordFooterLink />
         </p>

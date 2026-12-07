@@ -475,6 +475,9 @@ html[data-sheet] .admin-bottombar,
 .illo .slide { animation: illo-slide 5.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 .illo .blink { animation: illo-blink 1.1s steps(1) infinite; }
 @keyframes bar-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* Top bar countdown chips (jiggicons style, owner 2026-12-07): white chip, bold ink digits, grey unit letter */
+.cd-chip { display: inline-flex; align-items: baseline; justify-content: center; min-width: 2.5em; padding: 1px 6px; border-radius: 6px; background: #fff; color: #0a0a0a; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.45; }
+.cd-unit { margin-left: 1px; color: #737373; font-weight: 500; }
 @keyframes illo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
 @keyframes illo-lift { 0%, 100% { transform: translateY(0); } 45%, 60% { transform: translateY(-5px); } }
 @keyframes illo-rise { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.62); } }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LibraryPage } from "@/components/site/library-page";
+import { HomePageV4 } from "@/components/site/home-v4/home-page";
 import { pageMeta, fmt, STATS } from "@/lib/seo";
 
 // Static: prerendered once and served from the cache. Filtered views (?q= ?c= ?s=) are applied in the browser
@@ -11,6 +11,8 @@ export const metadata: Metadata = pageMeta({
   path: "/",
 });
 
+// Home v4 (owner's Figma redesign, approved 2026-12-08) for signed-out visitors. Signed-in visitors are rewritten
+// by proxy.ts to /home-signed-in, the library home they had before.
 export default function Home() {
-  return <LibraryPage home />;
+  return <HomePageV4 />;
 }

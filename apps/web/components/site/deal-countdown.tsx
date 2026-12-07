@@ -73,6 +73,59 @@ export function useCountdown(endsAt: string | null | undefined, onEnd?: () => vo
 }
 
 /**
+ * Hundredths of a second, ticking in one white chip. Writes the digits straight into the DOM on each frame (no React
+ * render), stops while the tab is hidden, and is left out for people who prefer reduced motion.
+ */
+function Hundredths({ endsAt }: { endsAt: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const frame = () => {
+      const left = msLeft(endsAt);
+      if (ref.current) ref.current.textContent = pad(Math.floor((left % 1000) / 10));
+      if (left > 0) raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [endsAt]);
+  return (
+    <span className="cd-chip motion-reduce:hidden max-sm:hidden">
+      <span ref={ref} suppressHydrationWarning>
+        00
+      </span>
+    </span>
+  );
+}
+
+/**
+ * The countdown as white chips: "01d 16h 08m 54s 90" (the jiggicons bar, owner 2026-12-07).
+ * Days are dropped when zero; the hundredths chip only runs while there is time left.
+ */
+export function ChipCountdown({ endsAt, onEnd, endedText = "Deal ended" }: { endsAt: string; onEnd?: () => void; endedText?: string }) {
+  const ms = useCountdown(endsAt, onEnd);
+  if (ms <= 0) return <span>{endedText}</span>;
+  const p = parts(ms);
+  const chip = (n: number, u: string) => (
+    <span className="cd-chip">
+      {pad(n)}
+      <span className="cd-unit">{u}</span>
+    </span>
+  );
+  return (
+    <span role="timer" aria-label={countdownLabel(ms)} className="inline-flex items-center gap-1.5 tabular-nums" suppressHydrationWarning>
+      <span aria-hidden="true" className="inline-flex items-center gap-1.5" suppressHydrationWarning>
+        {p.d > 0 && chip(p.d, "d")}
+        {chip(p.h, "h")}
+        {chip(p.m, "m")}
+        {chip(p.s, "s")}
+        <Hundredths endsAt={endsAt} />
+      </span>
+    </span>
+  );
+}
+
+/**
  * The visible countdown. role="timer" (aria-live off by default) carries a coarse label;
  * the ticking digits are hidden from screen readers.
  */
