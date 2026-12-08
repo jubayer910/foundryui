@@ -112,7 +112,7 @@ const SURFACE = {
   spendix: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #e2e8f0", padding: 16 },
   abotix: { background: "#ffffff", borderRadius: "8px", boxShadow: "inset 0 0 0 1px #ececec", padding: 17 },
   vigil: { background: "#fefefe", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #ededed", padding: 14 },
-  hue: { background: "#ffffff", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #e6e6e3", padding: 14 },
+  hue: { background: "#ffffff", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #e6e6e3", padding: 15 },
 };
 const SURFACE_CATS = new Set(["Charts", "Tables and lists", "Cards and panels", "KPI and stats", "Forms", "Editors", "Feedback", "Popovers"]);
 const ITEM = new Map(JSON.parse(await readFile(join(WEB, "lib/figma-items.json"), "utf8")).map((i) => [i.slug, i]));

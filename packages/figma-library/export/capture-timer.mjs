@@ -6,7 +6,7 @@ import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const WEB = new URL("../../../apps/web/", import.meta.url).pathname;
-const FILES = { lBBGdEStjKRYnwrTdJs1T3: "loopo", Q7K7Ix4KwJryX5XvLhaCZg: "auton", HO8FIKAQjZlHdfM65hYYis: "mailpulse", s8dzTyDpYzwDoDkqPekxXk: "axon", PB3XpCt9pnD9EiJfqXAiN3: "veriq", nG9LOj0Kw0l4iD7sSXFmc9: "vantage", toYI6MQsdYYU5sQvHPWTdY: "montra", LIk6T8Wj1vA1m7P3xSNCl5: "spendix", Wbmq8H1cYhZN0uX1YdppR2: "abotix" };
+const FILES = { lBBGdEStjKRYnwrTdJs1T3: "loopo", Q7K7Ix4KwJryX5XvLhaCZg: "auton", HO8FIKAQjZlHdfM65hYYis: "mailpulse", s8dzTyDpYzwDoDkqPekxXk: "axon", PB3XpCt9pnD9EiJfqXAiN3: "veriq", nG9LOj0Kw0l4iD7sSXFmc9: "vantage", toYI6MQsdYYU5sQvHPWTdY: "montra", LIk6T8Wj1vA1m7P3xSNCl5: "spendix", Wbmq8H1cYhZN0uX1YdppR2: "abotix", jm56fPJk9DNaHNAmnH2cYK: "vigil", x60Vg4DNtR0hdmA1tqEFrH: "hue" };
 const bySysId = new Map(JSON.parse(readFileSync(WEB + "lib/figma-items.json", "utf8")).map((i) => [i.system + "|" + i.id, i]));
 const want = process.argv[2];
 const expect = Number(process.argv[3] || 8);
