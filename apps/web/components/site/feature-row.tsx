@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FIGMA_LIBRARY_COUNT, items } from "@/lib/catalog";
-import { CODED_TOTAL, codeCount } from "@/lib/library";
+import { CODED_TOTAL, codeCount, entries } from "@/lib/library";
+import { isPart } from "@/lib/seo";
 import { IlloTile } from "./illo";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -12,11 +13,13 @@ const fmt = (n: number) => n.toLocaleString("en-US");
  */
 export function FeatureRow() {
   const loopo = items.length + codeCount("loopo");
+  // Same list as /categories/page-templates, so the count matches the page the tile opens.
+  const screens = entries.filter((e) => e.category === "Templates" && !isPart(e.name)).length;
   const cols: { href: string; scene: string; h: string; tier: "Free" | "Pro"; b: string }[] = [
     { href: "/systems/loopo", scene: "seed", h: "Free system", tier: "Free", b: `Loopo: ${fmt(loopo)} components in code, free forever` },
     { href: "/components", scene: "bars", h: "Components & charts", tier: "Pro", b: `${fmt(CODED_TOTAL)} in React, each checked against Figma` },
-    { href: "/templates", scene: "screen", h: "Dashboard templates", tier: "Pro", b: "Full screens for six products, more added soon" },
-    { href: "/systems", scene: "frames", h: "Figma library", tier: "Pro", b: `${fmt(FIGMA_LIBRARY_COUNT)} components with variables` },
+    { href: "/categories/page-templates", scene: "screen", h: "Dashboard templates", tier: "Pro", b: `${fmt(screens)} full screens, more added soon` },
+    { href: "/figma-library", scene: "frames", h: "Figma library", tier: "Pro", b: `${fmt(FIGMA_LIBRARY_COUNT)} components with variables` },
   ];
   return (
     <section aria-label="What you get" className="feat-row relative mt-6">

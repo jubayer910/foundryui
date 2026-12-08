@@ -18,7 +18,7 @@ const inCategory = (c: string) => entries.filter((e) => e.category === c).length
 const TILES: Tile[] = [
   // the templates count is what /templates lists; the whole page, framed like a screen, without the build-in
   // (owner, 2026-12-08: one full template, nothing cut)
-  { name: "Templates", href: "/templates", slug: "montra-dashboard-page-3821482", count: TEMPLATES.length, frame: true, still: true },
+  { name: "Templates", href: "/categories/page-templates", slug: "montra-dashboard-page-3821482", count: TEMPLATES.length, frame: true, still: true },
   // detailed picks (owner, 2026-12-08: "more creative, not basic"), each shown whole: never cut by the tile
   { name: "Charts", href: "/charts", slug: "abotix-attack-graph-card-826819", count: inCategory("Charts") },
   { name: "KPI and stats", href: "/categories/kpi-cards", slug: "montra-system-status-card-3823780", count: inCategory("KPI and stats") },
