@@ -99,6 +99,7 @@ export function requestTools(origin: string, user: () => Promise<SessionUser | n
           lifetime: pb.lifetime,
           lifetimeAfter: pb.settings.prices.lifetimeAfter,
           dealActive: pb.dealActive,
+          dealName: pb.settings.deal.name?.trim() || "Deal",
           dealSpotsLeft: pb.deal.enabled && pb.deal.showSpots ? pb.deal.left : null,
           dealEndsAt: pb.dealActive ? pb.deal.endsAt : null,
           dealRule: dealRule(pb),

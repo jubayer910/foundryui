@@ -19,7 +19,7 @@ export default async function AdminPricing() {
   const str = (n: number) => String(n);
   return (
     <div>
-      <AdminHead title="Pricing & deal" info="Prices and the Lifetime year-end deal with its spots and end date." />
+      <AdminHead title="Pricing & deal" info="Prices and the Lifetime deal with its name, spots and end date. How the deal shows in the top bar is set in Top bar & offers." />
       <PricingForm
         sold={deal.sold}
         creem={creem}
@@ -63,6 +63,7 @@ export default async function AdminPricing() {
           spotsTotal: str(s.deal.spotsTotal),
           after: s.deal.after,
           deal_endsAt: s.deal.endsAt || "",
+          deal_name: s.deal.name || "",
           deal_showSpots: s.deal.showSpots !== false,
           deal_showTimer: s.deal.showTimer !== false,
           deal_startsAt: s.deal.startsAt || "",

@@ -1,7 +1,7 @@
 import "server-only";
 import { getEnv } from "../db";
 import { SENDERS, sendMail } from "../mail";
-import { getPriceBook, usd } from "../plans";
+import { dealName, getPriceBook, usd } from "../plans";
 import { WELCOME_HTML } from "./welcome-html";
 
 const SITE = "https://ingotui.com";
@@ -43,9 +43,10 @@ export async function welcomeEmail(user: { name?: string | null; email: string }
     html = html
       .replaceAll("{{price}}", price)
       .replaceAll("{{normal}}", after)
-      .replaceAll("{{endsDay}}", end ? "Ends " + end.day : "Year-end price")
+      .replaceAll("{{dealName}}", dealName(pb.settings))
+      .replaceAll("{{endsDay}}", end ? "Ends " + end.day : "Deal price")
       .replaceAll("{{endsRest}}", (end ? end.rest : " while deal seats last.") + ` Then Lifetime goes back to ${after}.`);
-    dealText = `\nYear-end deal: Lifetime for ${price} instead of ${after}, one payment, every system and every future update.` + (end ? ` Ends ${end.day}${end.rest}` : "") + `\nGet it: ${SITE}/pricing#lifetime-h\n`;
+    dealText = `\n${dealName(pb.settings)}: Lifetime for ${price} instead of ${after}, one payment, every system and every future update.` + (end ? ` Ends ${end.day}${end.rest}` : "") + `\nGet it: ${SITE}/pricing#lifetime-h\n`;
   } else {
     html = html.replace(/<!--DEAL-->[\s\S]*?<!--\/DEAL-->/, "");
   }

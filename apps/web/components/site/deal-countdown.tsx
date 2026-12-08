@@ -100,9 +100,9 @@ function Hundredths({ endsAt }: { endsAt: string }) {
 
 /**
  * The countdown as white chips: "01d 16h 08m 54s 90" (the jiggicons bar, owner 2026-12-07).
- * Days are dropped when zero; the hundredths chip only runs while there is time left.
+ * Days are dropped when zero; the hundredths chip (`fast`, admin "Boxes with hundredths") only runs while there is time left.
  */
-export function ChipCountdown({ endsAt, onEnd, endedText = "Deal ended" }: { endsAt: string; onEnd?: () => void; endedText?: string }) {
+export function ChipCountdown({ endsAt, onEnd, endedText = "Deal ended", fast = true }: { endsAt: string; onEnd?: () => void; endedText?: string; fast?: boolean }) {
   const ms = useCountdown(endsAt, onEnd);
   if (ms <= 0) return <span>{endedText}</span>;
   const p = parts(ms);
@@ -119,7 +119,7 @@ export function ChipCountdown({ endsAt, onEnd, endedText = "Deal ended" }: { end
         {chip(p.h, "h")}
         {chip(p.m, "m")}
         {chip(p.s, "s")}
-        <Hundredths endsAt={endsAt} />
+        {fast && <Hundredths endsAt={endsAt} />}
       </span>
     </span>
   );

@@ -63,7 +63,7 @@ export const AREAS: NavArea[] = [
       { href: "/admin/posts", label: "Posts", perm: "content" },
       { href: "/admin/changelog", label: "Changelog", perm: "content" },
       { href: "/admin/kb", label: "Knowledge base", perm: "kb" },
-      { href: "/admin/announcement", label: "Announcement", perm: "content" },
+      { href: "/admin/announcement", label: "Top bar & offers", perm: "content" },
       { href: "/admin/wall", label: "Wall of love", perm: "content" },
     ],
   },

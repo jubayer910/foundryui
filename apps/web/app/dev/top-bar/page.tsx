@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Top bar preview", robots: { index: f
 export default function TopBarPreviewPage() {
   return (
     <div className="mx-auto max-w-[1180px] pb-24">
-      <h1 className="page-title">Top bar: year-end deal</h1>
+      <h1 className="page-title">Top bar: deal</h1>
       <p className="page-sub mt-1 max-w-[640px]">The bar as it will look tomorrow, counting down to Dec 31, 23:59 UTC. Desktop first, then a narrow phone width.</p>
       <Preview />
     </div>

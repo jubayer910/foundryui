@@ -223,6 +223,9 @@ export const optionName = (option: string) =>
             ? "Lifetime"
             : "Free";
 
+/** What the deal is called on the site (admin → Pricing & deal → Deal name), "Deal" when it has no name. */
+export const dealName = (s: Settings) => s.deal.name?.trim() || "Deal";
+
 /** The one honest sentence about what happens when the deal ends (spots gone or end date passed). */
 export function dealRule(pb: PriceBook) {
   const { deal, settings } = pb;
@@ -235,12 +238,12 @@ export function dealRule(pb: PriceBook) {
   // Say "launch price", not "deal": "the Lifetime deal has ended" reads as if Lifetime itself is gone.
   const was = usd(settings.prices.lifetimeDeal);
   const until = deal.endsAt ? " ended on " + dealEndText(deal.endsAt).replace(/,.*$/, "") : " has ended";
-  if (deal.reason === "ended") return deal.after === "closed" ? "The " + was + " year-end price" + until + ", so Lifetime is closed." : "The " + was + " year-end price" + until + ". Lifetime is still available for " + after + ", paid once.";
+  if (deal.reason === "ended") return deal.after === "closed" ? "The " + was + " deal price" + until + ", so Lifetime is closed." : "The " + was + " deal price" + until + ". Lifetime is still available for " + after + ", paid once.";
   const end = deal.endsAt ? " or on " + dealEndText(deal.endsAt) : "";
   const when = deal.showSpots
     ? "When all " + deal.total + " spots are taken" + end
     : deal.endsAt
-      ? "When the year-end deal ends on " + dealEndText(deal.endsAt) + ", or earlier if the seats fill up"
+      ? "When the deal ends on " + dealEndText(deal.endsAt) + ", or earlier if the seats fill up"
       : "When the limited seats fill up";
   return deal.after === "closed" ? when + ", Lifetime closes." : when + ", Lifetime goes to " + after + ".";
 }

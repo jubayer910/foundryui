@@ -7,7 +7,8 @@ import { useViewer } from "@/lib/viewer";
 type Site = {
   lifetime?: { price: number; after: number };
   lifetimeOpen?: boolean;
-  deal?: { price: number; endsAt: string | null } | null;
+  deal?: { price: number; endsAt: string | null; name?: string } | null;
+  offerBox?: boolean;
 };
 
 const usd = (n: number) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
@@ -29,7 +30,8 @@ export function FreeItemOffer({ system, systemCount, freeSystem, systems, total 
       alive = false;
     };
   }, []);
-  if (paid || !site || site.lifetimeOpen === false || !site.lifetime) return null;
+  // admin → Top bar & offers can hide the box
+  if (paid || !site || site.offerBox === false || site.lifetimeOpen === false || !site.lifetime) return null;
   const price = site.deal?.price ?? site.lifetime.price;
   const after = site.lifetime.after;
   const strike = site.deal && after > price ? usd(after) : null;
@@ -63,7 +65,7 @@ export function FreeItemOffer({ system, systemCount, freeSystem, systems, total 
             Compare plans
           </Link>
         </div>
-        {site.deal?.endsAt && <p className="text-[12px] text-mute">Year-end price until {endDay(site.deal.endsAt)}, then {usd(after)}</p>}
+        {site.deal?.endsAt && <p className="text-[12px] text-mute">{site.deal.name || "Deal"} price until {endDay(site.deal.endsAt)}, then {usd(after)}</p>}
       </div>
     </section>
   );

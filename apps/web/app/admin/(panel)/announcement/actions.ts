@@ -3,45 +3,99 @@ import { revalidatePath } from "next/cache";
 import { audit, requireStaff } from "@/lib/admin";
 import { getSettings, setSetting } from "@/lib/settings";
 
-export type AnnouncementState = { ok?: string; err?: string; field?: "text" | "href" | "cd"; at?: number };
+export type AnnouncementState = { ok?: string; err?: string; field?: "text" | "href" | "cd" | "until" | "hideOn"; at?: number };
 
-/** Save the announcement bar (settings.announcement). The bar reads /api/site, so it updates within a minute. */
+const iso = (v: FormDataEntryValue | null) => {
+  const ms = Date.parse(String(v ?? "").trim());
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : "";
+};
+const oneOf = <T extends string>(v: FormDataEntryValue | null, list: readonly T[], d: T): T => ((list as readonly string[]).includes(String(v)) ? (String(v) as T) : d);
+const okHref = (h: string) => /^(\/(?!\/)|https:\/\/)\S*$/.test(h);
+
+/** Save the top bar (settings.announcement). The bar reads /api/site, so it updates within a minute. */
 export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): Promise<AnnouncementState> {
   const { user: me } = await requireStaff("content");
+  const fail = (field: AnnouncementState["field"], err: string): AnnouncementState => ({ field, err, at: Date.now() });
+  const clean = (k: string, n: number) => String(f.get(k) ?? "").replace(/\s+/g, " ").trim().slice(0, n);
   const enabled = f.get("enabled") === "on";
   const text = String(f.get("text") ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
   const href = String(f.get("href") ?? "").trim().slice(0, 300);
-  if (enabled && !text) return { field: "text", err: "Write the bar text or turn the bar off.", at: Date.now() };
-  if (text.length > 160) return { field: "text", err: "Keep it under 160 characters.", at: Date.now() };
-  if (href && (!/^(\/(?!\/)|https:\/\/)/.test(href) || /\s/.test(href))) return { field: "href", err: "Start the link with / (a page on the site) or https://.", at: Date.now() };
+  if (enabled && !text) return fail("text", "Write the message or turn the bar off.");
+  if (text.length > 160) return fail("text", "Keep it under 160 characters.");
+  if (href && !okHref(href)) return fail("href", "Start the link with / (a page on the site) or https://.");
   // more messages: a JSON list from the form, each with its own show/hide switch
   let rawMore: { text?: unknown; href?: unknown; off?: unknown }[] = [];
   try {
     const v = JSON.parse(String(f.get("more") ?? "[]"));
     if (Array.isArray(v)) rawMore = v;
   } catch {}
-  const more = rawMore.slice(0, 8).map((m) => {
-    const h = String(m.href ?? "").trim();
-    return { text: String(m.text ?? "").replace(/\s+/g, " ").trim().slice(0, 160), href: /^(\/(?!\/)|https:\/\/)\S*$/.test(h) ? h.slice(0, 300) : "", off: !!m.off };
-  }).filter((m) => m.text);
-  const toneRaw = String(f.get("tone") ?? "ink");
-  const TONES = ["ink", "brand", "plum", "indigo", "violet", "coral", "navy", "paper"] as const;
-  const tone = (TONES as readonly string[]).includes(toneRaw) ? (toneRaw as (typeof TONES)[number]) : "ink";
-  const icon = f.get("icon") === "on";
-  const bold = f.get("bold") === "on";
-  const tail = String(f.get("tail") ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
-  const cdOn = f.get("cd_on") === "on";
-  const cdRaw = String(f.get("cd_endsAt") ?? "").trim();
-  const cdMs = cdRaw ? Date.parse(cdRaw) : NaN;
-  if (cdOn && !Number.isFinite(cdMs)) return { field: "cd", err: "Pick when the countdown ends.", at: Date.now() };
-  const countdown = { on: cdOn, endsAt: Number.isFinite(cdMs) ? new Date(cdMs).toISOString() : "" };
+  const more = rawMore
+    .slice(0, 8)
+    .map((m) => {
+      const h = String(m.href ?? "").trim();
+      return { text: String(m.text ?? "").replace(/\s+/g, " ").trim().slice(0, 160), href: okHref(h) ? h.slice(0, 300) : "", off: !!m.off };
+    })
+    .filter((m) => m.text);
+  const tone = oneOf(f.get("tone"), ["ink", "brand", "plum", "indigo", "violet", "coral", "navy", "paper"] as const, "ink");
+  // schedule
+  const showFrom = iso(f.get("showFrom"));
+  const showUntil = iso(f.get("showUntil"));
+  if (showFrom && showUntil && Date.parse(showUntil) <= Date.parse(showFrom)) return fail("until", "The end has to be after the start.");
+  // countdown
+  const mode = oneOf(f.get("timer_mode"), ["off", "date", "deal"] as const, "off");
+  const style = oneOf(f.get("timer_style"), ["chips", "chipsCalm", "text"] as const, "chips");
+  const lastDays = Math.max(0, Math.min(60, Math.round(Number(f.get("timer_lastDays")) || 0)));
+  const label = clean("timer_label", 30);
+  const cdEnd = iso(f.get("cd_endsAt"));
+  if (mode === "date" && !cdEnd) return fail("cd", "Pick when the countdown ends.");
+  // pages to skip: one path per line
+  const hideOn = String(f.get("hideOn") ?? "")
+    .split(/[\n,]+/)
+    .map((p) => p.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+    .slice(0, 20);
+  if (hideOn.some((p) => !/^\/[\w\-./]*$/.test(p))) return fail("hideOn", "Each page starts with /, like /pricing.");
   const before = (await getSettings()).announcement;
-  const after = { enabled, text, href, more, tone, icon, bold, tail, countdown } as const;
+  const after = {
+    enabled,
+    text,
+    href,
+    more,
+    tone,
+    icon: f.get("icon") === "on",
+    bold: f.get("bold") === "on",
+    tail: clean("tail", 60),
+    phoneText: clean("phoneText", 120),
+    // the old switch stays in step, so an older build reading this still does the right thing
+    countdown: { on: mode === "date", endsAt: cdEnd },
+    timer: { mode, style, label, lastDays },
+    showFrom,
+    showUntil,
+    audience: oneOf(f.get("audience"), ["smart", "notPaid", "signedOut"] as const, "smart"),
+    dismissible: f.get("dismissible") === "on",
+    sticky: f.get("sticky") === "on",
+    hideOn,
+  };
   await setSetting("announcement", after);
   await audit(me.email, "settings.announcement", "announcement", { before, after });
   revalidatePath("/admin/announcement");
   revalidatePath("/admin/pricing");
-  return { ok: enabled ? "Saved. Visitors see the new bar within a minute." : "Saved. The bar is off; visitors stop seeing it within a minute.", at: Date.now() };
+  const later = showFrom && Date.parse(showFrom) > Date.now();
+  return { ok: !enabled ? "Saved. The bar is off; visitors stop seeing it within a minute." : later ? "Saved. The bar starts at the time you set." : "Saved. Visitors see the new bar within a minute.", at: Date.now() };
+}
+
+export type OfferBoxState = { ok?: string; err?: string; at?: number };
+
+/** Save the Lifetime offer box on free component pages (settings.offerBox). */
+export async function saveOfferBox(_prev: OfferBoxState, f: FormData): Promise<OfferBoxState> {
+  const { user: me } = await requireStaff("content");
+  const enabled = f.get("enabled") === "on";
+  const before = (await getSettings()).offerBox ?? { enabled: true };
+  const after = { enabled };
+  await setSetting("offerBox", after);
+  await audit(me.email, "settings.offerBox", "offerBox", { before, after });
+  revalidatePath("/admin/announcement");
+  return { ok: enabled ? "Saved. Free component pages show the offer within a minute." : "Saved. The offer box is hidden.", at: Date.now() };
 }
 
 export type SignupCardState = { ok?: string; err?: string; at?: number };

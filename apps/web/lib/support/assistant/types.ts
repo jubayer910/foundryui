@@ -44,6 +44,8 @@ export type PricingInfo = {
   lifetimeAfter: number;
   dealActive: boolean;
   dealSpotsLeft: number | null;
+  /** the deal's name from admin, "Deal" when unnamed */
+  dealName?: string;
   dealEndsAt: string | null;
   /** the one honest sentence about what happens when the deal ends ("" when no deal) */
   dealRule: string;

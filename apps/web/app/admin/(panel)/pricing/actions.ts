@@ -119,6 +119,7 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
     showSpots: f.get("deal_showSpots") === "on",
     showTimer: f.get("deal_showTimer") === "on",
     startsAt,
+    name: String(f.get("deal_name") ?? "").replace(/\s+/g, " ").trim().slice(0, 40),
   };
   await setSetting("prices", prices);
   await setSetting("variants", variants);

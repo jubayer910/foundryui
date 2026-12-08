@@ -38,6 +38,8 @@ export type Settings = {
     showTimer: boolean;
     /** Optional start as a UTC ISO string: before it, the deal price is not on sale yet. "" = starts when switched on. */
     startsAt: string;
+    /** What the deal is called on the site ("Year-end deal", "Launch deal"); "" = just "Deal". Fills {deal} in the bar. */
+    name?: string;
   };
   /**
    * What the pricing cards show besides the price (admin → Pricing & deal → On the cards). strike: a crossed-out
@@ -70,7 +72,32 @@ export type Settings = {
     countdown?: { on: boolean; endsAt: string };
     /** words after the countdown, e.g. "– get everything for $99 now" */
     tail?: string;
+    /** Only show the bar between these UTC ISO times; "" = no limit. */
+    showFrom?: string;
+    showUntil?: string;
+    /** smart: everyone, but buyers don't see price or deal messages. notPaid: hidden from buyers. signedOut: only visitors who aren't signed in. */
+    audience?: "smart" | "notPaid" | "signedOut";
+    /** the countdown: off, to its own date (countdown.endsAt), or to the deal's end date (admin → Pricing & deal) */
+    timer?: {
+      mode: "off" | "date" | "deal";
+      /** chips: white boxes with hundredths; chipsCalm: white boxes, no hundredths; text: plain "2d 04h 12m" */
+      style: "chips" | "chipsCalm" | "text";
+      /** words before the countdown, e.g. "Ends in" */
+      label: string;
+      /** only show the countdown in the last N days before the end; 0 = always */
+      lastDays: number;
+    };
+    /** shorter main text for phones (under 640 px); "" = same as desktop */
+    phoneText?: string;
+    /** visitors can close the bar with the × (it comes back when the text changes) */
+    dismissible?: boolean;
+    /** the bar stays on top while scrolling */
+    sticky?: boolean;
+    /** pages the bar is not shown on, e.g. /pricing or /account (a path also hides everything under it) */
+    hideOn?: string[];
   };
+  /** The Lifetime offer box under the preview of free component pages (admin → Top bar & offers). */
+  offerBox?: { enabled: boolean };
   /** Sidebar sign-up card for signed-out visitors (admin → Announcement). Text is the owner's; avatars are image URLs
    *  or, when empty, the first letter of the newest members' names. */
   signupCard: { enabled: boolean; title: string; note: string; button: string; avatars: string[]; showAvatars: boolean };

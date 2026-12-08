@@ -39,7 +39,7 @@ const POPULAR = [
 const MORE = [
   { href: "/mcp", scene: "server", h: "Connect your AI agent", b: "One line in Claude Code or Cursor, and your agent builds with the system." },
   { href: "/dashboard-ui-kit", scene: "six", h: "Nine dashboard UI kits", b: "Each one complete in Figma and code: tokens, components, charts and screens in one look." },
-  { href: "/pricing", scene: "ingots", h: "Free, Pro or Lifetime", b: "Start free with Loopo, or get the Lifetime year-end deal while it lasts." },
+  { href: "/pricing", scene: "ingots", h: "Free, Pro or Lifetime", b: "Start free with Loopo, or get Lifetime once and keep every update." },
 ];
 
 /** The home page: a compact founder hero, the agent showcase (collapsed), three output cards, then the library.

@@ -51,6 +51,8 @@ type Values = {
   deal_showTimer: boolean;
   /** UTC ISO or "" */
   deal_startsAt: string;
+  /** what the deal is called on the site, "" = "Deal" */
+  deal_name: string;
   strike_proMonthly: string;
   strike_proYearly: string;
   strike_teamMonthly: string;
@@ -275,6 +277,12 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             </label>
           </div>
 
+          <label className="mt-3 flex flex-col gap-1">
+            <span className="text-[13px] text-mute md:text-[12px]">Deal name</span>
+            <input name="deal_name" value={v.deal_name} onChange={(e) => set("deal_name", e.target.value)} maxLength={40} placeholder="Deal" className={inputCls + " sm:max-w-[320px]"} />
+            <span className="text-[12px] text-faint">What the site calls it, e.g. “Launch deal” or “Holiday deal”. Fills {"{deal}"} in the top bar, the offer box and the welcome email. Empty: “Deal”.</span>
+          </label>
+
           <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             {num("spotsTotal", "Spots total", undefined, `Shown as ${left} of ${total || "TOTAL"} left; can't go below the ${sold} already sold`)}
             <div className="grid grid-cols-2 gap-2 self-start" aria-live="polite">
@@ -477,7 +485,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
               text={v.ann_text}
               href={v.ann_href || null}
               ended={ended}
-              deal={dealActive ? { price: Number(v.price_lifetimeDeal), left, total, endsAt: v.deal_endsAt || null, showSpots: v.deal_showSpots, showTimer: v.deal_showTimer } : null}
+              deal={dealActive ? { price: Number(v.price_lifetimeDeal), left, total, endsAt: v.deal_endsAt || null, showSpots: v.deal_showSpots, showTimer: v.deal_showTimer, name: v.deal_name } : null}
             />
           </div>
         ) : (
@@ -495,7 +503,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
             missing={!v.variant_proYearly && !v.creem_proYearly && !v.ext_proYearly}
           />
           {closed ? (
-            <PreviewCard name="Lifetime" price="Closed" per="" note={ended ? "The year-end deal has ended" : "All deal spots are taken"} muted />
+            <PreviewCard name="Lifetime" price="Closed" per="" note={ended ? "The deal has ended" : "All deal spots are taken"} muted />
           ) : dealActive ? (
             <PreviewCard
               name="Lifetime deal"
@@ -509,7 +517,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
               missing={!v.variant_lifetimeDeal && !v.creem_lifetimeDeal && !v.ext_lifetimeDeal}
             />
           ) : (
-            <PreviewCard name="Lifetime" price={usd(v.price_lifetimeAfter)} per="once" note={ended ? "The year-end deal has ended" : v.deal_enabled ? "Launch spots are gone" : "Pay once, keep every update"} missing={!v.variant_lifetimeAfter && !v.creem_lifetimeAfter && !v.ext_lifetimeAfter} />
+            <PreviewCard name="Lifetime" price={usd(v.price_lifetimeAfter)} per="once" note={ended ? "The deal has ended" : v.deal_enabled ? "Launch spots are gone" : "Pay once, keep every update"} missing={!v.variant_lifetimeAfter && !v.creem_lifetimeAfter && !v.ext_lifetimeAfter} />
           )}
         </div>
         <p className="mt-2 text-[12px] text-faint">

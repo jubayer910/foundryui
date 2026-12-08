@@ -149,7 +149,7 @@ function PricingCard({ p, focus }: { p: PricingInfo; focus?: string }) {
       {p.dealActive && (
         <p className="flex flex-wrap items-center gap-x-1.5 border-t border-hair bg-tile px-3 py-2 text-[11.5px] text-ink-2">
           <Glyph name="pricing" size={14} className="shrink-0" />
-          <span className="font-medium text-ink">Year-end deal on Lifetime</span>
+          <span className="font-medium text-ink">{p.dealName || "Deal"} on Lifetime</span>
           {p.dealSpotsLeft !== null && <span>{fmt(p.dealSpotsLeft)} spots left</span>}
           {end && <span>until {end} (UTC)</span>}
         </p>

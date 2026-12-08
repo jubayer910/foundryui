@@ -1,47 +1,69 @@
 "use client";
 import { sharedJson } from "@/lib/shared-fetch";
 import { HoverLink as Link } from "./hover-link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CIcon } from "./chrome-icon";
-import { ChipCountdown, msLeft } from "./deal-countdown";
+import { ChipCountdown, DealCountdown, msLeft } from "./deal-countdown";
 import { useViewer } from "@/lib/viewer";
 import { pppPrice } from "@/lib/ppp";
 import { usePppDiscount } from "@/lib/use-ppp-offer";
 
-/** Price and deal talk: not shown to people who already bought (Pro, Lifetime, Team). */
-const DEALISH = /\$\s?\d|\bdeals?\b|lifetime|discount|% off|\bsale\b|spots left|pric(e|ing)/i;
+/** Price and deal talk: not shown to people who already bought (Pro, Lifetime, Team) when the bar is set to "smart". */
+const DEALISH = /\$\s?\d|\bdeals?\b|lifetime|discount|% off|\bsale\b|spots left|pric(e|ing)|\{(price|after|deal|spots|timer)\}/i;
+const DAY = 86_400_000;
 
-export type SiteDeal = { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean };
+export type SiteDeal = { price: number; left: number; total: number; endsAt: string | null; showSpots: boolean; showTimer: boolean; name?: string };
 type Msg = { text: string; href: string | null };
 export type BarTone = "ink" | "brand" | "plum" | "indigo" | "violet" | "coral" | "navy" | "paper";
 /** The Lifetime prices the bar's {price} and {after} stand for, whether or not a deal runs. */
 export type BarPrices = { price: number; after: number };
-type Site = { announcement: (Msg & { more?: Msg[]; tone?: BarTone; icon?: boolean; bold?: boolean; tail?: string; countdown?: string | null }) | null; deal: SiteDeal | null; lifetime?: BarPrices; planPrices?: number[] };
+/** The countdown as admin → Top bar & offers sets it: where it ends, how it looks, and from when it shows. */
+export type BarTimer = { endsAt: string; style: "chips" | "chipsCalm" | "text"; label: string; lastDays: number };
+type SiteBar = Msg & {
+  more?: Msg[];
+  tone?: BarTone;
+  icon?: boolean;
+  bold?: boolean;
+  tail?: string;
+  countdown?: string | null;
+  timer?: BarTimer | null;
+  audience?: "smart" | "notPaid" | "signedOut";
+  phoneText?: string;
+  dismissible?: boolean;
+  sticky?: boolean;
+  hideOn?: string[];
+  until?: string | null;
+};
+type Site = { announcement: SiteBar | null; deal: SiteDeal | null; lifetime?: BarPrices; planPrices?: number[] };
 /** Regional pricing for the bar: the visitor's percent off and the plan prices it applies to (lib/ppp.ts). */
 export type BarPpp = { discount: number; prices: number[] } | null;
+
+/** Older saves sent only `countdown` (an end date): read it as chips with "Ends in". */
+const timerOf = (a: SiteBar): BarTimer | null => a.timer ?? (a.countdown ? { endsAt: a.countdown, style: "chips", label: "Ends in", lastDays: 0 } : null);
+const hiddenOn = (path: string, list?: string[]) => (list ?? []).some((p) => p && (path === p || path.startsWith(p.endsWith("/") ? p : p + "/")));
 
 /** Admin-controlled bar above the page. Reads /api/site so prerendered pages stay static. Dismissal is remembered per text. */
 export function AnnouncementBar() {
   const [site, setSite] = useState<Site | null>(null);
   const [hidden, setHidden] = useState(true);
-  const [ended, setEnded] = useState(false);
-  const { paid } = useViewer();
+  const [over, setOver] = useState(false);
+  const { paid, signedIn } = useViewer();
+  const path = usePathname() ?? "/";
 
   const load = useCallback((fresh: boolean) => {
     let alive = true;
     // first load shares the page's one /api/site call; the re-check at countdown zero goes around every cache
     (fresh ? fetch("/api/site", { cache: "no-store" }).then((r) => (r.ok ? (r.json() as Promise<Site>) : null)) : sharedJson<Site>("/api/site"))
       .then((d: Site | null) => {
-        if (!alive || !d?.announcement) return;
+        if (!alive) return;
+        if (!d?.announcement) return setSite(d);
         let dismissed = false;
         try {
           dismissed = localStorage.getItem("ingot:bar") === barKey(d.announcement);
         } catch {}
         // A cached response can trail the end date by a few seconds: never show a deal that is already over.
-        if (d.deal?.endsAt && msLeft(d.deal.endsAt) <= 0) {
-          d.deal = null;
-          setEnded(true);
-        }
+        if (d.deal?.endsAt && msLeft(d.deal.endsAt) <= 0) d.deal = null;
         setSite(d);
         setHidden(dismissed);
       })
@@ -56,11 +78,8 @@ export function AnnouncementBar() {
   // bar runs an offer (its countdown is on). Otherwise the bar reads as written for every country (owner 2026-12-05).
   const pppOff = usePppDiscount();
 
-  // The end date passed while the page was open: say so, then ask the server again (it no longer returns the deal).
-  const onEnd = useCallback(() => {
-    setEnded(true);
-    load(true);
-  }, [load]);
+  // the countdown or the deal ended while the page was open: ask the server again
+  const onEnd = useCallback(() => load(true), [load]);
   const endsAt = site?.deal?.endsAt ?? null;
   useEffect(() => {
     if (!endsAt) return;
@@ -69,31 +88,47 @@ export function AnnouncementBar() {
     const t = setTimeout(onEnd, left + 50);
     return () => clearTimeout(t);
   }, [endsAt, onEnd]);
+  // the show window's end (admin "Stop showing at"): the bar goes away at that moment
+  const until = site?.announcement?.until ?? null;
+  useEffect(() => {
+    if (!until) return;
+    const left = msLeft(until);
+    if (left <= 0) return setOver(true);
+    if (left > 2_000_000_000) return;
+    const t = setTimeout(() => setOver(true), left);
+    return () => clearTimeout(t);
+  }, [until]);
 
+  const a = site?.announcement ?? null;
+  const audience = a?.audience ?? "smart";
+  const blocked = !a || over || hiddenOn(path, a.hideOn) || (audience === "notPaid" && paid) || (audience === "signedOut" && signedIn);
   // Rotate through the messages every 5 seconds; pause while hovered or focused (WCAG 2.2.2).
-  // the first message carries the deal timer and spots; buyers get only the non-deal news
-  const all: (Msg & { deal: boolean })[] = site?.announcement ? [{ ...site.announcement, deal: true }, ...(site.announcement.more ?? []).map((m) => ({ ...m, deal: false }))] : [];
-  // buyers: drop any message with price or deal words, counting the main message's words after the countdown too
-  const msgs = paid ? all.filter((m) => !DEALISH.test(m.text + " " + (m.deal ? (site?.announcement?.tail ?? "") : "")) && !(m.deal && site?.deal)) : all;
+  // the first message carries the deal timer and spots; on "smart", buyers get only the non-deal news
+  const all: (Msg & { main: boolean })[] = a ? [{ ...a, main: true }, ...(a.more ?? []).map((m) => ({ ...m, main: false }))] : [];
+  const msgs = audience === "smart" && paid ? all.filter((m) => !DEALISH.test(m.text + " " + (m.main ? (a?.tail ?? "") : "")) && !(m.main && site?.deal)) : all;
   const [i, setI] = useState(0);
   const paused = useRef(false);
+  const sticky = a?.sticky !== false;
   // The bar stays on top while scrolling (owner, 2026-12-08, like jiggicons). Its height goes to --bar-h so the
-  // other sticky things (rail, mobile bar, filter bars) sit below it; 0 when the bar is gone.
-  const stick = useCallback((el: HTMLDivElement | null) => {
-    const root = document.documentElement;
-    // anchor jumps (#pricing) land below the bar too
-    const set = (h: number) => {
-      root.style.setProperty("--bar-h", h + "px");
-      root.style.scrollPaddingTop = h ? h + "px" : "";
-    };
-    if (!el) return set(0);
-    const ro = new ResizeObserver(() => set(el.offsetHeight));
-    ro.observe(el);
-    return () => {
-      ro.disconnect();
-      set(0);
-    };
-  }, []);
+  // other sticky things (rail, mobile bar, filter bars) sit below it; 0 when the bar is gone or doesn't stick.
+  const stick = useCallback(
+    (el: HTMLDivElement | null) => {
+      const root = document.documentElement;
+      // anchor jumps (#pricing) land below the bar too
+      const set = (h: number) => {
+        root.style.setProperty("--bar-h", h + "px");
+        root.style.scrollPaddingTop = h ? h + "px" : "";
+      };
+      if (!el || !sticky) return set(0);
+      const ro = new ResizeObserver(() => set(el.offsetHeight));
+      ro.observe(el);
+      return () => {
+        ro.disconnect();
+        set(0);
+      };
+    },
+    [sticky],
+  );
   useEffect(() => {
     if (msgs.length < 2) return;
     const t = setInterval(() => {
@@ -102,16 +137,34 @@ export function AnnouncementBar() {
     return () => clearInterval(t);
   }, [msgs.length]);
 
-  if (!site?.announcement || hidden || !msgs.length) return null;
+  if (!a || blocked || hidden || !msgs.length) return null;
   const m = msgs[i % msgs.length];
+  const timer = m.main ? timerOf(a) : null;
   return (
-    <div ref={stick} className="sticky top-0 z-40" onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
-      <BarView key={i} text={m.text} href={m.href} deal={m.deal ? site.deal : null} ended={m.deal && ended} tone={site.announcement.tone} icon={site.announcement.icon} prices={site.lifetime} ppp={pppOff && site.planPrices && !site.deal && site.announcement.countdown ? { discount: pppOff, prices: site.planPrices } : null} {...(m.deal ? { bold: site.announcement.bold, tail: site.announcement.tail, countdown: site.announcement.countdown } : {})} onDismiss={() => {
-        try {
-          localStorage.setItem("ingot:bar", barKey(site.announcement!));
-        } catch {}
-        setHidden(true);
-      }} />
+    <div ref={stick} className={sticky ? "sticky top-0 z-40" : "relative z-40"} onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)} onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
+      <BarView
+        key={i}
+        text={m.text}
+        phoneText={m.main ? a.phoneText : undefined}
+        href={m.href}
+        deal={site!.deal}
+        tone={a.tone}
+        icon={a.icon}
+        prices={site!.lifetime}
+        ppp={pppOff && site!.planPrices && !site!.deal && timer ? { discount: pppOff, prices: site!.planPrices } : null}
+        {...(m.main ? { bold: a.bold, tail: a.tail, timer } : {})}
+        onTimerEnd={onEnd}
+        onDismiss={
+          a.dismissible === false
+            ? undefined
+            : () => {
+                try {
+                  localStorage.setItem("ingot:bar", barKey(a));
+                } catch {}
+                setHidden(true);
+              }
+        }
+      />
     </div>
   );
 }
@@ -169,12 +222,16 @@ function regional(t: string, ppp?: BarPpp, now?: number): React.ReactNode {
   return out;
 }
 
+const shortDay = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const TOKENS = /(\*\*[^*]+\*\*|\{price\}|\{after\}|\{timer\}|\{spots\}|\{deal\}|\{date\})/g;
+
 /**
  * The bar text with the owner's placeholders filled in: {price} (Lifetime price now), {after} (price after the deal),
- * {timer} (live countdown to the deal's end), {spots} (spots left); **words** are bold.
+ * {deal} (the deal's name), {date} (the end day, e.g. "Dec 31"), {timer} (live countdown), {spots} (spots left);
+ * **words** are bold.
  */
-function Rich({ text, deal, prices, strong, onEnd, ppp }: { text: string; deal: SiteDeal | null; prices?: BarPrices; strong: string; onEnd?: () => void; ppp?: BarPpp }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\{price\}|\{after\}|\{timer\}|\{spots\})/g).filter(Boolean);
+function Rich({ text, deal, prices, strong, timer, ppp }: { text: string; deal: SiteDeal | null; prices?: BarPrices; strong: string; timer?: React.ReactNode; ppp?: BarPpp }) {
+  const end = deal?.endsAt ?? null;
   const fill = (t: string): React.ReactNode =>
     t === "{price}"
       ? prices ? <Price n={prices.price} ppp={ppp} now={prices.price} /> : ""
@@ -182,87 +239,97 @@ function Rich({ text, deal, prices, strong, onEnd, ppp }: { text: string; deal: 
         ? prices ? <Price n={prices.after} ppp={ppp} /> : ""
         : t === "{spots}"
           ? deal ? String(deal.left) : ""
-          : t === "{timer}"
-            ? deal?.endsAt && msLeft(deal.endsAt) > 0 ? <ChipCountdown key={deal.endsAt} endsAt={deal.endsAt} onEnd={onEnd} /> : ""
-            : regional(t, ppp, prices?.price);
+          : t === "{deal}"
+            ? deal?.name || "Deal"
+            : t === "{date}"
+              ? end ? shortDay(end) : ""
+              : t === "{timer}"
+                ? (timer ?? "")
+                : regional(t, ppp, prices?.price);
   return (
     <>
-      {parts.map((t, i) =>
-        t.startsWith("**") ? (
-          <strong key={i} className={"font-semibold " + strong}>
-            {t.slice(2, -2).split(/(\{price\}|\{after\}|\{spots\})/g).map((x, j) => <span key={j}>{fill(x)}</span>)}
-          </strong>
-        ) : (
-          <span key={i}>{fill(t)}</span>
-        ),
-      )}
+      {text
+        .split(TOKENS)
+        .filter(Boolean)
+        .map((t, i) =>
+          t.startsWith("**") ? (
+            <strong key={i} className={"font-semibold " + strong}>
+              {t.slice(2, -2).split(TOKENS).filter(Boolean).map((x, j) => <span key={j}>{fill(x)}</span>)}
+            </strong>
+          ) : (
+            <span key={i}>{fill(t)}</span>
+          ),
+        )}
     </>
   );
 }
 
+/** The countdown in the bar's chosen look. */
+function TimerView({ t, onEnd }: { t: BarTimer; onEnd: () => void }) {
+  if (t.style === "text") return <DealCountdown endsAt={t.endsAt} onEnd={onEnd} prefix="" />;
+  return <ChipCountdown key={t.endsAt} endsAt={t.endsAt} onEnd={onEnd} fast={t.style === "chips"} />;
+}
+
 /** The bar itself, shared with the admin live preview. */
-export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "ink", icon, prices, bold, tail, countdown, ppp }: { text: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean; tone?: BarTone; icon?: boolean; prices?: BarPrices; bold?: boolean; tail?: string; countdown?: string | null; ppp?: BarPpp }) {
-  const [cdDone, setCdDone] = useState(false);
-  const ownTimer = !!countdown && !cdDone && msLeft(countdown) > 0;
+export function BarView({ text, phoneText, href, deal, onDismiss, preview, tone = "ink", icon, prices, bold, tail, timer, ppp, onTimerEnd }: { text: string; phoneText?: string; href: string | null; deal: SiteDeal | null; ended?: boolean; onDismiss?: () => void; preview?: boolean; tone?: BarTone; icon?: boolean; prices?: BarPrices; bold?: boolean; tail?: string; timer?: BarTimer | null; ppp?: BarPpp; onTimerEnd?: () => void }) {
+  const [done, setDone] = useState(false);
+  // re-render when the countdown's "last N days" window opens while the page is open
+  const [, wake] = useReducer((x: number) => x + 1, 0);
+  const left = timer ? msLeft(timer.endsAt) : 0;
+  const waitMs = timer && timer.lastDays > 0 ? left - timer.lastDays * DAY : 0;
+  useEffect(() => {
+    if (waitMs <= 0 || waitMs > 2_000_000_000) return;
+    const t = setTimeout(wake, waitMs + 50);
+    return () => clearTimeout(t);
+  }, [waitMs]);
+  const showTimer = !!timer && !done && left > 0 && waitMs <= 0;
+  const end = () => {
+    setDone(true);
+    onTimerEnd?.();
+  };
   const t = TONE[tone] ?? TONE.ink;
-  // the owner placed the countdown or spots in the text themselves: don't add them again at the end
-  // the owner's own countdown replaces the deal's timer and spots at the end
-  const inline = /\{timer\}|\{spots\}/.test(text) || !!countdown || !!tail;
-  const timer = !inline && !!deal && deal.showTimer && !!deal.endsAt && msLeft(deal.endsAt) > 0;
-  const spots = !inline && !!deal && deal.showSpots && !ended;
+  const clock = showTimer ? <TimerView t={timer!} onEnd={end} /> : null;
+  // {timer} in the text places the countdown there; otherwise it goes after the first part with its label
+  const inline = /\{timer\}/.test(text + (phoneText ?? "") + (tail ?? ""));
+  const line = (s: string) => (bold ? (
+    <strong className={"font-semibold " + t.strong}>
+      <Rich text={s} deal={deal} prices={prices} strong={t.strong} ppp={ppp} timer={clock} />
+    </strong>
+  ) : (
+    <Rich text={s} deal={deal} prices={prices} strong={t.strong} ppp={ppp} timer={clock} />
+  ));
   const body = (
     <>
       <span className="font-semibold">
         {icon && <CIcon name="bolt" size={14} className={"mr-1 inline-block shrink-0 align-[-2px] " + t.strong} />}
-        {bold ? (
-          <strong className={"font-semibold " + t.strong}>
-            <Rich text={text} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
-          </strong>
+        {phoneText ? (
+          <>
+            <span className="max-sm:hidden">{line(text)}</span>
+            <span className="sm:hidden">{line(phoneText)}</span>
+          </>
         ) : (
-          <Rich text={text} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
+          line(text)
         )}
-        {ownTimer && (
+        {clock && !inline && (
           <span className="ml-3 inline-flex items-center gap-2 align-middle max-sm:ml-0">
-            <span className={t.dim}>Ends in</span>
-            <ChipCountdown key={countdown!} endsAt={countdown!} onEnd={() => setCdDone(true)} />
+            {timer!.label && <span className={t.dim}>{timer!.label}</span>}
+            {clock}
           </span>
         )}
         {/* the call to action: bold and full-strength, so it reads as the thing to do (owner, 2026-12-03) */}
         {tail && (
           <span className={"ml-3 whitespace-nowrap font-semibold " + t.strong}>
-            <Rich text={tail} deal={deal} prices={prices} strong={t.strong} ppp={ppp} />
+            <Rich text={tail} deal={deal} prices={prices} strong={t.strong} ppp={ppp} timer={clock} />
             {href && !preview && <span aria-hidden="true"> →</span>}
           </span>
         )}
       </span>
-      {(timer || spots || (ended && !inline)) && (
-        <span className={"inline-flex items-center gap-x-2 " + t.dim}>
-          {ended ? (
-            <span className={"inline-flex items-center gap-1 " + t.strong}>
-              <CIcon name="clock" size={13} />
-              Deal ended
-            </span>
-          ) : (
-            timer && (
-              <span className="inline-flex items-center gap-2">
-                <span className={t.dim}>Ends in</span>
-                <ChipCountdown key={deal!.endsAt} endsAt={deal!.endsAt!} />
-              </span>
-            )
-          )}
-          {spots && (
-            <span className="tabular-nums">
-              {deal!.left} of {deal!.total} spots left
-            </span>
-          )}
-        </span>
-      )}
       {href && !preview && !tail && <span aria-hidden="true" className="max-sm:hidden">→</span>}
     </>
   );
   const wrap = "inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-0.5 motion-safe:animate-[bar-in_300ms_ease-out]";
   return (
-    <div className={"relative px-9 py-2 text-center text-[13px] leading-snug tracking-[-0.01em] " + t.bar + (preview ? " rounded-[8px]" : "")}>
+    <div className={"relative py-2 text-center text-[13px] leading-snug tracking-[-0.01em] " + (onDismiss ? "px-9 " : "px-4 ") + t.bar + (preview ? " rounded-[8px]" : "")}>
       {href && !preview ? (
         <Link href={href} className={wrap + " hover:underline"}>
           {body}
