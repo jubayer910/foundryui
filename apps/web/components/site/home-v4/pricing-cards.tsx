@@ -59,7 +59,7 @@ const PLANS: Plan[] = [
     key: "pro",
     name: "Pro",
     line: "One person, billed yearly.",
-    lead: [fmt(STATS.coded) + " components", "/ code and Figma"],
+    lead: [fmt(STATS.components) + " components", "/ code and Figma"],
     tree: ["All " + systems.length + " design systems", fmt(CHARTS) + " dashboard charts", fmt(iconStats.line) + " icons in " + iconStats.styles + " styles"],
     groups: [
       {
@@ -97,7 +97,7 @@ const PLANS: Plan[] = [
     key: "lifetime",
     name: "Lifetime",
     line: "One person, forever.",
-    lead: [fmt(STATS.coded) + " components", "/ yours forever"],
+    lead: [fmt(STATS.components) + " components", "/ yours forever"],
     tree: ["Everything in Pro", "Every future design system", "Light and dark mode"],
     groups: [
       {
@@ -196,7 +196,7 @@ function teamPlan(seats: number): Plan {
     key: "team",
     name: "Team Lifetime",
     line: seats + " people, one payment.",
-    lead: [fmt(STATS.coded) + " components", "/ for " + seats + " people"],
+    lead: [fmt(STATS.components) + " components", "/ for " + seats + " people"],
     tree: ["Everything in Lifetime", "Every future design system", "Each person gets their own login and MCP key"],
     groups: [
       {
