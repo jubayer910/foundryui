@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 import { StreakArt, type ArtShape } from "./streak-art";
 import { StreakIngot } from "./streak-ingot";
 
@@ -20,7 +20,7 @@ export function PageHero({ title, sub, art, eyebrow, edit, aside, width, childre
   const artCls = "-z-10 !overflow-visible" + (aside ? " max-lg:hidden" : "");
   // full width of the page even inside a max-width wrapper: 100cqw is the main column (site-main is a container)
   return (
-    <section aria-labelledby="page-title" className="hero-paper relative isolate left-1/2 -mt-4 w-[calc(100cqw+2rem)] -translate-x-1/2 overflow-hidden border-b border-black/[.06] sm:w-[calc(100cqw+3rem)] lg:-mt-5">
+    <section aria-labelledby="page-title" {...(edit ? sec(`${edit.split(".")[0]}.top`, "Top of page") : {})} className="hero-paper relative isolate left-1/2 -mt-4 w-[calc(100cqw+2rem)] -translate-x-1/2 overflow-hidden border-b border-black/[.06] sm:w-[calc(100cqw+3rem)] lg:-mt-5">
       <div className="relative mx-auto box-content px-4 sm:px-6" style={width ? { maxWidth: width } : undefined}>
         {art === "ingot" ? <StreakIngot size={0.5} className={artCls} /> : <StreakArt shape={art} className={artCls} />}
         <div className={"relative pt-8 sm:py-10 " + (aside ? "pb-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-center lg:gap-10" : "pb-8 max-sm:pb-[132px] sm:pr-[42%] lg:pr-[38%]")}>

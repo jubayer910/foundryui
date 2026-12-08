@@ -1,4 +1,4 @@
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PostCover } from "@/components/site/illo";
@@ -44,7 +44,7 @@ export default function BlogIndex() {
         ]}
       />
 
-      <header className="rounded-[14px] bg-tile px-6 py-10 sm:px-10 sm:py-14">
+      <header className="rounded-[14px] bg-tile px-6 py-10 sm:px-10 sm:py-14" {...sec("blog.top", "Top of page")}>
         <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-mute" {...ed("blog.head.eyebrow")}>Resources</p>
         <h1 className="mt-3 max-w-[720px] text-[34px] font-medium leading-[1.06] tracking-[-0.035em] text-balance sm:text-[48px]" {...ed("blog.head.title")}>
           Guides for building better dashboards
@@ -64,7 +64,7 @@ export default function BlogIndex() {
       <NewPosts exclude={posts.map((p) => p.slug)} />
 
       {lead && (
-        <section className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]" aria-label="Featured guide">
+        <section className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]" aria-label="Featured guide" {...sec("blog.featured", "Featured guide")}>
           <Link href={"/blog/" + lead.slug} className="group grid overflow-hidden rounded-[14px] bg-ink text-paper md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <div className="overflow-hidden [&>*]:rounded-none">
               <PostCover slug={lead.slug} category={lead.category} title={lead.title} size="lead" scene={lead.cover} />

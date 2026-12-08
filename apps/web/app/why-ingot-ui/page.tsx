@@ -202,7 +202,7 @@ export default function WhyIngot() {
         />
       </Section>
 
-      <Faq faq={faq} title="Common questions" />
+      <Faq faq={faq} title="Common questions" edit="why" />
     </div>
   );
 }

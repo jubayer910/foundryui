@@ -1,4 +1,4 @@
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { items, systems } from "@/lib/catalog";
@@ -57,7 +57,7 @@ export default function SystemsPage() {
       </p>
 
       <h2 className="sr-only" {...ed("systems.all-systems")}>All systems</h2>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" {...sec("systems.grid", "System cards")}>
         {systems.map((s, i) => {
           const coded = codedFor(s);
           const live = coded > 0;
@@ -118,7 +118,7 @@ export default function SystemsPage() {
         })}
       </ul>
 
-      <section id="which-system" aria-labelledby="which-system-title" className="mt-14 scroll-mt-6">
+      <section {...sec("systems.which", "Which system fits")} id="which-system" aria-labelledby="which-system-title" className="mt-14 scroll-mt-6">
         <h2 id="which-system-title" className="text-[16px] font-medium tracking-[-0.01em]" {...ed("systems.which-system-fits-my-product-2")}>Which system fits my product?</h2>
         <p className="mt-1 max-w-2xl text-[13px] leading-snug text-mute" {...ed("systems.find-your-product-type-each")}>
           Find your product type. Each match comes from the screens the system already has. Any system works for any product; this is the closest starting point.

@@ -18,7 +18,7 @@ import { BillingToggle } from "./billing-toggle";
 import { Payback } from "./payback";
 import { TEMPLATES } from "@/components/site/templates/data";
 import { getFigmaItem } from "@/lib/library";
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 import { headers } from "next/headers";
 import { countryFrom, pppOffer } from "@/lib/ppp";
 import { Flag } from "@/components/site/flag";
@@ -153,15 +153,15 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         ]}
       />
       {/* the home page's pricing title (owner, 2026-12-08): one line, the two chips on the right */}
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-4 sm:pt-8">
-        <h1 id="page-title" className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] sm:text-[32px]">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-4 sm:pt-8" {...sec("pricing.top", "Top of page")}>
+        <h1 id="page-title" className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] sm:text-[32px]" {...ed("pricing.head.title")}>
           One price, every system
         </h1>
         <div className="flex flex-wrap gap-2">
-          <Chip href="/refund" icon="money-receive-02">
+          <Chip href="/refund" icon="money-receive-02" edit="pricing.chip-refund">
             7-day refund
           </Chip>
-          <Chip href="/pricing#team" icon="user">
+          <Chip href="/pricing#team" icon="user" edit="pricing.chip-team">
             Team plans
           </Chip>
         </div>
@@ -170,7 +170,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         <PricingNotice labels={labels} />
       </Suspense>
 
-      <div id="plans" data-billing={pb.monthly ? "monthly" : "yearly"} className="group/plans mt-5">
+      <div {...sec("pricing.plans", "Plans")} id="plans" data-billing={pb.monthly ? "monthly" : "yearly"} className="group/plans mt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {!pb.settings.plans.showPro ? <span /> : pb.monthly ? <BillingToggle save={maxSave} /> : <p className="text-[13px] text-ink-2" {...ed("pricing.billed-yearly-cancel-any-time")}>Billed yearly. Cancel any time.</p>}
         </div>
@@ -195,7 +195,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         />
       </div>
       {/* the three worries before paying, answered right under the buttons */}
-      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-2 md:mt-8" aria-label="Buying with confidence">
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-2 md:mt-8" aria-label="Buying with confidence" {...sec("pricing.confidence", "Buying with confidence")}>
         <li className="flex items-center gap-1.5"><Icon name="wallet" size={14} className="text-mute" /><Link href="/refund" className="hover:text-ink" {...ed("pricing.7-day-refund-no-questions")}>7-day refund, no questions asked</Link></li>
         <li className="flex items-center gap-1.5"><Icon name="lock" size={14} className="text-mute" />Secure checkout by Creem</li>
         <li className="flex items-center gap-1.5"><Icon name="download" size={14} className="text-mute" />Access the moment you pay</li>
@@ -203,7 +203,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <p className="mt-1.5 text-[12px] text-mute">Prices in USD, tax added at checkout. <Link href="/terms" className="underline underline-offset-2 hover:text-ink" {...ed("pricing.terms")}>Terms</Link></p>
 
       {/* what buyers and users said, word for word, right after the prices */}
-      <section className="mt-10" aria-labelledby="said-h">
+      <section className="mt-10" aria-labelledby="said-h" {...sec("pricing.said", "What builders say")}>
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="said-h" className="text-[13px] font-medium" {...ed("pricing.what-builders-say")}>What builders say</h2>
           <Link href="/wall-of-love" className="text-[13px] text-mute hover:text-ink" {...ed("pricing.wall-of-love")}>Wall of love</Link>
@@ -216,14 +216,14 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       </section>
 
       {/* the home page's comparison tray, in its detailed form (owner, 2026-12-08) */}
-      <section className="mt-14" aria-labelledby="worth-h">
+      <section className="mt-14" aria-labelledby="worth-h" {...sec("pricing.worth", "What it is worth")}>
         <h2 id="worth-h" className="text-[24px] font-medium leading-[1.15] tracking-[-0.03em]">
           Everything, in one purchase
         </h2>
         <ComparisonTable detailed fallback={lifeNow} className="mt-6" />
       </section>
 
-      <section id="team" aria-labelledby="team-h" className="card mt-12 flex scroll-mt-6 flex-wrap items-center gap-4 p-5">
+      <section {...sec("pricing.team", "Team plans")} id="team" aria-labelledby="team-h" className="card mt-12 flex scroll-mt-6 flex-wrap items-center gap-4 p-5">
         <IlloTile scene="founders" label="Team plan" className="hidden h-[88px] w-[120px] shrink-0 sm:block" />
         <div className="min-w-[220px] flex-1">
           <h2 id="team-h" className="text-[13px] font-medium" {...ed("pricing.team.h")}>
@@ -239,7 +239,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </Link>
       </section>
 
-      <section className="mt-12" aria-labelledby="free-worth-h">
+      <section className="mt-12" aria-labelledby="free-worth-h" {...sec("pricing.free", "Free plan")}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="free-worth-h" className="text-[13px] font-medium" {...ed("pricing.free.h")}>
             15 dashboard templates, free
@@ -259,7 +259,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="payback-h">
+      <section className="mt-12" aria-labelledby="payback-h" {...sec("pricing.payback", "Payback")}>
         <h2 id="payback-h" className="text-[13px] font-medium" {...ed("pricing.payback.h")}>
           What Lifetime pays back
         </h2>
@@ -268,7 +268,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="compare-h">
+      <section className="mt-12" aria-labelledby="compare-h" {...sec("pricing.compare", "Plan comparison")}>
         <h2 id="compare-h" className="text-[13px] font-medium" {...ed("pricing.compare.h")}>
           Compare plans
         </h2>
@@ -306,7 +306,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       </section>
 
       {/* a narrow centred column (owner, 2026-12-08: the full-width rows were too wide to read) */}
-      <section className="mx-auto mt-14 max-w-[720px]" aria-labelledby="faq-h">
+      <section className="mx-auto mt-14 max-w-[720px]" aria-labelledby="faq-h" {...sec("pricing.faq", "Questions (FAQ)")}>
         <h2 id="faq-h" className="text-[24px] font-medium leading-[1.15] tracking-[-0.03em]" {...ed("pricing.faq.h")}>
           Questions
         </h2>

@@ -78,7 +78,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
         </p>
       </header>
 
-      <Section id="best-for" title="Which one to pick" className="mt-12">
+      <Section edit={"compare." + c.slug} id="best-for" title="Which one to pick" className="mt-12">
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {([[other, c.other.logo, c.bestFor.other, c.bestFor.otherSrc], ["Ingot UI", undefined, c.bestFor.ingot, undefined]] as const).map(([name, logo, list, src]) => (
             <div key={name} className={"rounded-[12px] p-5 " + (logo ? "card" : "bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]")}>
@@ -99,7 +99,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
         </div>
       </Section>
 
-      <Section id="at-a-glance" title="Side by side" className="mt-12">
+      <Section edit={"compare." + c.slug} id="at-a-glance" title="Side by side" className="mt-12">
         <div className="mt-3 overflow-hidden rounded-[12px] shadow-[inset_0_0_0_1px_var(--color-hair)]" role="table" aria-label={"Ingot UI and " + other + " compared"}>
           <div role="row" className="hidden grid-cols-[170px_1fr_1fr] border-b border-hair sm:grid">
             <span role="columnheader" className="px-4 py-3" />
@@ -117,7 +117,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
       </Section>
 
       {c.sections.map((s) => (
-        <Section key={s.id} id={s.id} title={s.h2} className="mt-12">
+        <Section edit={"compare." + c.slug} key={s.id} id={s.id} title={s.h2} className="mt-12">
           <div className="max-w-3xl">
             {s.paras.map((p, i) => (
               <p key={i} className={P}><R x={p} />{i === s.paras.length - 1 && <Refs src={s.src} />}</p>
@@ -126,14 +126,14 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
         </Section>
       ))}
 
-      <Section id="pricing" title="Pricing" className="mt-12">
+      <Section edit={"compare." + c.slug} id="pricing" title="Pricing" className="mt-12">
         <p className={P + " max-w-3xl"}>
           We don’t quote {other}’s prices because they change. See <a href={c.pricingUrl} rel="noopener" target="_blank" className="font-medium text-ink underline underline-offset-2">{other}’s own site</a>. Ingot UI starts free with the Loopo system; Pro unlocks all nine systems. Current prices are on <Link href="/pricing" className="font-medium text-ink underline underline-offset-2">our pricing page</Link> and the terms on the <Link href="/license" className="font-medium text-ink underline underline-offset-2">licence page</Link>.
         </p>
 
       </Section>
 
-      <Section id="faq" title="Questions" className="mt-12">
+      <Section edit={"compare." + c.slug} id="faq" title="Questions" className="mt-12">
         <div className="mt-3 flex max-w-3xl flex-col gap-2">
           {c.faq.map((f, i) => (
             <details key={f.q} open={i === 0} className="group rounded-[10px] bg-tile px-4 py-3 open:pb-4">
@@ -147,7 +147,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
         </div>
       </Section>
 
-      <Section id="sources" title="Sources" sub={"Read " + fmtDate(c.checked)} className="mt-12">
+      <Section edit={"compare." + c.slug} id="sources" title="Sources" sub={"Read " + fmtDate(c.checked)} className="mt-12">
         <ol className="mt-3 max-w-3xl border-t border-hair">
           {c.sources.map((s, i) => (
             <li key={s.url} id={"source-" + (i + 1)} className="flex scroll-mt-6 gap-2 border-b border-hair py-2 text-[13px]">
@@ -171,7 +171,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
         </div>
       </section>
 
-      <Section id="related" title="Related" className="mt-12">
+      <Section edit={"compare." + c.slug} id="related" title="Related" className="mt-12">
         <LinkCards links={[...guides, ...more.map((x) => ({ href: "/compare/" + x.slug, title: x.h1, note: x.card }))]} />
         <PillLinks label="Component categories" links={[...c.categories.map((x) => ({ href: x.href, label: x.label })), { href: "/for/founders", label: "Ingot UI for founders" }]} />
       </Section>

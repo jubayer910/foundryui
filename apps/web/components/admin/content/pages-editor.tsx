@@ -246,6 +246,8 @@ function Editor({ pages, page, content, history }: Props) {
   useEffect(() => {
     const d = doc();
     if (!d || !data) return;
+    const probe = d.querySelector("[data-section], [data-edit], main") ?? d.body;
+    if (!probe || !Object.keys(probe).some((k) => k.startsWith("__reactFiber"))) return; // not hydrated yet
     d.documentElement.classList.toggle("__cms-hints", hints);
     for (const f of data.fields) {
       if (f.kind === "link") {
@@ -295,9 +297,18 @@ function Editor({ pages, page, content, history }: Props) {
       },
       true,
     );
-    setFrameReady((n) => n + 1);
-    // ContentPatch on the page re-applies saved text a moment after load; sync again after it
-    setTimeout(() => setFrameReady((n) => n + 1), 700);
+    // touch the page only after React has hydrated it (changing classes before that breaks hydration),
+    // then once more after ContentPatch re-applies saved text a moment later
+    const el = d.querySelector("[data-section], [data-edit], main") ?? d.body;
+    const hydrated = () => Object.keys(el).some((k) => k.startsWith("__reactFiber"));
+    let tries = 0;
+    const wait = () => {
+      if (hydrated() || ++tries > 50) {
+        setFrameReady((n) => n + 1);
+        setTimeout(() => setFrameReady((n) => n + 1), 700);
+      } else setTimeout(wait, 100);
+    };
+    wait();
   };
 
   const scrollPreviewTo = (selector: string) => doc()?.querySelector(selector)?.scrollIntoView({ block: "center", behavior: "smooth" });

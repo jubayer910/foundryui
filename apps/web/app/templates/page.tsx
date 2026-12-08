@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sec } from "@/lib/content/edit";
 import { PageHero } from "@/components/site/hero/page-hero";
 import { MoreSoonCard, TemplateCard } from "@/components/site/templates/template-card";
 import { TEMPLATES, isCoded } from "@/components/site/templates/data";
@@ -43,7 +44,7 @@ export default function Templates() {
         ]}
       />
       <PageHero width={1100} edit="templates" art="templates" title="Free templates" sub="Full dashboard screens to start from, free with an account." />
-      <p className="mt-3 max-w-2xl text-[13px] leading-snug text-mute">
+      <p className="mt-3 max-w-2xl text-[13px] leading-snug text-mute" {...sec("templates.intro", "Intro")}>
         Complete dashboard screens built from the nine Ingot UI systems, each made from that system&rsquo;s own components, charts and tokens.{" "}
         {coded === TEMPLATES.length
           ? "Every one is free: copy it as React code checked against its Figma screen, or paste it into Figma as editable layers."
@@ -51,7 +52,7 @@ export default function Templates() {
         More templates are being added soon.
       </p>
 
-      <ul className="mt-6 grid gap-3 md:grid-cols-2">
+      <ul className="mt-6 grid gap-3 md:grid-cols-2" {...sec("templates.grid", "Template cards")}>
         {TEMPLATES.map((t, i) => (
           <li key={t.screen.slug} className="min-w-0">
             <TemplateCard t={t} eager={i < 2} />

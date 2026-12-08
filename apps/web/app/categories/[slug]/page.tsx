@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ed, edv, sec } from "@/lib/content/edit";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { entries, hasCode, type Entry } from "@/lib/library";
@@ -59,6 +60,7 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
   const guide = h.guide ? getPost(h.guide) : undefined;
   const more = posts.filter((p) => p.slug !== h.guide).slice(0, 2);
   const url = "/categories/" + h.slug;
+  const k = "hub." + h.slug;
 
   return (
     <div className="max-w-[1400px]">
@@ -82,19 +84,21 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
         <span aria-hidden="true">/</span>
         <Link href="/categories" className="hover:text-ink">Categories</Link>
       </nav>
+      <div {...sec(k + ".top", "Top of page")}>
       <header className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <h1 className="page-title">{h.h1}</h1>
+        <h1 className="page-title" {...ed(k + ".title")}>{h.h1}</h1>
         <p className="page-sub">{fmt(list.length)} components, {fmt(coded.length)} with React code</p>
       </header>
-      <p className="mt-3 max-w-2xl text-[13px] leading-snug text-mute">{h.intro}</p>
+      <p className="mt-3 max-w-2xl text-[13px] leading-snug text-mute" {...ed(k + ".intro")}>{h.intro}</p>
       <p className="mt-3 flex flex-wrap gap-1.5 text-[12px]">
         {h.uses.map((u) => (
-          <span key={u} className="rounded-full bg-chip px-2.5 py-0.5">{u}</span>
+          <span key={u} className="rounded-full bg-chip px-2.5 py-0.5" {...edv(k + ".use", u)}>{u}</span>
         ))}
       </p>
+      </div>
 
       {/* The whole category as a gallery: search, industry chips and every library filter, no name lists (owner, 2026-12-09). */}
-      <section className="mt-6" aria-label={h.h1}>
+      <section className="mt-6" aria-label={h.h1} {...sec(k + ".browser", "Search and filters")}>
         <Browser
           entries={clientEntries(list)}
           categories={[h.category]}
@@ -104,21 +108,21 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
         />
       </section>
 
-      <section className="mt-12 max-w-3xl" aria-labelledby="hub-faq">
-        <h2 id="hub-faq" className="text-[13px] font-medium">Questions</h2>
+      <section className="mt-12 max-w-3xl" aria-labelledby="hub-faq" {...sec(k + ".faq", "Questions (FAQ)")}>
+        <h2 id="hub-faq" className="text-[13px] font-medium" {...ed(k + ".faq.title")}>Questions</h2>
         <div className="mt-3 border-t border-hair">
-          {h.faq.map((f) => (
+          {h.faq.map((f, i) => (
             <div key={f.q} className="border-b border-hair py-3">
-              <h3 className="text-[13px] font-medium">{f.q}</h3>
-              <p className="mt-1 text-[13px] leading-snug text-mute">{f.a}</p>
+              <h3 className="text-[13px] font-medium" {...ed(`${k}.faq.q${i + 1}`)}>{f.q}</h3>
+              <p className="mt-1 text-[13px] leading-snug text-mute" {...ed(`${k}.faq.a${i + 1}`)}>{f.a}</p>
             </div>
           ))}
         </div>
       </section>
 
       {(guide || more.length > 0) && (
-        <section className="mt-12" aria-labelledby="hub-guides">
-          <h2 id="hub-guides" className="text-[13px] font-medium">Guides</h2>
+        <section className="mt-12" aria-labelledby="hub-guides" {...sec(k + ".guides", "Guides")}>
+          <h2 id="hub-guides" className="text-[13px] font-medium" {...ed(k + ".guides.title")}>Guides</h2>
           <ul className="mt-3 grid gap-3 md:grid-cols-3">
             {[...(guide ? [guide] : []), ...more].slice(0, 3).map((p) => (
               <li key={p.slug}><Link href={"/blog/" + p.slug} className="card block h-full p-4 text-[13px] font-medium leading-snug hover:bg-tile">{p.title}</Link></li>

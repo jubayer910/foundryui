@@ -171,7 +171,7 @@ export default function ForFounders() {
         </p>
       </Section>
 
-      <Faq faq={faq} title="Questions founders ask" />
+      <Faq faq={faq} title="Questions founders ask" edit="founders" />
 
       <Section edit="founders" id="guides" title="Guides for founders">
         <LinkCards links={guides} />

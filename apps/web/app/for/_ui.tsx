@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Rich } from "@/components/site/blog/rich";
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 
 /** Shared, server-only building blocks for the /for and /compare landing pages. */
 
@@ -26,7 +26,7 @@ export function Crumbs({ trail }: { trail: [string, string][] }) {
 export function Section({ id, title, sub, children, className = "mt-14", edit }: { id: string; title: string; sub?: string; children: ReactNode; className?: string; edit?: string }) {
   const e = (k: string) => (edit ? ed(`${edit}.${id}.${k}`) : {});
   return (
-    <section aria-labelledby={id} className={className}>
+    <section aria-labelledby={id} className={className} {...(edit ? sec(`${edit}.${id}`, title) : {})}>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <h2 id={id} className={H2} {...e("h")} {...edv("shared", title)}>{title}</h2>
         {sub && <p className="page-sub" {...e("sub")} {...edv("shared", sub)}>{sub}</p>}
@@ -36,9 +36,9 @@ export function Section({ id, title, sub, children, className = "mt-14", edit }:
   );
 }
 
-export function Faq({ id = "faq", title = "Questions", faq }: { id?: string; title?: string; faq: { q: string; a: string }[] }) {
+export function Faq({ id = "faq", title = "Questions", faq, edit }: { id?: string; title?: string; faq: { q: string; a: string }[]; edit?: string }) {
   return (
-    <Section id={id} title={title}>
+    <Section id={id} title={title} edit={edit}>
       <div className="mt-3 max-w-3xl border-t border-hair">
         {faq.map((f) => (
           <div key={f.q} className="border-b border-hair py-3">

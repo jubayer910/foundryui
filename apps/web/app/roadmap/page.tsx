@@ -1,4 +1,4 @@
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta, JsonLd, breadcrumbLd } from "@/lib/seo";
@@ -29,7 +29,7 @@ export default function RoadmapPage() {
         </Link>
       </PageHead>
 
-      <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-ink-2">
+      <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-ink-2" {...sec("roadmap.intro", "Intro")}>
         Ingot UI ships in small, frequent releases. The latest was{" "}
         <Link href={"/changelog#" + versionId(latest.version)} className="font-medium text-ink underline underline-offset-2">
           v{latest.version}
@@ -42,7 +42,7 @@ export default function RoadmapPage() {
           {COLUMNS.map((col) => {
             const list = ROADMAP.filter((i) => i.column === col.id);
             return (
-              <section key={col.id} aria-labelledby={"col-" + col.id} className="min-w-0">
+              <section key={col.id} aria-labelledby={"col-" + col.id} className="min-w-0" {...sec("roadmap.col." + col.id, col.title)}>
                 <div className="flex items-baseline gap-2 px-1">
                   <h2 id={"col-" + col.id} className="text-[14px] font-medium" {...edv("roadmap", col.title)}>
                     {col.title}
@@ -67,7 +67,7 @@ export default function RoadmapPage() {
         </div>
       </RoadmapVotes>
 
-      <section aria-labelledby="missing-t" className="card mt-10 flex flex-wrap items-center gap-3 p-4">
+      <section {...sec("roadmap.missing", "Not on the list")} aria-labelledby="missing-t" className="card mt-10 flex flex-wrap items-center gap-3 p-4">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <h2 id="missing-t" className="text-[14px] font-medium" {...ed("roadmap.not-on-the-list")}>Not on the list?</h2>
           <p className="mt-1 text-[13px] text-mute" {...ed("roadmap.tell-us-what-your-product")}>Tell us what your product needs. Requests that many founders share move onto this roadmap.</p>

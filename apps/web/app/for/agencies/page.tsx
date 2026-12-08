@@ -98,7 +98,7 @@ export default function ForAgencies() {
         <PillLinks label="Design systems" links={systems.map((s) => ({ href: "/systems/" + s.slug, label: s.name + ": " + s.tagline }))} />
       </Section>
 
-      <Faq faq={faq} title="Questions agencies ask" />
+      <Faq faq={faq} title="Questions agencies ask" edit="agencies" />
 
       <Section edit="agencies" id="guides" title="Guides">
         <LinkCards links={[...guides, { href: "/for/founders", title: "Ingot UI for founders", note: "The full story: problem, how it works, proof." }, { href: "/compare", title: "Compare Ingot UI", note: "Against shadcn/ui, Untitled UI, Tremor and Tailwind Plus." }]} />

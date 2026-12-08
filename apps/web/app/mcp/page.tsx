@@ -8,7 +8,7 @@ import { CopyBlock } from "@/components/site/copy-block";
 import { ConnectAgent } from "@/components/site/connect-agent";
 import { CLIENTS, configText, mcpUrlFor } from "@/components/site/connect-agent-config";
 import { ClientLogo } from "@/components/site/client-logo";
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 
 export const metadata: Metadata = pageMeta({
   title: "MCP server for UI components: Claude Code, Cursor, Codex",
@@ -110,7 +110,7 @@ export default function McpPage() {
         </div>
       </PageHero>
 
-      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_280px]" {...sec("mcp.connect", "Connect your agent")}>
         <ConnectAgent siteUrl={SITE_URL} systemCount={systems.length} />
         <aside className="hidden lg:block">
           <IlloTile scene="plug" label="An AI agent plugged into the Ingot UI library" className="h-[170px]" />
@@ -123,7 +123,7 @@ export default function McpPage() {
         </aside>
       </div>
 
-      <section id="tools" className="mt-14 scroll-mt-6" aria-labelledby="tools-h">
+      <section {...sec("mcp.tools", "Tools")} id="tools" className="mt-14 scroll-mt-6" aria-labelledby="tools-h">
         <h2 id="tools-h" className={H2}>
           What your agent can do <span className="font-normal text-mute">{TOOLS.length} tools</span>
         </h2>
@@ -139,7 +139,7 @@ export default function McpPage() {
         </div>
       </section>
 
-      <section id="manual" className="mt-14 scroll-mt-6" aria-labelledby="manual-h">
+      <section {...sec("mcp.manual", "Set up by hand")} id="manual" className="mt-14 scroll-mt-6" aria-labelledby="manual-h">
         <h2 id="manual-h" className={H2} {...ed("mcp.manual.h")}>Set it up by hand</h2>
         <p className="mt-1 text-[13px] text-mute">
           Endpoint <code className="font-fu-mono text-[12px]">{MCP_URL}</code>. With no key, your agent signs in through the browser (MCP OAuth): add it, then approve it on Ingot UI.
@@ -156,7 +156,7 @@ export default function McpPage() {
         </div>
       </section>
 
-      <section id="cli" className="mt-14 scroll-mt-6" aria-labelledby="cli-h">
+      <section {...sec("mcp.cli", "CLI")} id="cli" className="mt-14 scroll-mt-6" aria-labelledby="cli-h">
         <h2 id="cli-h" className={H2} {...ed("mcp.cli.h")}>Prefer a CLI?</h2>
         <p className="mt-1 text-[13px] text-mute" {...ed("mcp.cli.p")}>Same components, no agent needed.</p>
         <div className="mt-3">
@@ -164,7 +164,7 @@ export default function McpPage() {
         </div>
       </section>
 
-      <section className="mt-14 max-w-[760px]" aria-labelledby="faq-h">
+      <section className="mt-14 max-w-[760px]" aria-labelledby="faq-h" {...sec("mcp.faq", "Questions (FAQ)")}>
         <h2 id="faq-h" className={H2} {...ed("mcp.questions")}>Questions</h2>
         <div className="mt-3 flex flex-col gap-2">
           {FAQ.map((f, i) => (
@@ -179,7 +179,7 @@ export default function McpPage() {
         </div>
       </section>
 
-      <section className="card mt-14 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center">
+      <section className="card mt-14 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center" {...sec("mcp.cta", "Closing call to action")}>
         <div className="flex-1">
           <h2 className="text-[16px] font-medium tracking-[-0.01em]" {...ed("mcp.give-your-agent-a-design")}>Give your agent a design system</h2>
           <p className="mt-1 text-[13px] text-mute" {...ed("mcp.one-minute-to-connect-every")}>One minute to connect. Every screen after that is built from components that match.</p>

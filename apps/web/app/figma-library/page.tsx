@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ed, edv, sec } from "@/lib/content/edit";
 import Link from "next/link";
 import { systems } from "@/lib/catalog";
 import { FIGMA_LIBRARY, FIGMA_TOTAL, figmaCount } from "@/lib/figma-library";
@@ -50,22 +51,23 @@ export default function FigmaLibraryPage() {
           },
         ]}
       />
-      <PageHead title="Figma library" sub={`${fmt(FIGMA_TOTAL)} components with variables, in ${systems.length} design systems.`} />
-      <p className="mt-3 max-w-2xl text-[13px] leading-snug text-mute">
+      <PageHead edit="figma-library" title="Figma library" sub={`${fmt(FIGMA_TOTAL)} components with variables, in ${systems.length} design systems.`} />
+      <p className="mt-3 max-w-2xl text-[13px] leading-snug text-mute" {...ed("figma-library.intro")}>
         Every component comes from a real dashboard product and uses its system&rsquo;s colour, type and spacing variables, so a screen you build from them stays consistent. The Loopo system is free; the rest are in Pro.
       </p>
 
-      <ul className="mt-6 grid gap-3 md:grid-cols-3">
+      <ul className="mt-6 grid gap-3 md:grid-cols-3" {...sec("figma-library.steps", "Three ways to use it")}>
         {STEPS.map((s) => (
           <li key={s.h} className="card p-4">
             <span className="grid size-8 place-items-center rounded-[8px] bg-chip text-ink"><Icon name={s.icon} size={16} /></span>
-            <h2 className="mt-3 text-[14px] font-medium">{s.h}</h2>
+            <h2 className="mt-3 text-[14px] font-medium" {...edv("figma-library.step", s.h)}>{s.h}</h2>
             <p className="mt-1 text-[13px] leading-snug text-mute">{s.b}</p>
           </li>
         ))}
       </ul>
 
-      <h2 className="mt-12 text-[16px] font-medium tracking-[-0.01em]">Libraries by system</h2>
+      <div {...sec("figma-library.systems", "Libraries by system")}>
+      <h2 className="mt-12 text-[16px] font-medium tracking-[-0.01em]" {...ed("figma-library.systems.title")}>Libraries by system</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {sorted.map((s) => {
           const cats = Object.entries(FIGMA_LIBRARY[s.slug] ?? {}).sort((a, b) => b[1] - a[1]);
@@ -100,8 +102,10 @@ export default function FigmaLibraryPage() {
           );
         })}
       </ul>
+      </div>
 
-      <h2 className="mt-12 text-[16px] font-medium tracking-[-0.01em]">Libraries by category</h2>
+      <div {...sec("figma-library.categories", "Libraries by category")}>
+      <h2 className="mt-12 text-[16px] font-medium tracking-[-0.01em]" {...ed("figma-library.categories.title")}>Libraries by category</h2>
       <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
         {CATS.map(([c, n]) => (
           <li key={c}>
@@ -112,6 +116,7 @@ export default function FigmaLibraryPage() {
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }

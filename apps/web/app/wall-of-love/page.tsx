@@ -1,4 +1,4 @@
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
 import { publicBuyers } from "@/lib/buyer-wall";
@@ -27,10 +27,10 @@ export default async function WallOfLove() {
 
   return (
     <div className="max-w-[1100px]">
-      <PageHero width={1100} art="ingot" title="Wall of love" sub="What builders say about Ingot UI on X, word for word." />
+      <PageHero width={1100} edit="wall-of-love" art="ingot" title="Wall of love" sub="What builders say about Ingot UI on X, word for word." />
 
       {/* bento: the two highlights with the hero's gradient edge, two quotes filling the space beside them */}
-      <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+      <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]" {...sec("wall-of-love.highlights", "Highlighted posts")}>
         {lead && <LoveCard p={lead} variant="feature" className="md:col-span-2" size="text-[20px] leading-[1.35] tracking-[-0.015em] sm:text-[24px] lg:text-[26px]" />}
         {shot && <LoveCard p={shot} variant="feature" className="md:row-span-2 lg:col-start-3 lg:row-start-1" />}
         {side.map((p) => (
@@ -38,7 +38,7 @@ export default async function WallOfLove() {
         ))}
       </div>
 
-      <div className="mt-3 columns-1 gap-3 sm:columns-2 lg:columns-3">
+      <div className="mt-3 columns-1 gap-3 sm:columns-2 lg:columns-3" {...sec("wall-of-love.posts", "All posts")}>
         {rest.map((p) => (
           <LoveCard key={p.id} p={p} />
         ))}
@@ -46,7 +46,7 @@ export default async function WallOfLove() {
 
       {/* Lifetime buyers who chose to be shown (Account → Show me as a Lifetime buyer); hidden until someone opts in */}
       {buyers.length > 0 && (
-        <section className="mt-12" aria-labelledby="buyers-h">
+        <section className="mt-12" aria-labelledby="buyers-h" {...sec("wall-of-love.buyers", "Lifetime buyers")}>
           <h2 id="buyers-h" className="text-[13px] font-medium" {...ed("wall-of-love.lifetime-buyers")}>Lifetime buyers</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {buyers.map((b) => (

@@ -214,7 +214,7 @@ export default function DashboardUiKit() {
         </p>
       </Section>
 
-      <Faq faq={faq} title="Dashboard UI kit questions" />
+      <Faq faq={faq} title="Dashboard UI kit questions" edit="kit" />
 
       <Section edit="kit" id="guides" title="Guides">
         <LinkCards links={guides} />

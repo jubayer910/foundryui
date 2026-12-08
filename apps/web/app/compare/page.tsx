@@ -60,7 +60,7 @@ export default function CompareIndex() {
         <Crumbs trail={[["Ingot UI", "/"], ["Compare", "/compare"]]} />
       </div>
 
-      <Section id="comparisons" title="Comparisons" className="mt-10">
+      <Section edit="compare" id="comparisons" title="Comparisons" className="mt-10">
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {COMPARISONS.map((c) => (
             <li key={c.slug}>
@@ -76,9 +76,9 @@ export default function CompareIndex() {
         <p className="mt-3 text-[12px] text-mute" {...ed("compare.product-names-and-logos-belong")}>Product names and logos belong to their owners and are used only to identify them. Ingot UI is not affiliated with or endorsed by them.</p>
       </Section>
 
-      <Faq faq={faq} />
+      <Faq faq={faq} edit="compare" />
 
-      <Section id="guides" title="Longer guides">
+      <Section edit="compare" id="guides" title="Longer guides">
         <LinkCards links={[...guides, { href: "/for/founders", title: "Ingot UI for founders", note: "How a founder goes from no designer to a finished dashboard." }]} />
       </Section>
     </div>
