@@ -22,7 +22,7 @@ const CATS = Object.entries(
   }, {}),
 ).sort((a, b) => b[1] - a[1]);
 
-const STEPS: { icon: string; h: string; b: React.ReactNode }[] = [
+const STEPS: { icon: "layers" | "search" | "sparkle"; h: string; b: React.ReactNode }[] = [
   { icon: "layers", h: "Copy to Figma", b: "Every component card has a Copy to Figma button. Paste into any file and you get editable layers with the system's variables, not a picture." },
   { icon: "search", h: "Browse by system or category", b: "Open a system below to see all of its Figma components, or pick a category to compare the same piece across systems." },
   { icon: "sparkle", h: "Or ask your AI agent", b: <>The <Link href="/mcp" className="text-ink underline underline-offset-2">Ingot MCP server</Link> builds any component or full screen straight into your Figma file.</> },

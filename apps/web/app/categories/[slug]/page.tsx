@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { systems } from "@/lib/catalog";
 import { entries, hasCode, type Entry } from "@/lib/library";
 import { HUBS, getHub } from "@/lib/hubs";
 import { getPost, posts } from "@/lib/blog";
-import { ItemCard } from "@/components/site/item-card";
+import { Browser } from "@/components/site/browser";
+import { railSystems } from "@/components/site/rail";
+import { clientEntries } from "@/lib/seo-entries";
+import { INDUSTRIES } from "@/app/systems/fit";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, faqLd, fmt, isPart, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
+const BUILD_DAY = Math.floor(Date.now() / 86_400_000);
+
 export function generateStaticParams() {
   return HUBS.map((h) => ({ slug: h.slug }));
 }
@@ -52,7 +56,6 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
   const list = listFor(h);
   const coded = list.filter(hasCode);
   const featured = mixFreePro(list).slice(0, 24);
-  const bySystem = systems.map((s) => [s, list.filter((e) => e.system === s.slug).sort((a, b) => a.name.localeCompare(b.name))] as const).filter(([, l]) => l.length);
   const guide = h.guide ? getPost(h.guide) : undefined;
   const more = posts.filter((p) => p.slug !== h.guide).slice(0, 2);
   const url = "/categories/" + h.slug;
@@ -75,7 +78,7 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
         ]}
       />
       <nav className="flex items-center gap-1 text-[12px] text-mute" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-ink">Components</Link>
+        <Link href="/components" className="hover:text-ink">Components</Link>
         <span aria-hidden="true">/</span>
         <Link href="/categories" className="hover:text-ink">Categories</Link>
       </nav>
@@ -90,30 +93,15 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
         ))}
       </p>
 
+      {/* The whole category as a gallery: search, industry chips and every library filter, no name lists (owner, 2026-12-09). */}
       <section className="mt-6" aria-label={h.h1}>
-        <div className="grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-          {featured.map((e) => <ItemCard key={e.slug} item={e} />)}
-        </div>
-        {!h.slugs && <Link href={"/?c=" + encodeURIComponent(h.category)} className="btn-line mt-6">Browse and filter all {fmt(list.length)}</Link>}
-      </section>
-
-      <section className="mt-12" aria-labelledby="by-system">
-        <h2 id="by-system" className="text-[13px] font-medium">Every {h.h1.toLowerCase()} component, by system</h2>
-        <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
-          {bySystem.map(([s, l]) => (
-            <div key={s.slug} className="min-w-0">
-              <h3 className="flex items-center gap-1.5 text-[12px] text-mute">
-                <Link href={"/systems/" + s.slug} className="font-medium text-ink hover:underline">{s.name}</Link>
-                <span className="tabular-nums">{l.length}</span>
-              </h3>
-              <ul className="mt-1">
-                {l.map((e) => (
-                  <li key={e.slug}><Link href={"/components/" + e.slug} className="block truncate py-0.5 text-[13px] hover:underline">{e.name}</Link></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <Browser
+          entries={clientEntries(list)}
+          categories={[h.category]}
+          systems={railSystems.filter((r) => list.some((e) => e.system === r.slug))}
+          industries={INDUSTRIES.filter((i) => list.some((e) => e.system === i.system))}
+          seedDay={BUILD_DAY}
+        />
       </section>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="hub-faq">

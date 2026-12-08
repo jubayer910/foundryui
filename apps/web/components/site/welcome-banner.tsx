@@ -22,7 +22,7 @@ export function WelcomeBanner({ system, name }: { system: string; name: string }
     window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
   };
   const steps: { icon: ChromeIconName; title: string; note: string; href: string }[] = [
-    { icon: "grid", title: "Copy a component", note: `Browse ${name} and copy any block as React code.`, href: `/?s=${system}` },
+    { icon: "grid", title: "Copy a component", note: `Browse ${name} and copy any block as React code.`, href: `/components?s=${system}` },
     { icon: "plug", title: "Connect your AI agent", note: "Let Claude, Cursor or Codex build screens in this system.", href: "/mcp" },
     { icon: "dashboard", title: "Start from a template", note: "Full dashboard pages, ready to edit.", href: "/templates" },
   ];

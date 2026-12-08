@@ -115,7 +115,11 @@ function showcase(list: Entry[], part: RegExp, seed: number): Entry[] {
   return out;
 }
 
-export function Browser({ entries, categories, systems, initialCategory = "all", initialQuery = "", initialSystem = "all", seedDay }: { entries: Entry[]; categories: string[]; systems: Sys[]; initialCategory?: string; initialQuery?: string; initialSystem?: string; seedDay?: number }) {
+/** An industry chip: a label that filters to the one system built for it (several industries can share a system). */
+export type Industry = { label: string; system: string };
+
+export function Browser({ entries, categories, systems, initialCategory = "all", initialQuery = "", initialSystem = "all", seedDay, industries }: { entries: Entry[]; categories: string[]; systems: Sys[]; initialCategory?: string; initialQuery?: string; initialSystem?: string; seedDay?: number; industries?: Industry[] }) {
+  const [industry, setIndustry] = useState<string | null>(null);
   const [q, setQ] = useState(initialQuery);
   const [cat, setCat] = useState(initialCategory);
   const [sys, setSys] = useState(initialSystem);
@@ -335,6 +339,27 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           onReset={() => { setSys(initialSystem); setPlan("all"); setKind("all"); setSort("featured"); setPm(null); setLimit(PAGE); }}
         />
       </div>
+
+      {industries && industries.length > 0 && (
+        <div role="group" aria-label="Industry" className="no-scrollbar -mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-0.5 lg:flex-wrap lg:overflow-visible">
+          {[{ label: "All industries", system: "all" }, ...industries].map((i) => {
+            // the picked chip, or (when the system came from the filter panel or the URL) the first chip for that system
+            const lit = industries.find((x) => x.label === industry && x.system === sys) ?? industries.find((x) => x.system === sys);
+            const on = i.system === "all" ? sys === "all" : lit?.label === i.label;
+            return (
+              <button
+                key={i.label}
+                type="button"
+                aria-pressed={on}
+                onClick={reset(() => { setIndustry(i.system === "all" ? null : i.label); setSys(i.system); })}
+                className={"h-8 shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors " + (on ? "bg-ink text-on-ink" : "bg-chip text-ink hover:bg-chip-2")}
+              >
+                {i.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {cats.length > 2 && <CategoryTabs cats={cats} cat={cat} onPick={(c) => reset(() => setCat(c))()} title={(c) => (c === "all" ? "All" : c) + " (" + count(c).toLocaleString("en-US") + ")"} />}
       </div>

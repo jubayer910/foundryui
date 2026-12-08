@@ -151,7 +151,7 @@ export const HUBS: Hub[] = [
     category: "Templates",
     title: "Dashboard page templates in Figma (with React components)",
     h1: "Page templates",
-    intro: "Full pages from nine real products: overview, audience, agents, approvals, attack paths, business and more. Every block inside a template is also its own component.",
+    intro: "Full pages from eleven real products: overview, audience, agents, approvals, attack paths, business and more. Every block inside a template is also its own component.",
     card: "Full dashboard pages to start from.",
     uses: ["Starting point for a new product area", "Reference for layout and hierarchy", "Handoff between design and code"],
     faq: [

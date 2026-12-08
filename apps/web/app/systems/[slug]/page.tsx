@@ -123,7 +123,7 @@ export default async function SystemPage({ params }: PageProps<"/systems/[slug]"
         </dl>
         <div className="flex flex-col gap-2">
           {live ? (
-            <Link href={"/?s=" + s.slug} className="btn-ink w-full">Browse {s.name} components</Link>
+            <Link href={"/components?s=" + s.slug} className="btn-ink w-full">Browse {s.name} components</Link>
           ) : (
             <Link href="/systems/loopo" className="btn-line w-full">Start with Loopo, it’s live now</Link>
           )}

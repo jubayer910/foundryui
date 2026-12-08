@@ -125,3 +125,29 @@ export const PRODUCT_TYPES: { type: string; example: string; system: string; why
   { type: "Video security, CCTV or access control product", example: "camera monitoring, guard dispatch, door access", system: "vigil", why: "Live camera walls with AI detections, alert queues with escalation, door access logs and incident reports." },
   { type: "AI evaluation, LLM testing or agent QA product", example: "eval platform, simulation harness, model benchmarking", system: "hue", why: "Eval runs with pass rates, simulated worlds, judge scorecards, regressions and side-by-side model comparison." },
 ];
+
+/**
+ * Industry chips for the gallery pages (templates and category hubs). Several industries can point at one system:
+ * the chip shows that system's screens. Short labels, one product per chip, in the order buyers look for them.
+ */
+export const INDUSTRIES: { label: string; system: string }[] = [
+  { label: "E-commerce", system: "loopo" },
+  { label: "Analytics", system: "loopo" },
+  { label: "SaaS admin", system: "vantage" },
+  { label: "Subscriptions", system: "vantage" },
+  { label: "Finance", system: "montra" },
+  { label: "Accounting", system: "montra" },
+  { label: "Spend management", system: "spendix" },
+  { label: "Email marketing", system: "mailpulse" },
+  { label: "Creator tools", system: "mailpulse" },
+  { label: "AI agents", system: "auton" },
+  { label: "AI evaluation", system: "hue" },
+  { label: "LLM testing", system: "hue" },
+  { label: "Automation", system: "axon" },
+  { label: "Data pipelines", system: "axon" },
+  { label: "Cybersecurity", system: "veriq" },
+  { label: "Devtools", system: "veriq" },
+  { label: "AI security", system: "abotix" },
+  { label: "Video security", system: "vigil" },
+  { label: "Access control", system: "vigil" },
+];
