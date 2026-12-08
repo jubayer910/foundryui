@@ -19,6 +19,7 @@ const ORDER: [system: string, screen: string][] = [
   ["spendix", "spendix-team-spending"],
   ["abotix", "abotix-overview"],
   ["vigil", "vigil-overview"],
+  ["hue", "hue-overview"],
 ];
 
 export function HomeCompleteScreens() {

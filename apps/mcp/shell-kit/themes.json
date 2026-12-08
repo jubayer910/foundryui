@@ -127,5 +127,6 @@
       "--ig-btn-font": "\"Geist\", ui-sans-serif, system-ui, sans-serif",
       "--ig-title-size": "20px", "--ig-title-weight": "500", "--ig-muted": "#7d818c", "--ig-faint": "#b3b3b3", "--ig-line": "#ebebeb", "--ig-chip": "#f3f3f3"
     }
-  }
+  },
+  "hue": {"layout":"flat", "rail":false, "fontLink":"Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500", "vars":{"--ig-canvas":"#ffffff", "--ig-sidebar":"#ffffff", "--ig-main":"#ffffff", "--ig-accent":"#20b65a", "--ig-ink":"#161618", "--ig-muted":"#76767e", "--ig-line":"#ebebeb", "--ig-nav-ink":"#4b4b52", "--ig-nav-icon":"#161618", "--ig-nav-weight":"500", "--ig-nav-active-bg":"#58c950", "--ig-nav-active-ink":"#ffffff", "--ig-nav-active-icon":"#ffffff", "--ig-nav-active-shadow":"0 1px 1.4px rgba(0,0,0,.06), 0 1px 0 rgba(0,0,0,.25)", "--ig-nav-radius":"10px", "--ig-nav-h":"33px", "--ig-label":"#76767e", "--ig-badge-bg":"#e9f8ee", "--ig-badge-ink":"#15a150", "--ig-card":"#ffffff", "--ig-card-radius":"14px", "--ig-card-shadow":"inset 0 0 0 1px #e6e6e3", "--ig-primary-bg":"#161618", "--ig-primary-radius":"10px", "--ig-btn-radius":"10px", "--ig-title-size":"20px", "--ig-title-weight":"600"}}
 }

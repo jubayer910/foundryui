@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const PAD = 32; // padding of #c inside each preview page
-const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap";
+const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=JetBrains+Mono:wght@400..700&display=swap";
 const cache = new Map<string, Promise<string>>();
 
 /** Fetch a pre-rendered preview page once and keep only its styles and the component markup. */

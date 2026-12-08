@@ -36,6 +36,7 @@ const DOMAIN: Record<string, string> = {
   spendix: "company spend, cards and approvals",
   abotix: "AI security and threat operations",
   vigil: "video security, cameras and access control",
+  hue: "AI agent evaluation and testing",
 };
 
 export const dynamicParams = false;

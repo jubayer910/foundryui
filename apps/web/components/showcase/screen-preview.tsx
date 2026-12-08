@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { Geist } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import type { ShowcaseScreen } from "./data";
 import generated from "./generated.json";
 import dark from "@/lib/dark-previews.json";
@@ -11,6 +11,8 @@ import { ensureFonts, loadMarkup } from "@/components/site/card-live";
 
 // The generated screens use Geist (the systems' typeface); the site itself runs on Inter.
 const geist = Geist({ subsets: ["latin"], variable: "--font-showcase-geist", preload: false, display: "swap" });
+// Hue sets its numbers and ids in JetBrains Mono.
+const jbMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-showcase-jbmono", preload: false, display: "swap" });
 
 // One chunk per screen, fetched only when its preview comes near the viewport.
 const LOADERS: Record<string, () => Promise<{ default: ComponentType }>> = {
@@ -30,6 +32,7 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType }>> = {
   "spendix-subscriptions": () => import("./spendix-subscriptions"),
   "abotix-overview": () => import("./abotix-overview"),
   "vigil-overview": () => import("./vigil-overview"),
+  "hue-overview": () => import("./hue-overview"),
 };
 const cache = new Map<string, ComponentType>();
 
@@ -128,7 +131,7 @@ export function ScreenPreview({ screen, eager = false }: { screen: ShowcaseScree
         scale > 0 && (
           <div
             data-system={screen.system}
-            className={geist.variable + " absolute left-0 top-0 origin-top-left"}
+            className={geist.variable + " " + jbMono.variable + " absolute left-0 top-0 origin-top-left"}
             style={{ width: screen.w, height: screen.h, transform: `scale(${scale})` }}
           >
             <Screen />

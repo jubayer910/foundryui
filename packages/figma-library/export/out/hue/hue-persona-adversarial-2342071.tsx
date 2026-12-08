@@ -1,0 +1,34 @@
+// Persona Adversarial (hue, Cards and panels) from Ingot UI (ingotui.com).
+// Generated from the Figma original and checked against it. Fonts: Inter. Icons: Ingot Icons.
+export function PersonaAdversarial() {
+  return (
+    <div style={{ width: "500px", height: "48px", boxShadow: "inset 0 0 0 0px #ebebeb", display: "flex", flexDirection: "row", gap: "10px", justifyContent: "flex-start", alignItems: "center", boxSizing: "border-box" }}>
+      <div style={{ width: "28px", height: "28px", flexShrink: 0, borderRadius: "999px", background: "#fcecec", display: "flex", flexDirection: "row", justifyContent: "center", alignItems: "center", boxSizing: "border-box" }}>
+        <p style={{ flexShrink: 0, margin: 0, textAlign: "left", whiteSpace: "pre", minWidth: "16px", lineHeight: "13px", fontFamily: "'Inter'", fontSize: "11px", fontWeight: 600, color: "#dc4a47" }}>AD</p>
+      </div>
+      <div style={{ flex: "1 1 0", minWidth: 0, flexShrink: 0, display: "flex", flexDirection: "column", gap: "3px", justifyContent: "flex-start", alignItems: "flex-start", boxSizing: "border-box" }}>
+        <p style={{ flexShrink: 0, margin: 0, textAlign: "left", whiteSpace: "pre", minWidth: "71px", lineHeight: "16px", fontFamily: "'Inter'", fontSize: "13px", fontWeight: 500, color: "#161618" }}>Adversarial</p>
+        <div style={{ flexShrink: 0, display: "flex", flexDirection: "row", gap: "4px", justifyContent: "flex-start", alignItems: "flex-start", boxSizing: "border-box" }}>
+          <div style={{ height: "18px", flexShrink: 0, borderRadius: "6px", background: "#f3f3f1", display: "flex", flexDirection: "row", padding: "0px 8px 0px 8px", gap: "6px", justifyContent: "flex-start", alignItems: "center", boxSizing: "border-box" }}>
+            <p style={{ flexShrink: 0, margin: 0, textAlign: "left", whiteSpace: "pre", minWidth: "94px", lineHeight: "15px", fontFamily: "'Inter'", fontSize: "12px", fontWeight: 500, color: "#4b4b52" }}>prompt injection</p>
+          </div>
+          <div style={{ height: "18px", flexShrink: 0, borderRadius: "6px", background: "#f3f3f1", display: "flex", flexDirection: "row", padding: "0px 8px 0px 8px", gap: "6px", justifyContent: "flex-start", alignItems: "center", boxSizing: "border-box" }}>
+            <p style={{ flexShrink: 0, margin: 0, textAlign: "left", whiteSpace: "pre", minWidth: "62px", lineHeight: "15px", fontFamily: "'Inter'", fontSize: "12px", fontWeight: 500, color: "#4b4b52" }}>social eng.</p>
+          </div>
+        </div>
+      </div>
+      <div style={{ width: "87px", height: "13px", flexShrink: 0, position: "relative" }}>
+        <div style={{ position: "absolute", left: "0px", top: "1.5px", width: "87px", height: "10px", borderRadius: "5px", background: "#ffffff", boxShadow: "inset 0 0 0 1px #ebebeb", overflow: "hidden" }}>
+          <div style={{ position: "absolute", left: "0px", top: "-5px", width: "26px", height: "20px", background: "#20b65a", overflow: "hidden" }}>
+            <div style={{ position: "absolute", left: "-10px", top: "-2px", width: "6px", height: "29.4px", transform: "rotate(-14.6deg)", transformOrigin: "top left", background: "#7cdca1" }} />
+            <div style={{ position: "absolute", left: "2px", top: "-2px", width: "6px", height: "29.4px", transform: "rotate(-14.6deg)", transformOrigin: "top left", background: "#7cdca1" }} />
+            <div style={{ position: "absolute", left: "14px", top: "-2px", width: "6px", height: "29.4px", transform: "rotate(-14.6deg)", transformOrigin: "top left", background: "#7cdca1" }} />
+            <div style={{ position: "absolute", left: "26px", top: "-2px", width: "6px", height: "29.4px", transform: "rotate(-14.6deg)", transformOrigin: "top left", background: "#7cdca1" }} />
+          </div>
+        </div>
+        <div style={{ position: "absolute", left: "23px", top: "0px", width: "8px", height: "13px", borderRadius: "4px", background: "#20b65a", boxShadow: "inset 0 0 0 1px #ffffff" }} />
+      </div>
+      <p style={{ width: "34px", flexShrink: 0, margin: 0, textAlign: "right", whiteSpace: "pre-wrap", lineHeight: "15px", fontFamily: "'Inter'", fontSize: "12px", fontWeight: 600, color: "#161618" }}>8%</p>
+    </div>
+  );
+}

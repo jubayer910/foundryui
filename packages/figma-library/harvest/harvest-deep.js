@@ -50,7 +50,11 @@ function candidates() {
   }
   // the "00" kit section: atoms (buttons, status, inputs, overlays) and the source chart kit
   const kit = SRC.children.find((n) => n.type === "SECTION" && n.name.startsWith("00"));
-  if (kit) for (const f of kit.children) if (f.type === "FRAME" && /^(Components|Source chart kit|Src kit)\b/.test(f.name)) walk(f, 2, kit, f);
+  if (kit) for (const f of kit.children) {
+    if (f.type === "FRAME" && /^(Components|Source chart kit|Src kit)\b/.test(f.name)) walk(f, 2, kit, f);
+    // Hue keeps its kit on a board: "Board / Tokens & components" > "Block / Components"
+    if (f.type === "FRAME" && /^Board\b/.test(f.name)) for (const b of f.children) if (b.type === "FRAME" && /^Block \/ Components\b/.test(b.name)) walk(b, 2, kit, b);
+  }
   return out;
 }
 

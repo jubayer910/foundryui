@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
   if (plans.showPro) desc.push("Pro is " + (pb.monthly ? usd(pb.proMonthly) + " a month" : usd(pb.proYearly) + " a year") + " for one founder.");
   if (showLife) desc.push("Lifetime is " + usd(pb.lifetime!) + " once" + (pb.dealActive ? " for " + dealAudience(pb) : "") + " for one person.");
   desc.push(showTeam ? "Team Lifetime is " + usd(pb.teamLifetime) + " once for " + pb.teamLifetimeSeats + " people." : "Buying for a team? Talk to us.");
-  desc.push("All ten systems, React + Figma.");
+  desc.push("All eleven systems, React + Figma.");
   return pageMeta({
     title: "Pricing: " + parts.join(", "),
     description: desc.join(" "),

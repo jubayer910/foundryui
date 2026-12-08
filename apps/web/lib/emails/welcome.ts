@@ -53,7 +53,7 @@ export async function welcomeEmail(user: { name?: string | null; email: string }
   html = html.replaceAll("{{name}}", esc(name)).replaceAll("{{email}}", esc(user.email)).replaceAll("{{unsubscribe}}", unsub).replaceAll("{{preheader}}", esc(preheader));
   const text = `Welcome, ${name}
 
-Your Ingot UI account is ready. Ten dashboard design systems, 3,200+ components: copy the React code, paste real layers into Figma, or let your AI agent build through MCP.
+Your Ingot UI account is ready. Eleven dashboard design systems, 4,000+ components: copy the React code, paste real layers into Figma, or let your AI agent build through MCP.
 
 Browse the components: ${SITE}/components
 ${dealText}

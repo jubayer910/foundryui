@@ -60,7 +60,7 @@ export default function ForAgencies() {
             <Link href="/pricing" className="btn-line" {...ed("agencies.see-team-pricing")}>See team pricing</Link>
           </div>
         </div>
-        <IlloTile scene="six" label="Ten design systems, one per client look" className="h-[200px] sm:h-[240px]" />
+        <IlloTile scene="six" label="Eleven design systems, one per client look" className="h-[200px] sm:h-[240px]" />
       </header>
 
       <Section edit="agencies" id="why" title="Why agencies use Ingot UI">

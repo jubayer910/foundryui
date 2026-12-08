@@ -13,7 +13,7 @@ import { NEW_SYSTEMS } from "@/lib/new-systems";
 import { SystemLogo } from "@/components/site/system-logo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Dashboard templates for React and Figma: 10 systems",
+  title: "Dashboard templates for React and Figma: 11 systems",
   description: "Nine complete dashboard design systems: analytics, email, AI agent, workflow, security and SaaS admin. Real screens in Figma, React + Tailwind code checked against Figma.",
   path: "/systems", image: "/systems/opengraph-image",
 });

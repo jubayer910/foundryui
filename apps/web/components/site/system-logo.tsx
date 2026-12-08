@@ -129,6 +129,18 @@ const SPECS: Record<string, Spec> = {
       </>
     ),
   },
+  hue: {
+    base: "#20b65a",
+    blobs: [["#80d849", 22, 20, 32], ["#2aba58", 84, 26, 28], ["#a3e635", 76, 88, 30], ["#14532d", 16, 84, 28]],
+    shade: "#0f5a2c",
+    // Hue: its own mark, two discs side by side, the second one fainter
+    mark: (g) => (
+      <>
+        <circle cx="37" cy="50" r="15" fill={g} />
+        <circle cx="63" cy="50" r="15" fill={g} opacity=".55" />
+      </>
+    ),
+  },
 };
 
 export const SYSTEM_LOGO_SLUGS = Object.keys(SPECS);

@@ -93,6 +93,13 @@ export const FIT: Record<string, SystemFit> = {
     w: 2880, h: 2230,
     seoType: "Video security",
   },
+  hue: {
+    goodFor: "AI agent evaluation, simulations and regression testing",
+    screen: "Overview",
+    shows: "eval runs, pass rate, average score, executions and model spend, an agent fleet with health, run volume, live simulations, open alerts and recent activity",
+    w: 2880, h: 2168,
+    seoType: "AI agent evaluation",
+  },
 };
 
 export const fitFor = (slug: string): SystemFit | undefined => FIT[slug];
@@ -116,4 +123,5 @@ export const PRODUCT_TYPES: { type: string; example: string; system: string; why
   { type: "Spend management or corporate cards", example: "expense tool, procurement, card issuing", system: "spendix", why: "Request queues with approvals, budget impact, card controls, subscriptions and team spending." },
   { type: "AI security or threat detection product", example: "AI firewall, agent security, pentest platform", system: "abotix", why: "Threat monitors, vulnerability trends, attack paths, AI pentests and policy coverage." },
   { type: "Video security, CCTV or access control product", example: "camera monitoring, guard dispatch, door access", system: "vigil", why: "Live camera walls with AI detections, alert queues with escalation, door access logs and incident reports." },
+  { type: "AI evaluation, LLM testing or agent QA product", example: "eval platform, simulation harness, model benchmarking", system: "hue", why: "Eval runs with pass rates, simulated worlds, judge scorecards, regressions and side-by-side model comparison." },
 ];

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 // Google Analytics 4 (G-791MYC76DX) and Microsoft Clarity (zdnoi4px8s) load only after cookie consent:
 // see components/site/cookie-consent.tsx (mounted by SiteChrome, never on /admin).
 
-const DESCRIPTION = "Ten dashboard design systems with 3,200+ components. Copy React code checked against Figma, paste Figma layers, or let your AI agent build through MCP.";
+const DESCRIPTION = "Eleven dashboard design systems with 4,000+ components. Copy React code checked against Figma, paste Figma layers, or let your AI agent build through MCP.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

@@ -112,6 +112,7 @@ const SURFACE = {
   spendix: { background: "#ffffff", borderRadius: "12px", boxShadow: "inset 0 0 0 1px #e2e8f0", padding: 16 },
   abotix: { background: "#ffffff", borderRadius: "8px", boxShadow: "inset 0 0 0 1px #ececec", padding: 17 },
   vigil: { background: "#fefefe", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #ededed", padding: 14 },
+  hue: { background: "#ffffff", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #e6e6e3", padding: 14 },
 };
 const SURFACE_CATS = new Set(["Charts", "Tables and lists", "Cards and panels", "KPI and stats", "Forms", "Editors", "Feedback", "Popovers"]);
 const ITEM = new Map(JSON.parse(await readFile(join(WEB, "lib/figma-items.json"), "utf8")).map((i) => [i.slug, i]));
@@ -203,7 +204,7 @@ function flattenRoot(code, slug) {
 }
 
 // --- preview page
-const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Inter:wght@300..700&display=swap";
+const FONTS = "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400..700&display=swap";
 const page = (title, body, script = "", pad = 32, dark = false) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">${dark ? '<meta name="color-scheme" content="dark">' : ""}
 <title>${title.replace(/[<&]/g, "")} preview</title>

@@ -24,7 +24,7 @@ async function tokenMap(sys) {
   for (const [, name, hex] of css.matchAll(/--(fu-[a-z0-9-]+):\s*(#[0-9a-f]{6})\s*;/gi)) if (!m.has(hex.toLowerCase())) m.set(hex.toLowerCase(), name);
   return m;
 }
-const FONT = { Geist: "var(--font-showcase-geist), 'Geist', ui-sans-serif, system-ui, sans-serif", "Geist Mono": "var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace", Inter: "var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif" };
+const FONT = { Geist: "var(--font-showcase-geist), 'Geist', ui-sans-serif, system-ui, sans-serif", "Geist Mono": "var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace", Inter: "var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif", "JetBrains Mono": "var(--font-showcase-jbmono), 'JetBrains Mono', ui-monospace, monospace" };
 
 const pascal = (s) => s.split(/[^a-z0-9]+/i).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
 const jsxAttr = (svg) => svg
