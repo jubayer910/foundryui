@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CIcon, type ChromeIconName } from "./chrome-icon";
 import { NewMark } from "./new-mark";
+import { NEW_SYSTEMS } from "@/lib/new-systems";
 import { SystemLogo } from "./system-logo";
 import { RAIL_ANIMATED, RailCatIcon } from "./rail-cat-icon";
 import { useViewer } from "@/lib/viewer";
@@ -13,6 +14,9 @@ import { useViewer } from "@/lib/viewer";
  * Search on top, then Components opening into every category and Design systems opening into the nine systems,
  * so the whole library is one click away. What is open is remembered in the browser.
  */
+
+/** Systems that show the "new" mark in the sidebar (owner 2026-12-08: the two newest). */
+const NEW_RAIL = ["vigil", "hue"];
 
 export type RailSystem = { slug: string; name: string; accent: string; live: boolean };
 /** How many items each Browse page holds, keyed by href (computed on the server in rail.tsx). */
@@ -113,13 +117,14 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
       {open[k] && children}
     </li>
   );
-  const sub = (href: string, label: string, lead: ReactNode, n?: number, exact?: boolean) => {
+  const sub = (href: string, label: string, lead: ReactNode, n?: number, exact?: boolean, tag?: ReactNode) => {
     const here = exact ? path === href : on(href);
     return (
       <li key={href}>
         <Link href={href} onClick={onNavigate} aria-current={here ? "page" : undefined} className={ROW + "pl-[26px] " + tone(here)}>
           {lead}
           <span className="truncate">{label}</span>
+          {tag}
           <Count n={n} />
         </Link>
       </li>
@@ -181,6 +186,9 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
                   <SystemLogo slug={s.slug} size={16} />
                 </span>,
                 undefined,
+                false,
+                // the two newest systems carry the "new" mark until their date in lib/new-systems.ts
+                NEW_RAIL.includes(s.slug) ? <NewMark until={NEW_SYSTEMS[s.slug]} /> : null,
               ),
             )}
           </ul>,
