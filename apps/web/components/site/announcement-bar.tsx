@@ -120,8 +120,8 @@ export function AnnouncementBar() {
 const barKey = (a: Msg & { more?: Msg[] }) => [a.text, ...(a.more ?? []).map((x) => x.text)].join("\n");
 
 const TONE: Record<BarTone, { bar: string; dim: string; strong: string }> = {
-  // ink: the jiggicons bar (owner 2026-12-07): near-black, soft white text, bold white call to action
-  ink: { bar: "bg-[#161617] text-white/[.72]", dim: "text-white/[.72]", strong: "text-white" },
+  // ink: the jiggicons bar (owner 2026-12-07): near-black, bright white text (2026-12-08: stronger, it read too faint), bold white call to action
+  ink: { bar: "bg-[#161617] text-white/[.92]", dim: "text-white/[.8]", strong: "text-white" },
   brand: { bar: "bg-[#1b1d4a] text-[#c9ccff]", dim: "text-[#c9ccff]/75", strong: "text-white" },
   plum: { bar: "bg-[#2a1220] text-[#f39ac6]", dim: "text-[#f39ac6]/80", strong: "text-[#ff8cc6]" },
   // the illustration colours (streak art: indigo, violet, coral, orange, navy)
@@ -212,7 +212,7 @@ export function BarView({ text, href, deal, ended, onDismiss, preview, tone = "i
   const spots = !inline && !!deal && deal.showSpots && !ended;
   const body = (
     <>
-      <span className="font-medium">
+      <span className="font-semibold">
         {icon && <CIcon name="bolt" size={14} className={"mr-1 inline-block shrink-0 align-[-2px] " + t.strong} />}
         {bold ? (
           <strong className={"font-semibold " + t.strong}>
