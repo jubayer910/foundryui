@@ -185,6 +185,9 @@ export function blocksToMarkdown(lede: string, blocks: Block[]): string {
       case "site":
         parts.push(`[${b.name}](${b.url})` + (b.caption ? " " + b.caption : ""));
         break;
+      case "img":
+        parts.push(`![${b.alt}](${b.src})` + (b.caption ? "\n\n" + b.caption : ""));
+        break;
       case "cta":
         parts.push(`**${b.h ?? "Build your dashboard from a finished system"}** ${b.x ?? ""} [${b.label ?? "Browse components"}](${b.href ?? "/"})`.replace(/\s+/g, " ").trim());
         break;

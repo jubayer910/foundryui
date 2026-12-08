@@ -26,7 +26,7 @@ export function prepare(p: Post): Post {
       case "pack": return { ...b, bestFor: f(b.bestFor), strengths: b.strengths.map(f), examples: live(b.examples) };
       case "cta": return { ...b, h: b.h && f(b.h), x: b.x && f(b.x) };
       case "pick": return { ...b, title: f(b.title), why: b.why.map(f), use: f(b.use) };
-      case "shot": case "systems": case "site": return { ...b, caption: b.caption && f(b.caption) };
+      case "shot": case "systems": case "site": case "img": return { ...b, caption: b.caption && f(b.caption) };
       default: return b;
     }
   });

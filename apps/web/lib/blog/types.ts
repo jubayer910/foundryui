@@ -21,7 +21,9 @@ export type Block =
    * The first screen of a tool's official homepage, captured by scripts/capture-site-heroes.mjs into
    * public/blog/sites/<id>.webp. Set ours on Ingot UI: it shows the light and dark captures with a switch.
    */
-  | { t: "site"; id: string; name: string; url: string; caption?: string; ours?: boolean };
+  | { t: "site"; id: string; name: string; url: string; caption?: string; ours?: boolean }
+  /** our own screenshot or diagram in public/blog/shots (1440x900 WebP), framed like a browser window with the address shown */
+  | { t: "img"; src: string; alt: string; url?: string; caption?: string };
 
 export type Post = {
   slug: string;
