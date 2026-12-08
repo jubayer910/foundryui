@@ -88,6 +88,36 @@ Add Ingot UI to this site as a real project of mine, so people and search engine
 6. Build, check the page on localhost and show me before you deploy. Deploy only when I say so.
 ```
 
+## E. Ahrefs link gap (researched 2026-12-09)
+
+**Where we stand (Ahrefs, ingotui.com, subdomains):**
+- DR 26, 723 backlinks from 675 referring domains.
+- Almost all of them are auto-generated spam directories, which Google ignores (see `docs/SEO-AUDIT-2026-12-09.md`).
+- Filtered to dofollow plus "Best links: no spam", only **11 real domains** link to us: Figma Community (DR 92), AppSumo (83), Raindrop (70), MCP Marketplace (28), allMCPservers (23), Claude MCP (17), uidesignprompts (16), SkillsRegistry (5), claudecode.directory (3.8), maniruzzamanjubayer.com (1.1) and UIPicks (0).
+- Ahrefs shows 0 organic keywords. It sees none of our positions yet; GSC is the source for rankings.
+
+**Link intersect:** 699 domains link to both shadcnblocks.com and untitledui.com but not to us. The real, free, rule-safe ones are below. Each needs a real listing, launch or article, never a bought link.
+
+| Tier | Target (DR) | How we earn it | Who |
+|---|---|---|---|
+| 1 | 21st.dev (73) | Publish free Loopo components to the 21st.dev community registry (shadcnblocks has 32 links from there) | owner signs in; Claude prepares the components |
+| 1 | LobeHub MCP (76) | Submit the MCP server (lobehub.com/mcp, from the GitHub repo); listing links to the site | owner (GitHub sign-in) |
+| 1 | Glama (79) | Connector page already exists; claim it: owner signs in on Glama, gets the token, Claude adds /.well-known/glama.json | owner + Claude |
+| 1 | Product Hunt (92) | The launch already being prepared in the ph-launch session | owner |
+| 1 | Indie Hackers (82) | Product page plus one honest build/revenue post (untitledui has 29 links there) | owner |
+| 1 | SaaSHub (82), Uneed (77), TinyLaunch (75) | Free listings, queue B #10; add TinyLaunch | owner |
+| 2 | daily.dev (77), Hashnode (83) | Cross-post blog guides with canonical_url to ingotui.com; daily.dev picks up the Hashnode or dev.to feed | owner account, Claude writes |
+| 2 | Prototypr (78) | One first-hand design article (e.g. how the 9 systems' dark modes were built) | owner submits, Claude drafts |
+| 2 | Crunchbase (91), Brandfetch (74), Bluesky (94) | Company profile, brand profile, social profile with the website field | owner |
+| 2 | are.na (85) | A channel of our system screenshots, each block linking to its page | owner |
+| 3 | Galleries and roundups: minimal.gallery (61), curated.design (52), uithings (52), cssauthor (62), htmlrev (59), postmake (64), coliss (65, Japanese) | Submit the free Loopo kit or site where the gallery takes submissions; pitch roundup authors only with something new | owner submits |
+| 3 | bestofjs (54), trendshift (66), project-awesome (52) | Only list open-source GitHub repos with stars; possible later if the free Loopo kit gets a public repo | later |
+
+**Do not touch:** the 40+ `*.store` / `*.shop` "seoexpress", "link-baron", "rank-forge" domains and buybacklinks.agency. They are paid link networks that competitors also carry; they break Google's rules.
+**Not targets:** competitors (themeselection, tailgrids, craftwork) and sites that only scrape (siteprice, c99.nl).
+
+Re-check in Ahrefs every 4 weeks with the same filters (dofollow, Best links: no spam, one link per domain). Goal: 11 real domains now, 25 by the end of January.
+
 ## D. Log
 
 | Date | Link | Status |
@@ -95,3 +125,4 @@ Add Ingot UI to this site as a real project of mine, so people and search engine
 | 2026-11-24 | Figma Community Loopo file | live (check that the description link is present) |
 | 2026-12-05 | GitHub repo README (github.com/jubayer910/foundryui) | live |
 | 2026-12-05 | Official MCP Registry, com.ingotui/ingot-ui | live |
+| before 2026-12-09 | AppSumo listing, MCP Marketplace, allMCPservers, Claude MCP registry page, SkillsRegistry, claudecode.directory, uidesignprompts.com, UIPicks, Raindrop (kidow), maniruzzamanjubayer.com case study | live (found in Ahrefs 2026-12-09) |
