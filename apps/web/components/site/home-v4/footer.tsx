@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { XIcon, ArrowUpRight } from "./community";
+import { ed, edl, edv, sec } from "@/lib/content/edit";
 
 /**
  * Figma s15 "Footer · dark, watermark": dark by design in both themes, so colours are literal (the theme flips
@@ -71,7 +72,7 @@ const LINK = "inline-flex min-h-[18px] items-center gap-1 text-[13px] font-mediu
 export function HomeFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="-mx-4 overflow-hidden bg-[#0a0a0a] text-[#fff] sm:-mx-6 [:root[data-theme=dark]_&]:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]">
+    <footer {...sec("home.footer", "Footer")} className="-mx-4 overflow-hidden bg-[#0a0a0a] text-[#fff] sm:-mx-6 [:root[data-theme=dark]_&]:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]">
       <div className="mx-auto w-full max-w-[1088px] px-4 pt-14 sm:px-6 lg:pt-[72px]">
         <div className="flex flex-col gap-12 xl:flex-row xl:justify-between xl:gap-0">
           <div className="flex flex-col items-start">
@@ -79,7 +80,7 @@ export function HomeFooter() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/home/footer-logo.svg" alt="Ingot UI" width={88} height={22} className="block h-[22px] w-[88px]" />
             </Link>
-            <p className="mt-[22px] whitespace-pre-line text-[15px] leading-6 text-[#fff]/55">{"Dashboard design systems\nfor people and agents."}</p>
+            <p {...ed("home.footer.tagline")} className="mt-[22px] whitespace-pre-line text-[15px] leading-6 text-[#fff]/55">{"Dashboard design systems\nfor people and agents."}</p>
             <a
               href="https://x.com/ingotui"
               target="_blank"
@@ -95,7 +96,7 @@ export function HomeFooter() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 xl:w-[705px] xl:gap-0">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <h2 className="text-[13px] font-medium leading-[18px] text-[#fff]">{col.title}</h2>
+                <h2 {...edv("home.footer.col", col.title)} className="text-[13px] font-medium leading-[18px] text-[#fff]">{col.title}</h2>
                 <ul className="mt-7 flex flex-col gap-3 max-lg:mt-4 max-lg:gap-1">
                   {col.links.map((l) => (
                     <li key={l.label}>
@@ -106,8 +107,8 @@ export function HomeFooter() {
                           <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       ) : (
-                        <Link href={l.href} className={LINK}>
-                          {l.label}
+                        <Link href={l.href} className={LINK} {...edl(`home.footer.link.${l.href.replace(/[^a-z0-9]+/g, "-")}`)}>
+                          <span {...ed(`home.footer.link.${l.href.replace(/[^a-z0-9]+/g, "-")}`)}>{l.label}</span>
                         </Link>
                       )}
                     </li>
@@ -120,7 +121,7 @@ export function HomeFooter() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-[#fff]/10 pt-[15px] text-[12px] leading-[16.8px] text-[#fff]/40 sm:flex-row sm:justify-between lg:mt-[34px]">
           <p>© {year} Ingot UI</p>
-          <p>Made for Figma and React</p>
+          <p {...ed("home.footer.made-for")}>Made for Figma and React</p>
         </div>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -15,7 +15,7 @@ export function HomeMcp() {
   const cmd = configText("claude", mcpUrlFor(SITE_URL), "").code;
   const clients = ORDER.map((id) => CLIENTS.find((c) => c.id === id)!).filter(Boolean);
   return (
-    <Section id="home-mcp" tone="soft" title="Your agent builds with the real system">
+    <Section id="home-mcp" label="MCP for AI agents" tone="soft" title="Your agent builds with the real system">
       <McpVideo />
       <div className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <McpCommand command={cmd} />

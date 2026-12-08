@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { sharedJson } from "@/lib/shared-fetch";
+import { isVisitorPreview, sharedJson } from "@/lib/shared-fetch";
 
 /**
  * Who is looking at this page, read in the browser so prerendered pages stay static.
@@ -21,6 +21,7 @@ function load() {
   pending ??= sharedJson<{ user?: { name?: string } | null; plan?: string; paid?: boolean; agent?: boolean }>("/api/usage")
     .then((d) => {
       const v = d?.user ? { name: d.user.name || "", plan: d.plan || "free", paid: !!d.paid, agent: !!d.agent } : null;
+      if (isVisitorPreview()) return v; // a preview must not overwrite the owner's own hints
       try {
         if (v) localStorage.setItem(HINT, "1");
         else localStorage.removeItem(HINT);
@@ -34,6 +35,7 @@ function load() {
 }
 
 function hint(key: string) {
+  if (isVisitorPreview()) return false;
   try {
     return localStorage.getItem(key) === "1";
   } catch {

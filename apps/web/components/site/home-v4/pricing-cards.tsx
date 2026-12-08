@@ -1,4 +1,5 @@
 import { Hi, type HiName } from "./pricing-icons";
+import { ed } from "@/lib/content/edit";
 import { FreeLive, LifetimeLive, LiveGrid, ProLive, TeamLifetimeLive, type LiveOpts, type PlanBook } from "./pricing-live";
 import type { PriceBook } from "@/lib/plans";
 import { STATS } from "@/lib/seo";
@@ -133,23 +134,23 @@ function Features({ plan }: { plan: Plan }) {
           <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-on-ink">
             <Hi name="plus-sign" size={12} />
           </span>
-          <span className="font-medium">{plan.lead[0]}</span>
-          <span className="text-ink/50">{plan.lead[1]}</span>
+          <span className="font-medium" {...ed(`pricing.${plan.key}.lead`)}>{plan.lead[0]}</span>
+          <span className="text-ink/50" {...ed(`pricing.${plan.key}.lead-note`)}>{plan.lead[1]}</span>
         </p>
         <ul className="ml-[9px] flex flex-col gap-2 border-l border-ink/[.12] pl-5 text-[15px] leading-6">
-          {plan.tree.map((t) => (
-            <li key={t}>{t}</li>
+          {plan.tree.map((t, i) => (
+            <li key={t} {...ed(`pricing.${plan.key}.include-${i + 1}`)}>{t}</li>
           ))}
         </ul>
       </div>
-      {plan.groups.map((g) => (
+      {plan.groups.map((g, gi) => (
         <div key={g.h} className="flex flex-col gap-2.5">
-          <h4 className="text-[12px] leading-[16.8px] text-ink/50">{g.h}</h4>
+          <h4 className="text-[12px] leading-[16.8px] text-ink/50" {...ed(`pricing.${plan.key}.group-${gi + 1}`)}>{g.h}</h4>
           <ul className="flex flex-col gap-2.5">
-            {g.rows.map((r) => (
+            {g.rows.map((r, ri) => (
               <li key={r.t} className="flex items-start gap-2.5 text-[15px] leading-6">
                 <Hi name={r.icon} size={18} className="mt-[1px]" />
-                <span>{r.t}</span>
+                <span {...ed(`pricing.${plan.key}.group-${gi + 1}.item-${ri + 1}`)}>{r.t}</span>
               </li>
             ))}
           </ul>
@@ -252,13 +253,13 @@ export function PricingCards({
       <div key={p.key} id={anchors ? (p.key === "team" ? "team-lifetime" : p.key) : undefined} className="flex min-w-0 scroll-mt-6 flex-col gap-7">
         <div className={"flex flex-col rounded-[24px] p-6 " + (dark ? "bg-[#111] text-[#fff] [:root[data-theme=dark]_&]:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]" : "bg-tile text-ink")}>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h3 id={anchors ? (p.key === "team" ? "team-lifetime" : p.key) + "-h" : undefined} className="text-[28px] font-medium leading-8 tracking-[-0.02em]">
+            <h3 id={anchors ? (p.key === "team" ? "team-lifetime" : p.key) + "-h" : undefined} className="text-[28px] font-medium leading-8 tracking-[-0.02em]" {...ed(`pricing.${p.key}.name`)}>
               {p.name}
             </h3>
-            {dark && <span className="rounded-full bg-[#fff]/[.14] px-2.5 py-1 text-[13px] font-medium leading-[18px]">Pay once</span>}
+            {dark && <span className="rounded-full bg-[#fff]/[.14] px-2.5 py-1 text-[13px] font-medium leading-[18px]" {...ed("pricing.lifetime.badge")}>Pay once</span>}
             {p.key === "team" && <span className="rounded-full bg-chip px-2.5 py-1 text-[13px] font-medium leading-[18px] tabular-nums">{book.teamLifetimeSeats} seats</span>}
           </div>
-          <p className={"text-[15px] leading-6 " + (dark ? "text-[#fff]/60" : "text-ink/60")}>{p.line}</p>
+          <p className={"text-[15px] leading-6 " + (dark ? "text-[#fff]/60" : "text-ink/60")} {...ed(`pricing.${p.key}.line`)}>{p.line}</p>
           <div className="mt-9">
             {p.key === "free" ? (
               <FreeLive />

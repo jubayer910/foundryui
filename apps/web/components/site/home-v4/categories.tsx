@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { edl, edv } from "@/lib/content/edit";
 import { entries, getFigmaItem } from "@/lib/library";
 import { TEMPLATES } from "@/components/site/templates/data";
 import { fmt } from "@/lib/seo";
@@ -30,10 +31,10 @@ const TILES: Tile[] = [
 function CategoryTile({ t, index }: { t: Tile; index: number }) {
   const f = getFigmaItem(t.slug);
   return (
-    <Link href={t.href} className="group flex min-w-0 flex-col gap-3">
+    <Link href={t.href} className="group flex min-w-0 flex-col gap-3" {...edl(`home.categories.${t.slug.split("-")[0]}-${index}`)}>
       {f && <CategoryPreview system={f.system} slug={f.slug} alt={`${f.name} preview`} frame={t.frame} animate={!t.still} index={index} />}
       <span className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-medium leading-[18px] text-ink">{t.name}</span>
+        <span className="text-[13px] font-medium leading-[18px] text-ink" {...edv("home.categories", t.name)}>{t.name}</span>
         <span className="text-[12px] leading-[16.8px] text-ink/45 tabular-nums">{fmt(t.count)}</span>
       </span>
     </Link>
@@ -42,7 +43,7 @@ function CategoryTile({ t, index }: { t: Tile; index: number }) {
 
 export function HomeCategories() {
   return (
-    <Section id="categories" title="Every part of a dashboard">
+    <Section id="categories" label="Categories" title="Every part of a dashboard">
       <div className="mt-12 grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         {TILES.map((t, i) => (
           <CategoryTile key={t.name} t={t} index={i} />

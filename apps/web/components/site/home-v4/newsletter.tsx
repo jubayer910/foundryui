@@ -1,4 +1,5 @@
 import { NewsletterForm } from "./newsletter-form";
+import { ed, sec } from "@/lib/content/edit";
 
 /** Figma s13 "Newsletter": a black card (radius 20, padding 48) in a white band with no top padding. */
 
@@ -14,14 +15,14 @@ function MailIcon() {
 
 export function HomeNewsletter() {
   return (
-    <section id="newsletter" aria-labelledby="newsletter-title" className="-mx-4 bg-paper sm:-mx-6">
+    <section id="newsletter" aria-labelledby="newsletter-title" {...sec("home.newsletter", "Newsletter")} className="-mx-4 bg-paper sm:-mx-6">
       <div className="mx-auto w-full max-w-[1088px] px-4 pb-16 sm:px-6 lg:pb-[88px]">
         <div className="flex flex-col gap-8 rounded-[20px] bg-[#0a0a0a] p-6 text-[#fff] sm:p-10 xl:flex-row xl:items-center xl:justify-between xl:gap-10 lg:p-12 [:root[data-theme=dark]_&]:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
           <div className="flex flex-col gap-4">
             <span className="flex size-10 items-center justify-center rounded-[10px] bg-[#fff]/[.08]">
               <MailIcon />
             </span>
-            <h2 id="newsletter-title" className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] sm:text-[32px]">
+            <h2 id="newsletter-title" {...ed("home.newsletter.title")} className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] sm:text-[32px]">
               New systems, first in your inbox
             </h2>
           </div>

@@ -8,6 +8,8 @@ import { NextResponse, type NextRequest } from "next/server";
 const SESSION = ["better-auth.session_token", "__Secure-better-auth.session_token"];
 
 export function proxy(req: NextRequest) {
+  // admin → Pages previews the visitor home while signed in: "/?view=visitor" skips the split
+  if (req.nextUrl.searchParams.get("view") === "visitor") return NextResponse.next();
   if (SESSION.some((n) => req.cookies.has(n))) return NextResponse.rewrite(new URL("/home-signed-in", req.url));
   return NextResponse.next();
 }

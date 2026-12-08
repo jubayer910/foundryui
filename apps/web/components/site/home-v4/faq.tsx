@@ -1,4 +1,5 @@
 import { Section, SectionTitle } from "./ui";
+import { ed } from "@/lib/content/edit";
 import { Hi } from "./pricing-icons";
 import { JsonLd, faqLd } from "@/lib/seo";
 import { TEMPLATES } from "@/components/site/templates/data";
@@ -43,21 +44,21 @@ const QA: { q: string; a: string }[] = [
 
 export function HomeFaq() {
   return (
-    <Section id="faq" tone="soft" className="scroll-mt-6">
+    <Section id="faq" label="Questions (FAQ)" tone="soft" className="scroll-mt-6">
       <JsonLd data={faqLd(QA)} />
       <div className="flex flex-col gap-8 md:flex-row md:gap-20">
-        <SectionTitle id="faq-title" className="shrink-0 !text-left md:w-[145px]">
+        <SectionTitle id="faq-title" edit="home.faq.title" className="shrink-0 !text-left md:w-[145px]">
           Questions
         </SectionTitle>
         <div className="min-w-0 flex-1 border-t border-hair">
           {QA.map(({ q, a }, i) => (
-            <details key={q} open={i === 0} className="group border-b border-hair">
+            <details key={q} open={i === 0} className="group border-b border-hair" {...{ "data-section-item": `Question ${i + 1}` }}>
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-[22px] text-[17px] font-medium leading-[22px] tracking-[-0.01em] text-ink outline-none group-open:pb-2.5 focus-visible:underline focus-visible:underline-offset-4 [&::-webkit-details-marker]:hidden">
-                <span>{q}</span>
+                <span {...ed(`home.faq.q${i + 1}`)}>{q}</span>
                 <Hi name="add-01" size={18} className="mt-[2px] group-open:hidden" />
                 <Hi name="minus-sign" size={18} className="mt-[2px] hidden group-open:block" />
               </summary>
-              <p className="pb-[22px] text-[15px] leading-6 text-ink/60">{a}</p>
+              <p className="pb-[22px] text-[15px] leading-6 text-ink/60" {...ed(`home.faq.a${i + 1}`)}>{a}</p>
             </details>
           ))}
         </div>

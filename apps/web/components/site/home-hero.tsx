@@ -1,4 +1,4 @@
-import { ed, edv } from "@/lib/content/edit";
+import { ed, edv, sec } from "@/lib/content/edit";
 import Link from "next/link";
 import { items, systems, FIGMA_LIBRARY_COUNT } from "@/lib/catalog";
 import { CODED_TOTAL, codeCount } from "@/lib/library";
@@ -89,11 +89,11 @@ export function ShowcaseBand() {
     return { ...s, name: m?.name ?? s.system, accent: m?.accent ?? "#0b0b0b" };
   });
   return (
-    <details className="card group mt-5 [&_summary::-webkit-details-marker]:hidden">
+    <details {...sec("home.agent-strip", "Agent showcase strip")} className="card group mt-5 [&_summary::-webkit-details-marker]:hidden">
       <summary className="relative flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 rounded-[8px] px-4 py-3 hover:bg-tile">
         <CIcon name="terminal" size={16} className="shrink-0" />
         <h2 className="text-[13px] font-medium max-md:pr-6" {...ed("home.showcase.what-your-agent-builds-with")}>What your agent builds with Ingot UI</h2>
-        <span className="text-[13px] text-mute max-md:basis-full max-md:pl-7">One prompt, one finished dashboard, in each of the {list.length} systems.</span>
+        <span className="text-[13px] text-mute max-md:basis-full max-md:pl-7" {...ed("home.showcase.one-prompt")}>One prompt, one finished dashboard, in each of the {list.length} systems.</span>
         <span className="ml-auto inline-flex items-center gap-1.5 text-[13px] text-ink max-md:absolute max-md:right-4 max-md:top-3.5">
           <span className="group-open:hidden max-md:sr-only" {...ed("home.showcase.see-the-prompts-and-screens")}>See the prompts and screens</span>
           <span className="hidden group-open:inline max-md:sr-only" {...ed("home.showcase.hide")}>Hide</span>

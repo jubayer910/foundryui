@@ -22,6 +22,13 @@ export function ContentPatch() {
         if (v !== undefined && el.textContent !== v) el.textContent = v;
         if (map["hide:" + k]) el.hidden = true;
       }
+      for (const el of document.querySelectorAll<HTMLElement>("[data-section]")) {
+        if (map["hide:" + (el.dataset.section || "")]) el.hidden = true;
+      }
+      for (const el of document.querySelectorAll<HTMLElement>("[data-edit-href]")) {
+        const v = map["href:" + (el.dataset.editHref || "")];
+        if (v && el.getAttribute("href") !== v) el.setAttribute("href", v);
+      }
       const t = map[seoKey(normPath(path || "/"), "title")];
       if (t && document.title !== t) document.title = t;
     };

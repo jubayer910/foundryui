@@ -22,6 +22,18 @@ export const edv = (prefix: string, value: unknown) =>
     ? ed(`${prefix}.v-${value.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim().split(/\s+/).slice(0, 4).join("-").slice(0, 40)}-${hash(value)}`)
     : {};
 
+/**
+ * A section of a page (admin → Pages, the Navigator): `{...sec("home.wall", "Wall of love")}` on the section's
+ * outer element. "hide:<key>" hides the whole section; texts inside are grouped under it in the editor.
+ */
+export const sec = (key: string, label: string) => ({ "data-section": key, "data-section-label": label }) as const;
+
+/** A link or button whose address the owner can change: "href:<key>" holds the new address. */
+export const edl = (key: string) => ({ "data-edit-href": key }) as const;
+export const hrefKey = (key: string) => `href:${key}`;
+/** Addresses the editor accepts: a site path, an in-page anchor, https, or mailto. */
+export const okHref = (v: string) => /^(\/(?!\/)[^\s]*|#[\w-]*|https:\/\/[^\s]+|mailto:[^\s]+)$/.test(v);
+
 /** "hide:<key>" = "1" hides that element (admin → Pages, the eye button). */
 export const hideKey = (key: string) => `hide:${key}`;
 

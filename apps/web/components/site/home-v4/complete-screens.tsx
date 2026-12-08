@@ -29,7 +29,7 @@ export function HomeCompleteScreens() {
     return [{ system: sys, name: systems.find((s) => s.slug === sys)?.name ?? t.systemName, title: t.title, href: "/components/" + t.slug, screen: t.screen }];
   });
   return (
-    <Section id="home-screens" tone="soft" title={<>Complete screens,<br />not just parts</>} inner="lg:py-[84px]!">
+    <Section id="home-screens" label="Complete screens (templates)" tone="soft" title={"Complete screens,\nnot just parts"} inner="lg:py-[84px]!">
       <CompleteScreensStage screens={screens} initial="montra" />
       <div className="mt-6 flex justify-center">
         <Btn href="/templates" kind="secondary">Browse templates</Btn>

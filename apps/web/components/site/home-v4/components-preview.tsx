@@ -145,7 +145,7 @@ export function HomeComponents() {
   const all = tabs.find((t) => t.id === "all");
   if (all && poolItems.length >= 6) all.pool = poolItems.map((item) => ({ item, rich: rich.includes(item.slug) }));
   return (
-    <Section id="home-components" title={<>Real components,<br />ready to drop into your product</>}>
+    <Section id="home-components" label="Components" title={"Real components,\nready to drop into your product"}>
       <ComponentsTabs tabs={tabs} />
     </Section>
   );

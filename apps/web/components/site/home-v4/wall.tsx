@@ -76,7 +76,7 @@ function Post({ p }: { p: LovePost }) {
 export function HomeWall() {
   const faces = facesFor(wall, wall.heroFaces).slice(0, 5);
   return (
-    <Section id="wall" title="Loved by builders on X">
+    <Section id="wall" label="Wall of love" title="Loved by builders on X">
       <div className="relative mt-10 h-[700px] overflow-hidden">
         {/* desktop + tablet: the Figma columns */}
         <div className="hidden gap-4 md:grid md:grid-cols-3">

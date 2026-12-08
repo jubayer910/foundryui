@@ -16,7 +16,7 @@ export default async function AdminPages({ searchParams }: { searchParams: Promi
   const [content, history] = await Promise.all([getContent(), recentContentEdits()]);
   return (
     <div>
-      <AdminHead title="Pages" sub="The words on the site" info="Every text on each page, with a live preview. Click text in the preview to edit it, use Hide to take a piece off the page. Saved changes are live within a minute, no deploy." />
+      <AdminHead title="Pages" sub="Every section, text and link on the site" info="Every section and text on each page, with a live preview as a visitor or as a signed-in member. Pick a section on the left, edit its words and links, or hide a text or a whole section with the eye. Publish and it is live within a minute, no deploy." />
       <PagesEditor pages={EDITABLE_PAGES} page={page} content={content} history={history} />
     </div>
   );

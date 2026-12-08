@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DEFAULT_SETTINGS } from "@/lib/settings";
-import { ed } from "@/lib/content/edit";
+import { ed, edl, sec } from "@/lib/content/edit";
 import { StreakIngot } from "./streak-ingot";
 import { HeroDealButton } from "./hero-deal-button";
 import { HeroStartButton } from "./hero-start-button";
@@ -13,12 +13,12 @@ import { CLIENTS } from "../connect-agent-config";
  */
 export function HomeHeroV2() {
   return (
-    <section aria-labelledby="home-title" className="hero-paper relative isolate -mx-4 -mt-4 overflow-hidden sm:-mx-6 lg:-mt-5">
+    <section aria-labelledby="home-title" {...sec("home.hero", "Hero")} className="hero-paper relative isolate -mx-4 -mt-4 overflow-hidden sm:-mx-6 lg:-mt-5">
       <StreakIngot className="-z-10" />
 
       <div className="mx-auto flex min-h-[500px] max-w-[783px] flex-col items-center px-4 pb-[200px] pt-[88px] text-center sm:min-h-[560px] sm:pb-[220px] lg:min-h-[600px] lg:pt-[112px]">
         {/* MCP is what sets Ingot apart from other UI libraries: the eyebrow sends people to connect their agent */}
-        <Link href="/mcp" className="hero-eyebrow">
+        <Link href="/mcp" className="hero-eyebrow" {...edl("home.hero.eyebrow")}>
           <span {...ed("home.hero.eyebrow")}>Connect your AI agent</span>
           <span className="hero-eyebrow-logos">
             {CLIENTS.map((c) => (

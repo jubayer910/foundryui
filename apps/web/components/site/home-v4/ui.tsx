@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ed, edl, edv, sec } from "@/lib/content/edit";
 
 /**
  * Shared pieces for the v4 home page (Figma efvgIldqsQLd6AtXUFGUJd, page "Home v4 · Sidebar").
@@ -11,11 +12,20 @@ import type { ReactNode } from "react";
 const TONES = { white: "bg-paper", soft: "bg-[color-mix(in_srgb,var(--color-ink)_2%,var(--color-paper))]", grey: "bg-tile", ink: "bg-[#0a0a0a] text-[#fff]" } as const;
 export type Tone = keyof typeof TONES;
 
-export function Section({ id, title, tone = "white", children, className = "", inner = "", titleClass = "" }: { id: string; title?: ReactNode; tone?: Tone; children: ReactNode; className?: string; inner?: string; titleClass?: string }) {
+/**
+ * `label` names the section in admin → Pages (defaults to the title). A string title is editable there ("\n" breaks
+ * the line), and the whole section can be hidden from the editor's Navigator.
+ */
+export function Section({ id, title, label, tone = "white", children, className = "", inner = "", titleClass = "" }: { id: string; title?: ReactNode; label?: string; tone?: Tone; children: ReactNode; className?: string; inner?: string; titleClass?: string }) {
+  const name = label ?? (typeof title === "string" ? title.replace(/\n/g, " ") : id);
   return (
-    <section id={id} aria-labelledby={title ? id + "-title" : undefined} className={`-mx-4 sm:-mx-6 ${TONES[tone]} ${className}`}>
+    <section id={id} aria-labelledby={title ? id + "-title" : undefined} {...sec("home." + id, name)} className={`-mx-4 sm:-mx-6 ${TONES[tone]} ${className}`}>
       <div className={`mx-auto w-full max-w-[1088px] px-4 py-16 sm:px-6 lg:py-[88px] ${inner}`}>
-        {title && <SectionTitle id={id + "-title"} className={titleClass}>{title}</SectionTitle>}
+        {title && (
+          <SectionTitle id={id + "-title"} className={titleClass} edit={typeof title === "string" ? `home.${id}.title` : undefined}>
+            {title}
+          </SectionTitle>
+        )}
         {children}
       </div>
     </section>
@@ -23,9 +33,9 @@ export function Section({ id, title, tone = "white", children, className = "", i
 }
 
 /** live/section: Inter Medium 32/36, -4% tracking. */
-export function SectionTitle({ id, children, className = "", as: Tag = "h2" }: { id?: string; children: ReactNode; className?: string; as?: "h2" | "h3" }) {
+export function SectionTitle({ id, children, className = "", as: Tag = "h2", edit }: { id?: string; children: ReactNode; className?: string; as?: "h2" | "h3"; edit?: string }) {
   return (
-    <Tag id={id} className={`text-balance text-center text-[28px] font-medium leading-[1.125] tracking-[-0.04em] sm:text-[32px] ${className}`}>
+    <Tag id={id} {...(edit ? ed(edit) : {})} className={`whitespace-pre-line text-balance text-center text-[28px] font-medium leading-[1.125] tracking-[-0.04em] sm:text-[32px] ${className}`}>
       {children}
     </Tag>
   );
@@ -42,17 +52,19 @@ export type BtnKind = keyof typeof BTN;
 
 export function Btn({ href, kind = "primary", children, arrow = true, lead, className = "", external = false }: { href: string; kind?: BtnKind; children: ReactNode; arrow?: boolean; lead?: ReactNode; className?: string; external?: boolean }) {
   const cls = `inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium leading-none transition-[background-color,transform] duration-150 active:translate-y-px ${BTN[kind]} ${className}`;
+  // every string-labelled button is editable in admin → Pages: its words and where it goes
+  const key = typeof children === "string" ? ((edv("btn", children) as { "data-edit"?: string })["data-edit"]) : undefined;
   const body = (
     <>
       {lead}
-      <span>{children}</span>
+      <span {...(key ? ed(key) : {})}>{children}</span>
       {arrow && <ArrowRight />}
     </>
   );
   return external ? (
-    <a href={href} target="_blank" rel="noopener" className={cls}>{body}</a>
+    <a href={href} target="_blank" rel="noopener" className={cls} {...(key ? edl(key) : {})}>{body}</a>
   ) : (
-    <Link href={href} className={cls}>{body}</Link>
+    <Link href={href} className={cls} {...(key ? edl(key) : {})}>{body}</Link>
   );
 }
 

@@ -3,6 +3,7 @@ import { ArrowRight } from "./ui";
 import { CtaLineArt } from "./cta-line-art";
 import { CtaStartButton } from "./cta-start-button";
 import { CtaArtPlayer } from "./cta-art-player";
+import { ed, edl, sec } from "@/lib/content/edit";
 
 /**
  * Figma s14 "Final CTA · line-art ingots": a 720px grey band, the isometric ingot line art from y=250 under a
@@ -22,6 +23,7 @@ export function HomeCta() {
     <section
       id="cta"
       aria-labelledby="cta-title"
+      {...sec("home.cta", "Final call to action")}
       className="relative -mx-4 h-[560px] overflow-hidden bg-(--la-bg) text-ink [--la-bg:#f4f4f5] sm:-mx-6 sm:h-[580px] lg:h-[620px] [:root[data-theme=dark]_&]:[--la-bg:var(--color-tile)]"
     >
       <CtaArtPlayer className="pointer-events-none absolute left-1/2 top-[230px] w-[1207px] max-w-none -translate-x-1/2 max-sm:top-[250px] max-sm:w-[860px] lg:top-[250px]">
@@ -29,15 +31,13 @@ export function HomeCta() {
       </CtaArtPlayer>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,transparent_35%,var(--la-bg)_100%)]" />
       <div className="relative mx-auto flex max-w-[1040px] flex-col items-center px-4 pt-16 sm:px-6 lg:pt-20">
-        <h2 id="cta-title" className="text-balance text-center text-[36px] font-medium leading-[1.06] tracking-[-0.04em] sm:text-[44px]">
-          Ship the screen
-          <br />
-          today
+        <h2 id="cta-title" {...ed("home.cta.title")} className="whitespace-pre-line text-balance text-center text-[36px] font-medium leading-[1.06] tracking-[-0.04em] sm:text-[44px]">
+          {"Ship the screen\ntoday"}
         </h2>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
           <CtaStartButton className={`${BTN} ${PRIMARY}`} />
-          <Link href="/pricing" className={`${BTN} ${SECONDARY}`}>
-            <span>Get Lifetime</span>
+          <Link href="/pricing" {...edl("home.cta.secondary")} className={`${BTN} ${SECONDARY}`}>
+            <span {...ed("home.cta.secondary")}>Get Lifetime</span>
             <ArrowRight size={14} />
           </Link>
         </div>

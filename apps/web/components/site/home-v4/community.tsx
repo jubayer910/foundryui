@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Section } from "./ui";
+import { ed, edl } from "@/lib/content/edit";
 import { DISCORD_URL } from "../join-discord";
 
 /** Figma s12 "Community · X + Discord": two 512x260 link cards, the whole card is the link. */
@@ -34,13 +35,14 @@ export function ArrowUpRight({ size = 20, className = "" }: { size?: number; cla
   );
 }
 
-function CommunityCard({ href, label, className, tile, title, sub, subClass, watermark }: { href: string; label: string; className: string; tile: ReactNode; title: string; sub: string; subClass: string; watermark: ReactNode }) {
+function CommunityCard({ ek, href, label, className, tile, title, sub, subClass, watermark }: { ek: string; href: string; label: string; className: string; tile: ReactNode; title: string; sub: string; subClass: string; watermark: ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener"
       aria-label={label}
+      {...edl(ek)}
       className={`group relative isolate flex h-[220px] flex-col justify-between overflow-hidden rounded-[20px] p-6 outline-offset-4 sm:h-[260px] sm:p-8 ${className}`}
     >
       <div className="flex items-start justify-between">
@@ -48,8 +50,8 @@ function CommunityCard({ href, label, className, tile, title, sub, subClass, wat
         <ArrowUpRight className="transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
       </div>
       <div className="flex flex-col gap-1">
-        <span className="text-[24px] font-medium leading-[28px] tracking-[-0.02em]">{title}</span>
-        <span className={`text-[15px] leading-6 ${subClass}`}>{sub}</span>
+        <span className="text-[24px] font-medium leading-[28px] tracking-[-0.02em]" {...ed(ek + ".title")}>{title}</span>
+        <span className={`text-[15px] leading-6 ${subClass}`} {...ed(ek + ".sub")}>{sub}</span>
       </div>
       <span aria-hidden="true" className="pointer-events-none absolute block leading-[0] -bottom-[50px] -right-[30px] -z-10 origin-bottom-right transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]">
         {watermark}
@@ -60,9 +62,10 @@ function CommunityCard({ href, label, className, tile, title, sub, subClass, wat
 
 export function HomeCommunity() {
   return (
-    <Section id="community" title="Build it with us">
+    <Section id="community" label="Community" title="Build it with us">
       <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2">
         <CommunityCard
+          ek="home.community.x"
           href={X_URL}
           label="Follow Ingot UI on X, @ingotui (opens in a new tab)"
           className="bg-[#0a0a0a] text-[#fff] [:root[data-theme=dark]_&]:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]"
@@ -77,6 +80,7 @@ export function HomeCommunity() {
           watermark={<XIcon size={200} className="text-[#fff]/[.09]" />}
         />
         <CommunityCard
+          ek="home.community.discord"
           href={DISCORD_URL}
           label="Join the Ingot UI Discord community (opens in a new tab)"
           className="bg-[#f4f4f5] text-ink [:root[data-theme=dark]_&]:bg-tile"

@@ -5,6 +5,7 @@ import { systems } from "@/lib/catalog";
 import { Logo } from "../logo";
 import { FigmaGlyph, ReactGlyph } from "../item-card";
 import { Section } from "./ui";
+import { edv } from "@/lib/content/edit";
 import { ComparisonCta, LifetimePrice } from "./comparison-live";
 
 /**
@@ -80,7 +81,7 @@ const DIV_LAST = LINE + " before:left-0 before:right-8";
 
 export function HomeComparison() {
   return (
-    <Section id="home-compare" title="Everything, in one purchase">
+    <Section id="home-compare" label="Comparison" title="Everything, in one purchase">
       <ComparisonTable />
     </Section>
   );
@@ -132,7 +133,7 @@ export function ComparisonTable({ detailed = false, fallback = 99, className = "
                       <span className="text-[13px] font-medium leading-[18px] text-ink">{o.name}</span>
                     </span>
                     <span className="mt-2.5 block text-[28px] font-medium leading-8 tracking-[-0.02em] text-ink/85 tabular-nums">{o.price}</span>
-                    <span className="mt-2.5 block text-[12px] leading-[16.8px] text-ink/50">{o.note}</span>
+                    <span className="mt-2.5 block text-[12px] leading-[16.8px] text-ink/50" {...edv("compare.note", o.note)}>{o.note}</span>
                     {detailed && (
                       <a href={o.href} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-block text-[12px] leading-[16.8px] text-ink/40 underline underline-offset-2 hover:text-ink">
                         Their pricing page
@@ -148,15 +149,15 @@ export function ComparisonTable({ detailed = false, fallback = 99, className = "
                   <th scope="row" className={"h-16 py-5 pl-8 pr-5 font-normal " + DIV_FIRST}>
                     <span className="flex items-center gap-1.5 text-[15px] font-medium leading-6 text-ink">
                       {r.icon && <span className="flex items-center gap-[3px]">{r.icon}</span>}
-                      {r.label}
+                      <span {...edv("compare.row", r.label)}>{r.label}</span>
                     </span>
                   </th>
                   <td className={"h-16 py-5 pl-7 pr-3 " + DIV_MID}>
                     <span className="flex items-center gap-3 whitespace-nowrap text-[15px] font-medium leading-6 text-ink">
                       <Badge kind="ingot" />
-                      {r.ingot}
+                      <span {...edv("compare.ingot", r.ingot)}>{r.ingot}</span>
                     </span>
-                    {detailed && r.more && <span className="mt-1 block pl-8 text-[12.5px] leading-[18px] text-ink/50">{r.more}</span>}
+                    {detailed && r.more && <span className="mt-1 block pl-8 text-[12.5px] leading-[18px] text-ink/50" {...edv("compare.more", r.more)}>{r.more}</span>}
                   </td>
                   {OTHERS.map((o, i) => {
                     const c = r[o.key];
@@ -164,7 +165,7 @@ export function ComparisonTable({ detailed = false, fallback = 99, className = "
                       <td key={o.key} className={"h-16 whitespace-nowrap py-5 pl-7 pr-1 " + (i === OTHERS.length - 1 ? DIV_LAST : DIV_MID)}>
                         <span className={"flex items-center gap-3 text-[15px] leading-6 " + (c.mark === "yes" ? "text-ink/72" : "text-ink/38")}>
                           <Badge kind={c.mark} />
-                          {c.text}
+                          <span {...edv("compare." + o.key, c.text)}>{c.text}</span>
                         </span>
                       </td>
                     );

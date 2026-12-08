@@ -1,7 +1,7 @@
 import "server-only";
 import { eq } from "drizzle-orm";
 import { getDb, getEnv, schema } from "../db";
-import { CONTENT_KV, KEY_RE, type ContentMap } from "./edit";
+import { CONTENT_KV, KEY_RE, okHref, type ContentMap } from "./edit";
 
 const ROW = "content";
 
@@ -31,7 +31,9 @@ export async function applyContent(changes: Record<string, string | null>) {
   const after: Record<string, string | null> = {};
   for (const [k, v] of Object.entries(changes)) {
     if (!KEY_RE.test(k)) continue;
-    const next = v === null ? null : cleanText(v, k.startsWith("seo:") ? 400 : 2000) || null;
+    let next = v === null ? null : cleanText(v, k.startsWith("seo:") ? 400 : 2000) || null;
+    // link addresses: site paths, anchors, https and mailto only (no javascript: or protocol-relative tricks)
+    if (next && k.startsWith("href:") && !okHref(next)) next = null;
     const prev = cur[k] ?? null;
     if (prev === next) continue;
     before[k] = prev;

@@ -4,6 +4,7 @@ import { getFigmaItem, type FigmaItem } from "@/lib/library";
 import { getSystem } from "@/lib/catalog";
 import { SystemLogo } from "../system-logo";
 import { Btn } from "./ui";
+import { ed, sec } from "@/lib/content/edit";
 import { FreeShot, FreeTileGate } from "./free-live";
 
 /**
@@ -101,7 +102,7 @@ function Row({ dir, dur, children, copy }: { dir: "left" | "right"; dur: string;
 
 export function HomeFree() {
   return (
-    <section id="free" aria-labelledby="free-title" className="-mx-4 bg-paper py-12 sm:-mx-6 lg:py-14">
+    <section id="free" aria-labelledby="free-title" {...sec("home.free", "Free to build with")} className="-mx-4 bg-paper py-12 sm:-mx-6 lg:py-14">
       <style>{CSS}</style>
       <div className="hf-stage relative flex h-[516px] flex-col justify-center gap-4 overflow-hidden">
         {/* the moving wall */}
@@ -121,10 +122,10 @@ export function HomeFree() {
         {/* the card */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
           <div className="pointer-events-auto flex w-full max-w-[420px] flex-col items-center gap-5 rounded-[20px] border border-hair bg-card px-6 py-8 text-center shadow-[0_8px_32px_rgba(0,0,0,0.08)] sm:px-8">
-            <span className="inline-flex h-[26px] items-center rounded-full bg-gradient-to-b from-[#ff9547] to-[#f85b1f] px-3 text-[13px] font-medium leading-[18px] text-[#fff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_6px_rgba(248,91,31,0.25)]">
+            <span className="inline-flex h-[26px] items-center rounded-full bg-gradient-to-b from-[#ff9547] to-[#f85b1f] px-3 text-[13px] font-medium leading-[18px] text-[#fff] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_6px_rgba(248,91,31,0.25)]" {...ed("home.free.badge")}>
               Free
             </span>
-            <h2 id="free-title" className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] text-ink sm:text-[32px]">
+            <h2 id="free-title" {...ed("home.free.title")} className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] text-ink sm:text-[32px]">
               Free to build with
             </h2>
             <ul className="flex flex-wrap justify-center gap-2" aria-label="The eleven design systems">
@@ -141,7 +142,7 @@ export function HomeFree() {
               ))}
             </ul>
             <div className="flex w-full flex-col items-stretch gap-2">
-              <Btn href="/templates" className="w-full">{TEMPLATE_SLUGS.length} free templates</Btn>
+              <Btn href="/templates" className="w-full">{`${TEMPLATE_SLUGS.length} free templates`}</Btn>
               <Btn
                 href="/systems/loopo"
                 kind="secondary"

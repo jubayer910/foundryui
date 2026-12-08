@@ -29,6 +29,17 @@ export async function withContent(req: Request, env: { KV: unknown }, res: Respo
       if (map!["hide:" + k]) el.setAttribute("hidden", "");
     },
   });
+  rw = rw.on("[data-section]", {
+    element(el) {
+      if (map!["hide:" + (el.getAttribute("data-section") || "")]) el.setAttribute("hidden", "");
+    },
+  });
+  rw = rw.on("[data-edit-href]", {
+    element(el) {
+      const v = map!["href:" + (el.getAttribute("data-edit-href") || "")];
+      if (v) el.setAttribute("href", v);
+    },
+  });
   if (title) {
     rw = rw.on("title", { element: (el) => el.setInnerContent(title) });
     rw = rw.on('meta[property="og:title"], meta[name="twitter:title"]', { element: (el) => el.setAttribute("content", title) });

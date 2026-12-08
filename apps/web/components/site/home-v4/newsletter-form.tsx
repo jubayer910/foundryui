@@ -1,4 +1,5 @@
 "use client";
+import { ed } from "@/lib/content/edit";
 import { useEffect, useId, useState, type FormEvent } from "react";
 
 /**
@@ -55,7 +56,7 @@ export function NewsletterForm() {
           disabled={!ready}
           className="h-[38px] shrink-0 rounded-full bg-[#fff] px-[18px] text-[13px] font-medium leading-[18px] text-[#0a0a0a] transition-[background-color,transform] duration-150 hover:bg-[#fff]/90 active:translate-y-px disabled:cursor-default"
         >
-          Subscribe
+          <span {...ed("home.newsletter.button")}>Subscribe</span>
         </button>
       </div>
       <p id={id + "-status"} aria-live="polite" className={`min-h-[17px] px-5 text-[12px] xl:absolute xl:inset-x-0 xl:top-full xl:mt-2.5 xl:min-h-0 leading-[16.8px] ${invalid ? "text-[#fca5a5]" : "text-[#fff]/55"}`}>
