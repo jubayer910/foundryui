@@ -24,6 +24,9 @@ import figmaSteps from "@/lib/figma-steps.generated.json";
 import { OpenInV0 } from "./open-in-v0";
 import { v0Kind, v0OpenUrl } from "@/lib/v0";
 import { hasVue } from "@/lib/vue";
+import { FreeItemOffer } from "./free-item-offer";
+import { systems } from "@/lib/catalog";
+import { STATS } from "@/lib/seo";
 
 /** Page for a component that lives in a system's Figma library (code still in progress). */
 export function FigmaItemPage({ item }: { item: FigmaItem }) {
@@ -101,6 +104,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
           hasVue={hasVue(item.slug)}
         />
       </div>
+      {free && <FreeItemOffer system={sys?.name ?? item.system} systemCount={entries.filter((e) => e.system === item.system).length} freeSystem={sys?.tier === "free"} systems={systems.length} total={STATS.components} />}
       <MoreDetails name={item.name}>
         {specs && <ComponentSpecs s={specs} name={item.name} w={item.w} h={item.h} system={sys?.name ?? item.system} />}
         <A11yNotes slug={item.slug} category={item.category} handBuilt={false} />

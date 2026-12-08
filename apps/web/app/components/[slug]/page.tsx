@@ -1,8 +1,9 @@
+import { FreeItemOffer } from "@/components/site/free-item-offer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getItem, resolveFiles } from "@/lib/catalog";
+import { getItem, resolveFiles, systems } from "@/lib/catalog";
 import { getSessionUser } from "@/lib/auth";
 import { ComponentWorkbench } from "@/components/site/component-workbench";
 import { ItemCard } from "@/components/site/item-card";
@@ -15,7 +16,7 @@ import { postsFor } from "@/lib/blog";
 import { categoryHref } from "@/lib/hubs";
 import { v0Kind, v0OpenUrl } from "@/lib/v0";
 import { hasVue, vueFiles } from "@/lib/vue";
-import { JsonLd, ORG_ID, abs, breadcrumbLd, clip, isPart, pageMeta } from "@/lib/seo";
+import { JsonLd, ORG_ID, STATS, abs, breadcrumbLd, clip, isPart, pageMeta } from "@/lib/seo";
 import { isThinSlug } from "@/lib/index-policy";
 
 /** Keyword-first component title that fits Google's ~60 characters (the brand suffix is added only when it fits). */
@@ -167,6 +168,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
       <Suspense fallback={<div className="h-[560px] rounded-[8px] bg-tile" />}>
         <Workbench slug={slug} name={it.name} files={files} vueFiles={vue} installCmd={"npx ingotui add " + slug} facts={facts} prompt={prompt} v0Url={v0Kind(slug) ? v0OpenUrl(slug) : undefined} />
       </Suspense>
+      {it.tier === "free" && <FreeItemOffer system="Loopo" systemCount={entries.filter((e) => e.system === "loopo").length} freeSystem systems={systems.length} total={STATS.components} />}
       <MoreDetails name={entry.name}>
         <A11yNotes slug={slug} category={entry.category} handBuilt />
       </MoreDetails>
