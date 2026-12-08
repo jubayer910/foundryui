@@ -1,0 +1,27 @@
+# Blog calendar for ingotui.com
+
+The scheduled task `ingot-blog-publisher` runs at 11:00 every Monday, Wednesday and Friday (Mac local time). Each run does the row dated today whose status is `planned`, ships it, then sets the status to `live` with the commit.
+Pace (owner, 2026-12-09): **2 new posts and 1 upgrade a week**: new on Monday and Friday, upgrade on Wednesday. The owner allowed these runs to publish and deploy on their own.
+Rules: `docs/SEO-SYSTEM.md` section 2, "Blog quality checklist". Research source: `docs/SEO-AUDIT-2026-12-09.md` (Semrush US volume / KD).
+
+To change the plan, edit a row: move a date, swap a topic, or set the status to `skip`. Rows must keep this format.
+
+| Date | Day | Type | Slug | Target keyword (volume / KD) | Angle and must-haves | Status |
+|---|---|---|---|---|---|---|
+| 2026-12-07 | Mon | upgrade | email-marketing-dashboard | email marketing dashboard (GSC 150 impr) | Mailchimp, Klaviyo, HubSpot, Brevo comparison | live a5671f0 |
+| 2026-12-09 | Wed | new | claude-admin-dashboard-template | admin dashboard template claude (2,400 / 20) | Tested scaffold_screen run with screenshots | live d4bb5331 |
+| 2026-12-11 | Fri | new | dark-mode-dashboard-design | best dark mode dashboard designs 2026 (720 / 11); modern dark mode financial dashboard design (480 / 10); dark mode dashboard design trends (140 / 17) | 8 to 10 of our system dashboards shown light and dark side by side (capture both themes); dark-surface rules (neutral greys, contrast, chart colours); a light vs dark table; official-site shots of 2 to 3 products with good dark mode (e.g. Linear, Vercel). | planned |
+| 2026-12-14 | Mon | new | design-system-examples | design system examples (720 / 15); what is a design system (880 / 46) | Fair list of well-known public design systems (Material, Carbon, Atlassian, Polaris, Primer, etc.) with official-site shots and a comparison table (components, tokens, Figma, code); ours once as "(our product)". | planned |
+| 2026-12-16 | Wed | upgrade | analytics-dashboard-design | analytics dashboard (1,300 / 13); web analytics dashboard (390 / 29); data analytics dashboard (390 / 32) | Add "What the big analytics tools put first": GA4, Mixpanel, Amplitude, PostHog official shots plus a table. Keep the slug and title unless the owner OKs a change. | planned |
+| 2026-12-18 | Fri | new | tailwind-vs-shadcn | tailwind vs shadcn (320 / 8); what is shadcn (390 / 52) | They are not alternatives: Tailwind is the styling layer, shadcn/ui copies components built on it. A table of what each gives you, code side by side, when to use which. Official-site shots of both. | planned |
+| 2026-12-21 | Mon | new | fintech-dashboard-design | fintech dashboard design patterns (210 / 3); best fintech dashboard designs 2026 (170 / 0); financial dashboard examples (480 / 21) | Montra and Spendix screens: balances, transactions, cards, approvals, risk states; a patterns table; one or two public fintech dashboards with official shots. Do not repeat the dark mode post. | planned |
+| 2026-12-23 | Wed | upgrade | admin-dashboard-templates-nextjs | nextjs dashboard template (GSC pos 24); next js admin panel (pos 22); shadcn admin template (pos 15–22) | Add a "Next.js admin panel" section and a shadcn admin templates table; refresh shots of each template. Biggest page by impressions (334). | planned |
+| 2026-12-25 | Fri | new | social-media-analytics-dashboard | social media analytics dashboard (480 / 12); twitter analytics dashboard (320 / 32); tiktok analytics dashboard (260 / 49) | Which metrics per network, a metrics table, native analytics screens (official shots) vs a unified dashboard built from our components. | planned |
+| 2026-12-28 | Mon | new | saas-support-dashboard | saas support dashboard best practices (1,300 / 14); call center analytics dashboard (260 / 28) | Check the SERP first; skip if it is all helpdesk vendors with no room. Support metrics (first response, backlog, CSAT), a layout table, Zendesk/Intercom official shots, screens from our systems. | planned |
+| 2026-12-30 | Wed | upgrade | dashboard-design-best-practices | dashboard design best practices (320 / 45, GSC pos 15); dashboard ux best practices | Add before/after screenshots for 4 to 5 rules and a checklist table. | planned |
+| 2027-01-01 | Fri | new | crm-dashboard-examples | crm dashboard examples (390 / 27); hubspot dashboard examples (390 / 37) | Real CRM dashboards (HubSpot, Salesforce, Pipedrive official shots) plus Vantage screens; a table of what each puts first. | planned |
+| 2027-01-04 | Mon | new | shadcn-chart-examples | shadcn charts (880 / 20); shadcn ui charts (480 / 19); shadcn chart (260 / 23) | Check first that it does not compete with /charts and best-react-chart-libraries. Chart types with live examples from our library, install command, theming table. | planned |
+| 2027-01-06 | Wed | upgrade | kpi-card-examples | kpi cards (GSC pos 18); kpi card design (pos 6–10); shadcn card (480 / 14) | Add a "shadcn KPI card" install section, a states table (loading, empty, negative trend). | planned |
+| 2027-01-08 | Fri | new | react-dashboard | react dashboard (390 / 12); react admin dashboard (140 / 30); dashboard in react (170 / 18) | Check overlap with shadcn-dashboard first; angle: build a React dashboard step by step (layout, data, charts, states) with screenshots of each step. | planned |
+
+When fewer than 3 `planned` rows remain, the run that notices adds the next 2 weeks of rows (research in Semrush, same format) before doing its own post.
