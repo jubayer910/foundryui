@@ -100,7 +100,7 @@ Add Ingot UI to this site as a real project of mine, so people and search engine
 
 | Tier | Target (DR) | How we earn it | Who |
 |---|---|---|---|
-| 1 | 21st.dev (73) | Publish free Loopo components to the 21st.dev community registry (shadcnblocks has 32 links from there) | owner signs in; Claude prepares the components |
+| 1 | 21st.dev (73) | Publish free Loopo components to the 21st.dev community registry (shadcnblocks has 32 links from there). Pack ready: `docs/backlinks/21st-dev/README.md` (5 components, 2026-12-09) | owner signs in and pastes |
 | 1 | LobeHub MCP (76) | Submit the MCP server (lobehub.com/mcp, from the GitHub repo); listing links to the site | owner (GitHub sign-in) |
 | 1 | Glama (79) | Connector page already exists; claim it: owner signs in on Glama, gets the token, Claude adds /.well-known/glama.json | owner + Claude |
 | 1 | Product Hunt (92) | The launch already being prepared in the ph-launch session | owner |
