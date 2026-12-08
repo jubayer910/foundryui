@@ -37,7 +37,7 @@ const LOOPO_SLUGS = [
 const loopo = LOOPO_SLUGS.map(getFigmaItem).filter((f): f is FigmaItem => !!f);
 
 /** Logo order from the Figma card. */
-const SYSTEMS = ["loopo", "mailpulse", "montra", "veriq", "vantage", "axon", "auton", "spendix", "abotix"];
+const SYSTEMS = ["loopo", "mailpulse", "montra", "veriq", "vantage", "axon", "auton", "spendix", "abotix", "vigil"];
 
 const CSS = `
 @keyframes hf-left { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
@@ -127,7 +127,7 @@ export function HomeFree() {
             <h2 id="free-title" className="text-balance text-[28px] font-medium leading-[1.125] tracking-[-0.04em] text-ink sm:text-[32px]">
               Free to build with
             </h2>
-            <ul className="flex flex-wrap justify-center gap-2" aria-label="The nine design systems">
+            <ul className="flex flex-wrap justify-center gap-2" aria-label="The ten design systems">
               {SYSTEMS.map((s) => (
                 <li key={s}>
                   <Link

@@ -16,6 +16,8 @@ const body = (style, name) => (style === "brand" ? `<path d="${brandPath(name)}"
 const swBody = (b, sw) => (sw ? b.replace(/stroke-width="([\d.]+)"/g, (_, w) => `stroke-width="${Math.round((Number(w) * sw) / 1.5 * 100) / 100}"`) : b);
 // common dashboard icon names -> Foundry names
 const ALIAS = {
+  // Vigil (Iconly-named glyphs)
+  "paper-download": "file-download",
   // Abotix sidebar icons are named after their page: map each to the Ingot icon closest to the Figma drawing
   overview: "file-shield", "threat-monitor": "gauge", vulnerabilities: "bug", "attack-paths": "route", "ai-pentests": "target",
   "fix-requests": "hammer", "applications-apis": "layout-grid", "data-sources": "database", "tools-plugins": "puzzle", secrets: "key",
@@ -108,7 +110,20 @@ function linear(p, w = 100, h = 100) {
 const paintCss = (p, w, h) => {
   if (p.k === "s") return { solid: rgba(p.c, p.a) };
   if (p.k === "l") return { layer: linear(p, w, h) };
-  if (p.k === "r") return { layer: `radial-gradient(${p.st.map(([c, a, pos]) => rgba(c, a * p.a) + " " + Math.round(pos * 100) + "%").join(", ")})` };
+  if (p.k === "r") {
+    // Figma's radial gradient is the unit circle (centre 0.5,0.5, radius 0.5) in gradient space; gt maps the node box
+    // (0..1) into that space. Invert it to get the ellipse centre and radii in node percentages (axis-aligned extent).
+    let shape = "";
+    if (p.gt) {
+      const [[a, b, c], [d, e, f]] = p.gt; const det = a * e - b * d || 1;
+      const L = [[e / det, -b / det], [-d / det, a / det]];
+      const cx = L[0][0] * (0.5 - c) + L[0][1] * (0.5 - f), cy = L[1][0] * (0.5 - c) + L[1][1] * (0.5 - f);
+      const rx = 0.5 * Math.hypot(L[0][0], L[0][1]) , ry = 0.5 * Math.hypot(L[1][0], L[1][1]);
+      const pc = (v) => Math.round(v * 10000) / 100 + "%";
+      shape = `${pc(rx)} ${pc(ry)} at ${pc(cx)} ${pc(cy)}, `;
+    }
+    return { layer: `radial-gradient(${shape}${p.st.map(([c, a, pos]) => rgba(c, a * p.a) + " " + Math.round(pos * 10000) / 100 + "%").join(", ")})` };
+  }
   if (p.k === "i") {
     const url = p.h && imageUrl(p.h);
     if (!url) return { solid: "#e5e7eb" };

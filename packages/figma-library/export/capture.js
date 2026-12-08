@@ -4,7 +4,7 @@
 // components), select it and ask the local receiver (receive.mjs /copy) to press Cmd+C in Figma desktop and save
 // the clipboard. The clone is deleted afterwards; the Foundry Library page is not changed.
 if (figma.root.name.toLowerCase() !== args.file.toLowerCase()) throw new Error("wrong file " + figma.root.name);
-const MAP = await (await fetch("http://localhost:9231/data/" + args.sys + "/copy-map.json")).json(); // node id -> slug
+const MAP = await (await fetch((args.base || "http://localhost:9231") + "/data/" + args.sys + "/copy-map.json")).json(); // node id -> slug
 const LIB = figma.root.children.find((p) => p.name === "Foundry Library");
 await LIB.loadAsync();
 let TMP = figma.root.children.find((p) => p.name === "Ingot copy (temp)");
@@ -28,7 +28,7 @@ for (const c of list) {
     figma.currentPage.selection = [f];
     figma.viewport.scrollAndZoomIntoView([f]);
     await new Promise((r) => setTimeout(r, 120));
-    const r = await (await fetch("http://localhost:9231/copy?system=" + args.sys + "&slug=" + MAP[c.id])).json();
+    const r = await (await fetch((args.base || "http://localhost:9231") + "/copy?system=" + args.sys + "&slug=" + MAP[c.id])).json();
     if (r.ok) ok++; else err.push(MAP[c.id] + ":" + r.why);
   } catch (e) { err.push(MAP[c.id] + ":" + String(e).slice(0, 80)); }
   if (f) { try { f.remove(); } catch (e) {} }

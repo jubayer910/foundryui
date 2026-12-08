@@ -52,7 +52,7 @@ ${p}
 async function sendInvite(email: string, token: string) {
   const link = `${await origin()}/gift/${token}`;
   const lines = [
-    "You have been given Lifetime access to Ingot UI, free. Nine dashboard design systems, 2,600+ components, React code checked against Figma, real Figma layers and the MCP server for AI agents, with every future update.",
+    "You have been given Lifetime access to Ingot UI, free. Ten dashboard design systems, 3,200+ components, React code checked against Figma, real Figma layers and the MCP server for AI agents, with every future update.",
     "Open the link, create a free account (or sign in) and Lifetime switches on.",
   ];
   return sendMail({

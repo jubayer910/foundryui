@@ -42,6 +42,7 @@ export const SYSTEMS: DesignSystem[] = [
   { slug: "montra", name: "Montra", status: "in-progress", tier: "pro", tagline: "Finance, calm and exact", description: "A business finance system: cash position, transactions, budgets, invoices, forecasts and cash flow, in neutral greys with a blue series palette.", accent: "#4996fe", font: "Geist", figmaKey: "toYI6MQsdYYU5sQvHPWTdY" },
   { slug: "spendix", name: "Spendix", status: "in-progress", tier: "pro", tagline: "Spend control for teams", description: "A company spend system: cards, requests, approvals, subscriptions and team spending, with slate type and a blue accent.", accent: "#2563eb", font: "Geist + Manrope", figmaKey: "LIk6T8Wj1vA1m7P3xSNCl5" },
   { slug: "abotix", name: "Abotix", status: "in-progress", tier: "pro", tagline: "AI security operations", description: "An AI security system: threat monitoring, vulnerabilities, attack paths, AI pentests, agents, policies and compliance.", accent: "#1666f4", font: "Geist + Inter", figmaKey: "Wbmq8H1cYhZN0uX1YdppR2" },
+  { slug: "vigil", name: "Vigil", status: "in-progress", tier: "pro", tagline: "Video security operations", description: "A video security and access system: live camera walls with AI detections, an alert queue with response playbooks, sites, door access, event history, incident reports and analytics, in Geist with a violet accent.", accent: "#6742d5", font: "Geist + Geist Mono", figmaKey: "jm56fPJk9DNaHNAmnH2cYK" },
 ];
 
 export const CATEGORIES: { slug: Category; name: string; blurb: string }[] = [

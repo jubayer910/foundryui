@@ -72,6 +72,7 @@ export const TEMPLATES: Template[] = [
   code("spendix-team-spending", "Team spending", "Budget against spent by team with a month-end forecast, the monthly total and a team budgets table with trends and top vendors."),
   code("spendix-subscriptions", "Subscriptions", "Subscription KPIs, a renewal calendar, spend by tool and every subscription with owner, plan, seats and next renewal."),
   code("abotix-overview", "AI security overview", "Protected agents, critical findings, blocked actions and posture score, with vulnerability trends and attack surface."),
+  code("vigil-overview", "Video security overview", "Open alerts, cameras online, sites armed and response time, with live camera feeds, an alert queue and site status."),
 ];
 
 export const isCoded = (t: Template) => t.screen.kind === "code";

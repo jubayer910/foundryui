@@ -4,9 +4,9 @@ import { Btn, Section } from "./ui";
 import { CompleteScreensStage, type StageScreen } from "./complete-screens-stage";
 
 /**
- * Home v4 · "Complete screens" (Figma s07): nine system tabs over a grey stage that holds the selected system's
+ * Home v4 · "Complete screens" (Figma s07): one tab per system over a grey stage that holds the selected system's
  * full dashboard template, rendered live from its React code (ScreenPreview), Montra first like the Figma frame.
- * The template list is resolved here on the server so the client only gets nine small screen records.
+ * The template list is resolved here on the server so the client only gets one small screen record per system.
  */
 const ORDER: [system: string, screen: string][] = [
   ["loopo", "loopo-overview"],
@@ -18,6 +18,7 @@ const ORDER: [system: string, screen: string][] = [
   ["auton", "auton-agents"],
   ["spendix", "spendix-team-spending"],
   ["abotix", "abotix-overview"],
+  ["vigil", "vigil-overview"],
 ];
 
 export function HomeCompleteScreens() {

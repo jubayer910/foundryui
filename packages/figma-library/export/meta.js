@@ -25,6 +25,6 @@ for (const s of P.children) {
     rows.push({ id: c.id, system: args.sys, category: cat, name, slug: args.sys + "-" + kebab(name) + "-" + c.id.replace(/\D/g, ""), w: Math.round(c.width), h: Math.round(c.height), keywords: kw, source: src, thumb: "/library/" + args.sys + "/" + idd + ".webp" });
   }
 }
-const r = await fetch("http://localhost:9231/meta?system=" + args.sys, { method: "POST", body: JSON.stringify(rows) });
+const r = await fetch((args.base || "http://localhost:9231") + "/meta?system=" + args.sys, { method: "POST", body: JSON.stringify(rows) });
 const by = {}; for (const x of rows) by[x.category] = (by[x.category] || 0) + 1;
 return { rows: rows.length, by, status: r.status };

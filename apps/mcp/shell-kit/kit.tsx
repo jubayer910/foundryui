@@ -44,6 +44,8 @@ export interface AppShellProps {
   brand: string;
   layout: "frame" | "panel" | "flat";
   rail?: boolean;
+  /** Icon rail only, no sidebar (Vigil): the rail is the whole navigation. */
+  railOnly?: boolean;
   nav: NavItem[];
   /** Pinned to the bottom of the sidebar, e.g. Settings. */
   footer?: NavItem[];
@@ -57,7 +59,7 @@ export interface AppShellProps {
   children: ReactNode;
 }
 
-export function AppShell({ brand, layout, rail, nav, footer = [], page, onNavigate, user, notifications = [], commands = [], workspace = "Workspace", children }: AppShellProps) {
+export function AppShell({ brand, layout, rail, railOnly, nav, footer = [], page, onNavigate, user, notifications = [], commands = [], workspace = "Workspace", children }: AppShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [palette, setPalette] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -91,7 +93,7 @@ export function AppShell({ brand, layout, rail, nav, footer = [], page, onNaviga
           </aside>
         )}
         <div className="ig-frame">
-          <nav className="ig-sidebar" data-collapsed={collapsed} aria-label="Main">
+          <nav className="ig-sidebar" data-collapsed={collapsed} aria-label="Main" hidden={railOnly}>
             <div className="ig-sb-head">
               <span className="ig-brand ig-hide-c"><span className="ig-brand-mark" aria-hidden>{brand.slice(0, 1)}</span>{brand}</span>
               <button className="ig-sq" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed((c) => !c)}>

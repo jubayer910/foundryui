@@ -29,6 +29,7 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType }>> = {
   "spendix-team-spending": () => import("./spendix-team-spending"),
   "spendix-subscriptions": () => import("./spendix-subscriptions"),
   "abotix-overview": () => import("./abotix-overview"),
+  "vigil-overview": () => import("./vigil-overview"),
 };
 const cache = new Map<string, ComponentType>();
 

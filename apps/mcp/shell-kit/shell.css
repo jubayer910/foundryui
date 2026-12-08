@@ -20,6 +20,7 @@
 .ig-app[data-layout="flat"] .ig-sidebar { box-shadow: inset -1px 0 0 var(--ig-line); }
 .ig-app[data-layout="frame"] .ig-main { box-shadow: inset 1px 0 0 var(--ig-line); }
 
+.ig-sidebar[hidden] { display: none; }
 .ig-rail { width: 70px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 4px; }
 .ig-rail-logo { width: 30px; height: 30px; border-radius: 8px; background: var(--ig-rail-logo, var(--ig-accent)); color: #fff; display: grid; place-items: center; }
 .ig-rail-btn { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: var(--ig-nav-icon); }

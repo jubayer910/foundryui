@@ -178,5 +178,17 @@
   "layout": 99.5,
   "figma": "8:34888",
   "source": "8:34888"
+ },
+ {
+  "slug": "vigil-overview",
+  "system": "vigil",
+  "name": "Overview",
+  "w": 1440,
+  "h": 1115,
+  "perceptual": 99.6,
+  "strict": 98.5,
+  "layout": 99.7,
+  "figma": "6:8927",
+  "source": "6:8927"
  }
 ]

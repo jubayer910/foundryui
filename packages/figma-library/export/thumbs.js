@@ -10,7 +10,7 @@ for (const c of (args.ids ? L.filter((x) => args.ids.includes(x.id)) : L).slice(
   try {
     const sc = Math.min(1, 1400 / Math.max(c.width, c.height));
     const b = await c.exportAsync({ format: "PNG", constraint: { type: "SCALE", value: Math.max(sc, 0.1) } });
-    const r = await fetch("http://localhost:9231/thumb?system=" + args.sys + "&id=" + c.id.replace(/[:;]/g, "-"), { method: "POST", body: figma.base64Encode(b) });
+    const r = await fetch((args.base || "http://localhost:9231") + "/thumb?system=" + args.sys + "&id=" + c.id.replace(/[:;]/g, "-"), { method: "POST", body: figma.base64Encode(b) });
     if (r.ok) ok++; else err.push(c.id);
   } catch (e) { err.push(c.id + ":" + String(e).slice(0, 60)); }
 }

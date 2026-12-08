@@ -7,7 +7,7 @@ import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 const PORT = Number(process.argv[2] || 9227);
-const SYS = /^(loopo|auton|mailpulse|axon|veriq|vantage|montra|spendix|abotix)$/;
+const SYS = /^(loopo|auton|mailpulse|axon|veriq|vantage|montra|spendix|abotix|vigil|hue)$/;
 const ROOT = new URL("./data-dark/", import.meta.url).pathname;
 let nodes = 0, pngs = 0;
 const server = createServer(async (req, res) => {

@@ -86,6 +86,13 @@ export const FIT: Record<string, SystemFit> = {
     w: 2880, h: 2160,
     seoType: "AI security",
   },
+  vigil: {
+    goodFor: "Video security, CCTV monitoring and access control",
+    screen: "Overview",
+    shows: "monitored sites, cameras online, alerts awaiting review and median response time, live camera feeds with AI detection boxes, a priority alert queue, AI review summary, site status and camera health",
+    w: 2880, h: 2230,
+    seoType: "Video security",
+  },
 };
 
 export const fitFor = (slug: string): SystemFit | undefined => FIT[slug];
@@ -108,4 +115,5 @@ export const PRODUCT_TYPES: { type: string; example: string; system: string; why
   { type: "Finance, accounting or cash flow product", example: "business banking, FP&A, bookkeeping", system: "montra", why: "Cash position charts, budgets, invoices, forecasts and recurring payments for a finance team." },
   { type: "Spend management or corporate cards", example: "expense tool, procurement, card issuing", system: "spendix", why: "Request queues with approvals, budget impact, card controls, subscriptions and team spending." },
   { type: "AI security or threat detection product", example: "AI firewall, agent security, pentest platform", system: "abotix", why: "Threat monitors, vulnerability trends, attack paths, AI pentests and policy coverage." },
+  { type: "Video security, CCTV or access control product", example: "camera monitoring, guard dispatch, door access", system: "vigil", why: "Live camera walls with AI detections, alert queues with escalation, door access logs and incident reports." },
 ];

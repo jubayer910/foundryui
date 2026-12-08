@@ -17,7 +17,7 @@ import { readdir } from "node:fs/promises";
 for (const sys of await readdir(WEB + "public/library-code").catch(() => [])) {
   for (const f of await readdir(WEB + "public/library-code/" + sys).catch(() => [])) if (f.endsWith(".txt")) await rm(WEB + "public/library-code/" + sys + "/" + f, { force: true });
 }
-for (const sys of ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix"]) {
+for (const sys of ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix", "vigil", "hue"]) {
   const qa = JSON.parse(await readFile(new URL(`./data/${sys}/qa.json`, import.meta.url), "utf8").catch(() => "[]"));
   const rejected = new Set(JSON.parse(await readFile(new URL(`./data/${sys}/review.json`, import.meta.url), "utf8").catch(() => "[]")));
   await mkdir(WEB + `public/library-code/${sys}`, { recursive: true });

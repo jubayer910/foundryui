@@ -9,7 +9,7 @@ if (args.ids || args.dark) await P.loadAsync(); else await figma.setCurrentPageA
 if (args.dark) await figma.root.children.find((p) => p.name === "Foundry Library · Dark").loadAsync();
 const L = [];
 for (const s of P.children) if (s.type === "SECTION" && !/\/ (Templates)$/.test(s.name)) for (const c of s.children) if (c.type === "COMPONENT" || c.type === "COMPONENT_SET") L.push(c);
-const U = args.url || "http://localhost:9231";
+const U = args.url || (args.base || "http://localhost:9231") + "";
 const IMGS = new Set();
 const hex = (c) => "#" + [c.r, c.g, c.b].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -189,6 +189,21 @@ async function ser(n, parent) {
     if (s) { o.svg = s; return o; }
   }
   if ("fills" in n && n.fills !== figma.mixed && n.type !== "TEXT") { const f = paints(n.fills); if (f.length) o.f = f; }
+  // an image fill with Figma image filters (exposure, saturation…): CSS cannot reproduce them exactly, so the filtered
+  // picture itself is exported (2x) and posted under its own hash; the paint then points at that picture.
+  if (o.f && args.images && n.type === "RECTANGLE" && Array.isArray(n.fills)) {
+    const ip = n.fills.find((p) => p.type === "IMAGE" && p.visible !== false && p.filters && Object.values(p.filters).some((v) => Math.abs(v) > 0.001));
+    if (ip) {
+      try {
+        const key = JSON.stringify([ip.imageHash, ip.filters, Math.round(n.width), Math.round(n.height), ip.scaleMode]);
+        let h1 = 2166136261, h2 = 5381; for (let i = 0; i < key.length; i++) { h1 = Math.imul(h1 ^ key.charCodeAt(i), 16777619) >>> 0; h2 = (Math.imul(h2, 33) + key.charCodeAt(i)) >>> 0; }
+        const fh = "f0" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+        const bytes = await n.exportAsync({ format: "PNG", constraint: { type: "SCALE", value: 2 } });
+        await fetch(U + "/img?system=" + args.sys + "&hash=" + fh, { method: "POST", body: figma.base64Encode(bytes) });
+        const i = o.f.findIndex((p) => p.k === "i"); if (i >= 0) o.f[i] = { k: "i", h: fh, sm: "FILL" };
+      } catch (e) {}
+    }
+  }
   if ("strokes" in n && n.strokes.length) { const s = paints(n.strokes); if (s.length) { o.s = s; o.sw = n.strokeWeight === figma.mixed ? [n.strokeTopWeight, n.strokeRightWeight, n.strokeBottomWeight, n.strokeLeftWeight] : n.strokeWeight; o.sa = n.strokeAlign; if (n.dashPattern && n.dashPattern.length) o.dash = n.dashPattern; } }
   if ("cornerRadius" in n) o.r = n.cornerRadius === figma.mixed ? [n.topLeftRadius, n.topRightRadius, n.bottomRightRadius, n.bottomLeftRadius] : n.cornerRadius || undefined;
   if ("effects" in n && n.effects.length) o.fx = n.effects.filter((e) => e.visible !== false).map((e) => (e.type === "LAYER_BLUR" || e.type === "BACKGROUND_BLUR" ? [e.type, e.radius] : [e.type, e.offset.x, e.offset.y, e.radius, e.spread || 0, hex(e.color), r2(e.color.a)]));

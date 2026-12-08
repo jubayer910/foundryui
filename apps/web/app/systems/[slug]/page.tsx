@@ -35,6 +35,7 @@ const DOMAIN: Record<string, string> = {
   montra: "business finance and cash flow",
   spendix: "company spend, cards and approvals",
   abotix: "AI security and threat operations",
+  vigil: "video security, cameras and access control",
 };
 
 export const dynamicParams = false;

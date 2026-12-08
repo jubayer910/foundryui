@@ -5,5 +5,5 @@ await figma.setCurrentPageAsync(P);
 const found = await findIcons(P.children.filter((s) => s.type === "SECTION"));
 const combos = {};
 for (const [, i] of found) { const k = i.set + "|" + i.style + "|" + i.type; combos[k] = (combos[k] || 0) + 1; }
-const r = await fetch("http://localhost:9231/iconlist?system=" + args.sys, { method: "POST", body: JSON.stringify(combos) });
+const r = await fetch((args.base || "http://localhost:9231") + "/iconlist?system=" + args.sys, { method: "POST", body: JSON.stringify(combos) });
 return { found: found.length, frames: found.filter(([, i]) => i.kind === "frame").length, unique: Object.keys(combos).length, status: r.status };

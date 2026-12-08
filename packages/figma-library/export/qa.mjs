@@ -73,6 +73,19 @@ function ssim(a, b) {
   return n ? Math.round((sum / n) * 10000) / 10000 : 1;
 }
 function align(ref, big) {
+  // small or thin pieces (checkbox, count badge, 10px meter) have too few inner edges: an empty area matches their
+  // edge map as well as the right place does. Align those on colour distance at full size instead.
+  if (Math.min(ref.width, ref.height) < 24) {
+    let best = [EXP[0], EXP[1]], bestErr = Infinity, bestD = Infinity;
+    for (let oy = Math.max(0, EXP[1] - 16); oy <= Math.min(2 * PAD, EXP[1] + 16); oy++) for (let ox = Math.max(0, EXP[0] - 16); ox <= Math.min(2 * PAD, EXP[0] + 16); ox++) {
+      if (oy + ref.height > big.height || ox + ref.width > big.width) continue;
+      let e = 0;
+      for (let y = 0; y < ref.height && e <= bestErr; y++) for (let x = 0; x < ref.width; x++) { const i = (y * ref.width + x) * 4, j = ((y + oy) * big.width + x + ox) * 4; e += Math.abs(ref.data[i] - big.data[j]) + Math.abs(ref.data[i + 1] - big.data[j + 1]) + Math.abs(ref.data[i + 2] - big.data[j + 2]); }
+      const d = Math.abs(ox - EXP[0]) + Math.abs(oy - EXP[1]);
+      if (e < bestErr || (e === bestErr && d < bestD)) { bestErr = e; bestD = d; best = [ox, oy]; }
+    }
+    return best;
+  }
   // align on edges (text, borders, marks); soft shadows have almost none, so they can't pull the result
   const edges = (img) => {
     const { width: w, height: h, data: d } = img;
@@ -97,20 +110,23 @@ function align(ref, big) {
   };
   // 1) every offset at half resolution
   const rH = half(ref), bH = half(big), eRH = edges(rH), eBH = edges(bH), P2 = PAD;
-  let best = [PAD, PAD], bestErr = Infinity;
+  let best = [PAD, PAD], bestErr = Infinity, bestD = Infinity;
   const W2 = 8; // +-16px at full size around the expected place
   const ex = Math.round(EXP[0] / 2), ey = Math.round(EXP[1] / 2);
   for (let oy = Math.max(0, ey - W2); oy <= Math.min(P2, ey + W2); oy++) for (let ox = Math.max(0, ex - W2); ox <= Math.min(P2, ex + W2); ox++) {
     if (oy + rH.height > bH.height || ox + rH.width > bH.width) continue;
     const e = cmp(eRH, rH.width, rH.height, eBH, bH.width, ox, oy, 1, bestErr);
-    if (e < bestErr) { bestErr = e; best = [ox * 2, oy * 2]; }
+    // ties (tiny or edgeless pieces) go to the expected place, not to the corner of the search window
+    const d = Math.abs(ox - ex) + Math.abs(oy - ey);
+    if (e < bestErr || (e === bestErr && d < bestD)) { bestErr = e; bestD = d; best = [ox * 2, oy * 2]; }
   }
   // 2) refine at full resolution
   const eR = edges(ref), eB = edges(big);
-  const [cx, cy] = best; bestErr = Infinity;
+  const [cx, cy] = best; bestErr = Infinity; bestD = Infinity;
   for (let oy = Math.max(0, cy - 2); oy <= Math.min(2 * PAD, cy + 2); oy++) for (let ox = Math.max(0, cx - 2); ox <= Math.min(2 * PAD, cx + 2); ox++) {
     const e = cmp(eR, ref.width, ref.height, eB, big.width, ox, oy, 1, bestErr);
-    if (e < bestErr) { bestErr = e; best = [ox, oy]; }
+    const d = Math.abs(ox - cx) + Math.abs(oy - cy);
+    if (e < bestErr || (e === bestErr && d < bestD)) { bestErr = e; bestD = d; best = [ox, oy]; }
   }
   return best;
 }

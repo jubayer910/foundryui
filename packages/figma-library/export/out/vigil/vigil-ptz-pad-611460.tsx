@@ -1,0 +1,19 @@
+// PTZ pad (vigil, Cards and panels) from Ingot UI (ingotui.com).
+// Generated from the Figma original and checked against it. Fonts: none. Icons: Ingot Icons.
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Home } from "ingotui-icons/react/stroke-rounded";
+
+export function PTZPad() {
+  return (
+    <div style={{ width: "124px", height: "124px", position: "relative" }}>
+      <svg style={{ position: "absolute", left: "0px", top: "0px", width: "124px", height: "124px", display: "block", lineHeight: 0, overflow: "visible", filter: "drop-shadow(0px 1px 1px rgba(0, 0, 0, 0.1))" }} xmlns="http://www.w3.org/2000/svg" width="124" height="124" viewBox="0 0 124 124" fill="none" overflow="visible"><defs><clipPath id="s41_hbs7"><path transform="matrix(1 0 0 1 0 0)" d="M124 62 C124 96.2417 96.2417 124 62 124 C27.7583 124 0 96.2417 0 62 C0 27.7583 27.7583 0 62 0 C96.2417 0 124 27.7583 124 62 Z"/></clipPath></defs><path transform="matrix(1 0 0 1 0 0)" d="M124 62 C124 96.2417 96.2417 124 62 124 C27.7583 124 0 96.2417 0 62 C0 27.7583 27.7583 0 62 0 C96.2417 0 124 27.7583 124 62 Z" fill="#ffffff"/><g clipPath="url(#s41_hbs7)"><path transform="matrix(1 0 0 1 0 0)" d="M124 62 L123 62 C123 95.6894 95.6894 123 62 123 L62 124 L62 125 C96.7939 125 125 96.7939 125 62 L124 62 Z M62 124 L62 123 C28.3106 123 1 95.6894 1 62 L0 62 L-1 62 C-1 96.7939 27.2061 125 62 125 L62 124 Z M0 62 L1 62 C1 28.3106 28.3106 1 62 1 L62 0 L62 -1 C27.2061 -1 -1 27.2061 -1 62 L0 62 Z M62 0 L62 1 C95.6894 1 123 28.3106 123 62 L124 62 L125 62 C125 27.2061 96.7939 -1 62 -1 L62 0 Z" fill="#efefef"/></g></svg>
+      <svg style={{ position: "absolute", left: "22px", top: "22px", width: "80px", height: "80px", display: "block", lineHeight: 0, overflow: "visible" }} xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none" overflow="visible"><defs><clipPath id="s42_hbs7"><path transform="matrix(1 0 0 1 0 0)" d="M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z"/></clipPath></defs><path transform="matrix(1 0 0 1 0 0)" d="M80 40 C80 62.0914 62.0914 80 40 80 C17.9086 80 0 62.0914 0 40 C0 17.9086 17.9086 0 40 0 C62.0914 0 80 17.9086 80 40 Z" fill="#fafafa"/><g clipPath="url(#s42_hbs7)"><path transform="matrix(1 0 0 1 0 0)" d="M80 40 L79 40 C79 61.5391 61.5391 79 40 79 L40 80 L40 81 C62.6437 81 81 62.6437 81 40 L80 40 Z M40 80 L40 79 C18.4609 79 1 61.5391 1 40 L0 40 L-1 40 C-1 62.6437 17.3563 81 40 81 L40 80 Z M0 40 L1 40 C1 18.4609 18.4609 1 40 1 L40 0 L40 -1 C17.3563 -1 -1 17.3563 -1 40 L0 40 Z M40 0 L40 1 C61.5391 1 79 18.4609 79 40 L80 40 L81 40 C81 17.3563 62.6437 -1 40 -1 L40 0 Z" fill="#efefef"/></g></svg>
+      <ChevronUp size={16} style={{ position: "absolute", left: "54px", top: "4px", width: "16px", height: "16px", color: "#545359", display: "block", flexShrink: 0 }} />
+      <ChevronRight size={16} style={{ position: "absolute", left: "104px", top: "54px", width: "16px", height: "16px", color: "#744af7", display: "block", flexShrink: 0 }} />
+      <ChevronDown size={16} style={{ position: "absolute", left: "54px", top: "104px", width: "16px", height: "16px", color: "#545359", display: "block", flexShrink: 0 }} />
+      <ChevronLeft size={16} style={{ position: "absolute", left: "4px", top: "54px", width: "16px", height: "16px", color: "#545359", display: "block", flexShrink: 0 }} />
+      <div style={{ position: "absolute", left: "42px", top: "42px", width: "40px", height: "40px", borderRadius: "20px", background: "#ffffff", boxShadow: "inset 0 0 0 1px #e8e8e8", display: "flex", flexDirection: "row", padding: "1px 1px 1px 1px", justifyContent: "center", alignItems: "center", boxSizing: "border-box" }}>
+        <Home size={16} style={{ width: "16px", height: "16px", flexShrink: 0, color: "#545359", display: "block" }} />
+      </div>
+    </div>
+  );
+}

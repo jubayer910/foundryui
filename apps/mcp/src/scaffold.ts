@@ -83,7 +83,7 @@ function rowsFor(e: Entity, n = 8) {
 
 const ICON_OK = new Set(["Robot", "Bolt", "PlugConnected", "Users", "Target", "FileText", "Mail", "Database", "LayoutGrid", "Shield", "Reports", "ActivityI", "LayoutDashboard", "Settings"]);
 
-export type ShellTheme = { layout: "frame" | "panel" | "flat"; rail: boolean; dark: boolean; fontLink: string };
+export type ShellTheme = { layout: "frame" | "panel" | "flat"; rail: boolean; railOnly?: boolean; dark: boolean; fontLink: string };
 export type Visual = { name: string; importPath: string; label: string };
 
 /** The page file: AppShell + Overview + one working page per entity + Settings. */
@@ -136,7 +136,7 @@ export default function ${brand.replace(/\W/g, "") || "Dashboard"}Page() {
   const add = (k: Kind, name: string) => setRows((r) => ({ ...r, [k]: [{ id: k + "-" + Date.now(), name, owner: "You", status: META[k].statuses[0][0], detail: r[k][0]?.detail ?? "", metric: "0", updated: "Just now" }, ...r[k]] }));
   const nav = NAV.map((n) => (n.id in META ? { ...n, badge: rows[n.id as Kind].length } : n));
   return (
-    <AppShell brand=${JSON.stringify(brand)} layout="${theme.layout}"${theme.rail ? " rail" : ""} nav={nav} footer={FOOTER} page={page} onNavigate={(id) => setPage(id as typeof page)}
+    <AppShell brand=${JSON.stringify(brand)} layout="${theme.layout}"${theme.rail ? " rail" : ""}${theme.railOnly ? " railOnly" : ""} nav={nav} footer={FOOTER} page={page} onNavigate={(id) => setPage(id as typeof page)}
       user={{ name: "Priya Nair", email: "priya@company.com", initials: "PN" }}
       notifications={[
         { id: 1, title: ${JSON.stringify(cap(main.singular) + " needs attention")}, body: ${JSON.stringify(data[main.key][3]?.name + " changed to " + main.statuses[main.statuses.length - 1][0].toLowerCase() + ".")}, time: "12 min ago", tone: "neg" },

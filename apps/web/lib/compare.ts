@@ -61,7 +61,7 @@ export const COMPARISONS: Comparison[] = [
       "Ingot UI vs shadcn/ui blocks: what each gives a founder building a dashboard, where shadcn/ui is the better pick, and how to use both. Sources linked.",
     h1: "Ingot UI vs shadcn/ui blocks",
     other: { name: "shadcn/ui", url: "https://ui.shadcn.com", logo: "/logos/shadcn-ui.svg" },
-    card: "Free open-source base and blocks, or nine finished dashboard systems on top of the same stack.",
+    card: "Free open-source base and blocks, or ten finished dashboard systems on top of the same stack.",
     answer:
       "Choose **shadcn/ui** when you want a free, open-source base and are happy to design the look yourself. Choose **Ingot UI** when you want a finished dashboard look across every screen, with Figma files that match the code and an agent that stays on one system. They are not rivals: Ingot UI's free components install with the shadcn CLI, so you can use both.",
     rows: [
@@ -107,7 +107,7 @@ export const COMPARISONS: Comparison[] = [
         id: "where-ingot-falls-short",
         h2: "Where Ingot UI falls short today",
         paras: [
-          "Ingot UI is dashboard-only: no marketing sites. It ships light mode today; dark mode is the first update. It is React and Tailwind CSS v4 only. And eight of the nine systems are paid, where shadcn/ui is free.",
+          "Ingot UI is dashboard-only: no marketing sites. It ships light mode today; dark mode is the first update. It is React and Tailwind CSS v4 only. And nine of the ten systems are paid, where shadcn/ui is free.",
         ],
       },
     ],
@@ -116,7 +116,7 @@ export const COMPARISONS: Comparison[] = [
       { q: "Is Ingot UI built on shadcn/ui?", a: "It uses the same stack (React and Tailwind CSS) and the same registry format, so free Ingot UI components install with the shadcn CLI. The look and the components are Ingot UI's own." },
       { q: "Are shadcn/ui blocks free?", a: "The shadcn/ui blocks page lists them as open source and free. Check ui.shadcn.com for the current terms." },
       { q: "Which is better for an AI coding agent?", a: "Both have an MCP server. shadcn/ui's lets an agent browse, search and install registry items. Ingot UI's also scaffolds full screens from one system and audits the result for off-system colours and spacing." },
-      { q: "Does Ingot UI have a free plan?", a: "Yes. The Loopo system and the free components are free, with the MCP server on a daily call limit. Pro unlocks all nine systems." },
+      { q: "Does Ingot UI have a free plan?", a: "Yes. The Loopo system and the free components are free, with the MCP server on a daily call limit. Pro unlocks all ten systems." },
     ],
     guides: ["shadcn-ui-alternatives", "shadcn-dashboard", "ai-generated-dashboard-design"],
     categories: [{ label: "Tables and lists", href: "/categories/tables" }, { label: "KPI cards", href: "/categories/kpi-cards" }, { label: "Charts", href: "/charts" }],
@@ -136,7 +136,7 @@ export const COMPARISONS: Comparison[] = [
       "Ingot UI vs Untitled UI for a product dashboard: Figma, React code, AI agents and licence, where Untitled UI is the better pick, with every source linked.",
     h1: "Ingot UI vs Untitled UI",
     other: { name: "Untitled UI", url: "https://www.untitledui.com", logo: "/logos/untitled-ui.png" },
-    card: "A very broad Figma kit and React library, or nine focused dashboard systems with checked code.",
+    card: "A very broad Figma kit and React library, or ten focused dashboard systems with checked code.",
     answer:
       "Choose **Untitled UI** for breadth: a very large Figma kit, a React library built on React Aria, dark mode and marketing pages as well as app UI. Choose **Ingot UI** when you only need the dashboard and want it to look like one finished product, with code checked against Figma and an MCP server that builds whole screens on one system.",
     rows: [
@@ -166,7 +166,7 @@ export const COMPARISONS: Comparison[] = [
         id: "breadth-vs-depth",
         h2: "Breadth or depth",
         paras: [
-          "Untitled UI covers a lot of ground in one kit. Ingot UI goes deep on one job: the dashboard. Each of its nine systems comes from a real product, so the overview, tables, drawers, settings and charts were designed together. If your product is mostly dashboard, depth means fewer screens you have to design yourself.",
+          "Untitled UI covers a lot of ground in one kit. Ingot UI goes deep on one job: the dashboard. Each of its ten systems comes from a real product, so the overview, tables, drawers, settings and charts were designed together. If your product is mostly dashboard, depth means fewer screens you have to design yourself.",
         ],
       },
       {
@@ -180,7 +180,7 @@ export const COMPARISONS: Comparison[] = [
     pricingUrl: "https://www.untitledui.com",
     faq: [
       { q: "Is Untitled UI free?", a: "Untitled UI says a large part of its React library is free and open source, and PRO adds more components and page examples. See untitledui.com for current plans." },
-      { q: "Does Ingot UI have dark mode?", a: "Not yet. Light mode ships today and dark mode for all nine systems is the first update." },
+      { q: "Does Ingot UI have dark mode?", a: "Not yet. Light mode ships today and dark mode for all ten systems is the first update." },
       { q: "Can I use Ingot UI for client projects?", a: "Yes, with Pro, Lifetime or a team deal: Ingot UI's licence then covers unlimited commercial projects. The Free plan is for personal and non-commercial projects. The licence page sets out client work, teams and agencies in plain English." },
       { q: "Which one works better with Claude Code or Cursor?", a: "Both have an MCP server. Ingot UI's server also scaffolds complete screens from one system and audits agent output for off-system values." },
     ],
@@ -274,7 +274,7 @@ export const COMPARISONS: Comparison[] = [
       "Ingot UI vs Tremor for React dashboards: charts, blocks, Figma and AI agents, where Tremor is the better pick and how the two differ. Every source is linked.",
     h1: "Ingot UI vs Tremor",
     other: { name: "Tremor", url: "https://www.tremor.so", logo: "/logos/tremor.png" },
-    card: "Free, MIT chart-first components, or nine full dashboard systems with charts included.",
+    card: "Free, MIT chart-first components, or ten full dashboard systems with charts included.",
     answer:
       "Choose **Tremor** when you mainly need charts and want free, open-source React components under MIT. Choose **Ingot UI** when you need the whole dashboard, not only the charts: tables, drawers, forms, settings and page templates in one finished look, in code and Figma, with an MCP server for your agent.",
     rows: [

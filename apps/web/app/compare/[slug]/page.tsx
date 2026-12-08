@@ -71,7 +71,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[slug]
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2"><R x={c.answer} /></p>
         <div className="mt-5 flex flex-wrap items-center gap-1.5">
           <Link href="/sign-up" className="btn-ink">Start for free</Link>
-          <Link href="/systems" className="btn-line">See the nine systems</Link>
+          <Link href="/systems" className="btn-line">See the ten systems</Link>
         </div>
         <p className="mt-5 text-[12px] leading-relaxed text-mute">
           <span className="font-medium text-ink-2">Ingot UI publishes this page</span> and makes one of the products compared. {other} is described only from its own public pages, linked under <a href="#sources" className="underline underline-offset-2 hover:text-ink">Sources</a>; we don’t quote its prices. Facts checked {fmtDate(c.checked)}. <Link href="/about#editorial" className="underline underline-offset-2 hover:text-ink">Editorial policy</Link>.

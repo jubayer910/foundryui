@@ -415,7 +415,7 @@ function buildServer(env: Env, user: User) {
     "search_components",
     {
       description: "Search components by meaning across all six systems, e.g. 'card that shows MRR with a trend', 'transactions table', 'agents list page'. Filter by system to keep a product in one look.",
-      inputSchema: { query: z.string(), system: z.string().optional().describe("system slug: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix or abotix"), category: z.string().optional(), limit: z.number().int().min(1).max(30).default(8) },
+      inputSchema: { query: z.string(), system: z.string().optional().describe("system slug: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix, abotix or vigil"), category: z.string().optional(), limit: z.number().int().min(1).max(30).default(8) },
     },
     guard("search_components", async ({ query, system, category, limit }: { query: string; system?: string; category?: string; limit: number }) => {
       const cat = category?.toLowerCase();
@@ -582,7 +582,7 @@ function buildServer(env: Env, user: User) {
       inputSchema: {
         description: z.string().describe("the user's request, in their words"),
         name: z.string().default("Dashboard").describe("product or app name for the sidebar brand"),
-        system: z.string().optional().describe("system slug when the user chose one: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix or abotix"),
+        system: z.string().optional().describe("system slug when the user chose one: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix, abotix or vigil"),
       },
     },
     guard("scaffold_screen", async ({ description, name, system }: { description: string; name: string; system?: string }) => {
@@ -619,7 +619,7 @@ function buildServer(env: Env, user: User) {
         app: {
           sidebar: ["Overview", ...entities.map((e) => e.label), "Settings (pinned)"],
           overview: [(plan.minimal ? 3 : 4) + " KPI cards", visual ? sys.name + " " + vis!.name : "Top " + entities[0].label.toLowerCase(), entities[1]?.label ?? entities[0].label, "small activity table (5 rows)"],
-          shell: theme.layout + (theme.rail ? " + icon rail" : "") + (theme.dark ? ", dark" : ""),
+          shell: theme.layout + (theme.railOnly ? " + icon rail only" : theme.rail ? " + icon rail" : "") + (theme.dark ? ", dark" : ""),
         },
         page: { path: "app/" + slug + "/page.tsx", content: page },
         files,

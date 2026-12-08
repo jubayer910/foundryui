@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 /**
- * Glass app-icon logos for the nine systems (owner brief, 2026-12-04): a blurred mesh gradient in the system's
+ * Glass app-icon logos for every system (owner brief, 2026-12-04): a blurred mesh gradient in the system's
  * colours, the system's own mark (or its first letter when it has none) as frosted glass on top, with a soft
  * shadow under the mark and a light rim. Pure SVG, so it scales from the sidebar to a 1200px card.
  */
@@ -114,6 +114,19 @@ const SPECS: Record<string, Spec> = {
           return <line key={i} x1={p(50 + r1 * Math.cos(a))} y1={p(50 + r1 * Math.sin(a))} x2={p(50 + r2 * Math.cos(a))} y2={p(50 + r2 * Math.sin(a))} />;
         })}
       </g>
+    ),
+  },
+  vigil: {
+    base: "#6742d5",
+    blobs: [["#a78bfa", 20, 18, 32], ["#38bdf8", 86, 24, 28], ["#f472b6", 78, 90, 30], ["#4c1d95", 14, 86, 28]],
+    shade: "#2e1a78",
+    // Vigil: its own mark, three stacked discs
+    mark: (g) => (
+      <>
+        <ellipse cx="50" cy="37" rx="27.5" ry="11" fill={g} opacity=".95" />
+        <ellipse cx="50" cy="50" rx="27.5" ry="11" fill={g} opacity=".75" />
+        <ellipse cx="50" cy="63" rx="27.5" ry="11" fill={g} opacity=".55" />
+      </>
     ),
   },
 };

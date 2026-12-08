@@ -9,7 +9,7 @@ import { toTSX, setAbsStroke, setImageUrl, assignRoles } from "./convert.mjs";
 const HERE = new URL("./", import.meta.url).pathname;
 const WEB = new URL("../../../apps/web/", import.meta.url).pathname;
 const SITE = "https://ingotui.com";
-const ALL = ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix"];
+const ALL = ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix", "vigil", "hue"];
 const DARK = process.argv.includes("--dark");
 const ARGV = process.argv.filter((a) => !a.startsWith("--"));
 const DATA = DARK ? "data-dark/" : "data/", OUTD = DARK ? "out-dark/" : "out/", EXT = DARK ? ".dark.tsx" : ".tsx";

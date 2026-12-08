@@ -17,7 +17,8 @@ mkdirSync(WEB + "public/library-img", { recursive: true });
 const ext = (b) => (b[0] === 0x89 ? "png" : b[0] === 0xff ? "jpg" : b[0] === 0x47 ? "gif" : "webp");
 const ready = [];
 let skipped = 0;
-for (const sys of ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix"]) {
+for (const sys of ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix", "vigil", "hue"]) {
+  if (!existsSync(HERE + `data/${sys}/qa.json`)) continue; // a system not exported yet
   const qa = JSON.parse(readFileSync(HERE + `data/${sys}/qa.json`, "utf8"));
   for (const r of qa) {
     if (r.score === undefined) continue;

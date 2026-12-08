@@ -2,7 +2,7 @@
 // Replaces every third-party icon instance on the "Foundry Library" page with a Foundry Icon component
 // (built locally on a "Foundry Icons" page from our SVGs), keeping size and colour.
 if (figma.root.name.toLowerCase() !== args.file.toLowerCase()) throw new Error("wrong file " + figma.root.name);
-const MAP = await (await fetch("http://localhost:9231/data/" + args.sys + "/icon-map.json")).json();
+const MAP = await (await fetch((args.base || "http://localhost:9231") + "/data/" + args.sys + "/icon-map.json")).json();
 let IP = figma.root.children.find((p) => p.name === "Foundry Icons");
 if (!IP) { IP = figma.createPage(); IP.name = "Foundry Icons"; }
 await figma.setCurrentPageAsync(IP);

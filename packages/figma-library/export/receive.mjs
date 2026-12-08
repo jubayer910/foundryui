@@ -8,7 +8,8 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 const WEB = new URL("../../../apps/web/", import.meta.url).pathname;
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
-const SYS = /^(loopo|auton|mailpulse|axon|veriq|vantage|montra|spendix|abotix)$/;
+const SYS = /^(loopo|auton|mailpulse|axon|veriq|vantage|montra|spendix|abotix|vigil|hue)$/;
+const PORT = Number(process.env.PORT || 9231);
 let saved = 0, copied = 0;
 // Figma desktop must be the front app with the canvas focused (the bridge selection lives there).
 // A fresh marker goes on the clipboard first, so an old payload is never saved under the wrong slug.
@@ -42,7 +43,10 @@ const handler = async (req, res) => {
     res.setHeader("Content-Type", "application/json");
     const name = u.pathname.slice(6);
     const pre = /^(swap|collect)-icons\.js$/.test(name) ? (await readFile(new URL("./icon-find.js", import.meta.url), "utf8")) + "\n" : "";
-    return res.end(JSON.stringify({ code: pre + (await readFile(new URL("./" + name, import.meta.url), "utf8")) }));
+    const src = /^(harvest|cleanup)/.test(name) ? "../harvest/" + name : "./" + name;
+    const code = await readFile(new URL(src, import.meta.url), "utf8").catch(() => null);
+    if (code == null) return res.writeHead(404).end();
+    return res.end(JSON.stringify({ code: pre + code }));
   }
   // GET /copy?system=<s>&slug=<slug>: the bridge has selected a component; press Cmd+C in Figma desktop, read the
   // clipboard (Figma's own HTML payload: real, editable layers) and save it as public/library-code/<s>/<slug>.figma.html
@@ -107,4 +111,4 @@ const handler = async (req, res) => {
   } catch (e) { console.log("error", String(e).slice(0, 120)); return res.writeHead(500).end(); }
   res.writeHead(404).end();
 };
-for (const host of ["127.0.0.1", "::1"]) createServer(handler).listen(9231, host, () => console.log("receiver on " + host + ":9231"));
+for (const host of ["127.0.0.1", "::1"]) createServer(handler).listen(PORT, host, () => console.log("receiver on " + host + ":" + PORT));

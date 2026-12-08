@@ -96,7 +96,7 @@ function ToolButton({ tip, aria, onClick, pressed, children }: { tip: string; ar
   );
 }
 
-const SYSTEM_NAMES: Record<string, string> = { loopo: "Loopo", mailpulse: "MailPulse", auton: "Auton", axon: "Axon", veriq: "Veriq", vantage: "Vantage", montra: "Montra", spendix: "Spendix", abotix: "Abotix" };
+const SYSTEM_NAMES: Record<string, string> = { loopo: "Loopo", mailpulse: "MailPulse", auton: "Auton", axon: "Axon", veriq: "Veriq", vantage: "Vantage", montra: "Montra", spendix: "Spendix", abotix: "Abotix", vigil: "Vigil" };
 
 /**
  * Library card: the preview is the product. Quick actions on hover let people copy without opening.

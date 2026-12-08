@@ -10,7 +10,10 @@ const dir = new URL("./data/" + sys + "/", import.meta.url);
 const list = JSON.parse(readFileSync(new URL("icon-list.json", dir), "utf8"));
 const ICONS = new URL("../../../apps/web/public/icons/", import.meta.url);
 const bodies = {};
-const body = (style, name) => (bodies[style] ||= JSON.parse(readFileSync(new URL(style + ".json", ICONS), "utf8")))[name];
+// free styles live in public/icons, pro styles (solid, bulk, duotone, twotone) in apps/web/icons-pro
+const PRO = new URL("../../../apps/web/icons-pro/", import.meta.url);
+const load = (style) => { try { return JSON.parse(readFileSync(new URL(style + ".json", ICONS), "utf8")); } catch { return JSON.parse(readFileSync(new URL(style + ".json", PRO), "utf8")); } };
+const body = (style, name) => (bodies[style] ||= load(style))[name];
 const BRANDS = { stripe: "siStripe", shopify: "siShopify", slack: "siSlack", google: "siGoogle", paypal: "siPaypal", instagram: "siInstagram", wordpress: "siWordpress", webflow: "siWebflow", apple: "siApple", github: "siGithub", gitlab: "siGitlab", npm: "siNpm", "adobe-illustrator": "siAdobeillustrator", "adobe-photoshop": "siAdobephotoshop", python: "siPython", java: "siOpenjdk", bitbucket: "siBitbucket", notion: "siNotion", figma: "siFigma", discord: "siDiscord", "google-drive": "siGoogledrive", gmail: "siGmail", linkedin: "siLinkedin", "new-twitter": "siX", twitter: "siX", facebook: "siFacebook", youtube: "siYoutube", tiktok: "siTiktok", whatsapp: "siWhatsapp", zapier: "siZapier", hubspot: "siHubspot", salesforce: "siSalesforce", mailchimp: "siMailchimp", intercom: "siIntercom", jira: "siJira", linear: "siLinear", vercel: "siVercel", aws: "siAmazonwebservices", "amazon": "siAmazon", snowflake: "siSnowflake", "google-sheet": "siGooglesheets", dropbox: "siDropbox", trello: "siTrello", asana: "siAsana", zoom: "siZoom", "microsoft": "siMicrosoft", openai: "siOpenai", anthropic: "siAnthropic", "visa": "siVisa", "mastercard": "siMastercard" };
 const STYLE = { Stroke: "stroke-rounded", Solid: "solid", Bulk: "bulk", Duotone: "duotone", Twotone: "twotone" };
 const out = {};
