@@ -256,10 +256,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
               <input type="checkbox" name="showYearsOfPro" checked={v.showYearsOfPro} onChange={(e) => set("showYearsOfPro", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
               Show “The price of N years of Pro” on Lifetime (when no deal runs)
             </label>
-            <label className={toggleCls}>
-              <input type="checkbox" name="showDealRule" checked={v.showDealRule} onChange={(e) => set("showDealRule", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
-              Show the small deal rule under the Lifetime button
-            </label>
+            <input type="hidden" name="showDealRule" value={v.showDealRule ? "on" : ""} />
           </div>
           <p className="mt-3 text-[12px] text-faint">Every word on the cards (names, points, buttons) is in Content, Pages, Pricing.</p>
         </fieldset>

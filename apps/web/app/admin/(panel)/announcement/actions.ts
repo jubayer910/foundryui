@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { audit, requireStaff } from "@/lib/admin";
 import { getSettings, setSetting } from "@/lib/settings";
+import { dealEndMs } from "@/lib/plans";
 
 export type AnnouncementState = { ok?: string; err?: string; field?: "text" | "href" | "cd" | "until" | "hideOn"; at?: number };
 
@@ -82,6 +83,36 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
   revalidatePath("/admin/pricing");
   const later = showFrom && Date.parse(showFrom) > Date.now();
   return { ok: !enabled ? "Saved. The bar is off; visitors stop seeing it within a minute." : later ? "Saved. The bar starts at the time you set." : "Saved. Visitors see the new bar within a minute.", at: Date.now() };
+}
+
+export type DealState = { ok?: string; err?: string; field?: "end" | "name"; at?: number };
+
+/**
+ * Save the deal's on/off, name and end from Top bar & offers (settings.deal). Prices, spots and checkout stay in
+ * Pricing & deal; this only changes what the owner sets most: whether it runs, what it's called and until when.
+ */
+export async function saveDeal(_prev: DealState, f: FormData): Promise<DealState> {
+  const { user: me } = await requireStaff("pricing");
+  const before = (await getSettings()).deal;
+  const enabled = f.get("enabled") === "on";
+  const name = String(f.get("name") ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const raw = String(f.get("endsAt") ?? "").trim();
+  const endMs = dealEndMs(raw);
+  if (raw && endMs === null) return { field: "end", err: "Pick a valid date and time.", at: Date.now() };
+  if (endMs !== null) {
+    const changed = dealEndMs(before.endsAt) !== endMs;
+    if (enabled && endMs <= Date.now() && (changed || !before.enabled)) return { field: "end", err: "Pick a time in the future, or clear the end.", at: Date.now() };
+    if (endMs > Date.now() + 366 * 86400000) return { field: "end", err: "Keep the end within a year.", at: Date.now() };
+    const start = dealEndMs(before.startsAt);
+    if (start !== null && start >= endMs) return { field: "end", err: "The end has to be after the deal's start (set in Pricing & deal).", at: Date.now() };
+  }
+  const after = { ...before, enabled, name, endsAt: endMs === null ? "" : new Date(endMs).toISOString() };
+  await setSetting("deal", after);
+  await audit(me.email, "settings.deal", "deal", { before, after });
+  revalidatePath("/admin/announcement");
+  revalidatePath("/admin/pricing");
+  revalidatePath("/pricing");
+  return { ok: !enabled ? "Saved. The deal is off; Lifetime sells at its normal price within a minute." : "Saved. The site shows the new deal within a minute.", at: Date.now() };
 }
 
 export type OfferBoxState = { ok?: string; err?: string; at?: number };

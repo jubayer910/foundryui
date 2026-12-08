@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { saveAnnouncement, saveOfferBox, type AnnouncementState, type OfferBoxState } from "@/app/admin/(panel)/announcement/actions";
+import { saveAnnouncement, saveDeal, saveOfferBox, type AnnouncementState, type DealState, type OfferBoxState } from "@/app/admin/(panel)/announcement/actions";
 import { BarView, type BarTimer, type BarTone, type SiteDeal } from "@/components/site/announcement-bar";
 import { input, saveBar, textarea } from "@/components/admin/ui";
 import { CIco } from "./icons";
@@ -276,9 +276,9 @@ export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
         </div>
         {mounted && <ul className="flex flex-col gap-0.5 border-t border-hair px-4 py-2 text-[12px] text-mute">
           {waiting && <li>The countdown is shown here so you can see it. On the site it starts {nice(new Date(opensAt).toISOString())}, {lastDays} {lastDays === 1 ? "day" : "days"} before the end.</li>}
-          {mode === "deal" && !deal && <li>No deal is on sale, so there is no deal end to count to. Turn the deal on in Pricing & deal, or pick your own date.</li>}
+          {mode === "deal" && !deal && <li>No deal is on sale, so there is no deal end to count to. Turn the deal on above, or pick your own date.</li>}
           {mode === "date" && cdEnd && !endLive && <li>That end time has passed, so the countdown is hidden.</li>}
-          {!deal && /\{(after|deal|date|spots)\}/.test(text + phoneText + tail) && <li>No deal is on sale, so {"{after}"} is the same as {"{price}"} and {"{date}"} and {"{spots}"} stay empty. Turn the deal on in Pricing & deal, or take them out.</li>}
+          {!deal && /\{(after|deal|date|spots)\}/.test(text + phoneText + tail) && <li>No deal is on sale, so {"{after}"} is the same as {"{price}"} and {"{date}"} and {"{spots}"} stay empty. Turn the deal on above, or take them out.</li>}
           {shownMore.length > 0 && <li>Then, every 5 seconds: {shownMore.map((m) => `“${m.text}”`).join(", ")}</li>}
           {!waiting && !(mode === "deal" && !deal) && !(mode === "date" && cdEnd && !endLive) && !shownMore.length && !(!deal && /\{(after|deal|date|spots)\}/.test(text + phoneText + tail)) && <li>This is exactly what visitors see. Prices follow Pricing & deal.</li>}
         </ul>}
@@ -347,7 +347,7 @@ export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
         <Seg label="Countdown" value={mode} onChange={setMode} options={[["off", "No countdown"], ["deal", "To the deal's end"], ["date", "To a date I pick"]]} />
         {mode === "deal" && (
           <p className="text-[12px] text-mute">
-            {!mounted ? null : deal?.endsAt ? <>Counts to {nice(deal.endsAt)}, the deal's end in Pricing & deal. Change the date there and the bar follows.</> : dealEnd ? <>The deal isn't on sale right now, so the countdown is hidden.</> : <>The deal has no end date. Set one in Pricing & deal.</>}
+            {!mounted ? null : deal?.endsAt ? <>Counts to {nice(deal.endsAt)}, the deal's end. Change it in Deal above and the bar follows.</> : dealEnd ? <>The deal isn't on sale right now, so the countdown is hidden.</> : <>The deal has no end date. Set one in Deal above.</>}
           </p>
         )}
         {mode === "date" && <DateField label="Counts down to" empty="Pick when it ends" value={cdEnd} onChange={setCdEnd} quick={[["+24 h", 24], ["+3 days", 72], ["+7 days", 168]]} err={err("cd")} />}
@@ -516,6 +516,111 @@ export function OfferBoxForm({ enabled: initial, deal }: { enabled: boolean; dea
         </p>
         <button disabled={pending} className="btn-ink">
           {pending ? "Saving" : "Save"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+const fromStart = (start: string, days: number) => {
+  const s = Date.parse(start);
+  const d = new Date((Number.isFinite(s) && s > Date.now() ? s : Date.now()) + days * DAY);
+  d.setSeconds(0, 0);
+  return d.toISOString();
+};
+/** The last minute of this month in the owner's zone. */
+const monthEnd = () => {
+  const n = new Date();
+  return new Date(n.getFullYear(), n.getMonth() + 1, 0, 23, 59).toISOString();
+};
+
+/**
+ * The deal itself, at the top of Top bar & offers: on or off, its name and how long it runs. Prices, spots and
+ * checkout stay in Pricing & deal. Everything that shows the deal (bar, pricing cards, offer box, emails) follows this.
+ */
+export function DealForm({ initial, price, after, startsAt }: { initial: { enabled: boolean; name: string; endsAt: string }; price: number; after: number; startsAt: string }) {
+  const [state, action, pending] = useActionState<DealState, FormData>(saveDeal, {});
+  const [on, setOn] = useState(initial.enabled);
+  const [name, setName] = useState(initial.name);
+  const [end, setEnd] = useState(initial.endsAt);
+  const mounted = useMounted();
+  const left = mounted && end ? Date.parse(end) - Date.now() : NaN;
+  const days = Number.isFinite(left) ? Math.ceil(left / DAY) : 0;
+  const summary = !mounted
+    ? ""
+    : !on
+      ? `The deal is off. Lifetime sells at $${after}.`
+      : !end
+        ? `Lifetime is $${price} with no end date, until the deal spots run out.`
+        : left <= 0
+          ? "That end has passed, so the deal is over. Pick a new end to reopen it."
+          : `Lifetime is $${price} for ${days === 1 ? "1 more day" : `${days} more days`}, until ${nice(end)}. Then $${after}.`;
+  return (
+    <form action={action} className="card mt-5 flex flex-col gap-4 p-4 md:p-5">
+      <input type="hidden" name="enabled" value={on ? "on" : ""} />
+      <input type="hidden" name="endsAt" value={end} />
+      <header className="flex items-start gap-3">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+          <CIco name="calendar" size={14} />
+        </span>
+        <span className="flex min-w-0 flex-col">
+          <span className="text-[14px] font-medium leading-6">Deal</span>
+          <span className="text-[12.5px] text-mute">Whether it runs, what it's called and how long. The bar, pricing cards and offer box follow it.</span>
+        </span>
+        <span className="ml-auto shrink-0">
+          <Toggle on={on} onChange={setOn}>{on ? "On" : "Off"}</Toggle>
+        </span>
+      </header>
+      <div className="flex flex-col gap-4 md:pl-9">
+        <div className="grid gap-4 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
+          <label className="flex flex-col gap-1">
+            <span className="text-[12px] text-mute">Name</span>
+            <input name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Deal" className={input} />
+            <span className="text-[12px] text-faint">Shows where you write {"{deal}"}. Empty: “Deal”.</span>
+          </label>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[12px] text-mute">Runs until</span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <input type="datetime-local" value={mounted ? toLocal(end) : ""} onChange={(e) => setEnd(fromLocal(e.target.value))} className={input + " w-auto min-w-[200px]" + (state.field === "end" ? " !shadow-[inset_0_0_0_1px_#c0392b]" : "")} />
+              {end && (
+                <button type="button" onClick={() => setEnd("")} className="px-1 text-[12px] text-mute hover:text-ink hover:underline">
+                  No end
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  ["3 days", () => fromStart(startsAt, 3)],
+                  ["1 week", () => fromStart(startsAt, 7)],
+                  ["2 weeks", () => fromStart(startsAt, 14)],
+                  ["30 days", () => fromStart(startsAt, 30)],
+                  ["End of this month", monthEnd],
+                ] as [string, () => string][]
+              ).map(([l, fn]) => (
+                <button key={l} type="button" onClick={() => setEnd(fn())} className="btn-line !h-7 !px-2.5 !text-[12px]">
+                  {l}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="min-h-[34px] rounded-[8px] bg-tile px-3 py-2 text-[12.5px] text-ink-2" aria-live="polite">
+          {state.field === "end" ? <span className="text-[#9b1c1c]">{state.err}</span> : summary}
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-3 border-t border-hair pt-3 md:pl-9">
+        <p role="status" aria-live="polite" className={"mr-auto text-[13px] " + (state.err && !state.field ? "text-[#9b1c1c]" : "text-mute")}>
+          {state.ok ?? (state.field ? "" : state.err)}
+          {!state.ok && !state.err && (
+            <a href="/admin/pricing" className="hover:text-ink hover:underline">
+              Price, spots and checkout: Pricing & deal
+            </a>
+          )}
+        </p>
+        <button disabled={pending} className="btn-ink">
+          <CIco name="device-floppy" size={15} />
+          {pending ? "Saving" : "Save deal"}
         </button>
       </div>
     </form>

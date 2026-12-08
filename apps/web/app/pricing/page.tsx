@@ -191,7 +191,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           anchors
           team
           billing={pb.monthly}
-          dealRule={pb.deal.enabled && pb.settings.display.showDealRule ? dealRule(pb) : undefined}
           className="mt-5 md:mt-8"
         />
       </div>

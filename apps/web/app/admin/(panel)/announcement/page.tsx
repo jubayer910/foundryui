@@ -3,7 +3,7 @@ import { requireStaff } from "@/lib/admin";
 import { getPriceBook } from "@/lib/plans";
 import { barInWindow } from "@/lib/announcement";
 import { AdminHead, Tag } from "@/components/admin/ui";
-import { AnnouncementForm, OfferBoxForm } from "@/components/admin/content/announcement-form";
+import { AnnouncementForm, DealForm, OfferBoxForm } from "@/components/admin/content/announcement-form";
 import { SignupCardForm } from "@/components/admin/content/signup-card-form";
 
 export const metadata: Metadata = { title: "Top bar & offers" };
@@ -19,6 +19,12 @@ export default async function AdminAnnouncement() {
       <AdminHead title="Top bar & offers" sub="The bar above every page, and the Lifetime offer on free components. Prices come from Pricing & deal.">
         <Tag tone={live ? "good" : "plain"}>{live ? "On" : "Off"}</Tag>
       </AdminHead>
+      <DealForm
+        initial={{ enabled: book.settings.deal.enabled, name: book.settings.deal.name ?? "", endsAt: book.settings.deal.endsAt }}
+        price={book.settings.prices.lifetimeDeal}
+        after={book.settings.prices.lifetimeAfter}
+        startsAt={book.settings.deal.startsAt}
+      />
       <AnnouncementForm
         initial={a}
         prices={{ price: book.lifetime ?? book.settings.prices.lifetimeAfter, after: book.settings.prices.lifetimeAfter }}
