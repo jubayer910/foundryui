@@ -2,6 +2,7 @@ import "server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { getDb, getEnv, schema } from "./db";
 import { SENDERS, sendMail } from "./mail";
+import { NUM_WORD, STATS, fmt } from "./seo";
 import { syncPlan } from "@/components/admin/plan";
 
 /**
@@ -52,7 +53,7 @@ ${p}
 async function sendInvite(email: string, token: string) {
   const link = `${await origin()}/gift/${token}`;
   const lines = [
-    "You have been given Lifetime access to Ingot UI, free. Eleven dashboard design systems, 4,000+ components, React code checked against Figma, real Figma layers and the MCP server for AI agents, with every future update.",
+    `You have been given Lifetime access to Ingot UI, free. ${NUM_WORD[STATS.systems] ?? STATS.systems} dashboard design systems, ${fmt(STATS.components)} components, React code checked against Figma, real Figma layers and the MCP server for AI agents, with every future update.`,
     "Open the link, create a free account (or sign in) and Lifetime switches on.",
   ];
   return sendMail({

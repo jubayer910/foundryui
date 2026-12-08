@@ -22,5 +22,7 @@
     { "pattern": "ingotui.com", "custom_domain": true },
     { "pattern": "www.ingotui.com", "custom_domain": true }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // the bundle's source maps passed Cloudflare's 60 MiB cap after systems 10 and 11 (2026-12-09): don't upload them
+  "upload_source_maps": false
 }

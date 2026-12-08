@@ -5,7 +5,7 @@ import { MobileBar } from "@/components/site/mobile-bar";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { CustomCursor } from "@/components/site/cursor/custom-cursor";
 import { THEME_SCRIPT } from "@/components/site/theme-toggle";
-import { JsonLd, SITE, organizationLd, websiteLd } from "@/lib/seo";
+import { JsonLd, NUM_WORD, SITE, STATS, fmt, organizationLd, websiteLd } from "@/lib/seo";
 import "./globals.css";
 
 // opsz axis: large headings use Inter Display (opsz 32) from the same variable font
@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 // Google Analytics 4 (G-791MYC76DX) and Microsoft Clarity (zdnoi4px8s) load only after cookie consent:
 // see components/site/cookie-consent.tsx (mounted by SiteChrome, never on /admin).
 
-const DESCRIPTION = "Eleven dashboard design systems with 4,000+ components. Copy React code checked against Figma, paste Figma layers, or let your AI agent build through MCP.";
+const DESCRIPTION = `${NUM_WORD[STATS.systems] ?? STATS.systems} dashboard design systems with ${fmt(STATS.components)} components. Copy React code checked against Figma, paste Figma layers, or let your AI agent build through MCP.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

@@ -4,6 +4,7 @@ import generatedCode from "./figma-code.json";
 import templateCode from "./template-code.json";
 import figmaPaste from "./figma-paste.generated.json";
 import dropsData from "./drops.json";
+import { isListed } from "./figma-library";
 
 /** Items from a drop carry a hand-drawn "new" mark until the drop's newUntil date (checked again in the browser). */
 const NEW_UNTIL = new Map(
@@ -64,12 +65,8 @@ const codeEntries: Entry[] = items.map((i) => ({
   text: [i.name, i.description, i.tags.join(" ")].join(" ").toLowerCase().slice(0, 180),
 }));
 
-/**
- * Systems whose library lists only components with QA-passed code (owner rule, 2026-12-06: no image cards, every
- * card is the live component on its fill). Their few held-back pieces stay in the Figma file only.
- */
-const CODE_ONLY = new Set(["vigil", "hue"]);
-const figmaEntries: Entry[] = figma.filter((f) => !CODE_ONLY.has(f.system) || figmaCode[f.slug]).map((f) => ({
+// held pieces of code-only systems stay in Figma only (lib/figma-library.ts isListed)
+const figmaEntries: Entry[] = figma.filter(isListed).map((f) => ({
   slug: f.slug,
   name: f.name,
   system: f.system,
@@ -88,7 +85,7 @@ const figmaEntries: Entry[] = figma.filter((f) => !CODE_ONLY.has(f.system) || fi
 
 /** Code first inside each category (they are fully usable), then Figma components. */
 export const entries: Entry[] = [...codeEntries, ...figmaEntries];
-export const getFigmaItem = (slug: string) => figma.find((f) => f.slug === slug && (!CODE_ONLY.has(f.system) || !!figmaCode[f.slug]));
+export const getFigmaItem = (slug: string) => figma.find((f) => f.slug === slug && isListed(f));
 /** The dashboard templates on /templates are free for everyone (owner decision, 2026-11-18), whatever their system. */
 export const isFreeTemplate = (slug: string) => slug in templateCode;
 export const figmaQA = (slug: string) => (figmaCode as Record<string, { score: number; strict: number }>)[slug];

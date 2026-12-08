@@ -3,6 +3,7 @@ import { getEnv } from "../db";
 import { SENDERS, sendMail } from "../mail";
 import { dealName, getPriceBook, usd } from "../plans";
 import { WELCOME_HTML } from "./welcome-html";
+import { NUM_WORD, STATS, fmt } from "../seo";
 
 const SITE = "https://ingotui.com";
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -50,10 +51,10 @@ export async function welcomeEmail(user: { name?: string | null; email: string }
   } else {
     html = html.replace(/<!--DEAL-->[\s\S]*?<!--\/DEAL-->/, "");
   }
-  html = html.replaceAll("{{name}}", esc(name)).replaceAll("{{email}}", esc(user.email)).replaceAll("{{unsubscribe}}", unsub).replaceAll("{{preheader}}", esc(preheader));
+  html = html.replaceAll("{{systemsWord}}", (NUM_WORD[STATS.systems] ?? String(STATS.systems)).toLowerCase()).replaceAll("{{components}}", fmt(STATS.components)).replaceAll("{{name}}", esc(name)).replaceAll("{{email}}", esc(user.email)).replaceAll("{{unsubscribe}}", unsub).replaceAll("{{preheader}}", esc(preheader));
   const text = `Welcome, ${name}
 
-Your Ingot UI account is ready. Eleven dashboard design systems, 4,000+ components: copy the React code, paste real layers into Figma, or let your AI agent build through MCP.
+Your Ingot UI account is ready. ${NUM_WORD[STATS.systems] ?? STATS.systems} dashboard design systems, ${fmt(STATS.components)} components: copy the React code, paste real layers into Figma, or let your AI agent build through MCP.
 
 Browse the components: ${SITE}/components
 ${dealText}

@@ -1,5 +1,9 @@
 import { items, systems } from "../catalog";
-import { figma, figmaQA } from "../library";
+import { figma as allFigma, figmaQA } from "../library";
+import { isListed } from "../figma-library";
+
+// only what the library lists (held pieces of code-only systems stay in Figma)
+const figma = allFigma.filter(isListed);
 import { SITE, STATS, fmt } from "../seo";
 
 const LIVE_HAND = (s: string) => (systems.find((x) => x.slug === s)?.status === "live" ? items.length : 0);

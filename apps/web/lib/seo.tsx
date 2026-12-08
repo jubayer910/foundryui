@@ -17,6 +17,8 @@ export const CATALOG_UPDATED = "2026-12-05";
 
 export const COMPONENT_TOTAL = items.length + FIGMA_TOTAL;
 export const fmt = (n: number) => n.toLocaleString("en-US");
+/** Small counts written as words in copy ("Eleven dashboard design systems"). */
+export const NUM_WORD: Record<number, string> = { 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen" };
 export const STATS = { components: COMPONENT_TOTAL, coded: CODED_TOTAL, figma: FIGMA_TOTAL, icons: iconStats.line, systems: systems.length };
 
 type Json = Record<string, unknown>;
