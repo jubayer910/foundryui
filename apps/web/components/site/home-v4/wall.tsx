@@ -114,7 +114,7 @@ export function HomeWall() {
             ))}
           </span>
           <Btn href="/wall-of-love" kind="secondary">
-            Read all {wall.posts.length} posts
+            Read all posts
           </Btn>
         </div>
       </div>
