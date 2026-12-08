@@ -74,6 +74,39 @@ These follow Google Search Essentials, the spam policies and the helpful-content
 - Custom images (diagrams, mockups, illustrations) are made in our design system, from Ingot tokens and components, and rendered to PNG or WebP. No stock images or off-style AI images. Every image has descriptive alt text.
 - Link each third-party tool to its official site on its first mention (an editorial link, not nofollow). Cite sources for facts. Don't repeat Ingot UI links all through a post. Paid or affiliate links use `rel="sponsored"`.
 
+**Blog quality checklist** (owner rule, Dec 9 2026). Every new or upgraded post meets all of these before it ships.
+
+*Pace*
+- 2 new posts and 1 upgrade a week. Never one a day, never several on one day. A new, low-authority site that suddenly publishes many posts risks Google's scaled-content policy.
+- After 4 weeks of rising Search Console impressions, the pace may go to 3 a week.
+- Pick each keyword from Semrush data (volume, KD under 30, a first page without big brands). Check who ranks before writing, and log the pick in the current `docs/SEO-AUDIT-*.md`.
+
+*Structure*
+- Answer first: the opening 2 to 3 sentences answer the query directly.
+- Author byline, published date and updated date. Bump `updated` only for a substantive change.
+- Table of contents from the H2s. One H1. A clear H2 for each question the searcher has.
+- Length follows the intent, usually 1,500 to 3,000 words, with no filler.
+
+*Proof and visuals*
+- At least 3 to 5 real images: our own screenshots of a tested build, and the official-site screenshots of each other tool in comparisons (`img` and `site` blocks).
+- At least 2 tables: comparison, features, who each option is for.
+- First-hand experience: something we actually ran, built or measured, with the date. Show what worked and what didn't.
+- Steps, code or prompts in copyable `code` blocks where the reader will act on them.
+- Every image has descriptive alt text. Check the page on mobile (tables scroll, nothing overflows).
+
+*Reader first*
+- Write for the reader's task, not for us. Our product appears once, labelled "(our product)", plus at most one CTA.
+- Say plainly where another tool is the better choice. Name our own gaps.
+- End with a "which one should you pick" section that matches options to situations, then a FAQ of 3 to 5 questions.
+
+*Links*
+- 3 to 5 internal links with descriptive anchors, to indexable pages, plus one link back to the new post from an older related post.
+- Link each third-party tool to its official site on first mention, and cite sources for facts.
+
+*Before it ships*
+- `npx tsc --noEmit` passes, the post is checked on localhost on desktop and mobile, and seo-audit prints PASS.
+- Deploy only when the owner says so; then send the new URLs to IndexNow.
+
 **Links**
 - Never buy links, swap links or use link networks or PBNs. No paid guest posts without `rel="sponsored"`.
 - Earn links: the author's own site, GitHub, npm, Figma Community, Product Hunt, honest directory listings (G2, Capterra), useful guest articles, and open-source work people cite.
@@ -147,3 +180,6 @@ These follow Google Search Essentials, the spam policies and the helpful-content
 | 2026-12-05 | Fair lists, honest titles and years, unique component titles, audit script, this document | 830507b |
 | 2026-12-05 | Blog meta author is the Person. Deployed (live audit PASS), sitemap resubmitted, IndexNow 1,403 URLs, indexing requested for best-dashboard-ui-kits, admin-dashboard-templates-nextjs, sidebar-design-examples, kpi-card-examples and the author page | aad9906 |
 | 2026-12-05 | Blog redesign (Musemind-style index and post), stronger tables, official-site hero screenshots in all 9 comparison posts. Live audit PASS, IndexNow for /blog and the 9 posts | cc48a2c |
+| 2026-12-07 | Email marketing dashboard guide: platform comparison table and official-site shots (Mailchimp, Klaviyo, HubSpot, Brevo). Live audit PASS, IndexNow | a5671f0 |
+| 2026-12-09 | Semrush + GSC audit (docs/SEO-AUDIT-2026-12-09.md); new post claude-admin-dashboard-template; img block. Live audit PASS, IndexNow | d4bb5331 |
+| 2026-12-09 | Blog quality checklist added to section 2 (pace 2 new + 1 upgrade a week) | this commit |
