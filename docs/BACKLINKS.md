@@ -90,6 +90,8 @@ Add Ingot UI to this site as a real project of mine, so people and search engine
 
 ## E. Ahrefs link gap (researched 2026-12-09)
 
+Sign-in queue with ready copy: `docs/backlinks/OWNER-QUEUE.md` (2026-12-10).
+
 **Where we stand (Ahrefs, ingotui.com, subdomains):**
 - DR 26, 723 backlinks from 675 referring domains.
 - Almost all of them are auto-generated spam directories, which Google ignores (see `docs/SEO-AUDIT-2026-12-09.md`).
@@ -126,3 +128,4 @@ Re-check in Ahrefs every 4 weeks with the same filters (dofollow, Best links: no
 | 2026-12-05 | GitHub repo README (github.com/jubayer910/foundryui) | live |
 | 2026-12-05 | Official MCP Registry, com.ingotui/ingot-ui | live |
 | before 2026-12-09 | AppSumo listing, MCP Marketplace, allMCPservers, Claude MCP registry page, SkillsRegistry, claudecode.directory, uidesignprompts.com, UIPicks, Raindrop (kidow), maniruzzamanjubayer.com case study | live (found in Ahrefs 2026-12-09) |
+| 2026-12-10 | mcpservers.org free listing (Ingot UI, remote, OAuth) | submitted, review within 2 weeks |
