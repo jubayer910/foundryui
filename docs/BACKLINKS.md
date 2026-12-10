@@ -129,3 +129,9 @@ Re-check in Ahrefs every 4 weeks with the same filters (dofollow, Best links: no
 | 2026-12-05 | Official MCP Registry, com.ingotui/ingot-ui | live |
 | before 2026-12-09 | AppSumo listing, MCP Marketplace, allMCPservers, Claude MCP registry page, SkillsRegistry, claudecode.directory, uidesignprompts.com, UIPicks, Raindrop (kidow), maniruzzamanjubayer.com case study | live (found in Ahrefs 2026-12-09) |
 | 2026-12-10 | mcpservers.org free listing (Ingot UI, remote, OAuth) | submitted, review within 2 weeks |
+| 2026-12-10 | awesome-shadcn/ui (awesomeshadcn.dev, dofollow): Ingot UI under Registries | PR #844 opened, waiting for merge |
+| 2026-12-10 | Uneed (DR 77): Ingot UI product page | free launch scheduled 2027-08-06 (dofollow needs upvote score 20) |
+| 2026-12-10 | Indie Hackers (DR 82): indiehackers.com/product/ingot-ui | live |
+| 2026-12-10 | AlternativeTo: Ingot UI, alternative to shadcn-ui, Untitled UI, Tailwind Plus | in free review queue (can take long) |
+| 2026-12-10 | 21st.dev (DR 73): Capsule Bars component (1 of 5) | in review |
+| 2026-12-10 | TinyLaunch (DR 75): startup form filled | owner must tick the upvote pledge and press Create |
