@@ -23,12 +23,11 @@ After each one, tell Claude "done: <site>" and it logs it in `docs/BACKLINKS.md`
 
 Done by Claude: awesome-shadcn PR #844, Uneed free launch (2027-08-06), Indie Hackers page live, AlternativeTo submitted with 3 alternatives, 21st.dev Capsule Bars in review.
 
+Later the same day: TinyLaunch created by the owner, free launch scheduled by Claude (2027-01-11, waiting for approval); Glama TXT added by the owner, ownership verified; 21st.dev components 2 to 5 published, all 5 in review.
+
 Still the owner's:
-- **TinyLaunch:** the form is filled. Tick "I will not upvote my own launch more than once" and press Create Startup (Claude may not accept pledges for you).
 - **SaaSHub:** their submit page asks that a person, not an AI agent, submits. Paste copy C, URL https://ingotui.com, competitors shadcn/ui, Untitled UI, Tailwind Plus.
-- **Glama claim:** add a Cloudflare DNS TXT record, name `_glama-claim` on ingotui.com, value from the Glama claim page, then press "Check DNS record". Claude's Cloudflare token has no DNS access. (The other way is a file in the site, which needs a deploy.)
 - **LobeHub:** publishing runs through their CLI with GitHub verification of a public repo. Later, when a public repo (for example Loopo) is ready.
-- **21st.dev:** publish the other 4 components one per day or two (Claude can do it from the sandbox when asked).
 
 ## Copy
 

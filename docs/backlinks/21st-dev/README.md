@@ -24,10 +24,10 @@ Why: Ahrefs link intersect (see `docs/BACKLINKS.md` section E) shows shadcnblock
 | Order | Folder | Name | Slug | Description | Tags | Posted |
 |---|---|---|---|---|---|---|
 | 1 | capsule-bars | Capsule Bars | capsule-bars | Monthly bar chart drawn as capsules in pale full-height tracks. The focused month is saturated; the others are tinted and hatched. Hover to focus, tooltip included. Pure SVG, no chart library. | chart, bar chart, dashboard, analytics, svg | in review 2026-12-10 |
-| 2 | kpi-card | KPI Card | kpi-card | Metric card with label, icon, value, a delta pill (up green, down red) and an area sparkline in an inner well. Pass your own series or let it draw a steady demo line. | kpi, stat card, metric, sparkline, dashboard | |
-| 3 | trend-line-highlight | Trend Line with Highlight | trend-line-highlight | Dense weekly trend line with a soft area, a dashed last-year comparison, a highlighted point with an annotation, and a hover tooltip for any week. Pure SVG. | line chart, trend, analytics, comparison, dashboard | |
-| 4 | donut-chart | Donut Chart | donut-chart | Thick ring with rounded ends and gaps, a centre total and a legend with shares. Hover a slice or a legend row to read it. Pure SVG. | donut, pie chart, chart, traffic sources, dashboard | |
-| 5 | ranked-list | Ranked List | ranked-list | Top countries, pages or products where each row is its own bar: the pale fill shows the share, label inside, value at the end. | list, ranking, bar list, analytics, dashboard | |
+| 2 | kpi-card | KPI Card | kpi-card | Metric card with label, icon, value, a delta pill (up green, down red) and an area sparkline in an inner well. Pass your own series or let it draw a steady demo line. | kpi, stat card, metric, sparkline, dashboard | in review 2026-12-10 |
+| 3 | trend-line-highlight | Trend Line with Highlight | trend-line-highlight | Dense weekly trend line with a soft area, a dashed last-year comparison, a highlighted point with an annotation, and a hover tooltip for any week. Pure SVG. | line chart, trend, analytics, comparison, dashboard | in review 2026-12-10 |
+| 4 | donut-chart | Donut Chart | donut-chart | Thick ring with rounded ends and gaps, a centre total and a legend with shares. Hover a slice or a legend row to read it. Pure SVG. | donut, pie chart, chart, traffic sources, dashboard | in review 2026-12-10 |
+| 5 | ranked-list | Ranked List | ranked-list | Top countries, pages or products where each row is its own bar: the pale fill shows the share, label inside, value at the end. | list, ranking, bar list, analytics, dashboard | in review 2026-12-10 |
 
 ## Rules for this pack
 - Only free Loopo components go here. Never paste Pro system code.

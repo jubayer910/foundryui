@@ -133,5 +133,6 @@ Re-check in Ahrefs every 4 weeks with the same filters (dofollow, Best links: no
 | 2026-12-10 | Uneed (DR 77): Ingot UI product page | free launch scheduled 2027-08-06 (dofollow needs upvote score 20) |
 | 2026-12-10 | Indie Hackers (DR 82): indiehackers.com/product/ingot-ui | live |
 | 2026-12-10 | AlternativeTo: Ingot UI, alternative to shadcn-ui, Untitled UI, Tailwind Plus | in free review queue (can take long) |
-| 2026-12-10 | 21st.dev (DR 73): Capsule Bars component (1 of 5) | in review |
-| 2026-12-10 | TinyLaunch (DR 75): startup form filled | owner must tick the upvote pledge and press Create |
+| 2026-12-10 | 21st.dev (DR 73): all 5 components (Capsule Bars, KPI Card, Trend Line with Highlight, Donut Chart, Ranked List) | in review; profile links ingotui.com |
+| 2026-12-10 | TinyLaunch (DR 75): Ingot UI, free launch | waiting for approval, goes live 2027-01-11 (dofollow only if top 3 or badge; we use no badge) |
+| 2026-12-10 | Glama (DR 79): connector com.ingotui/ingot-ui claimed | ownership verified by DNS TXT `_glama-claim` |
