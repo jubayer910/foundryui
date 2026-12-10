@@ -88,7 +88,7 @@ Add Ingot UI to this site as a real project of mine, so people and search engine
 6. Build, check the page on localhost and show me before you deploy. Deploy only when I say so.
 ```
 
-**Progress tracker:** `docs/backlinks/tracker.csv` is the owner's progress list (a Google Sheet reads it with IMPORTDATA from the raw GitHub URL). After every new submission or status change, update that row there too, in the same commit as this file.
+**Progress tracker:** `docs/backlinks/tracker.csv` is the owner's progress list. The Google Sheet [Ingot UI - Backlink tracker](https://docs.google.com/spreadsheets/d/1_Xg3K9uCTRb7B-OOJBVgQqb3djip8hZtu4m3HSs7xpM/edit) (account jubayer@ingotui.com) reads it with IMPORTDATA from the raw GitHub URL, so a push updates the sheet within about an hour. After every new submission or status change, update that row there too, in the same commit as this file.
 
 ## E. Ahrefs link gap (researched 2026-12-09)
 
