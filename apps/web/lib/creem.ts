@@ -90,7 +90,7 @@ export function pickCheckout(env: CloudflareEnv, s: Settings, key: VariantKey): 
 
 /* ------------------------------------------------------------------ API */
 
-export type CheckoutInput = { discountCode?: string | null; productId: string; variantKey: VariantKey; option: string; successUrl: string; email?: string | null; userId?: string | null; requestId?: string };
+export type CheckoutInput = { discountCode?: string | null; productId: string; variantKey: VariantKey; option: string; successUrl: string; email?: string | null; userId?: string | null; requestId?: string; country?: string | null };
 
 /** Body of POST /v1/checkouts. Pure, so the tests can check it without calling Creem. */
 export function checkoutBody(input: CheckoutInput) {
@@ -101,7 +101,7 @@ export function checkoutBody(input: CheckoutInput) {
     success_url: input.successUrl,
     ...(input.email ? { customer: { email: input.email } } : {}),
     ...(input.discountCode ? { discount_code: input.discountCode } : {}),
-    metadata: { variantKey: input.variantKey, option: input.option, ...(input.userId ? { userId: input.userId } : {}) },
+    metadata: { variantKey: input.variantKey, option: input.option, ...(input.userId ? { userId: input.userId } : {}), ...(input.country ? { country: input.country } : {}) },
   };
 }
 
@@ -353,6 +353,8 @@ async function onCheckoutCompleted({ db, settings, ev, now }: Ctx): Promise<Hand
       // subscription.* events own the status; this only fills in the link and plan
       .onConflictDoUpdate({ target: [schema.subscription.provider, schema.subscription.providerSubId], set: { userId: sql`coalesce(${schema.subscription.userId}, ${user?.id ?? null})`, plan: op.plan, interval: op.interval, updatedAt: now } });
   }
+  // the buyer's country: the one our checkout saw (metadata), else Creem's customer country (lib/geo.ts)
+  try { const { savePurchaseCountry } = await import("./geo"); await savePurchaseCountry(purchaseId, str(meta.country) ?? str(customer.country)); } catch {}
   const [row] = await db.select({ status: schema.purchase.status, userId: schema.purchase.userId }).from(schema.purchase).where(eq(schema.purchase.id, purchaseId)).limit(1);
   if (row?.status !== "paid") return { ok: true, action: "purchase_" + row?.status, userId: row?.userId ?? null };
 

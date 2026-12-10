@@ -84,6 +84,7 @@ export async function getAuth() {
           after: async (u) => {
             await creditRef(u.id);
             try { const { saveTouch } = await import("./analytics/attribution"); await saveTouch(u.id, "signup"); } catch {}
+            try { const { saveUserCountry } = await import("./geo"); await saveUserCountry(u.id); } catch {}
             await contraMatch(u.email);
             try { const { sendWelcome } = await import("./emails/welcome"); await sendWelcome(u); } catch {}
           },
@@ -92,6 +93,8 @@ export async function getAuth() {
       session: {
         create: {
           after: async (s) => {
+            // older accounts get their country at the next sign-in (lib/geo.ts, never overwrites)
+            try { const { saveUserCountry } = await import("./geo"); await saveUserCountry(s.userId, true); } catch {}
             const [u] = await db.select({ email: schema.user.email }).from(schema.user).where(eq(schema.user.id, s.userId)).limit(1);
             if (u) await contraMatch(u.email);
           },

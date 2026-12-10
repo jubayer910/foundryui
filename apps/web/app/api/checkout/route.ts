@@ -56,6 +56,7 @@ export async function POST(req: Request) {
         successUrl: origin + (buyer ? "/account?welcome=1" : "/thanks?paid=" + option),
         email: buyer?.email,
         userId: buyer?.id,
+        country,
       });
       const { url } = await createCreemCheckout(keys, body);
       try {
