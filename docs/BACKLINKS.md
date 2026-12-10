@@ -118,6 +118,23 @@ Sign-in queue with ready copy: `docs/backlinks/OWNER-QUEUE.md` (2026-12-10).
 **Do not touch:** the 40+ `*.store` / `*.shop` "seoexpress", "link-baron", "rank-forge" domains and buybacklinks.agency. They are paid link networks that competitors also carry; they break Google's rules.
 **Not targets:** competitors (themeselection, tailgrids, craftwork) and sites that only scrape (siteprice, c99.nl).
 
+**Link intersect v2 (2026-12-10):** tremor, tailadmin, magicui, flowbite, shadcnblocks and untitledui, dofollow only, at least 3 of 6 linking, we not linked: 1,751 domains, mostly spam. rel checked on real listing pages:
+
+| Target | Free route | Dofollow | Verdict |
+|---|---|---|---|
+| Tailwind Weekly | "submit a link" form forms.gle/2WhynnUkJTHkM7746 (or @vivgui on X) | yes (no rel) | do now |
+| Web Tools Weekly | DM @LouisLazaris on X/Bluesky, Mon-Tue (webtoolsweekly.com/submit) | yes | do now |
+| Dezi (dezi.gallery) | Submit button, category Design System | yes (noopener) | do now |
+| htmlrev | htmlrev.com/contact.html; only free for commercial use, live preview, no gate | yes (no rel) | do now, Loopo only (MIT) |
+| cssauthor | pitch a roundup via /contact/ or a 500+ word guest post via /write-for-us/ | yes (noopener) | pitch |
+| bestofjs | GitHub issue, needs 100+ stars | yes | later: Loopo repo stars |
+| FrontAtlas | GitHub issue on Keiichi4414/frontatlas-data, about 50+ stars | yes | later |
+| libhunt, trendshift, deepwiki, softono | auto from GitHub, links to the repo, not to us | n/a | low value |
+| betterlaunch (indiehub), isthereanytool | dofollow only for $9 | paid | skip (no paid links) |
+| ogblocks, readmedium, ui-skills, are.na | competitor / scraper / repo-only / self-posted | n/a | skip |
+
+Before any GitHub route: set the Loopo repo's Website field to https://ingotui.com.
+
 Re-check in Ahrefs every 4 weeks with the same filters (dofollow, Best links: no spam, one link per domain). Goal: 11 real domains now, 25 by the end of January.
 
 ## D. Log
