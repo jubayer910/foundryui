@@ -136,3 +136,4 @@ Re-check in Ahrefs every 4 weeks with the same filters (dofollow, Best links: no
 | 2026-12-10 | 21st.dev (DR 73): all 5 components (Capsule Bars, KPI Card, Trend Line with Highlight, Donut Chart, Ranked List) | in review; profile links ingotui.com |
 | 2026-12-10 | TinyLaunch (DR 75): Ingot UI, free launch | waiting for approval, goes live 2027-01-11 (dofollow only if top 3 or badge; we use no badge) |
 | 2026-12-10 | Glama (DR 79): connector com.ingotui/ingot-ui claimed | ownership verified by DNS TXT `_glama-claim` |
+| 2026-12-10 | Recheck (live pages, rel checked in Chrome) | dofollow: 21st.dev profile (website set to ingotui.com, rel=noopener). nofollow: Indie Hackers, AlternativeTo (page live, listing still waiting for review), SaaSHub (live, owner submitted), Glama (publisher profile published: site, /mcp, /privacy). Pending: awesome-shadcn PR #844 open, 21st 5 components in review, TinyLaunch approval, Uneed 2027-08-06 |
