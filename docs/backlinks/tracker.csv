@@ -12,7 +12,7 @@ before 2026-12-09,UIPicks,0,Directory,-,dofollow,Live,-,-
 2026-12-05,GitHub repo README,96,Repo,https://github.com/jubayer910/foundryui,nofollow,Live,-,-
 2026-12-05,Official MCP Registry,-,MCP registry,https://registry.modelcontextprotocol.io,-,Live,-,-
 2026-12-10,21st.dev profile,73,Profile,https://21st.dev/@mhjubayer910,dofollow,Live,-,-
-2026-12-10,21st.dev: 5 components,73,Component registry,https://21st.dev/@mhjubayer910,dofollow,In review,Wait for approval,21st team
+2026-12-10,21st.dev: 5 components,73,Component registry,https://21st.dev/@mhjubayer910,dofollow,Live,-,-
 2026-12-10,awesome-shadcn/ui,-,Awesome list (PR #844),https://github.com/birobirobiro/awesome-shadcn-ui/pull/844,dofollow,In review,Wait for merge,Maintainer
 2026-12-10,Indie Hackers,82,Product page,https://www.indiehackers.com/product/ingot-ui,nofollow,Live,-,-
 2026-12-10,SaaSHub,82,Listing,https://www.saashub.com/ingot-ui,nofollow,Live,-,-
@@ -31,3 +31,4 @@ before 2026-12-09,UIPicks,0,Directory,-,dofollow,Live,-,-
 -,FrontAtlas,-,Open-source list,https://frontatlas.com,dofollow,Later,Needs about 50 stars,-
 -,LobeHub MCP,76,MCP directory,https://lobehub.com/mcp,-,Later,Needs a public MCP repo,Owner
 -,betterlaunch / isthereanytool,-,Directory,-,paid only,Skipped,Dofollow costs $9: no paid links,-
+2026-12-10,21st.dev: Send-Time Heatmap,73,Component,https://21st.dev/@mhjubayer910/components/send-time-heatmap,dofollow,Live,-,-
