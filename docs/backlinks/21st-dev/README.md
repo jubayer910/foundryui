@@ -33,3 +33,52 @@ Why: Ahrefs link intersect (see `docs/BACKLINKS.md` section E) shows shadcnblock
 - Only free Loopo components go here. Never paste Pro system code.
 - Keep the one-line credit comment at the top of each file; no other promotion in the code or demo.
 - If 21st.dev asks for changes in review, edit the files here first, then re-paste.
+
+## Regular publishing (from 2026-12-10)
+
+Task `ingot-21st-publisher` publishes one component every Tuesday and Friday at 10:00 BD time through the 21st CLI (`npx @21st-dev/cli`). The 21st CLI generates the cover itself.
+
+**Owner, once:** run `npx @21st-dev/cli login` in Terminal and sign in with the GitHub account that owns @mhjubayer910. The token is saved in `~/.config/21st`. Without that login the task stops and logs it.
+
+**Each run:**
+1. Run `21st whoami`. If you are not signed in, stop.
+2. Run `21st components --status all`. If any component was rejected, stop: fix it from the review note and ask the owner before publishing more. If more than 3 components are still in review, skip this run so the queue does not flood the reviewers.
+3. Take the first unticked row below. Rewrite it from `packages/figma-library/export/out/loopo/<source>.tsx` into one self-contained file `docs/backlinks/21st-dev/<slug>/code.tsx`:
+   - use shadcn theme variables only, with no `--fu-*` tokens and no `oklch(var(...))`;
+   - React only, no other dependencies;
+   - realistic demo data;
+   - the one-line credit comment on top.
+   Add `demos/default/code.demo.tsx`.
+4. Type-check it. Then run `21st publish <code.tsx> --description "<desc>" --prepare --wait-video`. Then run `21st publish <code.tsx> --draft <draft> --auto`.
+5. Tick the row with the date and log it in `docs/BACKLINKS.md` section D. Commit only those docs files as tv08249@gmail.com.
+
+**Queue** (generic, useful pieces first; never Pro systems):
+
+| # | Source (out/loopo) | Name | Slug | Done |
+|---|---|---|---|---|
+| 6 | loopo-heatmap-18955054 | Send-Time Heatmap | send-time-heatmap | |
+| 7 | loopo-cohort-grid-18944841 | Cohort Retention Grid | cohort-retention-grid | |
+| 8 | loopo-command-palette-18744407 | Command Palette | command-palette-dashboard | |
+| 9 | loopo-email-funnel-card-18954634 | Funnel Card | funnel-card | |
+| 10 | loopo-date-range-popover-18945032 | Date Range Popover | date-range-popover | |
+| 11 | loopo-revenue-comparison-card-18944176 | Revenue Comparison Card | revenue-comparison-card | |
+| 12 | loopo-weekly-bars-18846123 | Weekly Bars | weekly-bars | |
+| 13 | loopo-bulk-action-bar-18946762 | Bulk Action Bar | bulk-action-bar | |
+| 14 | loopo-filter-toolbar-18945675 | Filter Toolbar with Chips | filter-toolbar | |
+| 15 | loopo-notifications-popover-18744478 | Notifications Popover | notifications-popover | |
+| 16 | loopo-permissions-matrix-18965593 | Permissions Matrix | permissions-matrix | |
+| 17 | loopo-plan-card-18965711 | Plan and Usage Card | plan-usage-card | |
+| 18 | loopo-payout-timeline-18966262 | Payout Timeline | payout-timeline | |
+| 19 | loopo-getting-started-card-18959734 | Getting Started Checklist | getting-started-checklist | |
+| 20 | loopo-pagination-18946580 | Table Pagination | table-pagination | |
+| 21 | loopo-toast-18953120 | Toast | dashboard-toast | |
+| 22 | loopo-revenue-by-channel-card-18944380 | Revenue by Channel | revenue-by-channel | |
+| 23 | loopo-kpi-strip-18744127 | KPI Strip | kpi-strip | |
+| 24 | loopo-integration-card (stripe-integration-card-18953517) | Integration Card | integration-card | |
+| 25 | loopo-step-stats-18852767 | Step Stats | step-stats | |
+| 26 | loopo-annotation-popover-18945170 | Chart Annotation Popover | chart-annotation-popover | |
+| 27 | loopo-wallet-card-25066749 | Wallet Card | wallet-card | |
+| 28 | loopo-members-table-18965443 | Members Table | members-table | |
+| 29 | loopo-transactions-table-18958987 | Transactions Table | transactions-table | |
+
+At 2 a week this queue runs to about mid-March 2027. Extend it from the same folder when it runs low.
