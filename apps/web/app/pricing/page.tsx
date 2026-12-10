@@ -56,11 +56,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function faq(pb: PriceBook): [string, string][] {
   const save = yearlySaving(pb);
+  const pl = pb.settings.plans;
   const out: [string, string][] = [
-    ["Which plan should I pick?", "Building alone: Pro, or Lifetime if you would rather pay once. Buying for a team, an agency or a larger company: talk to us, tell us how many people, and we will set up seats and a price for you."],
-    ["Do you have a team plan?", "Yes, set up for you. Write to us from the support page with how many people need access and we will send you an offer. Each person gets their own login, API keys and MCP, on one bill."],
+    ["Which plan should I pick?", (pl.showPro ? "Building alone: Pro, or Lifetime if you would rather pay once." : "Building alone: Lifetime, one payment for everything.") + (pl.showTeamLifetime ? " A team of up to " + pb.teamLifetimeSeats + ": Team Lifetime. A larger company: talk to us, tell us how many people, and we will set up seats and a price for you." : " Buying for a team, an agency or a larger company: talk to us, tell us how many people, and we will set up seats and a price for you.")],
+    pl.showTeamLifetime
+      ? ["Do you have a team plan?", "Yes. Team Lifetime is " + usd(pb.teamLifetime) + " once for " + pb.teamLifetimeSeats + " people. Each person gets their own login, API keys and MCP, on one bill. Need more seats? Write to us from the support page."]
+      : ["Do you have a team plan?", "Yes, set up for you. Write to us from the support page with how many people need access and we will send you an offer. Each person gets their own login, API keys and MCP, on one bill."],
   ];
-  out.push(["What does Lifetime include?", "Everything in Pro for one person: all " + systems.length + " design systems, every component in React and Figma, the Figma kits, unlimited MCP and CLI, and every future update and new system. Forever, for one payment."]);
+  out.push(["What does Lifetime include?", "Everything for one person: all " + systems.length + " design systems, every component in React and Figma, the Figma kits, unlimited MCP and CLI, and every future update and new system. Forever, for one payment."]);
   if (pb.deal.enabled)
     out.push([
       "How does the Lifetime deal work?",
@@ -68,13 +71,15 @@ function faq(pb: PriceBook): [string, string][] {
         ? dealRule(pb) + " It includes every system, every update and every new system."
         : "Lifetime costs " + usd(pb.settings.prices.lifetimeDeal) + " for " + dealAudience(pb) + (pb.deal.endsAt ? ", until " + dealEndText(pb.deal.endsAt) : "") + ". " + (pb.deal.showSpots ? "The spots counter on this page counts real paid orders" + (pb.deal.endsAt ? " and the countdown runs to that real end date; it never resets" : "") + ". " : pb.deal.endsAt ? "The countdown runs to that real end date and never resets. Seats are limited, so we may close it earlier once they are filled. " : "Seats are limited, so we may close it once they are filled. ") + dealRule(pb),
     ]);
-  out.push(
+  if (pl.showPro) out.push(
     pb.monthly ? ["Monthly or yearly?", "Same plan either way. Pro yearly is " + usd(pb.proYearly) + " instead of " + usd(pb.proMonthly * 12) + (save > 0 ? ", " + save + "% less" : "") + ". Cancel any time from your account; the plan stays on until the end of the period you paid for."]
       : ["Why yearly and not monthly?", "One payment a year keeps the price low: Pro is " + usd(pb.proYearly) + " a year, about " + cents(pb.proYearly / 12) + " a month, and card fees on small monthly charges would push it up. Cancel any time; the plan stays on until the end of the year you paid for. Would rather pay once? Lifetime covers everything, forever."],
+  );
+  out.push(
     ["Do you have an agency or enterprise plan?", "Not as a checkout plan. If you need seats for a team, terms for client work, custom invoices or SSO, write to us from the support page and we will set it up."],
     ["Is there a refund?", "Yes. 7 days on every paid plan, no questions asked. Write to " + pb.settings.support.email + "."],
     ["Can I try before paying?", "Yes. Browse and preview everything, copy 5 items without an account, then a free account gives unlimited copies of free components and the Loopo system."],
-    ["Can I use the Free plan for commercial work?", "No. Free is for personal, learning and non-commercial projects. Commercial use, such as a paid SaaS, client work or a product you sell, needs Pro or Lifetime. Buying for a team? Write to us and we will set up a deal that covers it."],
+    ["Can I use the Free plan for commercial work?", "Loopo, yes: it is open source under MIT, so you can use it in a paid SaaS, client work or a product you sell. The other free items are for personal, learning and non-commercial projects; commercial use of those needs Pro or Lifetime. Buying for a team? Write to us and we will set up a deal that covers it."],
     ["Which icons come with Free?", "All " + fmt(iconStats.line) + " icons in the stroke styles (rounded and sharp). Solid, bulk, duotone and twotone come with Pro and Lifetime, " + fmt(iconStats.total) + " icons in all " + iconStats.styles + " styles."],
     ["What happens to my code if I stop paying?", "Everything you already copied stays yours to ship. You just can’t copy new Pro items."],
     ["Who handles the payment?", "Creem, our Merchant of Record. It takes cards, Apple Pay and Google Pay, handles tax and emails your receipt. Your plan switches on within seconds on the account with the same email."],
@@ -95,7 +100,7 @@ const TABLE = (pb: PriceBook): [string, string, string, string][] => [
   ["MCP calls", "50 a day", "Unlimited", "Unlimited"],
   ["Copies before you need an account", "5", "Unlimited", "Unlimited"],
   ["Updates and new systems", "Loopo updates", "While subscribed", "Forever"],
-  ["Dark mode (first update after launch)", "", "Yes", "Yes"],
+  ["Dark mode", "Loopo", "Yes", "Yes"],
   ["Commercial use", "", "Yes", "Yes"],
 ];
 
@@ -113,7 +118,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const lifeClosed = pb.lifetime === null;
   const unit = (price: number, d: "P1M" | "P1Y") => ({ "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", billingDuration: d, unitText: d === "P1M" ? "month" : "year" });
   const offers = [
-    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", url: abs("/pricing"), description: "For personal and non-commercial projects. The Loopo system, free components in code, 15 dashboard templates, " + fmt(iconStats.line) + " stroke icons, 50 MCP calls a day." },
+    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", url: abs("/pricing"), description: "The Loopo system, open source under MIT. For personal and non-commercial projects: free components in code, 15 dashboard templates, " + fmt(iconStats.line) + " stroke icons, 50 MCP calls a day." },
     ...(pb.monthly ? [{ "@type": "Offer", name: "Pro monthly", price: String(pb.proMonthly), priceCurrency: "USD", url: abs("/pricing"), description: "One person. All systems, unlimited MCP.", priceSpecification: unit(pb.proMonthly, "P1M") }] : []),
     { "@type": "Offer", name: "Pro yearly", price: String(pb.proYearly), priceCurrency: "USD", url: abs("/pricing"), description: "One person. All systems, unlimited MCP.", priceSpecification: unit(pb.proYearly, "P1Y") },
     ...(lifeClosed

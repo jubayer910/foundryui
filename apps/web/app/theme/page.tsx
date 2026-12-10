@@ -25,7 +25,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "How are the chart colours picked?", a: "Series 1 is your brand colour. The next four come from a colour-blind-safe set (Okabe–Ito plus a few product hues), each chosen to be the furthest from the colours already picked when seen with protanopia or deuteranopia (Machado 2009 simulation). The preview can show the whole dashboard through those simulations." },
   { q: "What does density change?", a: "It sets Tailwind v4's --spacing base: 0.25rem for comfortable, 0.225rem for compact. Every padding, gap and height utility scales from it, so the same components get about 10% tighter without any code change." },
   { q: "How do I get my AI agent to use the theme?", a: "Copy the Prompt for your agent tab into Claude Code, Cursor, Codex or VS Code with the Ingot UI MCP server connected. It calls init_project, saves your theme file after the base tokens, loads the font and adds a rule to INGOT.md so later sessions keep using it." },
-  { q: "Is there a dark mode?", a: "Not yet. The Ingot systems are light mode today, and dark mode is the first planned update. The generator will get a dark theme output when the systems do." },
+  { q: "Is there a dark mode?", a: "The Ingot systems ship light and dark mode: put data-theme=\"dark\" on any ancestor. This generator outputs the light theme today; a dark theme output is planned." },
 ];
 
 export default function ThemePage() {

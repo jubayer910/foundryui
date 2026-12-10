@@ -25,7 +25,7 @@ export default function ForAgencies() {
   const code = stat("code") ?? 0;
 
   const faq = [
-    { q: "Can I use Ingot UI in client projects?", a: "Yes, with Pro, Lifetime or a team deal. Those plans cover unlimited commercial projects, client work included; the Free plan is for personal and non-commercial projects only. The [licence page](/license) sets out client work, teams and agencies in plain English, so check it before you quote a project." },
+    { q: "Can I use Ingot UI in client projects?", a: "Yes, with Pro, Lifetime or a team deal. Those plans cover unlimited commercial projects, client work included. On the Free plan, Loopo is open source under MIT and fine for client work; the other free items are for personal and non-commercial projects only. The [licence page](/license) sets out client work, teams and agencies in plain English, so check it before you quote a project." },
     { q: "How do I rebrand a system for a client?", a: "Each system is a set of --fu-* CSS variables. Change the colour, radius and type tokens in one file and every component follows. [Docs](/docs#tokens) shows the setup." },
     { q: "Can my whole team use one account?", a: "Team seats are set out on the [pricing page](/pricing)." },
     { q: "Can clients review in Figma?", a: "Yes. Every component is in its system's Figma library, and “Copy to Figma” works from any component page, so design reviews use the same parts you ship." },

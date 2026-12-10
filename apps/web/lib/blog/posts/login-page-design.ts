@@ -11,7 +11,7 @@ export const post: Post = {
   intent: "commercial",
   lede: "A great login page gets a returning user into the product in one glance and one click: a short heading, the sign-in methods in the order people use them, two clearly labelled fields and a single primary button. The ten examples below are sign-in, sign-up and password reset pages from the Ingot UI dashboard systems, each available as a Figma login page UI kit you can open layer by layer.",
   body: [
-    { t: "p", x: "Every example here comes from Ingot UI’s own design systems, which were built from real product screens. That makes us biased, so read this as a list of patterns we have built and checked rather than a neutral survey of the web. Each page opens with its Figma layers, and most ship React + Tailwind code that was checked against the Figma original. The pages from Loopo are free for personal and non-commercial projects; the rest come with the Pro systems." },
+    { t: "p", x: "Every example here comes from Ingot UI’s own design systems, which were built from real product screens. That makes us biased, so read this as a list of patterns we have built and checked rather than a neutral survey of the web. Each page opens with its Figma layers, and most ship React + Tailwind code that was checked against the Figma original. The pages from Loopo are free and open source under MIT; the rest come with the Pro systems." },
     { t: "p", x: "A sign-in page looks like the simplest screen in a product, which is why it is often left to the last week. It is also the first screen a returning customer sees every morning, and the place where a security team’s rules (SSO, 2FA, passkeys) meet a tired user. The examples below show how ten different dashboard login page designs handle that." },
     { t: "h2", x: "What makes a good login page design" },
     { t: "ol", items: [
@@ -41,7 +41,7 @@ export const post: Post = {
       "A small pill above the preview (“+18.4% revenue this quarter”) and a headline (“Revenue, campaigns and your audience on one screen”) explain the product in one line.",
       "Google and Apple buttons sit side by side above “or with email”; the password field is outlined in Loopo’s coral accent and has a show toggle.",
       "“Forgot password?” is aligned right on the password label row, and “Keep me signed in for 30 days” is pre-checked.",
-    ], use: "Revenue, e-commerce and marketing dashboards; free for personal and non-commercial projects as part of Loopo." },
+    ], use: "Revenue, e-commerce and marketing dashboards; free and open source under MIT as part of Loopo." },
     { t: "pick", slug: "axon-sign-in-page-80954819", rank: 4, title: "Brand panel with stacked KPI cards and an SSO fallback line", why: [
       "A blue gradient panel on the left carries a two-line promise (“Automate the busywork. Keep people on the decisions.”) and three staggered KPI cards: hours saved, automation rate, runs this month.",
       "The form uses “Work email” as the label, which tells B2B users which address to use before they type.",
@@ -172,14 +172,14 @@ export const post: Post = {
     ] },
     { t: "components", slugs: ["loopo-sign-up-page-25452578", "auton-forgot-password-page-24542453", "abotix-sign-up-page-2822824"], caption: "Three more auth pages worth opening: Loopo’s free sign-up with a strength meter, Auton’s reset page with a recovery status panel, and Abotix’s stepped sign-up with the trial plan on the side." },
     { t: "p", x: "Login pages share their building blocks with the rest of the product: the same inputs, buttons and cards. See [card UI design](/blog/card-ui-design) for the cards used in the preview panels and [modal design examples](/blog/modal-design-examples) for re-authentication dialogs. If you are looking for a free figma dashboard UI kit to start from, [this guide](/blog/free-figma-dashboard-ui-kit) covers what Loopo includes, and the [dashboard UI kit](/dashboard-ui-kit) page shows every system side by side." },
-    { t: "cta", h: "Start with the free Loopo system", x: "Loopo’s sign-in, sign-up and reset pages are free for personal and non-commercial projects. Pro, Lifetime and team plans cover commercial use and the other systems.", href: "/systems/loopo", label: "Open Loopo" },
+    { t: "cta", h: "Start with the free Loopo system", x: "Loopo’s sign-in, sign-up and reset pages are free and open source under MIT. Pro, Lifetime and team plans cover the other systems.", href: "/systems/loopo", label: "Open Loopo" },
   ],
   faq: [
     { q: "What makes a good login page design?", a: "A short heading, sign-in methods in the order your users use them, labelled email and password fields with a show toggle, one primary button and a visible “Forgot password?” link. Everything else on the page should support that form, not compete with it." },
     { q: "Should a login page use a split screen or a centred card?", a: "Use a split screen when you have real product content or workspace security details to show next to the form. Otherwise a centred card is faster to scan and easier to make responsive." },
     { q: "In what order should SSO buttons go on a sign-in page?", a: "Put the method most of your users choose first: passkey or company SSO for enterprise workspaces, then Google and Apple, then an “or with email” divider and the email form." },
     { q: "Which autocomplete attributes should a login form use?", a: "Use `email` or `username` on the email field, `current-password` on the sign-in password and `new-password` on sign-up and reset. Use `one-time-code` on 2FA inputs." },
-    { q: "Is there a free Figma login page UI kit?", a: "Yes. Ingot UI’s Loopo system includes sign-in, sign-up and forgot password pages in Figma and React, free for personal and non-commercial projects. Commercial use is covered by the Pro, Lifetime and team plans." },
+    { q: "Is there a free Figma login page UI kit?", a: "Yes. Ingot UI’s Loopo system includes sign-in, sign-up and forgot password pages in Figma and React, free and open source under MIT. The other systems are covered by the Pro, Lifetime and team plans." },
   ],
   related: ["loopo-forgot-password-page-25552578", "auton-sign-in-page-24441908", "axon-sign-up-page-80955210", "montra-settings-content-two-factor-authentication-3836458"],
   systems: ["abotix", "veriq", "loopo", "axon", "spendix", "montra", "vantage", "mailpulse", "auton"],

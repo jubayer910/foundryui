@@ -44,7 +44,7 @@ export const post: Post = {
     ] },
     { t: "cta", h: "Start from finished tokens", x: "npx ingotui init writes the Loopo tokens and the theme bridge into your project in one step.", href: "/docs#tokens", label: "Read the docs" },
     { t: "h2", x: "What about dark mode?" },
-    { t: "p", x: "Role-based tokens make dark mode a second set of values for the same names, not a second set of components. Ingot UI ships light mode first; dark mode is planned as the first update after launch, and it will arrive as new token values rather than new components." },
+    { t: "p", x: "Role-based tokens make dark mode a second set of values for the same names, not a second set of components. That is how Ingot UI added dark mode: every system got a second set of token values, and no component changed." },
   ],
   faq: [
     { q: "What are design tokens in a dashboard?", a: "Named values for colour, spacing, radius and type, such as surface, muted text or positive status, that every component uses instead of raw values, so the whole product stays consistent and can be re-themed in one place." },

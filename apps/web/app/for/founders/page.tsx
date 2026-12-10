@@ -158,7 +158,7 @@ export default function ForFounders() {
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <div className="card p-4">
             <h3 className="text-[13px] font-medium" {...ed("founders.free-2")}>Free</h3>
-            <p className="mt-1 text-[13px] leading-relaxed text-mute" {...ed("founders.for-personal-and-non-commercial")}>For personal and non-commercial projects: the Loopo system, the free components in code, 15 dashboard templates, the stroke icons and the MCP server with a daily call limit.</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-mute" {...ed("founders.for-personal-and-non-commercial")}>The Loopo system, open source under MIT, plus 15 dashboard templates, the stroke icons and the MCP server with a daily call limit for personal and non-commercial projects.</p>
           </div>
           <div className="card p-4">
             <h3 className="text-[13px] font-medium" {...ed("founders.pro")}>Pro</h3>

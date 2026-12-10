@@ -273,7 +273,7 @@ export function pricingSentence(pb: PriceBook) {
         ? "Lifetime (" + usd(pb.lifetime) + " once for " + dealAudience(pb) + (pb.deal.endsAt ? " until " + dealEndText(pb.deal.endsAt) : "") + (pb.deal.after === "price" ? ", then " + usd(pb.settings.prices.lifetimeAfter) : "") + "; every system and every future update, forever)"
         : "Lifetime (" + usd(pb.lifetime) + " once; every system and every future update, forever)";
   return (
-    "Free (personal and non-commercial: Loopo system, free components, 15 dashboard templates, stroke icons, 50 MCP calls a day), Pro (" +
+    "Free (Loopo system under MIT; 15 dashboard templates, stroke icons and 50 MCP calls a day for personal and non-commercial use), Pro (" +
     (pb.monthly ? usd(pb.proMonthly) + " a month or " : "") +
     usd(pb.proYearly) +
     " a year, all systems, every icon style, unlimited MCP, commercial use), Team (" +

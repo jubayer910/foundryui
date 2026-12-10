@@ -18,7 +18,7 @@ const SUPPORT = DEFAULT_SETTINGS.support.email;
 const QA: { q: string; a: string }[] = [
   {
     q: "What do I get for free?",
-    a: `With a free account: the Loopo system, ${TEMPLATES.length} dashboard templates, ${fmt(iconStats.line)} stroke icons, Copy to Figma and the MCP server with 50 calls a day. Free is for personal, learning and non-commercial projects.`,
+    a: `With a free account: the Loopo system, ${TEMPLATES.length} dashboard templates, ${fmt(iconStats.line)} stroke icons, Copy to Figma and the MCP server with 50 calls a day. Loopo is open source under MIT, so it works in commercial projects too; the other free items are for personal, learning and non-commercial projects.`,
   },
   {
     q: "What does Lifetime mean?",
@@ -26,7 +26,7 @@ const QA: { q: string; a: string }[] = [
   },
   {
     q: "Can I use it in client and commercial work?",
-    a: "Yes, with Pro, Lifetime or a team deal: your SaaS, products you sell and client work, with no royalty, per-user fee or revenue limit. You can hand the code over to your client. Free covers personal and non-commercial projects only.",
+    a: "Yes, with Pro, Lifetime or a team deal: your SaaS, products you sell and client work, with no royalty, per-user fee or revenue limit. You can hand the code over to your client. On Free, Loopo is MIT and works anywhere; the other free items are for personal and non-commercial projects only.",
   },
   {
     q: "How does my agent use it?",

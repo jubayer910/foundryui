@@ -12,7 +12,7 @@ export const post: Post = {
   intent: "informational",
   lede: "An analytics dashboard works when it moves people from “what happened?” to “why?” to “what now?” in three clicks. Show a few headline metrics with comparisons, one trend chart for the main metric, breakdowns by source or segment underneath, and a path from any number to the rows behind it. A shared date range and comparison control ties it all together.",
   body: [
-    { t: "p", x: "This guide uses the [Loopo](/systems/loopo) design system as its running example. Loopo was built from an audience and revenue analytics product, and it has {figma:loopo} components across {screens:loopo} source screens, {cat:loopo:Charts} of them charts. Loopo is free for personal and non-commercial projects, so you can open every component mentioned here, copy the code and try it; commercial products need a [Pro, Lifetime or team plan](/pricing)." },
+    { t: "p", x: "This guide uses the [Loopo](/systems/loopo) design system as its running example. Loopo was built from an audience and revenue analytics product, and it has {figma:loopo} components across {screens:loopo} source screens, {cat:loopo:Charts} of them charts. Loopo is free and open source under MIT, so you can open every component mentioned here, copy the code and ship it, commercial products included." },
     { t: "shot", system: "loopo", caption: "The Loopo analytics page: four KPIs with deltas, a revenue trend against the previous period with a campaign annotation, revenue by channel and a cohort retention grid." },
 
     { t: "h2", x: "What makes analytics dashboards different" },
@@ -83,7 +83,7 @@ export const post: Post = {
     { t: "p", x: "Two things repeat across the best examples: every number has a comparison, and every chart is followed by the breakdown that explains it. For more chart patterns, read [chart design examples](/blog/chart-design-examples); for the cards at the top, see [KPI card examples](/blog/kpi-card-examples)." },
 
     { t: "h2", x: "Analytics dashboard template" },
-    { t: "p", x: "If you want an analytics dashboard template rather than a blank page, start from a system that already has the pages above. [Loopo](/systems/loopo) includes the overview, analytics, audience, performance, revenue and reports pages, the KPI strips, charts and tables inside them, and the menus and popovers for date ranges, comparisons and exports. It is free for personal and non-commercial projects; commercial products need Pro, Lifetime or a team plan." },
+    { t: "p", x: "If you want an analytics dashboard template rather than a blank page, start from a system that already has the pages above. [Loopo](/systems/loopo) includes the overview, analytics, audience, performance, revenue and reports pages, the KPI strips, charts and tables inside them, and the menus and popovers for date ranges, comparisons and exports. It is free and open source under MIT, so commercial products can use it too." },
     { t: "ul", items: [
       "**In Figma:** duplicate a page, rename the metrics and swap the sample data.",
       "**In code:** add components with `npx ingotui add`, or ask an AI agent through the [Ingot UI MCP server](/mcp) to assemble the page (there is a prompt at the end of this guide).",
@@ -136,7 +136,7 @@ export const post: Post = {
     ] },
     { t: "p", x: "Two habits make analytics charts much easier to read. First, annotate events on the timeline (a launch, a price change, a tracking outage), as the [Loopo annotation popover](/components/loopo-annotation-popover-18945170) does for a campaign send, with its open rate, click rate and revenue, so people don’t have to remember why a line jumped. Second, start bar charts at zero and let line charts zoom to the data, because a bar’s length is the value but a line’s shape is the trend." },
     { t: "p", x: "For a complete decision guide, read [dashboard chart types](/blog/dashboard-chart-types-react). If you are choosing a library to draw them, see [best React chart libraries](/blog/best-react-chart-libraries)." },
-    { t: "cta", h: "Use the Loopo analytics pages", x: "Loopo is free in Figma and code for personal and non-commercial projects. Copy the overview, charts and tables into your project in one command.", href: "/systems/loopo", label: "Open Loopo" },
+    { t: "cta", h: "Use the Loopo analytics pages", x: "Loopo is free in Figma and open source under MIT in code. Copy the overview, charts and tables into your project in one command.", href: "/systems/loopo", label: "Open Loopo" },
 
     { t: "h2", x: "Step 5: breakdowns and drill-downs" },
     { t: "p", x: "A headline number raises a question; the breakdown answers it. Put breakdown cards directly under the main chart, each answering “by what?”: by source, by channel, by country, by device. Keep them the same height in a grid so they read as a set." },
@@ -208,9 +208,9 @@ export const post: Post = {
     { q: "What should an analytics dashboard include?", a: "A page header with date range and comparison, a KPI strip of three to five metrics with deltas, one main trend chart, breakdown cards by source or segment, a detail table, and export. Definitions and data freshness should be visible." },
     { q: "How do I choose metrics for an analytics dashboard?", a: "List the decisions the dashboard supports, then choose one metric per stage (reach, engagement, conversion, value). Include at least one leading metric next to lagging ones like revenue." },
     { q: "What is the difference between an analytics and an operational dashboard?", a: "An analytics dashboard explains what happened over time so people can decide what to do. An operational dashboard shows what needs action now, usually as a queue or a list of statuses." },
-    { q: "Is there a free analytics dashboard UI kit?", a: "Yes, for personal and non-commercial projects. The Loopo system in Ingot UI is free in Figma and React + Tailwind code, and it was built from a real audience and revenue analytics product. Commercial products need a Pro, Lifetime or team plan." },
+    { q: "Is there a free analytics dashboard UI kit?", a: "Yes. The Loopo system in Ingot UI is free in Figma and React + Tailwind code, and it was built from a real audience and revenue analytics product. Commercial products need a Pro, Lifetime or team plan." },
     { q: "What are good analytics dashboard examples?", a: "Look for pages that pair every KPI with a comparison and follow each chart with a breakdown: a revenue page with a channel split, an audience page with a goal line, a performance page with a funnel, and a cohort retention grid. This guide shows nine, from the Loopo and MailPulse systems." },
-    { q: "Where can I get an analytics dashboard template?", a: "Start from a design system that already has analytics pages. Loopo in Ingot UI has overview, analytics, audience, performance, revenue and reports pages in Figma and React, free for personal and non-commercial use." },
+    { q: "Where can I get an analytics dashboard template?", a: "Start from a design system that already has analytics pages. Loopo in Ingot UI has overview, analytics, audience, performance, revenue and reports pages in Figma and React, free and open source under MIT." },
   ],
   related: ["kpi-card", "line-highlight", "capsule-bars", "ranked-list"],
   systems: ["loopo", "mailpulse"],

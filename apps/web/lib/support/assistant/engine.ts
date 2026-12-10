@@ -608,7 +608,7 @@ function pricingText(p: PricingInfo, intent: string, focus?: "lifetime" | "team"
   }
   if (focus === "team") return `**Team** is ${team}, on one bill: everything in Pro for each person.` + ` **Pro** for one person is ${pro}.`;
   const lead = intent === "buy" ? "Pick a plan on [Pricing](/pricing) and pay with the same email you use here, so the plan lands on your account. Live prices:" : "Live prices:";
-  return `${lead} **Free** is $0 for personal and non-commercial projects, with the Loopo system and the stroke icons. **Pro** is ${pro}. **Team** is ${team}. ${life}${deal} Paid plans have a 7-day refund.`;
+  return `${lead} **Free** is $0: the Loopo system is open source under MIT, and the stroke icons are for personal and non-commercial projects. **Pro** is ${pro}. **Team** is ${team}. ${life}${deal} Paid plans have a 7-day refund.`;
 }
 
 let classifierSingleton: IntentClassifier | null = null;

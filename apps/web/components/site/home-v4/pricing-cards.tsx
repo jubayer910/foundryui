@@ -52,7 +52,7 @@ const PLANS: Plan[] = [
       },
       {
         h: "Licence",
-        rows: [{ icon: "user", t: "Personal and non-commercial use" }],
+        rows: [{ icon: "user", t: "Loopo under MIT, the rest non-commercial" }],
       },
     ],
   },

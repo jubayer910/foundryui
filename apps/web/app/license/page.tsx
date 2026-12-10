@@ -12,7 +12,7 @@ import { Icon } from "@/registry/components/icons";
 
 export const metadata: Metadata = pageMeta({
   title: "Ingot UI licence: use in SaaS and client projects",
-  description: "Use Ingot UI in your own SaaS, paid products and unlimited client projects with Pro, Lifetime or a team deal. Free is for personal and non-commercial projects. What each plan covers, what you can't do, and the full terms.",
+  description: "Use Ingot UI in your own SaaS, paid products and unlimited client projects with Pro, Lifetime or a team deal. Loopo is open source under MIT; the other free items are for personal and non-commercial projects. What each plan covers, what you can't do, and the full terms.",
   path: "/license",
   absoluteTitle: true,
 });
@@ -31,28 +31,28 @@ const ROWS: Row[] = [
   {
     use: "Your own SaaS product",
     detail: "An app, dashboard or site you build and run.",
-    free: { v: "yes", note: "Personal and non-commercial only" },
+    free: { v: "yes", note: "Loopo (MIT) in anything; other free items non-commercial only" },
     pro: { v: "yes", note: "With every component" },
     team: { v: "yes", note: "For every seat" },
   },
   {
     use: "A paid SaaS with paying users",
     detail: "No fee per end user, per sale or by revenue.",
-    free: { v: "no", note: "Needs Pro or Lifetime" },
+    free: { v: "yes", note: "Loopo only, under MIT" },
     pro: { v: "yes", note: "No user or revenue limit" },
     team: { v: "yes", note: "No user or revenue limit" },
   },
   {
     use: "Client projects as a freelancer or agency",
     detail: "You build the product, the client owns it.",
-    free: { v: "no", note: "Needs Pro or Lifetime" },
+    free: { v: "yes", note: "Loopo only, under MIT" },
     pro: { v: "yes", note: "Unlimited clients, by the person on the plan" },
     team: { v: "yes", note: "Unlimited clients, by each seat" },
   },
   {
     use: "Open-source project",
     detail: "Your app's source code is public.",
-    free: { v: "yes", note: "Free components in a non-commercial app" },
+    free: { v: "yes", note: "Loopo under MIT, keep its licence notice" },
     pro: { v: "ask", note: "Write to us before publishing Pro code" },
     team: { v: "ask", note: "Write to us before publishing Pro code" },
   },
@@ -87,14 +87,14 @@ const ROWS: Row[] = [
 ];
 
 const PLANS: { key: "free" | "pro" | "team"; name: string; sub: string }[] = [
-  { key: "free", name: "Free", sub: "Non-commercial" },
+  { key: "free", name: "Free", sub: "Loopo MIT, rest non-commercial" },
   { key: "pro", name: "Pro or Lifetime", sub: "1 seat" },
   { key: "team", name: "Team plan", sub: "Per seat" },
 ];
 
 const FAQ: [string, string][] = [
-  ["Can I use Ingot UI in my SaaS?", "Yes, with Pro, Lifetime or a team deal. Those plans cover unlimited commercial products, including paid SaaS with paying users, with no fee per end user, per sale or by revenue. The Free plan is for personal, learning and non-commercial projects only."],
-  ["What can I do with the Free plan?", "Use the free components, the Loopo system, the dashboard templates and the stroke icons in personal, learning and non-commercial projects. For commercial work, such as a paid SaaS, client work or a product you sell, you need Pro, Lifetime or a team deal."],
+  ["Can I use Ingot UI in my SaaS?", "Yes, with Pro, Lifetime or a team deal. Those plans cover unlimited commercial products, including paid SaaS with paying users, with no fee per end user, per sale or by revenue. On the Free plan, Loopo is open source under MIT, so you can use it in a paid SaaS too; the other free items are for personal, learning and non-commercial projects only."],
+  ["What can I do with the Free plan?", "Loopo, its components and its templates are open source under the MIT licence (github.com/jubayer910/Loopo): use them in any project, commercial and client work included, and keep the licence notice. The other free items, such as the free templates from other systems and the stroke icons, are for personal, learning and non-commercial projects. For commercial use of those, you need Pro, Lifetime or a team deal."],
   ["Can I use it for client projects?", "Yes, on Pro, Lifetime or a team deal, for as many clients as you like. You build the product, hand it over, and the client owns it and can change it. The client doesn't get a licence to the library itself: to copy new items they need their own plan. If several people at your agency copy from the library, each needs a plan. For an agency setup, write to " + SUPPORT + "."],
   ["What happens to my code if I stop paying?", "Everything you already copied or shipped stays yours to use. You only lose the ability to copy new Pro items. Free components stay free forever."],
   ["Can my teammates work on the code?", "Yes. Teammates can read, change and deploy the code in your product's repository. A plan is for one person, though: anyone who copies Pro items from the site, CLI or MCP needs their own plan or a Team seat. Don't share your account or API key."],
@@ -118,15 +118,15 @@ const TERMS: { h: string; body: string[] }[] = [
     h: "What you may do",
     body: [
       "With an active Pro plan, a Lifetime plan or a Team seat, you may use, change and include the library in an unlimited number of end products, personal or commercial, for yourself, your employer or your clients.",
-      "On the Free plan, you may use the free items only in personal, learning and non-commercial end products. Commercial use needs Pro, Lifetime or a team deal arranged with us.",
+      "On the Free plan, Loopo is licensed to you under the MIT licence, which allows any use, commercial included. The other free items may be used only in personal, learning and non-commercial end products; commercial use of them needs Pro, Lifetime or a team deal arranged with us.",
       "End products may be sold, rented or offered as a paid service with any number of users. There is no royalty, per-user fee or revenue limit.",
     ],
   },
   {
     h: "Free components",
     body: [
-      "Components, templates and icons marked Free can be used by anyone with an account under these terms, in personal, learning and non-commercial projects. They stay free forever.",
-      "Using free items in commercial work, such as a paid SaaS, client work or a product you sell, is included with Pro, Lifetime and team deals.",
+      "The Loopo system (its components, templates and tokens) is open source under the MIT licence, published at github.com/jubayer910/Loopo. The MIT licence, not these terms, governs Loopo. Other components, templates and icons marked Free can be used by anyone with an account under these terms, in personal, learning and non-commercial projects. They stay free forever.",
+      "Using the other free items in commercial work, such as a paid SaaS, client work or a product you sell, is included with Pro, Lifetime and team deals.",
     ],
   },
   {
@@ -238,7 +238,7 @@ export default function LicensePage() {
         <ul className="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
           {[
             ["check", "With Pro, Lifetime or a team deal: unlimited commercial projects, your SaaS, paid products and client work."],
-            ["check", "Free is free forever, for personal, learning and non-commercial projects."],
+            ["check", "Loopo is open source under MIT: use it anywhere. The other free items are for personal, learning and non-commercial projects."],
             ["check", "Pro components need an active Pro or Lifetime plan when you copy them."],
             ["check", "What you copied and shipped stays yours, even if you stop paying."],
             ["x", "Don't resell or redistribute the library itself as a UI kit, template or theme."],
