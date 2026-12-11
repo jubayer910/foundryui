@@ -183,3 +183,4 @@ These follow Google Search Essentials, the spam policies and the helpful-content
 | 2026-12-07 | Email marketing dashboard guide: platform comparison table and official-site shots (Mailchimp, Klaviyo, HubSpot, Brevo). Live audit PASS, IndexNow | a5671f0 |
 | 2026-12-09 | Semrush + GSC audit (docs/SEO-AUDIT-2026-12-09.md); new post claude-admin-dashboard-template; img block. Live audit PASS, IndexNow | d4bb5331 |
 | 2026-12-09 | Blog quality checklist added to section 2 (pace 2 new + 1 upgrade a week) | this commit |
+| 2026-12-11 | New post dark-mode-dashboard-design (10 systems light vs dark, measured contrast, Linear + Vercel shots); linked from dashboard-design-system-tailwind-tokens (stale dark mode FAQ fixed). Semrush session unauthorized, used Dec 9 audit figures. Deploy needed 3 upload attempts. Live audit 200, IndexNow | b26d41e7 |
