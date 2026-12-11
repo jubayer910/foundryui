@@ -14,7 +14,7 @@ import { TeamSeats } from "@/components/site/team-seats";
 import { SignOut } from "@/components/site/sign-out";
 import { Billing, WelcomeBanner, type BillingSub, type Receipt } from "@/components/site/billing";
 import { OnboardingChecklist } from "@/components/site/onboarding-checklist";
-import { latestClick, latestForUser, productName } from "@/lib/activation";
+import { contraRequestsOpen, latestClick, latestForUser, productName } from "@/lib/activation";
 import { AIcon } from "@/components/admin/admin-icons";
 import { Avatar, ProfileForm } from "@/components/site/account/profile-form";
 import { AffiliatePanel } from "@/components/site/account/affiliate-panel";
@@ -139,7 +139,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
             </Link>
           ) : (
             user.plan === "free" &&
-            !activation && (
+            !activation &&
+            (await contraRequestsOpen()) && (
               <p className="mt-5 text-[12px] text-mute">
                 Paid on Contra earlier?{" "}
                 <Link href={click ? `/activate?plan=${click.option}` : "/activate"} className="underline underline-offset-2 hover:text-ink">

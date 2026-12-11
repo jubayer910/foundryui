@@ -1,4 +1,5 @@
 import "server-only";
+import { getSettings } from "@/lib/settings";
 import { and, desc, eq, inArray, lte, sql } from "drizzle-orm";
 import { getDb, getEnv, schema } from "./db";
 import { audit } from "./admin";
@@ -170,7 +171,17 @@ export type RequestResult =
   | { ok: false; error: "unknown_option" | "bad_email" | "closed" | "already" | "rate_limited"; message: string };
 
 /** Creates (or refreshes) the buyer's pending activation for one product. */
+/**
+ * New "I paid on Contra" requests are taken only while Contra is the checkout (admin → Pricing: prefer Contra).
+ * Checkout runs on Creem now and switches the plan on by itself, so the form is closed (owner 2026-12-12).
+ * Requests already sent still show their status and the Contra sync can still approve them.
+ */
+export async function contraRequestsOpen(): Promise<boolean> {
+  return !!(await getSettings()).creem?.preferContra;
+}
+
 export async function requestActivation(user: SessionUser, input: RequestInput): Promise<RequestResult> {
+  if (!(await contraRequestsOpen())) return { ok: false, error: "closed", message: "Checkout runs on Creem now and switches your plan on by itself. Paid on Contra before? Write to support with your receipt." };
   if (!isCheckoutOption(input.option)) return { ok: false, error: "unknown_option", message: "Choose the plan you bought." };
   const option = input.option;
   const payerEmail = (input.payerEmail || user.email).trim().toLowerCase().slice(0, 200);

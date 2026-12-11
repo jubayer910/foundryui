@@ -3,7 +3,7 @@ import Link from "next/link";
 import { NOINDEX } from "@/lib/seo";
 import { getSessionUser } from "@/lib/auth";
 import { getPriceBook, isCheckoutOption, optionPriceText, planLabel, type CheckoutOption, isMonthlyOff } from "@/lib/plans";
-import { alreadyHas, grantOf, latestClick, latestForUser, publicView } from "@/lib/activation";
+import { alreadyHas, contraRequestsOpen, grantOf, latestClick, latestForUser, publicView } from "@/lib/activation";
 import { PageHead } from "@/components/site/page-head";
 import { AIcon } from "@/components/admin/admin-icons";
 import { ActivateFlow, type PlanChoice } from "./activate-flow";
@@ -78,6 +78,30 @@ export default async function ActivatePage({ searchParams }: PageProps<"/activat
     const target = wanted ?? (!view ? (user.plan === "lifetime" ? "lifetime" : null) : null);
     const showsApproved = view && view.status === "approved" && target && view.option === target;
     if (target && !showsApproved && (await alreadyHas(user, target))) already = grantOf(target).plan === "team" ? "Team" : planLabel(user.plan);
+  }
+
+  // Contra requests are closed: only a request already sent keeps its status page (contraRequestsOpen).
+  if (!(await contraRequestsOpen()) && (fresh || !view || view.status === "rejected")) {
+    return (
+      <div className="mx-auto max-w-[560px]">
+        <PageHead title="Activate your plan" sub="Checkout switches your plan on by itself the moment you pay." />
+        <div className="card mt-6 p-5" role="status">
+          <span className="flex size-9 items-center justify-center rounded-full bg-tile text-ink">
+            <AIcon name="check" size={18} />
+          </span>
+          <h2 className="mt-3 text-[15px] font-medium">There is nothing to activate by hand</h2>
+          <p className="mt-1 text-[13px] text-mute">Buy from the pricing page and the plan is on {user.email} right after checkout. Paid on Contra before and still waiting? Write to support with your receipt.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/pricing" className="btn-ink !h-10 !px-5">
+              See pricing
+            </Link>
+            <Link href="/support" className="btn-line !h-10 !px-5">
+              Contact support
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
