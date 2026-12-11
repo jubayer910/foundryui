@@ -64,6 +64,9 @@ export const SITES = {
   "storybook-mcp": "https://storybook.js.org/docs/ai/mcp/overview",
   context7: "https://context7.com",
   "framer-mcp": "https://www.framer.com/developers/mcp",
+  // dark mode dashboard guide (the -dark suffix emulates prefers-color-scheme: dark)
+  linear: "https://linear.app",
+  "vercel-dark": "https://vercel.com",
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SITES);
