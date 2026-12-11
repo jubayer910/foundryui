@@ -268,17 +268,26 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
               <p className="text-[13px] font-medium">Lifetime deal</p>
               <p className="mt-0.5 text-[12px] text-faint">Spots and the countdown are always real: paid deal orders and the end date you set.</p>
             </div>
-            <label className={toggleCls + " ml-auto shrink-0"}>
-              <input type="checkbox" name="deal_enabled" checked={v.deal_enabled} onChange={(e) => set("deal_enabled", e.target.checked)} className="size-4 accent-[#0b0b0b]" />
-              Deal on
-            </label>
+            <a href="/admin/announcement" className="btn-line ml-auto !h-8 shrink-0 !px-3 !text-[12px]">
+              On/off, start and end
+            </a>
           </div>
 
-          <label className="mt-3 flex flex-col gap-1">
-            <span className="text-[13px] text-mute md:text-[12px]">Deal name</span>
-            <input name="deal_name" value={v.deal_name} onChange={(e) => set("deal_name", e.target.value)} maxLength={40} placeholder="Deal" className={inputCls + " sm:max-w-[320px]"} />
-            <span className="text-[12px] text-faint">What the site calls it, e.g. “Launch deal” or “Holiday deal”. Fills {"{deal}"} in the top bar, the offer box and the welcome email. Empty: “Deal”.</span>
-          </label>
+          <p className="mt-3 rounded-[8px] bg-tile px-3 py-2 text-[12.5px] text-ink-2">
+            {!v.deal_enabled
+              ? "The offer is off."
+              : upcoming
+                ? `Starts ${mounted ? new Date(v.deal_startsAt).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""}${hasEnd ? `, ends ${endLocal}` : ""}.`
+                : soldOut
+                  ? "All spots are sold, so the offer is over."
+                  : ended
+                    ? `Ended ${endLocal}.`
+                    : hasEnd
+                      ? `Running until ${endLocal}.`
+                      : "Running with no end date, until the spots run out."}{" "}
+            Turn it on or off and set its start and end in{" "}
+            <a href="/admin/announcement" className="underline hover:text-ink">Top bar & offers → Offer</a>. The top bar follows it.
+          </p>
 
           <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             {num("spotsTotal", "Spots total", undefined, `Shown as ${left} of ${total || "TOTAL"} left; can't go below the ${sold} already sold`)}
@@ -292,81 +301,6 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
                 <p className="text-[18px] font-medium tabular-nums">{belowSold ? "Too low" : left}</p>
               </div>
             </div>
-          </div>
-
-          <div className="mt-4">
-            <label className="flex flex-col gap-1">
-              <span className="text-[12px] text-mute">Deal starts at{tz ? ` (your time, ${tz})` : ""}, optional</span>
-              <input type="datetime-local" value={mounted ? toLocalInput(v.deal_startsAt) : ""} onChange={(e) => set("deal_startsAt", fromLocalInput(e.target.value))} aria-invalid={!!err("deal_startsAt")} className={inputCls + " sm:max-w-[260px]"} />
-            </label>
-            <input type="hidden" name="deal_startsAt" value={v.deal_startsAt} />
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <button type="button" onClick={() => set("deal_startsAt", plus(0))} className="btn-line !h-7 !px-2.5 !text-[12px]">Now</button>
-              <button type="button" onClick={() => set("deal_startsAt", "")} disabled={!v.deal_startsAt} className="btn-line !h-7 !px-2.5 !text-[12px] disabled:opacity-50">Clear</button>
-            </div>
-            <p className={"mt-1.5 text-[12px] " + (err("deal_startsAt") ? "text-[#c62828]" : "text-faint")}>
-              {err("deal_startsAt") ?? (v.deal_startsAt ? (mounted && msLeft(v.deal_startsAt) > 0 ? "Scheduled: the deal price goes on sale at that time." : "Started.") : "Empty: the deal is on as soon as it's switched on.")}
-            </p>
-          </div>
-
-          <div className="mt-4">
-            <span className="text-[12px] text-mute">Run for</span>
-            <div className="mt-1 flex flex-wrap items-center gap-2">
-              <input aria-label="Days" inputMode="numeric" value={runDays} onChange={(e) => setRunDays(e.target.value.replace(/\D/g, ""))} className={inputCls + " !w-16"} />
-              <span className="text-[12px] text-mute">days</span>
-              <input aria-label="Hours" inputMode="numeric" value={runHours} onChange={(e) => setRunHours(e.target.value.replace(/\D/g, ""))} className={inputCls + " !w-16"} />
-              <span className="text-[12px] text-mute">hours</span>
-              <button
-                type="button"
-                onClick={() => {
-                  const from = v.deal_startsAt && msLeft(v.deal_startsAt) > 0 ? Date.parse(v.deal_startsAt) : Date.now();
-                  const ms = ((Number(runDays) || 0) * 24 + (Number(runHours) || 0)) * H;
-                  if (ms > 0) set("deal_endsAt", new Date(from + ms).toISOString());
-                }}
-                className="btn-line !h-8 !px-3 !text-[12px]"
-              >
-                Set the end
-              </button>
-            </div>
-            <p className="mt-1.5 text-[12px] text-faint">Sets “Deal ends at” to that long after the start (or after now).</p>
-          </div>
-
-          <div className="mt-4">
-            <label className="flex flex-col gap-1">
-              <span className="text-[12px] text-mute">Deal ends at{tz ? ` (your time, ${tz})` : " (your local time)"}</span>
-              <input
-                type="datetime-local"
-                value={mounted ? toLocalInput(v.deal_endsAt) : ""}
-                onChange={(e) => set("deal_endsAt", fromLocalInput(e.target.value))}
-                aria-invalid={!!err("deal_endsAt")}
-                aria-describedby="deal-end-help"
-                className={inputCls + " sm:max-w-[260px]"}
-              />
-            </label>
-            <input type="hidden" name="deal_endsAt" value={v.deal_endsAt} />
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {[
-                ["+24 h", () => plus(24 * H)],
-                ["+3 days", () => plus(72 * H)],
-                ["+7 days", () => plus(168 * H)],
-                ["End of month", endOfMonth],
-              ].map(([label, fn]) => (
-                <button key={label as string} type="button" onClick={() => set("deal_endsAt", (fn as () => string)())} className="btn-line !h-7 !px-2.5 !text-[12px]">
-                  {label as string}
-                </button>
-              ))}
-              <button type="button" onClick={() => set("deal_endsAt", "")} disabled={!hasEnd} className="btn-line !h-7 !px-2.5 !text-[12px] disabled:opacity-50">
-                Clear
-              </button>
-            </div>
-            <p id="deal-end-help" className={"mt-1.5 text-[12px] " + (err("deal_endsAt") ? "text-[#c62828]" : "text-faint")}>
-              {err("deal_endsAt") ??
-                (hasEnd
-                  ? endPassed
-                    ? `Ended ${endLocal}. The deal is over; set a new date only if you are really reopening it.`
-                    : `Ends ${endLocal}, saved as ${v.deal_endsAt.slice(0, 16).replace("T", " ")} UTC. When it passes the deal closes for good.`
-                  : "No end date: the deal runs until the spots are gone.")}
-            </p>
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">

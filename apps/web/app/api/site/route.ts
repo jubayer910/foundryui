@@ -1,6 +1,6 @@
 import { getPriceBook } from "@/lib/plans";
 import { facesFor } from "@/lib/wall-of-love";
-import { barInWindow, barTimer, barTimerEnd } from "@/lib/announcement";
+import { barMode, barShows, barTimer, barTimerEnd } from "@/lib/announcement";
 
 // Live site-wide values for static pages (announcement bar, deal spots, deal end). Static pages are served from the
 // static-assets cache and never revalidate, so anything an admin can change is read here instead.
@@ -18,7 +18,7 @@ export async function GET() {
       signupCard: c.enabled ? { title: c.title, note: c.note, button: c.button || "Sign up", avatars: c.showAvatars ? c.avatars.slice(0, 5) : [], showAvatars: !!c.showAvatars } : null,
       // faces under the home hero buttons (admin → Wall of love)
       heroFaces: facesFor(book.settings.wall, book.settings.wall.heroFaces).slice(0, 5),
-      announcement: a.enabled && a.text && barInWindow(a)
+      announcement: barShows(a, book.dealActive)
         ? {
             text: a.text,
             href: a.href || null,
@@ -35,8 +35,8 @@ export async function GET() {
             dismissible: a.dismissible !== false,
             sticky: a.sticky !== false,
             hideOn: a.hideOn ?? [],
-            // the bar ends with the show window too: the browser hides it at that moment
-            until: a.showUntil || null,
+            // the bar ends with the offer (or its old show window): the browser hides it at that moment
+            until: barMode(a) === "offer" ? d.endsAt || null : null,
             more: (a.more ?? []).filter((m) => m.text && !m.off).map((m) => ({ text: m.text, href: m.href || null })) }
         : null,
       // every plan price a visitor can see: the bar rescales these for regional pricing (/api/ppp)

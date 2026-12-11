@@ -7,6 +7,7 @@ import { CIco } from "./icons";
 
 type More = { text: string; href: string; off?: boolean };
 type TimerMode = "off" | "date" | "deal";
+type Show = "offer" | "always" | "off";
 type TimerStyle = BarTimer["style"];
 type Audience = "smart" | "notPaid" | "signedOut";
 type Initial = {
@@ -19,6 +20,7 @@ type Initial = {
   bold?: boolean;
   tail?: string;
   countdown?: { on: boolean; endsAt: string };
+  show?: Show;
   showFrom?: string;
   showUntil?: string;
   audience?: Audience;
@@ -156,20 +158,20 @@ function Step({ n, title, sub, children, aside }: { n: number; title: string; su
  */
 export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
   const [state, action, pending] = useActionState<AnnouncementState, FormData>(saveAnnouncement, {});
-  const [enabled, setEnabled] = useState(initial.enabled);
-  const [from, setFrom] = useState(initial.showFrom ?? "");
-  const [until, setUntil] = useState(initial.showUntil ?? "");
+  // older saves had their own on/off and dates; they open as "with the offer" (or off), and Save makes it so
+  const [show, setShow] = useState<Show>(initial.show ?? (initial.enabled ? "offer" : "off"));
+  const enabled = show !== "off";
   const [text, setText] = useState(initial.text);
   const [phoneText, setPhoneText] = useState(initial.phoneText ?? "");
   const [tail, setTail] = useState(initial.tail ?? "");
   const [href, setHref] = useState(initial.href);
   const [bold, setBold] = useState(initial.bold ?? false);
   const t0 = initial.timer ?? { mode: initial.countdown?.on ? "date" : "off", style: "chips", label: "Ends in", lastDays: 0 };
-  const [mode, setMode] = useState<TimerMode>(t0.mode);
+  const [mode, setMode] = useState<TimerMode>(t0.mode === "date" ? "deal" : t0.mode);
   const [style, setStyle] = useState<TimerStyle>(t0.style);
   const [label, setLabel] = useState(t0.label);
   const [lastDays, setLastDays] = useState(t0.lastDays);
-  const [cdEnd, setCdEnd] = useState(initial.countdown?.endsAt ?? "");
+  const cdEnd = "";
   const [audience, setAudience] = useState<Audience>(initial.audience ?? "smart");
   const [tone, setTone] = useState<BarTone>(initial.tone ?? "ink");
   const [icon, setIcon] = useState(!!initial.icon);
@@ -220,9 +222,7 @@ export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
   const previewTimer: BarTimer | null = endLive ? { endsAt: end!, style, label, lastDays: 0 } : null;
   const usesTimer = /\{timer\}/.test(text + phoneText + tail);
 
-  const fromMs = from ? Date.parse(from) : NaN;
-  const untilMs = until ? Date.parse(until) : NaN;
-  const status = !mounted ? "" : !enabled ? "Off" : !text ? "No text yet" : Number.isFinite(untilMs) && untilMs <= Date.now() ? "Ended" : Number.isFinite(fromMs) && fromMs > Date.now() ? "Scheduled" : "Live";
+  const status = !mounted ? "" : !enabled ? "Off" : !text ? "No text yet" : show === "offer" && !deal ? "Waiting for the offer" : "Live";
 
   const setM = (i: number, v: Partial<More>) => setMore(more.map((m, j) => (j === i ? { ...m, ...v } : m)));
   const moveM = (i: number, d: -1 | 1) => {
@@ -237,12 +237,9 @@ export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
 
   return (
     <form action={action} className="mt-5 flex flex-col gap-4">
-      <input type="hidden" name="enabled" value={enabled ? "on" : ""} />
+      <input type="hidden" name="show" value={show} />
       <input type="hidden" name="more" value={JSON.stringify(more)} />
       <input type="hidden" name="tone" value={tone} />
-      <input type="hidden" name="cd_endsAt" value={cdEnd} />
-      <input type="hidden" name="showFrom" value={from} />
-      <input type="hidden" name="showUntil" value={until} />
       <input type="hidden" name="timer_mode" value={mode} />
       <input type="hidden" name="timer_style" value={style} />
       <input type="hidden" name="timer_lastDays" value={String(lastDays)} />
@@ -259,7 +256,7 @@ export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
             <CIco name="eye" size={15} />
             Live preview
           </span>
-          {status && <span className={"rounded-full px-2 py-0.5 text-[11.5px] font-medium " + (status === "Live" ? "bg-[#e7f6ec] text-[#1d7a3a]" : status === "Scheduled" ? "bg-[#eef0ff] text-[#3b43c4]" : "bg-tile text-mute")}>{status}</span>}
+          {status && <span className={"rounded-full px-2 py-0.5 text-[11.5px] font-medium " + (status === "Live" ? "bg-[#e7f6ec] text-[#1d7a3a]" : status === "Waiting for the offer" ? "bg-[#eef0ff] text-[#3b43c4]" : "bg-tile text-mute")}>{status}</span>}
           <span className="ml-auto">
             <Seg label="Preview width" value={view} onChange={setView} options={[["desktop", "Desktop"], ["phone", "Phone"]]} />
           </span>
@@ -284,11 +281,15 @@ export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
         </ul>}
       </section>
 
-      <Step n={1} title="When it shows" sub="Turn the bar on, and if you like, give it a start and an end." aside={<Toggle on={enabled} onChange={setEnabled}>{enabled ? "On" : "Off"}</Toggle>}>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <DateField label="Start showing" empty="Right away" value={from} onChange={setFrom} quick={[["Now", 0]]} />
-          <DateField label="Stop showing" empty="Never, until I turn it off" value={until} onChange={setUntil} quick={[["+1 day", 24], ["+3 days", 72], ["+7 days", 168]]} err={err("until")} />
-        </div>
+      <Step n={1} title="When it shows" sub="The bar has no dates of its own. With the offer, it shows and hides with the Offer above.">
+        <Seg label="When the bar shows" value={show} onChange={setShow} options={[["offer", "With the offer"], ["always", "Always"], ["off", "Off"]]} />
+        <p className="text-[12px] text-mute">
+          {show === "offer"
+            ? mounted && (deal ? <>Showing now. It hides by itself when the offer ends{deal.endsAt ? <> ({nice(deal.endsAt)})</> : null} or the spots run out.</> : <>Hidden now: the offer isn't running. Turn the Offer on above and the bar comes back.</>)
+            : show === "always"
+              ? "Shows until you switch it off, offer or not. Good for news. Price words like {after} only make sense while the offer runs."
+              : "No bar on any page."}
+        </p>
       </Step>
 
       <Step n={2} title="Message" sub="Write it the way you want it read. Prices and dates fill in by themselves.">
@@ -344,13 +345,12 @@ export function AnnouncementForm({ initial, deal, dealEnd, prices }: Props) {
       </Step>
 
       <Step n={3} title="Countdown" sub="A live clock in the bar. Off is fine: the date alone ({date}) is calmer.">
-        <Seg label="Countdown" value={mode} onChange={setMode} options={[["off", "No countdown"], ["deal", "To the deal's end"], ["date", "To a date I pick"]]} />
+        <Seg label="Countdown" value={mode} onChange={setMode} options={[["off", "No countdown"], ["deal", "To the offer's end"]]} />
         {mode === "deal" && (
           <p className="text-[12px] text-mute">
-            {!mounted ? null : deal?.endsAt ? <>Counts to {nice(deal.endsAt)}, the deal's end. Change it in Deal above and the bar follows.</> : dealEnd ? <>The deal isn't on sale right now, so the countdown is hidden.</> : <>The deal has no end date. Set one in Deal above.</>}
+            {!mounted ? null : deal?.endsAt ? <>Counts to {nice(deal.endsAt)}, the offer's end. Change it in Offer above and the bar follows.</> : dealEnd ? <>The offer isn't running right now, so the countdown is hidden.</> : <>The offer has no end. Set one in Offer above.</>}
           </p>
         )}
-        {mode === "date" && <DateField label="Counts down to" empty="Pick when it ends" value={cdEnd} onChange={setCdEnd} quick={[["+24 h", 24], ["+3 days", 72], ["+7 days", 168]]} err={err("cd")} />}
         {mode !== "off" && (
           <>
             <div className="flex flex-col gap-1.5">
@@ -538,34 +538,50 @@ const monthEnd = () => {
  * The deal itself, at the top of Top bar & offers: on or off, its name and how long it runs. Prices, spots and
  * checkout stay in Pricing & deal. Everything that shows the deal (bar, pricing cards, offer box, emails) follows this.
  */
-export function DealForm({ initial, price, after, startsAt }: { initial: { enabled: boolean; name: string; endsAt: string }; price: number; after: number; startsAt: string }) {
+export function DealForm({ initial, price, after, startsAt: start0, spotsLeft, barShow }: { initial: { enabled: boolean; name: string; endsAt: string }; price: number; after: number; startsAt: string; spotsLeft: number; barShow: Show }) {
   const [state, action, pending] = useActionState<DealState, FormData>(saveDeal, {});
   const [on, setOn] = useState(initial.enabled);
   const [name, setName] = useState(initial.name);
   const [end, setEnd] = useState(initial.endsAt);
+  const [startsAt, setStart] = useState(start0);
   const mounted = useMounted();
   const left = mounted && end ? Date.parse(end) - Date.now() : NaN;
   const days = Number.isFinite(left) ? Math.ceil(left / DAY) : 0;
+  const notYet = mounted && !!startsAt && Date.parse(startsAt) > Date.now();
+  const running = mounted && on && !notYet && !(Number.isFinite(left) && left <= 0) && spotsLeft > 0;
   const summary = !mounted
     ? ""
     : !on
-      ? `The deal is off. Lifetime sells at $${after}.`
-      : !end
-        ? `Lifetime is $${price} with no end date, until the deal spots run out.`
-        : left <= 0
-          ? "That end has passed, so the deal is over. Pick a new end to reopen it."
-          : `Lifetime is $${price} for ${days === 1 ? "1 more day" : `${days} more days`}, until ${nice(end)}. Then $${after}.`;
+      ? `The offer is off. Lifetime sells at $${after}.`
+      : spotsLeft <= 0
+        ? `All deal spots are sold, so the offer is over. Lifetime sells at $${after}. Add spots in Pricing & deal to reopen it.`
+        : Number.isFinite(left) && left <= 0
+          ? "That end has passed, so the offer is over. Pick a new end to reopen it."
+          : notYet
+            ? `Starts ${nice(startsAt)}: Lifetime goes to $${price}${end ? ` until ${nice(end)}` : ""}. Until then $${after}.`
+            : !end
+              ? `Running: Lifetime is $${price} with no end date, until the ${spotsLeft} spots left run out.`
+              : `Running: Lifetime is $${price} for ${days === 1 ? "1 more day" : `${days} more days`}, until ${nice(end)}. Then $${after}.`;
+  // everything on the site that follows this one switch, as it stands right now
+  const follows: [string, string][] = mounted
+    ? [
+        ["Top bar", barShow === "offer" ? (running ? "Showing, hides when the offer ends" : "Hidden until the offer runs") : barShow === "always" ? "Always on (set in Top bar below)" : "Off (set in Top bar below)"],
+        ["Lifetime price", running ? `$${price} on Pricing, home and checkout` : `$${after}`],
+        ["Offer box on free components", running ? "Shows the offer price and end" : "Shows the normal Lifetime price"],
+      ]
+    : [];
   return (
     <form action={action} className="card mt-5 flex flex-col gap-4 p-4 md:p-5">
       <input type="hidden" name="enabled" value={on ? "on" : ""} />
       <input type="hidden" name="endsAt" value={end} />
+      <input type="hidden" name="startsAt" value={startsAt} />
       <header className="flex items-start gap-3">
         <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-white">
           <CIco name="calendar" size={14} />
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="text-[14px] font-medium leading-6">Deal</span>
-          <span className="text-[12.5px] text-mute">Whether it runs, what it's called and how long. The bar, pricing cards and offer box follow it.</span>
+          <span className="text-[14px] font-medium leading-6">Offer: the main switch</span>
+          <span className="text-[12.5px] text-mute">Turn it on, set the start and the end. The top bar, the Lifetime price and the offer box all follow this one switch.</span>
         </span>
         <span className="ml-auto shrink-0">
           <Toggle on={on} onChange={setOn}>{on ? "On" : "Off"}</Toggle>
@@ -578,8 +594,12 @@ export function DealForm({ initial, price, after, startsAt }: { initial: { enabl
             <input name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Deal" className={input} />
             <span className="text-[12px] text-faint">Shows where you write {"{deal}"}. Empty: “Deal”.</span>
           </label>
+          <DateField label="Starts" empty="Right away, as soon as it's on" value={startsAt} onChange={setStart} quick={[["Now", 0]]} err={state.field === "start" ? state.err : null} />
+        </div>
+        <div className="grid gap-4 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
+          <span className="hidden md:block" />
           <div className="flex flex-col gap-1.5">
-            <span className="text-[12px] text-mute">Runs until</span>
+            <span className="text-[12px] text-mute">Ends</span>
             <div className="flex flex-wrap items-center gap-1.5">
               <input type="datetime-local" value={mounted ? toLocal(end) : ""} onChange={(e) => setEnd(fromLocal(e.target.value))} className={input + " w-auto min-w-[200px]" + (state.field === "end" ? " !shadow-[inset_0_0_0_1px_#c0392b]" : "")} />
               {end && (
@@ -608,6 +628,16 @@ export function DealForm({ initial, price, after, startsAt }: { initial: { enabl
         <p className="min-h-[34px] rounded-[8px] bg-tile px-3 py-2 text-[12.5px] text-ink-2" aria-live="polite">
           {state.field === "end" ? <span className="text-[#9b1c1c]">{state.err}</span> : summary}
         </p>
+        {follows.length > 0 && (
+          <dl className="grid gap-x-4 gap-y-1 text-[12.5px] sm:grid-cols-[max-content_minmax(0,1fr)]">
+            {follows.map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="text-mute">{k}</dt>
+                <dd className="text-ink-2">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-3 border-t border-hair pt-3 md:pl-9">
         <p role="status" aria-live="polite" className={"mr-auto text-[13px] " + (state.err && !state.field ? "text-[#9b1c1c]" : "text-mute")}>
@@ -620,7 +650,7 @@ export function DealForm({ initial, price, after, startsAt }: { initial: { enabl
         </p>
         <button disabled={pending} className="btn-ink">
           <CIco name="device-floppy" size={15} />
-          {pending ? "Saving" : "Save deal"}
+          {pending ? "Saving" : "Save offer"}
         </button>
       </div>
     </form>

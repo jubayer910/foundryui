@@ -57,30 +57,8 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
 
 
   const before = await getSettings();
-  const enabled = f.get("deal_enabled") === "on";
-  // End date: the form sends UTC ISO (converted from the owner's local time in the browser), or "" for no end.
-  const rawEnd = str("deal_endsAt");
-  const endMs = dealEndMs(rawEnd);
-  let endsAt = "";
-  if (rawEnd && endMs === null) errors.deal_endsAt = "Pick a valid date and time";
-  else if (endMs !== null) {
-    endsAt = new Date(endMs).toISOString();
-    const prevEnd = dealEndMs(before.deal.endsAt);
-    const changed = prevEnd !== endMs;
-    // A past end date can't be set or switched on. Keeping an end date that already passed (deal over) is fine.
-    if (enabled && endMs <= Date.now() && (changed || !before.deal.enabled)) errors.deal_endsAt = "Pick a time in the future, or clear the end date";
-    else if (endMs > Date.now() + 366 * 86400000) errors.deal_endsAt = "Keep the end within a year";
-  }
-
-  // Optional start: before it the deal price is not on sale yet ("upcoming").
-  const rawStart = str("deal_startsAt");
-  const startMs = dealEndMs(rawStart);
-  let startsAt = "";
-  if (rawStart && startMs === null) errors.deal_startsAt = "Pick a valid date and time";
-  else if (startMs !== null) {
-    startsAt = new Date(startMs).toISOString();
-    if (endMs !== null && startMs >= endMs) errors.deal_startsAt = "The start must be before the end";
-  }
+  // On/off, name, start and end belong to Top bar & offers → Offer (one main switch); this page keeps them as they are.
+  const { enabled, endsAt, startsAt, name: dealName } = before.deal;
 
   // Crossed-out "compare at" prices on the cards: 0 or empty = none.
   const strike = {} as Settings["display"]["strike"];
@@ -119,7 +97,7 @@ export async function savePricing(_prev: PricingState, f: FormData): Promise<Pri
     showSpots: f.get("deal_showSpots") === "on",
     showTimer: f.get("deal_showTimer") === "on",
     startsAt,
-    name: String(f.get("deal_name") ?? "").replace(/\s+/g, " ").trim().slice(0, 40),
+    name: dealName ?? "",
   };
   await setSetting("prices", prices);
   await setSetting("variants", variants);

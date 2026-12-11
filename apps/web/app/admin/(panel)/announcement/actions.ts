@@ -18,7 +18,9 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
   const { user: me } = await requireStaff("content");
   const fail = (field: AnnouncementState["field"], err: string): AnnouncementState => ({ field, err, at: Date.now() });
   const clean = (k: string, n: number) => String(f.get(k) ?? "").replace(/\s+/g, " ").trim().slice(0, n);
-  const enabled = f.get("enabled") === "on";
+  // with the offer (default), always, or off: the only "when" the bar has now
+  const show = oneOf(f.get("show"), ["offer", "always", "off"] as const, "offer");
+  const enabled = show !== "off";
   const text = String(f.get("text") ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
   const href = String(f.get("href") ?? "").trim().slice(0, 300);
   if (enabled && !text) return fail("text", "Write the message or turn the bar off.");
@@ -38,17 +40,12 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
     })
     .filter((m) => m.text);
   const tone = oneOf(f.get("tone"), ["ink", "brand", "plum", "indigo", "violet", "coral", "navy", "paper"] as const, "ink");
-  // schedule
-  const showFrom = iso(f.get("showFrom"));
-  const showUntil = iso(f.get("showUntil"));
-  if (showFrom && showUntil && Date.parse(showUntil) <= Date.parse(showFrom)) return fail("until", "The end has to be after the start.");
-  // countdown
-  const mode = oneOf(f.get("timer_mode"), ["off", "date", "deal"] as const, "off");
+  // countdown: none, or to the offer's end (the bar's own dates are gone: the offer is the one clock)
+  const mode = oneOf(f.get("timer_mode"), ["off", "deal"] as const, "off");
   const style = oneOf(f.get("timer_style"), ["chips", "chipsCalm", "text"] as const, "chips");
   const lastDays = Math.max(0, Math.min(60, Math.round(Number(f.get("timer_lastDays")) || 0)));
   const label = clean("timer_label", 30);
-  const cdEnd = iso(f.get("cd_endsAt"));
-  if (mode === "date" && !cdEnd) return fail("cd", "Pick when the countdown ends.");
+  const cdEnd = "";
   // pages to skip: one path per line
   const hideOn = String(f.get("hideOn") ?? "")
     .split(/[\n,]+/)
@@ -68,10 +65,12 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
     tail: clean("tail", 60),
     phoneText: clean("phoneText", 120),
     // the old switch stays in step, so an older build reading this still does the right thing
-    countdown: { on: mode === "date", endsAt: cdEnd },
+    countdown: { on: false, endsAt: cdEnd },
     timer: { mode, style, label, lastDays },
-    showFrom,
-    showUntil,
+    show,
+    // older builds read these: empty means no limit
+    showFrom: "",
+    showUntil: "",
     audience: oneOf(f.get("audience"), ["smart", "notPaid", "signedOut"] as const, "smart"),
     dismissible: f.get("dismissible") === "on",
     sticky: f.get("sticky") === "on",
@@ -81,11 +80,13 @@ export async function saveAnnouncement(_prev: AnnouncementState, f: FormData): P
   await audit(me.email, "settings.announcement", "announcement", { before, after });
   revalidatePath("/admin/announcement");
   revalidatePath("/admin/pricing");
-  const later = showFrom && Date.parse(showFrom) > Date.now();
-  return { ok: !enabled ? "Saved. The bar is off; visitors stop seeing it within a minute." : later ? "Saved. The bar starts at the time you set." : "Saved. Visitors see the new bar within a minute.", at: Date.now() };
+  return {
+    ok: show === "off" ? "Saved. The bar is off; visitors stop seeing it within a minute." : show === "offer" ? "Saved. The bar shows while the offer runs, and hides when it ends." : "Saved. Visitors see the new bar within a minute.",
+    at: Date.now(),
+  };
 }
 
-export type DealState = { ok?: string; err?: string; field?: "end" | "name"; at?: number };
+export type DealState = { ok?: string; err?: string; field?: "end" | "name" | "start"; at?: number };
 
 /**
  * Save the deal's on/off, name and end from Top bar & offers (settings.deal). Prices, spots and checkout stay in
@@ -103,16 +104,18 @@ export async function saveDeal(_prev: DealState, f: FormData): Promise<DealState
     const changed = dealEndMs(before.endsAt) !== endMs;
     if (enabled && endMs <= Date.now() && (changed || !before.enabled)) return { field: "end", err: "Pick a time in the future, or clear the end.", at: Date.now() };
     if (endMs > Date.now() + 366 * 86400000) return { field: "end", err: "Keep the end within a year.", at: Date.now() };
-    const start = dealEndMs(before.startsAt);
-    if (start !== null && start >= endMs) return { field: "end", err: "The end has to be after the deal's start (set in Pricing & deal).", at: Date.now() };
   }
-  const after = { ...before, enabled, name, endsAt: endMs === null ? "" : new Date(endMs).toISOString() };
+  const rawStart = String(f.get("startsAt") ?? "").trim();
+  const startMs = dealEndMs(rawStart);
+  if (rawStart && startMs === null) return { field: "start", err: "Pick a valid date and time.", at: Date.now() };
+  if (startMs !== null && endMs !== null && startMs >= endMs) return { field: "end", err: "The end has to be after the start.", at: Date.now() };
+  const after = { ...before, enabled, name, endsAt: endMs === null ? "" : new Date(endMs).toISOString(), startsAt: startMs === null ? "" : new Date(startMs).toISOString() };
   await setSetting("deal", after);
   await audit(me.email, "settings.deal", "deal", { before, after });
   revalidatePath("/admin/announcement");
   revalidatePath("/admin/pricing");
   revalidatePath("/pricing");
-  return { ok: !enabled ? "Saved. The deal is off; Lifetime sells at its normal price within a minute." : "Saved. The site shows the new deal within a minute.", at: Date.now() };
+  return { ok: !enabled ? "Saved. The offer is off: the bar hides and Lifetime sells at its normal price within a minute." : "Saved. The bar, prices and offer box follow the new offer within a minute.", at: Date.now() };
 }
 
 export type OfferBoxState = { ok?: string; err?: string; at?: number };

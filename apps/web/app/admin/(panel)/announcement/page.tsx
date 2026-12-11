@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireStaff } from "@/lib/admin";
 import { getPriceBook } from "@/lib/plans";
-import { barInWindow } from "@/lib/announcement";
+import { barShows } from "@/lib/announcement";
 import { AdminHead, Tag } from "@/components/admin/ui";
 import { AnnouncementForm, DealForm, OfferBoxForm } from "@/components/admin/content/announcement-form";
 import { SignupCardForm } from "@/components/admin/content/signup-card-form";
@@ -12,7 +12,7 @@ export default async function AdminAnnouncement() {
   await requireStaff("content", "/admin/announcement");
   const book = await getPriceBook();
   const a = book.settings.announcement;
-  const live = a.enabled && !!a.text && barInWindow(a);
+  const live = barShows(a, book.dealActive);
   const deal = book.dealActive ? { price: book.settings.prices.lifetimeDeal, left: book.deal.left, total: book.deal.total, endsAt: book.deal.endsAt, showSpots: book.deal.showSpots, showTimer: book.deal.showTimer, name: book.settings.deal.name || "" } : null;
   return (
     <div className="max-w-[880px]">
@@ -24,6 +24,8 @@ export default async function AdminAnnouncement() {
         price={book.settings.prices.lifetimeDeal}
         after={book.settings.prices.lifetimeAfter}
         startsAt={book.settings.deal.startsAt}
+        spotsLeft={book.deal.left}
+        barShow={a.show ?? (a.enabled ? "offer" : "off")}
       />
       <AnnouncementForm
         initial={a}

@@ -72,7 +72,10 @@ export type Settings = {
     countdown?: { on: boolean; endsAt: string };
     /** words after the countdown, e.g. "– get everything for $99 now" */
     tail?: string;
-    /** Only show the bar between these UTC ISO times; "" = no limit. */
+    /** offer: the bar shows exactly while the deal (the offer) is on sale; always: until switched off; off: hidden.
+     *  Missing (older saves): `enabled` plus the showFrom / showUntil window below. */
+    show?: "offer" | "always" | "off";
+    /** Older saves only: show the bar between these UTC ISO times; "" = no limit. */
     showFrom?: string;
     showUntil?: string;
     /** smart: everyone, but buyers don't see price or deal messages. notPaid: hidden from buyers. signedOut: only visitors who aren't signed in. */

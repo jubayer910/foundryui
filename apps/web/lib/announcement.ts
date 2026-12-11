@@ -23,5 +23,19 @@ export function barInWindow(a: A, now = Date.now()) {
   return !(Number.isFinite(from) && now < from) && !(Number.isFinite(until) && now >= until);
 }
 
+/** How the bar decides to show: with the offer, always, or off. Older saves (no `show`) follow the offer when on. */
+export function barMode(a: A): "offer" | "always" | "off" {
+  return a.show ?? (a.enabled ? "offer" : "off");
+}
+
+/** The bar is on the site right now. With the offer it shows exactly while the deal is on sale. */
+export function barShows(a: A, dealActive: boolean) {
+  if (!a.text) return false;
+  const m = barMode(a);
+  if (m === "offer") return dealActive;
+  if (m === "always") return true;
+  return false;
+}
+
 /** "Dec 31" for {date}: the day in UTC, which is how the end dates are set. */
 export const shortDay = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
