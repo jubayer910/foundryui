@@ -27,8 +27,10 @@ before 2026-12-09,UIPicks,0,Directory,-,dofollow,Live,-,-
 -,Web Tools Weekly,47,Newsletter,https://webtoolsweekly.com,dofollow,To do,DM @LouisLazaris on Mon/Tue,Owner
 -,cssauthor,62,Roundup pitch,https://www.cssauthor.com/contact/,dofollow,To do,Pitch for a dashboard roundup,Owner
 -,Product Hunt,92,Launch,https://www.producthunt.com,nofollow,Scheduled,Launch 2026-12-12,Owner
--,bestofjs,54,Open-source list,https://bestofjs.org,dofollow,Later,Needs 100+ stars on Loopo repo,-
--,FrontAtlas,-,Open-source list,https://frontatlas.com,dofollow,Later,Needs about 50 stars,-
+-,bestofjs,54,Open-source list,https://bestofjs.org,dofollow,Later,Loopo has 79 stars; apply at 100,-
+2026-12-14,FrontAtlas (Loopo),-,Open-source list,https://github.com/Keiichi4414/frontatlas-data/issues/3,dofollow,Submitted,Wait for curator,FrontAtlas
 -,LobeHub MCP,76,MCP directory,https://lobehub.com/mcp,-,Later,Needs a public MCP repo,Owner
 -,betterlaunch / isthereanytool,-,Directory,-,paid only,Skipped,Dofollow costs $9: no paid links,-
 2026-12-10,21st.dev: Send-Time Heatmap,73,Component,https://21st.dev/@mhjubayer910/components/send-time-heatmap,dofollow,Live,-,-
+-,awesome-tailwindcss (Loopo),-,Awesome list on GitHub,https://github.com/aniftyco/awesome-tailwindcss,nofollow (GitHub),Owner action,Human-written PR only: the list bans AI-made PRs,Owner
+2026-12-14,GitHub repo Loopo (website field),96,Repo,https://github.com/jubayer910/Loopo,nofollow,Live,Website set to ingotui.com/systems/loopo,-
