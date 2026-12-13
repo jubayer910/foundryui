@@ -101,7 +101,7 @@ const TABLE = (pb: PriceBook): [string, string, string, string][] => [
   ["Copies before you need an account", "5", "Unlimited", "Unlimited"],
   ["Updates and new systems", "Loopo updates", "While subscribed", "Forever"],
   ["Dark mode", "Loopo", "Yes", "Yes"],
-  ["Commercial use", "", "Yes", "Yes"],
+  ["Commercial use", "Loopo only (MIT)", "Yes", "Yes"],
 ];
 
 
@@ -118,7 +118,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const lifeClosed = pb.lifetime === null;
   const unit = (price: number, d: "P1M" | "P1Y") => ({ "@type": "UnitPriceSpecification", price: String(price), priceCurrency: "USD", billingDuration: d, unitText: d === "P1M" ? "month" : "year" });
   const offers = [
-    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", url: abs("/pricing"), description: "The Loopo system, open source under MIT. For personal and non-commercial projects: free components in code, 15 dashboard templates, " + fmt(iconStats.line) + " stroke icons, 50 MCP calls a day." },
+    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD", url: abs("/pricing"), description: "The Loopo system, open source under MIT, commercial use included. Other free items for personal and non-commercial projects: free components in code, 15 dashboard templates, " + fmt(iconStats.line) + " stroke icons, 50 MCP calls a day." },
     ...(pb.monthly ? [{ "@type": "Offer", name: "Pro monthly", price: String(pb.proMonthly), priceCurrency: "USD", url: abs("/pricing"), description: "One person. All systems, unlimited MCP.", priceSpecification: unit(pb.proMonthly, "P1M") }] : []),
     { "@type": "Offer", name: "Pro yearly", price: String(pb.proYearly), priceCurrency: "USD", url: abs("/pricing"), description: "One person. All systems, unlimited MCP.", priceSpecification: unit(pb.proYearly, "P1Y") },
     ...(lifeClosed

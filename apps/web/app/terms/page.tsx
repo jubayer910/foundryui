@@ -16,6 +16,7 @@ export default function TermsPage() {
       sub="The rules for using Ingot UI, in plain language."
       sections={[
         { id: "agreement", h: "Agreement", body: <p className={LP} {...ed("terms.these-terms-apply-when-you")}>These terms apply when you use ingotui.com, the Ingot UI components, Figma files, icons, CLI and MCP server (together, “Ingot UI”). By using Ingot UI or buying a plan you agree to them. If you use Ingot UI for a company, you agree for that company.</p> },
+        { id: "who", h: "Who we are", body: <p className={LP}>Ingot UI is run by Maniruzzaman Jubayer, an individual trading as Ingot UI, based in Dhaka, Bangladesh. “We” and “us” in these terms means him. Payments are handled by Creem, our Merchant of Record (see Plans and billing).</p> },
         { id: "accounts", h: "Accounts", body: <p className={LP}>You need an account for more than 5 free copies, for API keys and for paid plans. Keep your password and API keys private; you are responsible for what happens with them. Tell us at once if you think a key leaked, and delete it on <Link href="/account" className={A} {...ed("terms.account")}>Account</Link>.</p> },
         {
           id: "plans",
@@ -51,7 +52,7 @@ export default function TermsPage() {
         {
           id: "mcp",
           h: "MCP server, CLI and API",
-          body: <p className={LP} {...ed("terms.use-the-mcp-server-and")}>Use the MCP server and CLI with your own API key and within your plan’s limits. Don’t share keys, resell access, scrape the catalogue in bulk, or try to get around limits. We may rate-limit or suspend keys that are abused.</p>,
+          body: <p className={LP} {...ed("terms.use-the-mcp-server-and")}>Use the MCP server and CLI with your own API key and within your plan’s limits. Don’t share keys or add yours to a client’s or employer’s workspace, repository or AI coding account, resell access, scrape the catalogue in bulk, or try to get around limits. We may rate-limit or suspend keys that are abused.</p>,
         },
         {
           id: "use",
@@ -73,6 +74,7 @@ export default function TermsPage() {
           h: "Changes and ending",
           body: <p className={LP}>We may update these terms; the date at the top shows the latest version, and important changes are announced in the <Link href="/changelog" className={A} {...ed("terms.changelog")}>changelog</Link>. You can stop using Ingot UI and ask us to delete your account at any time.</p>,
         },
+        { id: "law", h: "Governing law", body: <p className={LP}>These terms are governed by the laws of Bangladesh, and the courts of Dhaka have jurisdiction over any dispute about them. This doesn’t take away any consumer protection that the law of your own country gives you and that a contract can’t change.</p> },
         { id: "contact", h: "Contact", body: <p className={LP}>Questions, notices or complaints: <a href="mailto:support@ingotui.com" className={A} {...ed("terms.support-ingotui-com")}>support@ingotui.com</a>.</p> },
       ]}
     />

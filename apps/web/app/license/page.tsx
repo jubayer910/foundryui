@@ -17,9 +17,10 @@ export const metadata: Metadata = pageMeta({
   absoluteTitle: true,
 });
 
-const VERSION = "1.1";
-const EFFECTIVE = "25 November 2026";
-const EFFECTIVE_ISO = "2026-11-25";
+const VERSION = "1.2";
+const EFFECTIVE = "14 December 2026";
+const EFFECTIVE_ISO = "2026-12-14";
+const NOTICE = "Ingot UI components © 2026 Maniruzzaman Jubayer (ingotui.com). Used under the Ingot UI licence: ingotui.com/license";
 const SUPPORT = "support@ingotui.com";
 const MAILTO = "mailto:" + SUPPORT + "?subject=" + encodeURIComponent("Licence question");
 
@@ -96,6 +97,8 @@ const FAQ: [string, string][] = [
   ["Can I use Ingot UI in my SaaS?", "Yes, with Pro, Lifetime or a team deal. Those plans cover unlimited commercial products, including paid SaaS with paying users, with no fee per end user, per sale or by revenue. On the Free plan, Loopo is open source under MIT, so you can use it in a paid SaaS too; the other free items are for personal, learning and non-commercial projects only."],
   ["What can I do with the Free plan?", "Loopo, its components and its templates are open source under the MIT licence (github.com/jubayer910/Loopo): use them in any project, commercial and client work included, and keep the licence notice. The other free items, such as the free templates from other systems and the stroke icons, are for personal, learning and non-commercial projects. For commercial use of those, you need Pro, Lifetime or a team deal."],
   ["Can I use it for client projects?", "Yes, on Pro, Lifetime or a team deal, for as many clients as you like. You build the product, hand it over, and the client owns it and can change it. The client doesn't get a licence to the library itself: to copy new items they need their own plan. If several people at your agency copy from the library, each needs a plan. For an agency setup, write to " + SUPPORT + "."],
+  ["Can I use my API key inside a client's workspace?", "No. Keep your key in tools and accounts you control. Pull components in your own environment, then commit the finished code to the client's repository. Don't add your key to the client's repository, CI, environment variables or AI coding account, even while you are the one working there."],
+  ["After handover, can the client's team and AI agents maintain the code?", "Yes. The client's staff, contractors and AI agents may edit, refactor, rebuild and redeploy the Ingot UI code already in their product, without a plan. A plan is needed only to copy from the library again: new components, or a newer version of a component they already have."],
   ["What happens to my code if I stop paying?", "Everything you already copied or shipped stays yours to use. You only lose the ability to copy new Pro items. Free components stay free forever."],
   ["Can my teammates work on the code?", "Yes. Teammates can read, change and deploy the code in your product's repository. A plan is for one person, though: anyone who copies Pro items from the site, CLI or MCP needs their own plan or a Team seat. Don't share your account or API key."],
   ["Is code my AI agent writes with the MCP covered?", "Yes. Components your agent adds through the MCP server, CLI or registry are covered exactly like components you copy by hand. Pro components come through only on a Pro or Lifetime plan."],
@@ -108,7 +111,7 @@ const TERMS: { h: string; body: string[] }[] = [
   {
     h: "Who and what this covers",
     body: [
-      "“Ingot UI”, “we” and “us” means the publisher of ingotui.com.",
+      "“Ingot UI”, “we” and “us” means Maniruzzaman Jubayer, an individual trading as Ingot UI, based in Dhaka, Bangladesh, the publisher of ingotui.com. This licence is between you and him.",
       "“The library” means the design systems, components, code, tokens, icons, Figma files and screens we publish, however you get them: the website, the CLI, the shadcn registry or the MCP server.",
       "“You” means the one person who holds an Ingot UI account. On a Team plan, each seat is one person.",
       "“End product” means a website, app, SaaS, internal tool or other software in which the library is part of a larger work, made by you for yourself, your employer or a client.",
@@ -141,6 +144,7 @@ const TERMS: { h: string; body: string[] }[] = [
     body: [
       "Each plan is for one person. Don't share your account, sign-in or API keys.",
       "Teammates and contractors may work on the code of an end product that contains the library. Anyone who copies items from the library (website, CLI, registry or MCP) needs their own plan or seat.",
+      "Use your API key only in tools and accounts you control. Don't add it to a client's or employer's workspace, repository, CI, environment variables or AI coding account, even while you are the one working there. Copy items in your own environment and commit the finished code to their repository.",
     ],
   },
   {
@@ -148,6 +152,7 @@ const TERMS: { h: string; body: string[] }[] = [
     body: [
       "With Pro, Lifetime or a Team seat, you may build end products for clients and hand them over, including the source code. The client may own, run and change that end product.",
       "Handing over an end product doesn't give the client a licence to the library itself. To copy new items, the client needs their own plan.",
+      "After handover, the client's staff, contractors and AI agents may read, edit, refactor, rebuild and deploy the library code already in the end product, without a plan. A plan is needed only to copy items from the library again (website, CLI, registry or MCP), including a newer version of a component already in the product.",
     ],
   },
   {
@@ -169,6 +174,7 @@ const TERMS: { h: string; body: string[] }[] = [
       "We keep the copyright in the library. You own your end products and everything you add to them. The licence in these terms is what lets you use our part inside them.",
       "Some icons are redrawn from open-source sets, such as Tabler (MIT) and Lucide (ISC). Their own licences and notices still apply to those parts and are listed at ingotui.com/icons/LICENSES.md. Nothing in these terms limits what those licences allow for the original sets.",
       "The Loopo file we share on Figma Community is under Figma's Community licence, which applies to that copy.",
+      "A notice file is welcome but not required. If you keep one next to the components, use: “" + NOTICE + "”. Loopo keeps its own MIT notice.",
     ],
   },
   {
@@ -185,6 +191,10 @@ const TERMS: { h: string; body: string[] }[] = [
   {
     h: "Questions and special cases",
     body: ["Anything these terms don't cover, or a use you aren't sure about: write to " + SUPPORT + " before you ship. A written yes from us is part of your licence."],
+  },
+  {
+    h: "Governing law",
+    body: ["These terms are governed by the laws of Bangladesh, and the courts of Dhaka have jurisdiction over any dispute about them. This doesn't take away any consumer protection that the law of your own country gives you and that a contract can't change."],
   },
 ];
 

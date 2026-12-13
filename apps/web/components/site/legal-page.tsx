@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHead } from "./page-head";
 import { ed } from "@/lib/content/edit";
 
-export const LEGAL_UPDATED = "2026-11-15";
+export const LEGAL_UPDATED = "2026-12-14";
 const H = "mt-10 scroll-mt-6 text-[15px] font-medium";
 export const LP = "mt-2 text-[14px] leading-relaxed text-ink-2";
 
