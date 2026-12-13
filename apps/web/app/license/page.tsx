@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({
   absoluteTitle: true,
 });
 
-const VERSION = "1.2";
+const VERSION = "1.3";
 const EFFECTIVE = "14 December 2026";
 const EFFECTIVE_ISO = "2026-12-14";
 const NOTICE = "Ingot UI components © 2026 Maniruzzaman Jubayer (ingotui.com). Used under the Ingot UI licence: ingotui.com/license";
@@ -102,6 +102,7 @@ const FAQ: [string, string][] = [
   ["What happens to my code if I stop paying?", "Everything you already copied or shipped stays yours to use. You only lose the ability to copy new Pro items. Free components stay free forever."],
   ["Can my teammates work on the code?", "Yes. Teammates can read, change and deploy the code in your product's repository. A plan is for one person, though: anyone who copies Pro items from the site, CLI or MCP needs their own plan or a Team seat. Don't share your account or API key."],
   ["Is code my AI agent writes with the MCP covered?", "Yes. Components your agent adds through the MCP server, CLI or registry are covered exactly like components you copy by hand. Pro components come through only on a Pro or Lifetime plan."],
+  ["Can agencies resell my SaaS under their own brand (white label)?", "Yes. If your end product is a hosted SaaS built with Ingot UI, partners and agencies may offer it to their clients under their own brand, with any number of users and no extra fee. That is covered by the plan of whoever copied the components. What they can't get is the library code to build their own products: that counts as a template for sale. Loopo is MIT, so for Loopo even that is allowed."],
   ["Can I sell a template, theme or UI kit made with Ingot UI?", "No. You can ship the components inside your own products and your clients' products, but you may not resell or redistribute the library itself as a UI kit, template pack, theme or competing library."],
   ["Can I use it in an open-source project?", "Free components can go in an open-source app. Publishing Pro component code in a public repository puts it where anyone can copy it, so write to " + SUPPORT + " first and we'll tell you what works."],
 ];
@@ -123,6 +124,7 @@ const TERMS: { h: string; body: string[] }[] = [
       "With an active Pro plan, a Lifetime plan or a Team seat, you may use, change and include the library in an unlimited number of end products, personal or commercial, for yourself, your employer or your clients.",
       "On the Free plan, Loopo is licensed to you under the MIT licence, which allows any use, commercial included. The other free items may be used only in personal, learning and non-commercial end products; commercial use of them needs Pro, Lifetime or a team deal arranged with us.",
       "End products may be sold, rented or offered as a paid service with any number of users. There is no royalty, per-user fee or revenue limit.",
+      "White label is allowed: partners, resellers and agencies may offer your hosted end product to their own clients under their own brand. They may not receive the library code to build other products with it; that would be selling a template (clause 8).",
     ],
   },
   {
