@@ -58,7 +58,11 @@ export async function POST(req: Request) {
         userId: buyer?.id,
         country,
       });
-      const { url } = await createCreemCheckout(keys, body);
+      const created = await createCreemCheckout(keys, body);
+      // Affiliate click from a Creem affiliate link (creem_ref, saved by the track beacon on landing). The hosted
+      // checkout also credits it through Creem's own cookie; passing the token too covers browsers that drop it.
+      const creemRef = (req.headers.get("cookie") ?? "").match(/(?:^|;\s*)fu_creem_ref=([A-Za-z0-9._~-]{4,400})/)?.[1];
+      const url = creemRef ? created.url + (created.url.includes("?") ? "&" : "?") + "creem_ref=" + creemRef : created.url;
       try {
         await audit(buyer?.email ?? "guest", "checkout.creem", key, { option, userId: buyer?.id ?? null, requestId: body.request_id, ...(tier ? { ppp: { country, discount: tier.discount, code: pppCode(tier, key as PppPlan) } } : {}) });
       } catch {}

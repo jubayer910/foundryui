@@ -186,6 +186,9 @@ export function TrackBeacon() {
     const qs = new URLSearchParams(location.search);
     const refLink = isFirstLoad ? cleanRef(qs.get("ref")) : "";
     if (refLink) document.cookie = `${REF_COOKIE}=${refLink}; Max-Age=${REF_DAYS * 86400}; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    // Creem affiliate links land here with ?creem_ref=…; keep it for the checkout (app/api/checkout).
+    const creemRef = (qs.get("creem_ref") ?? "").trim();
+    if (/^[A-Za-z0-9._~-]{4,400}$/.test(creemRef)) document.cookie = `fu_creem_ref=${creemRef}; Max-Age=${90 * 86400}; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
     const utm = landing ? refLink || (qs.get("utm_source") ?? "").slice(0, 64) : "";
     const med = landing ? (qs.get("utm_medium") ?? "").slice(0, 40) : "";
     const cmp = landing ? (qs.get("utm_campaign") ?? "").slice(0, 60) : "";

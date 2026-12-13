@@ -10,8 +10,8 @@ import { creemKeys } from "@/lib/creem";
  * The terms shown on the page live here; the real rate is set in the Creem Affiliate Hub and must match.
  */
 export const AFFILIATE_TERMS = {
-  commission: "30%", // keep equal to the Creem Affiliate Hub program rate
-  recurring: true, // commission on every renewal, not only the first payment
+  commission: "50%", // keep equal to the Creem Affiliate Hub program rate (owner 2026-12-14: invite only, 50%)
+  recurring: false, // Creem does not document commission on renewals; do not promise it until confirmed
   cookieDays: 180, // Creem Affiliate Hub attribution window (Program tab)
   portal: "https://affiliates.creem.io",
 };

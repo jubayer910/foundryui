@@ -1,30 +1,16 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import type { AffiliateState } from "@/lib/affiliate";
 
 type Terms = { commission: string; recurring: boolean; cookieDays: number; portal: string };
 const money = (cents: number, cur: string) => new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(cents / 100);
 
-/** Account → Affiliate: join (Creem invitation), then the referral link and numbers from Creem. */
+/** Account → Affiliate: apply at /affiliates (invite only), then the referral link and numbers from Creem. */
 export function AffiliatePanel({ state, terms }: { state: AffiliateState; terms: Terms }) {
-  const router = useRouter();
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const join = async () => {
-    setBusy(true);
-    setErr(null);
-    const r = await fetch("/api/account/affiliate", { method: "POST" }).catch(() => null);
-    const d = (await r?.json().catch(() => ({}))) as { message?: string } | undefined;
-    setBusy(false);
-    if (!r?.ok) return setErr(d?.message ?? "Something went wrong. Please try again.");
-    router.refresh();
-  };
-
   const how = [
-    ["Share your link", "Post it, put it in a tutorial or send it to a friend. Visits are remembered for " + terms.cookieDays + " days."],
+    ["Share your link", "Post it, put it in a tutorial or send it to a friend. Creem remembers the visit."],
     ["They buy Ingot UI", `You earn ${terms.commission} of every payment${terms.recurring ? ", renewals included" : ""}.`],
     ["Get paid by Creem", "Creem pays out on the 1st and 15th once your balance reaches $50, by bank or USDC."],
   ];
@@ -92,13 +78,12 @@ export function AffiliatePanel({ state, terms }: { state: AffiliateState; terms:
             </div>
           ) : (
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={join} disabled={busy} className="btn-ink h-9 disabled:opacity-60">
-                {busy ? "Sending invitation…" : "Become an affiliate"}
-              </button>
-              <span className="text-[12px] text-mute">Free to join. Creem handles tracking and payouts.</span>
+              <a href="/affiliates#apply" className="btn-ink h-9">
+                Apply to become an affiliate
+              </a>
+              <span className="text-[12px] text-mute">Invite only. We reply within two working days.</span>
             </div>
           )}
-          {err && <p role="alert" className="mt-3 text-[13px] text-[#b42318]">{err}</p>}
         </div>
       )}
       <ol className="grid gap-3 sm:grid-cols-3">
