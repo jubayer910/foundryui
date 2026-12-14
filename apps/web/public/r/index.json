@@ -11,6 +11,13 @@
       "category": "foundations"
     },
     {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn utility",
+      "description": "shadcn/ui's cn(): clsx + tailwind-merge, so a className you pass wins over the default.",
+      "category": "foundations"
+    },
+    {
       "name": "cx",
       "type": "registry:component",
       "title": "cx utility",
@@ -33,9 +40,9 @@
     },
     {
       "name": "button",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Button",
-      "description": "Pill button in primary (graphite gradient), accent, secondary, ghost and danger variants, three sizes.",
+      "description": "shadcn-style pill button (cva + asChild): default (graphite gradient), brand, destructive, outline, secondary, ghost and link variants; sm, default, lg and icon sizes.",
       "category": "primitives"
     },
     {
@@ -47,9 +54,9 @@
     },
     {
       "name": "badge",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Badge",
-      "description": "Status pill in neutral, accent, positive, negative and warning tones. No decorative dots.",
+      "description": "shadcn-style status pill (cva + asChild): default, brand, success, destructive, warning and outline. No decorative dots.",
       "category": "primitives"
     },
     {
@@ -61,9 +68,9 @@
     },
     {
       "name": "input",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Input",
-      "description": "Text field with label, hint, error state, leading icon and accent focus ring.",
+      "description": "shadcn-style bare text input with the accent focus ring and an aria-invalid error state; compose label, hint and icons around it.",
       "category": "primitives"
     },
     {
@@ -89,9 +96,9 @@
     },
     {
       "name": "tabs",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Tabs",
-      "description": "Underline tabs with an animated indicator, built on Base UI.",
+      "description": "shadcn-style underline tabs on Radix: Tabs, TabsList, TabsTrigger, TabsContent.",
       "category": "primitives"
     },
     {
@@ -131,9 +138,9 @@
     },
     {
       "name": "dialog",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Dialog",
-      "description": "Modal dialog with backdrop, title, description, body and footer actions.",
+      "description": "shadcn-style modal on Radix: Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose.",
       "category": "overlays"
     },
     {

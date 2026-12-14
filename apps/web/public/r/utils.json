@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "type": "registry:lib",
+  "title": "cn utility",
+  "description": "shadcn/ui's cn(): clsx + tailwind-merge, so a className you pass wins over the default.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ingot/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** shadcn/ui's class helper: clsx for conditions, tailwind-merge so a later class wins (`cn(\"px-4\", \"px-2\")` → \"px-2\"). */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+    }
+  ],
+  "meta": {
+    "system": "loopo",
+    "category": "foundations",
+    "tier": "free"
+  }
+}

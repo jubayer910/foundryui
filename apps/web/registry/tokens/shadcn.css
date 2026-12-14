@@ -1,0 +1,71 @@
+/* Ingot UI → shadcn/ui variable bridge.
+   shadcn components read semantic variables (--background, --primary, --muted-foreground, --border …).
+   This file points those names at the system's --fu-* tokens, so shadcn components and Ingot components
+   share one look, and Ingot components written with shadcn class names (bg-primary, text-muted-foreground,
+   border-input) render exactly like the --fu-* originals. Load it after the system token file (loopo.css …).
+
+   One naming trap: in shadcn, --accent is the quiet hover fill of menu items, not the brand colour.
+   The brand stays --fu-accent (utilities: bg-fu-accent, text-fu-accent …); --brand is an alias for it. */
+:root,
+[data-system] {
+  --background: var(--fu-page);
+  --foreground: var(--fu-ink);
+  --card: var(--fu-surface);
+  --card-foreground: var(--fu-ink);
+  --popover: var(--fu-surface);
+  --popover-foreground: var(--fu-ink);
+  --primary: var(--fu-body);
+  --primary-foreground: #ffffff;
+  --secondary: var(--fu-hover);
+  --secondary-foreground: var(--fu-ink);
+  --muted: var(--fu-hover);
+  --muted-foreground: var(--fu-muted);
+  --accent: var(--fu-hover);
+  --accent-foreground: var(--fu-ink);
+  --destructive: var(--fu-negative);
+  --border: var(--fu-line);
+  --input: var(--fu-line-strong);
+  --ring: var(--fu-accent);
+  --brand: var(--fu-accent);
+  --brand-foreground: var(--fu-accent-ink);
+  --chart-1: var(--fu-accent);
+  --chart-2: var(--fu-series-2);
+  --chart-3: var(--fu-series-3);
+  --chart-4: var(--fu-series-4);
+  --chart-5: var(--fu-positive);
+  --radius: var(--fu-radius-md);
+}
+
+@theme inline {
+  /* shadcn's radius scale reads the system radii, so rounded-sm / rounded-lg … stay mergeable by cn() */
+  --radius-xs: var(--fu-radius-xs);
+  --radius-sm: var(--fu-radius-sm);
+  --radius-md: var(--fu-radius-md);
+  --radius-lg: var(--fu-radius-lg);
+  --radius-xl: var(--fu-radius-xl);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}

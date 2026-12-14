@@ -33,6 +33,10 @@ for (const it of items) {
   if (it.tier !== "free") continue;
   const files = it.files.map((f) => {
     const css = f.endsWith(".css");
+    // shadcn layout: ui/<name>.tsx → components/ui/<name>.tsx, lib/utils.ts → lib/utils.ts (the CLI maps both to the
+    // user's aliases); older components still install to components/ingot/
+    if (f.startsWith("ui/")) return { path: "registry/ingot/" + f, type: "registry:ui", content: it.code[f] };
+    if (f.startsWith("lib/")) return { path: "registry/ingot/" + f, type: "registry:lib", content: it.code[f] };
     return {
       path: "registry/ingot/" + f,
       type: css ? "registry:file" : "registry:component",
@@ -43,7 +47,7 @@ for (const it of items) {
   const entry = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: it.slug,
-    type: it.slug === "tokens" ? "registry:style" : "registry:component",
+    type: it.slug === "tokens" ? "registry:style" : it.files.every((f) => f.startsWith("ui/")) ? "registry:ui" : it.files.every((f) => f.startsWith("lib/")) ? "registry:lib" : "registry:component",
     title: it.name,
     description: it.description,
     dependencies: it.dependencies,
