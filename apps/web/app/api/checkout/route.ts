@@ -20,7 +20,12 @@ export async function POST(req: Request) {
   const isJson = (req.headers.get("content-type") ?? "").includes("application/json");
   let raw: unknown;
   let devCountry: string | null = null;
-  if (isJson) raw = ((await req.json().catch(() => ({}))) as { option?: unknown }).option;
+  const getQs = req.method === "GET" ? new URL(req.url).searchParams : null;
+  if (getQs) {
+    // GET /api/checkout?option=lifetime: a plain link (the top bar) that opens a fresh checkout each click
+    raw = getQs.get("option");
+    devCountry = getQs.get("ppp");
+  } else if (isJson) raw = ((await req.json().catch(() => ({}))) as { option?: unknown }).option;
   else {
     const fd = await req.formData().catch(() => null);
     raw = fd?.get("option");
@@ -142,7 +147,11 @@ export async function POST(req: Request) {
   }
 }
 
-/** A plain link to /api/checkout lands on pricing instead of a 405. */
-export function GET(req: Request) {
-  return Response.redirect(new URL("/pricing", req.url), 303);
+/**
+ * A plain link: /api/checkout?option=lifetime (top bar "Grab it now") opens one fresh checkout per click, the same
+ * as the POST. Without a known option it lands on pricing instead of a 405.
+ */
+export async function GET(req: Request) {
+  if (!isCheckoutOption(new URL(req.url).searchParams.get("option"))) return Response.redirect(new URL("/pricing", req.url), 303);
+  return POST(req);
 }

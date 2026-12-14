@@ -331,9 +331,17 @@ export function BarView({ text, phoneText, href, deal, onDismiss, preview, tone 
   return (
     <div className={"relative py-2 text-center text-[13px] leading-snug tracking-[-0.01em] " + (onDismiss ? "px-9 " : "px-4 ") + t.bar + (preview ? " rounded-[8px]" : "")}>
       {href && !preview ? (
-        <Link href={href} className={wrap + " hover:underline"}>
-          {body}
-        </Link>
+        // A pasted Creem checkout link (creem.io/checkout/…/ch_…) is one used-up session: every click should open a
+        // fresh checkout instead. /api/ links are plain anchors so Next never prefetches (and creates) a checkout.
+        /creem\.io\/checkout\//i.test(href) || href.startsWith("/api/") ? (
+          <a href={/creem\.io\/checkout\//i.test(href) ? "/api/checkout?option=lifetime" : href} rel="nofollow" className={wrap + " hover:underline"}>
+            {body}
+          </a>
+        ) : (
+          <Link href={href} className={wrap + " hover:underline"}>
+            {body}
+          </Link>
+        )
       ) : (
         <span className={wrap}>{body}</span>
       )}
