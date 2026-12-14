@@ -49,7 +49,7 @@
  },
  "material": {
   "url": "https://m3.material.io",
-  "at": "2026-12-04"
+  "at": "2026-12-14"
  },
  "chakra": {
   "url": "https://chakra-ui.com",
@@ -166,5 +166,33 @@
  "vercel-dark": {
   "url": "https://vercel.com",
   "at": "2026-12-11"
+ },
+ "carbon": {
+  "url": "https://carbondesignsystem.com",
+  "at": "2026-12-14"
+ },
+ "atlassian-design": {
+  "url": "https://atlassian.design",
+  "at": "2026-12-14"
+ },
+ "polaris": {
+  "url": "https://polaris.shopify.com",
+  "at": "2026-12-14"
+ },
+ "primer": {
+  "url": "https://primer.style",
+  "at": "2026-12-14"
+ },
+ "govuk-design": {
+  "url": "https://design-system.service.gov.uk",
+  "at": "2026-12-14"
+ },
+ "fluent2": {
+  "url": "https://fluent2.microsoft.design",
+  "at": "2026-12-14"
+ },
+ "spectrum": {
+  "url": "https://spectrum.adobe.com",
+  "at": "2026-12-14"
  }
 }

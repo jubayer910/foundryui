@@ -67,6 +67,14 @@ export const SITES = {
   // dark mode dashboard guide (the -dark suffix emulates prefers-color-scheme: dark)
   linear: "https://linear.app",
   "vercel-dark": "https://vercel.com",
+  // design system examples
+  carbon: "https://carbondesignsystem.com",
+  "atlassian-design": "https://atlassian.design",
+  polaris: "https://polaris.shopify.com",
+  primer: "https://primer.style",
+  "govuk-design": "https://design-system.service.gov.uk",
+  fluent2: "https://fluent2.microsoft.design",
+  spectrum: "https://spectrum.adobe.com",
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SITES);
@@ -97,7 +105,7 @@ for (const id of ids) {
       if ((s.position === "fixed" || s.position === "sticky") && /cookie|consent|gdpr/i.test((el.id || "") + " " + (el.className?.toString?.() || "") + " " + (el.textContent || "").slice(0, 300)) && el.getBoundingClientRect().top > 200) el.style.display = "none"; // hide, never remove: frameworks own these nodes
     }
     // common consent managers (OneTrust, Cookiebot, Osano): hide, don't accept
-    document.querySelectorAll("#onetrust-consent-sdk, #onetrust-banner-sdk, #CybotCookiebotDialog, .osano-cm-window").forEach((e) => (e.style.display = "none"));
+    document.querySelectorAll("#onetrust-consent-sdk, #onetrust-banner-sdk, #CybotCookiebotDialog, .osano-cm-window, .govuk-cookie-banner, [class*='cookie-banner'], [id*='cookie-banner']").forEach((e) => (e.style.display = "none"));
     // anything fixed at the bottom of the first screen that talks about cookies or consent
     for (const y of [880, 820, 760]) {
       let el = document.elementFromPoint(720, y), top = null;

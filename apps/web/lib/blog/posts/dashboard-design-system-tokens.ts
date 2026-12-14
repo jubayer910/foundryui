@@ -43,6 +43,7 @@ export const post: Post = {
       "Audit regularly. Ingot UI’s `audit_ui` flags hard-coded colours. See [MCP for UI components](/blog/mcp-server-ui-components-ai-agents).",
     ] },
     { t: "cta", h: "Start from finished tokens", x: "npx ingotui init writes the Loopo tokens and the theme bridge into your project in one step.", href: "/docs#tokens", label: "Read the docs" },
+    { t: "p", x: "Large public systems name their tokens the same way. Atlassian publishes its role tokens as their own package, and Carbon runs four themes from one set of names. We compare eight of them in [design system examples](/blog/design-system-examples)." },
     { t: "h2", x: "What about dark mode?" },
     { t: "p", x: "Role-based tokens make dark mode a second set of values for the same names, not a second set of components. That is how Ingot UI added dark mode: every system got a second set of token values, and no component changed. The values we picked, the contrast we measured and the hard-coded colours we had to hunt down are in our [dark mode dashboard design guide](/blog/dark-mode-dashboard-design)." },
   ],

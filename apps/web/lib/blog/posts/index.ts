@@ -1,4 +1,5 @@
 import type { Post } from "../types";
+import { post as dsExamples } from "./design-system-examples";
 import { post as uiKits } from "./best-dashboard-ui-kits";
 import { post as admin } from "./admin-dashboard-templates";
 import { post as shadcn } from "./shadcn-ui-alternatives";
@@ -42,4 +43,5 @@ import { post as claudeAdmin } from "./claude-admin-dashboard-template";
 import { post as darkMode } from "./dark-mode-dashboard-design";
 
 /** Display order for posts that share a date. */
-export const POSTS: Post[] = [darkMode, claudeAdmin, loginPage, aiKits, dashEx, sidebarEx, kpiEx, chartEx, mcpServers, headerEx, navEx, modalEx, dropdownEx, cardEx, uiKits, admin, shadcn, mcp, figma, aiDesign, saas, kpi, charts, tokens, shadcnDash, chartLibs, freeFigma, tailwindComps, untitledAlt, tables, modalDrawer, empty, claudeCode, cursorRules, agentDash, emailDash, bestPractices, analyticsDash, saasMetrics, securityDash, workflowUi];
+export const POSTS: Post[] = [
+  dsExamples, darkMode, claudeAdmin, loginPage, aiKits, dashEx, sidebarEx, kpiEx, chartEx, mcpServers, headerEx, navEx, modalEx, dropdownEx, cardEx, uiKits, admin, shadcn, mcp, figma, aiDesign, saas, kpi, charts, tokens, shadcnDash, chartLibs, freeFigma, tailwindComps, untitledAlt, tables, modalDrawer, empty, claudeCode, cursorRules, agentDash, emailDash, bestPractices, analyticsDash, saasMetrics, securityDash, workflowUi];
