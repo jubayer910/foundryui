@@ -23,15 +23,16 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "group inline-flex h-8 items-center gap-1.5 rounded-sm border border-input bg-card pl-2.5 pr-2 text-[13px] font-medium text-foreground transition-colors outline-none",
+        "group inline-flex h-8 items-center gap-1.5 rounded-sm border border-input bg-card pl-2.5 pr-2 text-[13px] font-medium text-foreground transition-colors outline-none motion-reduce:transition-none",
         "hover:bg-accent data-[state=open]:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
+        "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
         className,
       )}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <span data-slot="select-icon" className="text-muted-foreground transition-transform duration-150 group-data-[state=open]:rotate-180">
+        <span data-slot="select-icon" className="text-muted-foreground transition-transform duration-150 motion-reduce:transition-none group-data-[state=open]:rotate-180">
           <Icon name="chevron-down" size={14} />
         </span>
       </SelectPrimitive.Icon>
@@ -49,7 +50,7 @@ function SelectContent({ className, children, position = "popper", align = "cent
         sideOffset={sideOffset}
         className={cn(
           "relative z-50 min-w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-fu-overlay outline-none duration-150",
-          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]",
+          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] motion-reduce:animate-none",
           className,
         )}
         {...props}

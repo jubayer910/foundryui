@@ -40,7 +40,7 @@ function DropdownMenuContent({ className, align = "end", sideOffset = 6, ...prop
         sideOffset={sideOffset}
         className={cn(
           "z-50 min-w-48 origin-(--radix-dropdown-menu-content-transform-origin) rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-fu-overlay outline-none duration-150",
-          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97]",
+          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] motion-reduce:animate-none",
           className,
         )}
         {...props}

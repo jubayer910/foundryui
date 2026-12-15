@@ -42,7 +42,7 @@ function DataTable({ rows = DEFAULT_ROWS, className, ...props }: React.Component
           className="flex items-center justify-between border-b border-border bg-fu-sunken px-4 py-2 text-[13px]"
         >
           <span className="text-fu-body">{selected.length} selected</span>
-          <button type="button" className="font-medium text-fu-accent-text" onClick={() => setSelected([])}>
+          <button type="button" className="rounded-xs font-medium text-fu-accent-text outline-none focus-visible:outline-2 focus-visible:outline-ring" onClick={() => setSelected([])}>
             Clear
           </button>
         </div>
@@ -61,11 +61,11 @@ function DataTable({ rows = DEFAULT_ROWS, className, ...props }: React.Component
               <th className="py-2.5 pr-4 text-right font-medium" aria-sort={desc ? "descending" : "ascending"}>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 uppercase hover:text-foreground"
+                  className="inline-flex items-center gap-1 rounded-xs uppercase outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                   onClick={() => setDesc((d) => !d)}
                 >
                   Amount
-                  <Icon name="chevron-down" size={12} className={cn("transition-transform", !desc && "rotate-180")} />
+                  <Icon name="chevron-down" size={12} className={cn("transition-transform motion-reduce:transition-none", !desc && "rotate-180")} />
                 </button>
               </th>
               <th className="py-2.5 pr-4 font-medium">Status</th>
@@ -79,7 +79,7 @@ function DataTable({ rows = DEFAULT_ROWS, className, ...props }: React.Component
                   key={r.id}
                   data-slot="data-table-row"
                   data-state={on ? "selected" : undefined}
-                  className={cn("border-t border-border transition-colors hover:bg-fu-sunken", on && "bg-fu-accent-soft/50")}
+                  className={cn("border-t border-border transition-colors motion-reduce:transition-none hover:bg-fu-sunken", on && "bg-fu-accent-soft/50")}
                 >
                   <td className="py-3 pl-4">
                     <label data-slot="data-table-select" className="inline-flex cursor-pointer items-center text-sm">

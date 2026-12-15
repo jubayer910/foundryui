@@ -29,7 +29,7 @@ function TooltipContent({ className, sideOffset = 8, children, ...props }: React
         sideOffset={sideOffset}
         className={cn(
           "z-50 origin-(--radix-tooltip-content-transform-origin) rounded-sm border border-border bg-popover px-2.5 py-1.5 text-xs font-medium text-popover-foreground shadow-fu-overlay duration-150",
-          "animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+          "animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 motion-reduce:animate-none",
           className,
         )}
         {...props}

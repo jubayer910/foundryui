@@ -33,7 +33,7 @@ function TabsList({ className, children, ...props }: React.ComponentProps<typeof
       <span
         data-slot="tabs-indicator"
         aria-hidden="true"
-        className={cn("pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-foreground transition-[left,width] duration-200 ease-out", !bar && "opacity-0")}
+        className={cn("pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-foreground transition-[left,width] duration-200 ease-out motion-reduce:transition-none", !bar && "opacity-0")}
         style={bar ? { left: bar.left, width: bar.width } : undefined}
       />
     </TabsPrimitive.List>

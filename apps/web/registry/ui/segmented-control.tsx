@@ -41,7 +41,7 @@ function SegmentedControl({
       <span
         aria-hidden="true"
         data-slot="segmented-control-thumb"
-        className="absolute inset-y-0.5 left-0.5 rounded-[calc(var(--fu-radius-sm)-2px)] border border-border bg-card shadow-fu-card transition-transform duration-200 ease-out"
+        className="absolute inset-y-0.5 left-0.5 rounded-[calc(var(--fu-radius-sm)-2px)] border border-border bg-card shadow-fu-card transition-transform duration-200 ease-out motion-reduce:transition-none"
         style={{ width: `calc((100% - 4px) / ${options.length})`, transform: `translateX(${index * 100}%)` }}
       />
       {options.map((o) => (
@@ -49,7 +49,7 @@ function SegmentedControl({
           key={o}
           value={o}
           data-slot="segmented-control-item"
-          className="relative z-10 px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-fu-body data-[state=on]:text-foreground data-[state=on]:hover:text-foreground"
+          className="relative z-10 rounded-[calc(var(--fu-radius-sm)-2px)] px-3 text-[13px] font-medium text-muted-foreground outline-none transition-colors focus-visible:outline-2 focus-visible:outline-ring hover:text-fu-body data-[state=on]:text-foreground data-[state=on]:hover:text-foreground"
         >
           {o}
         </ToggleGroupPrimitive.Item>

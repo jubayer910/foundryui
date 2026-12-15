@@ -67,7 +67,7 @@ function SidebarNav({ groups = DEFAULT_GROUPS, brand = "Loopo", className, ...pr
                 onClick={() => setActive(it.label)}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "flex h-9 items-center gap-2.5 rounded-md border px-2.5 text-[13px] font-medium transition-colors",
+                  "flex h-9 items-center gap-2.5 rounded-md border px-2.5 text-[13px] font-medium outline-none transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-ring",
                   on ? "border-input bg-fu-selected text-foreground" : "border-transparent text-muted-foreground hover:bg-accent hover:text-fu-body",
                 )}
               >

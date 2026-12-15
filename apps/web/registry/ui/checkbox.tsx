@@ -11,7 +11,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer flex size-[18px] appearance-none shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-input bg-card transition-colors",
+        "peer flex size-[18px] appearance-none shrink-0 cursor-pointer items-center justify-center rounded-[5px] border border-input bg-card transition-colors motion-reduce:transition-none aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
         "data-[state=checked]:border-foreground data-[state=checked]:bg-foreground",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
         className,

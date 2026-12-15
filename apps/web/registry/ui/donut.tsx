@@ -42,7 +42,7 @@ function Donut({ data = DEFAULT, caption = "Total visits", className, ...props }
   const shown = active === null ? null : data[active];
   return (
     <div data-slot="donut" className={cn("flex w-full flex-wrap items-center gap-6", className)} {...props}>
-      <svg data-slot="donut-chart" viewBox="0 0 180 180" className="w-40 shrink-0" role="img" aria-label={caption}>
+      <svg data-slot="donut-chart" viewBox="0 0 180 180" className="w-40 shrink-0" role="group" aria-label={caption}>
         <circle cx="90" cy="90" r={R} fill="none" style={{ stroke: "var(--fu-track)" }} strokeWidth={T} />
         {arcs.map((a) => (
           <path
@@ -55,9 +55,14 @@ function Donut({ data = DEFAULT, caption = "Total visits", className, ...props }
             strokeWidth={active === a.i ? T + 4 : T}
             strokeLinecap="round"
             opacity={active === null || active === a.i ? 1 : 0.35}
-            className="cursor-pointer transition-[opacity,stroke-width] duration-150"
+            className="cursor-pointer outline-none transition-[opacity,stroke-width] duration-150 motion-reduce:transition-none"
+            tabIndex={0}
+            role="img"
+            aria-label={`${data[a.i].label}: ${data[a.i].value.toLocaleString()}`}
             onMouseEnter={() => setActive(a.i)}
             onMouseLeave={() => setActive(null)}
+            onFocus={() => setActive(a.i)}
+            onBlur={() => setActive(null)}
           />
         ))}
         <text x="90" y="86" textAnchor="middle" fontSize="22" fontWeight="500" style={{ fill: "var(--fu-ink)" }}>

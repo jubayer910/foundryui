@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Icon, type IconName } from "@/components/ui/icons";
 
 const iconButtonVariants = cva(
-  "relative inline-flex items-center justify-center rounded-sm border border-input bg-card text-fu-body transition-colors duration-150 hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+  "relative inline-flex items-center justify-center rounded-sm border border-input bg-card text-fu-body transition-colors duration-150 motion-reduce:transition-none hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   {
     variants: {
       size: {
