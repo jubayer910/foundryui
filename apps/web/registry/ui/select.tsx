@@ -25,7 +25,7 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
       className={cn(
         "group inline-flex h-8 items-center gap-1.5 rounded-sm border border-input bg-card pl-2.5 pr-2 text-[13px] font-medium text-foreground transition-colors outline-none motion-reduce:transition-none",
         "hover:bg-accent data-[state=open]:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
-        "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+        "aria-invalid:border-destructive",
         className,
       )}
       {...props}

@@ -14,7 +14,7 @@ function SearchField({
     <label
       data-slot="search-field"
       className={cn(
-        "flex h-9 w-full max-w-72 items-center gap-2 rounded-sm border border-input bg-card pl-2.5 pr-1.5 text-sm transition-[border-color] motion-reduce:transition-none focus-within:border-ring has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-[3px] has-[input[aria-invalid=true]]:ring-destructive/20",
+        "flex h-9 w-full max-w-72 items-center gap-2 rounded-sm border border-input bg-card pl-2.5 pr-1.5 text-sm transition-[border-color] motion-reduce:transition-none focus-within:border-ring has-[input[aria-invalid=true]]:border-destructive",
         className,
       )}
     >
