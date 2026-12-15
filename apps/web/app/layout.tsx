@@ -3,6 +3,7 @@ import { Inter, Geist_Mono } from "next/font/google";
 import { Rail, railCounts, railHubs, railSystems } from "@/components/site/rail";
 import { MobileBar } from "@/components/site/mobile-bar";
 import { SiteChrome } from "@/components/site/site-chrome";
+import { LifetimePopup } from "@/components/site/lifetime-popup";
 import { CustomCursor } from "@/components/site/cursor/custom-cursor";
 import { THEME_SCRIPT } from "@/components/site/theme-toggle";
 import { JsonLd, NUM_WORD, SITE, STATS, fmt, organizationLd, websiteLd } from "@/lib/seo";
@@ -43,7 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={[organizationLd(), websiteLd()]} />
         <CustomCursor />
         {/* Public chrome, GA and Clarity live in SiteChrome; /admin renders without them. */}
-        <SiteChrome rail={<Rail />} mobileBar={<MobileBar systems={railSystems} counts={railCounts} hubs={railHubs} />}>
+        <SiteChrome
+          rail={<Rail />}
+          mobileBar={<MobileBar systems={railSystems} counts={railCounts} hubs={railHubs} />}
+          offer={<LifetimePopup systems={railSystems.map((s) => ({ slug: s.slug, name: s.name }))} components={STATS.components} />}
+        >
           {children}
         </SiteChrome>
       </body>

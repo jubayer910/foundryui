@@ -19,7 +19,7 @@ export const isAdminPath = (p: string | null) => !!p && /^\/admin(\/|$)/.test(p)
  * and the cookie consent banner (which loads GA and Clarity after Accept). /admin is a separate backend and renders its children alone. Rail and MobileBar are server
  * components, so they come in as slots.
  */
-export function SiteChrome({ rail, mobileBar, children }: { rail: ReactNode; mobileBar: ReactNode; children: ReactNode }) {
+export function SiteChrome({ rail, mobileBar, offer, children }: { rail: ReactNode; mobileBar: ReactNode; offer?: ReactNode; children: ReactNode }) {
   const path = usePathname();
   const admin = isAdminPath(path);
   useEffect(() => {
@@ -51,6 +51,7 @@ export function SiteChrome({ rail, mobileBar, children }: { rail: ReactNode; mob
       <TrackBeacon />
       <CookieConsent />
       <ContentPatch />
+      {offer}
       <IlloPlay />
     </>
   );
