@@ -17,7 +17,9 @@ const isPx = (v) => typeof v === "number" || (typeof v === "string" && /^-?[\d.]
 // ---------- value → class helpers ----------
 const fmt = (n) => String(Math.round(n * 100) / 100);
 /** whole px unless the value is really fractional (scaled Figma files): then tenths, so repeated parts don't drift */
-const q = (n) => (Math.abs(n - Math.round(n)) <= 0.15 || process.env.ROUND_INT === "1" ? Math.round(n) : Math.round(n * 10) / 10);
+// PRECISION=2 keeps hundredths (17.53px): tenths drift ~1px across a long text line on 0.91-scaled files.
+const PREC = process.env.PRECISION === "1" ? 1 : 2;
+const q = (n) => (process.env.ROUND_INT === "1" || Math.abs(n - Math.round(n)) <= (PREC === 2 ? 0.02 : 0.15) ? Math.round(n) : Math.round(n * 10 ** PREC) / 10 ** PREC);
 /** spacing (padding, gap, margin, inset): nearest even px, written on Tailwind's 4px scale (p-3.5 = 14px) */
 const sp = (v, snap) => {
   let n = num(v);
