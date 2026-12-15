@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { join, dirname } from "node:path";
+import { basename, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { toTSX, setAbsStroke, setImageUrl } from "../convert.mjs";
 import { toCleanTSX } from "./clean.mjs";
@@ -84,8 +84,8 @@ await esbuild({
 });
 const sysCss = Object.entries(palettes).map(([sys, p]) => p.css.replace(`[data-system="${sys}"], :root`, `[data-system="${sys}"]`) + `[data-system="${sys}"] { --fu-font: "${SYSTEMS[sys] || "Geist"}", ui-sans-serif, system-ui, sans-serif; }\n`).join("\n");
 for (const [sys, p] of Object.entries(palettes)) writeFileSync(join(OUT, `tokens-${sys}.css`), p.css);
-writeFileSync(join(SBX, "clean-in.css"), `@import "tailwindcss";\n@import "${join(HERE, "../../../../apps/web/registry/tokens/theme.css")}";\n@import "${join(HERE, "../../../../apps/web/registry/tokens/loopo.css")}";\n@import "${join(HERE, "../../../../apps/web/registry/tokens/shadcn.css")}";\n${sysCss}\n@source "${OUT}";\n@source "${join(HERE, "../../../../apps/web/registry/ui")}";\nbody { -webkit-font-smoothing: antialiased; }\n`);
-execFileSync(join(SBX, "node_modules/.bin/tailwindcss"), ["-i", join(SBX, "clean-in.css"), "-o", join(WORK, "app.css")], { cwd: SBX, stdio: "pipe" });
+writeFileSync(join(SBX, "clean-in-" + basename(OUT) + ".css"), `@import "tailwindcss";\n@import "${join(HERE, "../../../../apps/web/registry/tokens/theme.css")}";\n@import "${join(HERE, "../../../../apps/web/registry/tokens/loopo.css")}";\n@import "${join(HERE, "../../../../apps/web/registry/tokens/shadcn.css")}";\n${sysCss}\n@source "${OUT}";\n@source "${join(HERE, "../../../../apps/web/registry/ui")}";\nbody { -webkit-font-smoothing: antialiased; }\n`);
+execFileSync(join(SBX, "node_modules/.bin/tailwindcss"), ["-i", join(SBX, "clean-in-" + basename(OUT) + ".css"), "-o", join(WORK, "app.css")], { cwd: SBX, stdio: "pipe" });
 
 // 3. render + score
 const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--font-render-hinting=none", "--allow-file-access-from-files"] });
@@ -109,7 +109,32 @@ async function score(ref, shot, diffOut) {
   let ink3 = 0; for (let i = 0; i < A3.data.length; i += 4) if (isInk(A3.data, i) || isInk(B3.data, i)) ink3++;
   if (diffOut) writeFileSync(diffOut, PNG.sync.write(diff));
   const r = (x) => Math.round(x * 1000) / 10;
-  return { score: r(1 - badSoft / Math.max(inkSoft, 1)), strict: r(1 - bad / Math.max(ink, 1)), layout: r(1 - bad3 / Math.max(ink3, 1)), ssim: ssim(ref, shot) };
+  return { score: r(1 - badSoft / Math.max(inkSoft, 1)), strict: r(1 - bad / Math.max(ink, 1)), layout: r(1 - bad3 / Math.max(ink3, 1)), ssim: ssim(ref, shot), ...tiles(ref, shot, diff) };
+}
+
+/** Small-region checks the whole-image scores average away (a 1,000px table hides a wrong-colour badge):
+ *  tile = worst 24px tile's pixel match over its ink; tileColor = largest shift of a tile's mean ink colour (RGB distance). */
+export function tiles(ref, shot, diff, T = 24) {
+  let worst = 1, worstColor = 0, at = null, atColor = null;
+  for (let ty = 0; ty < ref.height; ty += T) for (let tx = 0; tx < ref.width; tx += T) {
+    let ink = 0, bad = 0; const m = [0, 0, 0, 0, 0, 0];
+    for (let y = ty; y < Math.min(ty + T, ref.height); y++) for (let x = tx; x < Math.min(tx + T, ref.width); x++) {
+      const i = (y * ref.width + x) * 4;
+      // over white: transparent corners of the Figma PNG must not read as black ink
+      const ov = (d, c) => (d[i + c] * d[i + 3] + 255 * (255 - d[i + 3])) / 255;
+      const a = [ov(ref.data, 0), ov(ref.data, 1), ov(ref.data, 2)], b = [ov(shot.data, 0), ov(shot.data, 1), ov(shot.data, 2)];
+      if (!(a[0] + a[1] + a[2] < 750 || b[0] + b[1] + b[2] < 750)) continue;
+      ink++;
+      if (diff.data[i] === 255 && diff.data[i + 1] === 0 && diff.data[i + 2] === 0) bad++;
+      for (let c = 0; c < 3; c++) { m[c] += a[c]; m[c + 3] += b[c]; }
+    }
+    if (ink < 40) continue;
+    const match = 1 - bad / ink;
+    if (match < worst) { worst = match; at = [tx, ty]; }
+    const dist = Math.hypot(m[0] - m[3], m[1] - m[4], m[2] - m[5]) / ink;
+    if (dist > worstColor) { worstColor = dist; atColor = [tx, ty]; }
+  }
+  return { tile: Math.round(worst * 1000) / 10, tileAt: at, tileColor: Math.round(worstColor * 10) / 10, tileColorAt: atColor };
 }
 const results = [];
 for (const [i, j] of jobs.entries()) {
@@ -147,7 +172,7 @@ for (const [i, j] of jobs.entries()) {
   writeFileSync(join(j.d, "diff-vs-before.png"), PNG.sync.write(dd));
   res.changedPx = moved; res.changedPct = Math.round((moved / (ref.width * ref.height)) * 10000) / 100;
   results.push(res);
-  console.log(`${j.sys}/${j.name}: before ${res.before.score}/${res.before.strict}/${res.before.layout}  after ${res.after.score}/${res.after.strict}/${res.after.layout}  changed ${res.changedPct}%  lines ${res.lines.before}→${res.lines.after}`);
+  console.log(`${j.sys}/${j.name}: before ${res.before.score}/${res.before.strict}/${res.before.layout} tile ${res.before.tile}/${res.before.tileColor}  after ${res.after.score}/${res.after.strict}/${res.after.layout} tile ${res.after.tile}/${res.after.tileColor}  changed ${res.changedPct}%  lines ${res.lines.before}→${res.lines.after}`);
 }
 await browser.close();
 if (errors.length) console.log("page errors:", [...new Set(errors)].slice(0, 5).join(" | "));

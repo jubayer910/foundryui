@@ -166,7 +166,7 @@ function sig(el) {
   return JSON.stringify([el.tag, el.icon ? el.icon.name + el.icon.style : "", el.svg ? el.svg.length : 0, cls, (el.kids || []).map(sig)]);
 }
 /** structure only (tags, icon names, kid counts): equal shapes may still differ in classes (tones) */
-function shape(el) { return JSON.stringify([el.tag, el.icon ? "icon:" + el.icon.style : "", el.svg ? el.svg.replace(/#[0-9a-fA-F]{6}\b/g, "#") : 0, el.text !== undefined, (el.kids || []).map(shape)]); }
+function shape(el) { return JSON.stringify([el.tag, el._meter ? "meter" + el._meter.total : "", el.icon ? "icon:" + el.icon.style : "", el.svg ? el.svg.replace(/#[0-9a-fA-F]{6}\b/g, "#") : 0, el.text !== undefined, (el.kids || []).map(shape)]); }
 
 function annotate(el, color, opts, ctx = { root: true }) {
   // which row child fills the leftover space (fluid inside): the widest fixed-width child of a fixed-width row
@@ -204,6 +204,24 @@ function markTables(el) {
 }
 
 /** repeated siblings (lists and table bodies): same shape; classes may differ only where a text picks a tone */
+/** meters and bar runs: >= 8 identical text-less parts, the first `filled` styled `on`, the rest `off` */
+function markMeters(el) {
+  const parts = el.kids || [];
+  if (parts.length >= 8 && parts.every((k) => k.text === undefined && !k.icon && !k.svg && !(k.kids || []).length && k.tag === parts[0].tag && k.st.position !== "absolute")) {
+    const common = parts[0].cls.filter((c) => parts.every((k) => k.cls.includes(c)));
+    const extra = parts.map((k) => k.cls.filter((c) => !common.includes(c)).join(" "));
+    const kinds = [...new Set(extra)];
+    const n = extra.findIndex((x) => x !== extra[0]);
+    if (kinds.length === 1 || (kinds.length === 2 && n > 0 && extra.slice(n).every((x) => x === extra[n]))) {
+      el._meter = { total: parts.length, tag: parts[0].tag || "div", common, on: extra[0], off: kinds.length === 1 ? null : extra[n], filled: kinds.length === 1 ? parts.length : n };
+      el._meterParts = parts;
+      el.kids = [];
+      return;
+    }
+  }
+  for (const k of parts) markMeters(k);
+}
+
 function findRepeats(el, color) {
   const fk = flowKids(el);
   const body = el.table ? fk.filter((r) => r !== el.tableHeader) : fk;
@@ -214,6 +232,7 @@ function findRepeats(el, color) {
     const rows = body.map((r) => flat(r));
     // inside a repeated row a text's measured min-width is per-row noise: the text sizes itself
     const savedCls = rows.map((r) => r.map((n) => n.cls));
+    let ok = true;
     for (const r of rows) for (const n of r) if (n.text !== undefined) n.cls = n.cls.filter((c) => !/^min-w-/.test(c));
     // drawings that change only their one colour per row (status dots): fill with currentColor, colour as a class
     const hexes = (svg) => [...new Set((svg.match(/#[0-9a-fA-F]{6}\b/g) || []).map((h) => h.toLowerCase()))];
@@ -226,7 +245,6 @@ function findRepeats(el, color) {
     const styleKey = (n) => JSON.stringify(n.cls.filter((c) => !(n.text !== undefined && /^(w-|min-w-)/.test(c))));
     const varying = rows[0].map((_, i) => rows.some((r) => styleKey(r[i]) !== styleKey(rows[0][i])));
     const tones = [];
-    let ok = true;
     // icons that change per row become an `icon` field (one lookup of icon components)
     const iconVary = rows[0].map((n, i) => n.icon && rows.some((r) => r[i].icon.name !== n.icon.name)).map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
     if (iconVary.length > 1) ok = false;
@@ -256,9 +274,28 @@ function findRepeats(el, color) {
       const sel = by === "text" && rows.length >= 3 && kinds.length === 2 && kinds.some((k) => counts[k] === 1) ? extras.findIndex((x) => counts[x] === 1) : -1;
       tones.push({ i, keyIdx, common, map, by, sel, on: sel >= 0 ? extras[sel] : null, off: sel >= 0 ? extras.find((x) => counts[x] > 1) : null });
     });
+    // meters inside rows: the fill count becomes a number field, a colour that changes per row a lookup by the row's first text
+    const meters = [];
+    rows[0].forEach((node, i) => {
+      if (!node._meter) return;
+      const ms = rows.map((r) => r[i]._meter);
+      if (ms.some((m) => !m || m.total !== node._meter.total)) { ok = false; return; }
+      // a fully filled meter has no "off" part, so compare on what every row's parts share
+      const split = (x) => (x ? x.split(" ").filter(Boolean) : []);
+      const fullOn = ms.map((m) => [...m.common, ...split(m.on)]), fullOff = ms.map((m) => (m.off ? [...m.common, ...split(m.off)] : null));
+      const shared = fullOn[0].filter((c) => ms.every((_, ri) => fullOn[ri].includes(c) && (!fullOff[ri] || fullOff[ri].includes(c))));
+      const rest = (l) => (l ? l.filter((c) => !shared.includes(c)).join(" ") : null);
+      const off0 = rest(fullOff.find(Boolean)) ?? "";
+      const keyIdx = rows[0].indexOf(texts(rows[0][0])[0]);
+      if (keyIdx < 0) { ok = false; return; }
+      const onMap = {}, offMap = {};
+      for (const [ri, r] of rows.entries()) { const k = r[keyIdx].text; onMap[k] = rest(fullOn[ri]); offMap[k] = rest(fullOff[ri]) ?? off0; }
+      node._meterShared = shared;
+      meters.push({ i, keyIdx, onMap, offMap, onSame: new Set(Object.values(onMap)).size === 1, offSame: new Set(Object.values(offMap)).size === 1 });
+    });
     const sels = new Set(tones.filter((t) => t.sel >= 0).map((t) => t.sel));
     if (sels.size > 1) for (const t of tones) t.sel = -1;
-    if (ok && tones.length <= 6) { el.repeat = { body, rows, tones, iconVary }; for (const k of body) k.repeated = true; }
+    if (ok && tones.length <= 6) { el.repeat = { body, rows, tones, iconVary, meters }; for (const k of body) k.repeated = true; }
     else rows.forEach((r, ri) => r.forEach((n, ni) => { n.cls = savedCls[ri][ni]; delete n._svgCurrent; }));
   }
   for (const k of el.kids || []) findRepeats(k, color);
@@ -276,11 +313,14 @@ function markSemantics(el, parent = null) {
 }
 
 // ---------- data ----------
-const GENERIC = /^(text|label|title|frame|group|rectangle|value|content|line|row|cell|item|container|wrapper|div|auto layout)\s*\d*$/i;
+const GENERIC = /^(text|label|title|frame|group|rectangle|value|content|line|row|cell|item|container|wrapper|div|auto layout|head|header|heading|th|td)\s*\d*$/i;
 function keyFor(t, used) {
   const v = (t.text || "").trim();
   let k;
-  if (/^[+\-−]?\d[\d,.]*%$/.test(v)) k = "change";
+  if (/^[+\-−]?\d[\d,.]*%$/.test(v)) k = /^[+\-−]/.test(v) ? "change" : "share";
+  else if (/^([A-Z]{1,3}|[·•.]{2,3})$/.test(v)) k = "code";
+  else if (/^\d{1,3}(,\d{3})*(\.\d+)?$/.test(v)) k = "count";
+  else if (/^[—–-]$/.test(v)) k = "value";
   else if (/^[+\-−]?[$€£¥]\s?\d/.test(v) || /^\d[\d,.]*\s?(USD|EUR|k|K|M)$/.test(v)) k = "amount";
   else if (/^\d{1,2}:\d{2}/.test(v) || /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+\d{1,2}\b/i.test(v) || /\b\d+\s?(min|h|d|hours?|days?)\s+ago\b/i.test(v)) k = "date";
   else if (t.name && t.name.trim() !== v && !GENERIC.test(t.name.trim())) k = camel(t.name.replace(/[^A-Za-z0-9 ]+/g, " "));
@@ -307,6 +347,7 @@ export function toCleanTSX(tree, meta, opts) {
   const el = build(tree);
   annotate(el, color, opts);
   markTables(el);
+  markMeters(el);
   findRepeats(el, color);
   markSemantics(el);
   const name = componentName(meta.name);
@@ -357,26 +398,22 @@ export function toCleanTSX(tree, meta, opts) {
     if (asCoreButton(e)) { ui.add("Button"); tag = "Button"; attrs.length = 0; }
     const open = `${pad}<${tag}${attrs.join("")}${clsAttr(cls)}`;
     if (e.text !== undefined) return `${open}>${textOf(e)}</${tag}>`;
-    if (!(e.kids || []).length) return `${open} />`;
+    if (!(e.kids || []).length && !e._meter) return `${open} />`;
     let inner;
-    // meters and bar runs: many identical text-less parts, the first `n` styled one way and the rest another
-    const parts = e.kids || [];
-    if (bind === bindSingle && !e.repeat && parts.length >= 8 && parts.every((k) => k.text === undefined && !k.icon && !k.svg && !(k.kids || []).length && k.tag === parts[0].tag)) {
-      const common = parts[0].cls.filter((c) => parts.every((k) => k.cls.includes(c)));
-      const extra = parts.map((k) => k.cls.filter((c) => !common.includes(c)).join(" "));
-      const kinds = [...new Set(extra)];
-      const n = extra.findIndex((x) => x !== extra[0]);
-      const prefix = kinds.length === 2 && n > 0 && extra.slice(n).every((x) => x === extra[n]);
-      if (kinds.length === 1 || prefix) {
+    // meters and bar runs (markMeters): Array.from with the fill count in data
+    if (e._meter) {
+      const m = e._meter;
+      let clsExpr;
+      if (e._rowMeter) clsExpr = `cn(${JSON.stringify((e._meterShared || m.common).join(" "))}, i < ${e._rowMeter.field} ? ${e._rowMeter.on} : ${e._rowMeter.off})`;
+      else if (!m.off) clsExpr = JSON.stringify([...m.common, ...m.on.split(" ")].filter(Boolean).join(" "));
+      else {
         let k0 = camel(String(e.name || "meter").replace(/[^A-Za-z ]+/g, " ")) || "meter", k = k0, c = 2;
         while (single[k] !== undefined) k = k0 + c++;
-        const total = parts.length, filled = kinds.length === 1 ? total : n;
-        if (kinds.length === 2) { single[k] = filled; numeric.add(k); }
-        const t = parts[0].tag || "div";
-        const clsExpr = kinds.length === 1 ? JSON.stringify([...common, ...kinds[0].split(" ")].filter(Boolean).join(" ")) : `cn(${JSON.stringify(common.join(" "))}, i < d.${k} ? ${JSON.stringify(extra[0])} : ${JSON.stringify(extra[n])})`;
-        inner = `${pad}  {Array.from({ length: ${total} }, (_, i) => (\n${pad}    <${t} key={i} className={${clsExpr}} />\n${pad}  ))}`;
-        return `${open}>\n${inner}\n${pad}</${tag}>`;
+        single[k] = m.filled; numeric.add(k);
+        clsExpr = `cn(${JSON.stringify(m.common.join(" "))}, i < d.${k} ? ${JSON.stringify(m.on)} : ${JSON.stringify(m.off)})`;
       }
+      clsExpr = clsExpr.replace(/\bi < /, "j < ");
+      return `${open}>\n${pad}  {Array.from({ length: ${m.total} }, (_, j) => (\n${pad}    <${m.tag} key={j} className={${clsExpr}} />\n${pad}  ))}\n${pad}</${tag}>`;
     }
     if (e.repeat) {
       const { body, rows, tones } = e.repeat;
@@ -399,8 +436,26 @@ export function toCleanTSX(tree, meta, opts) {
         rows.forEach((r, ri) => { data[ri].icon = r[ii].icon.name; rowIcons.set(r[ii].icon.name, iconComp(r[ii].icon)); });
         rows[0][ii]._rowIcon = `${v0}.icon`;
       }
-      const itemType = pascal(name) + (e.table ? "Row" : "Item");
-      arrays.push({ key: ak, type: itemType, fields: keys, data });
+      const numericFields = new Set();
+      for (const [mi, m] of (e.repeat.meters || []).entries()) {
+        const f = mi ? "filled" + (mi + 1) : "filled";
+        keys.push(f); numericFields.add(f);
+        rows.forEach((r, ri) => { data[ri][f] = r[m.i]._meter.filled; });
+        const node = rows[0][m.i], kf = keys[T.indexOf(rows[0][m.keyIdx])];
+        const look = (map, same, what) => {
+          if (same) return JSON.stringify(Object.values(map)[0]);
+          let c = camel(String(node.name || "meter").replace(/[^A-Za-z ]+/g, " ")) + what + "Tone", c0 = c, k3 = 2;
+          while ((opts._toneNames ||= new Set()).has(c)) c = c0 + k3++;
+          opts._toneNames.add(c);
+          (opts._tones ||= []).push({ const: c, map });
+          return `${c}[${v0}.${kf}]`;
+        };
+        node._rowMeter = { field: `${v0}.${f}`, on: look(m.onMap, m.onSame, "On"), off: look(m.offMap, m.offSame, "Off") };
+      }
+      let itemType = pascal(name) + (e.table ? "Row" : "Item");
+      // a second list in the same component gets its own type, named after its array
+      if (arrays.some((x) => x.type === itemType)) itemType = pascal(name) + pascal(ak) + (e.table ? "Row" : "Item");
+      arrays.push({ key: ak, type: itemType, fields: keys, data, numericFields });
       const toneDefs = tones.map((tn) => ({ ...tn, field: keys[T.indexOf(rows[0][tn.keyIdx])], node: rows[0][tn.i] }));
       const tmpl = body[0];
       const tflat = flat(tmpl);
@@ -422,7 +477,7 @@ export function toCleanTSX(tree, meta, opts) {
         td.const = constName;
         const v1 = e.table ? "row" : "item";
         const expr = td.by === "icon" ? `${v1}.icon` : td.by === "sign" ? `${v1}.${td.field}.charAt(0)` : `${v1}.${td.field}`;
-        if (td.by === "icon") td.const = constName.replace(/^\w+Tone$/, camel(td.node.name || "tile") + "Tone");
+        if (td.by === "icon") td.const = constName.replace(/^\w+Tone$/, (camel(String(td.node.name || "tile").replace(/[^A-Za-z ]+/g, " ")) || "tile") + "Tone");
         td.node.cls = [...td.common, `\${${td.const}[${expr}]}`];
       }
       const v = e.table ? "row" : "item";
@@ -463,7 +518,7 @@ export function toCleanTSX(tree, meta, opts) {
   lines.push(`import * as React from "react";`, ``, `import { cn } from "@/lib/utils";`);
   for (const c of [...ui].sort()) lines.push(`import { ${c} } from "@/components/ui/${c.toLowerCase()}";`);
   lines.push("");
-  for (const a of arrays) lines.push(`export type ${a.type} = { ${a.fields.map((f) => `${f}: string`).join("; ")} };`);
+  for (const a of arrays) lines.push(`export type ${a.type} = { ${a.fields.map((f) => `${f}: ${a.numericFields?.has(f) ? "number" : "string"}`).join("; ")} };`);
   lines.push(`export type ${Data} = {`);
   for (const k of Object.keys(single)) lines.push(numeric.has(k) ? `  /** filled parts of the meter, out of its total */\n  ${k}: number;` : `  ${k}: string;`);
   for (const a of arrays) lines.push(`  ${a.key}: ${a.type}[];`);
@@ -480,15 +535,20 @@ export function toCleanTSX(tree, meta, opts) {
   for (const [k, v] of selected) lines.push(`  ${k}: ${v},`);
   lines.push(`};`, ``);
   const seenTone = new Set();
+  let bodyOut = body;
   for (const td of opts._tones) {
     if (!td.const || seenTone.has(td.const)) continue; seenTone.add(td.const);
+    const counts = {}; for (const v of Object.values(td.map)) counts[v] = (counts[v] || 0) + 1;
+    const [top, nTop] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    const fallback = nTop >= 2 && nTop > Object.keys(td.map).length / 2 ? top : null;
     lines.push(`const ${td.const}: Record<string, string> = {`);
-    for (const [k, v] of Object.entries(td.map)) lines.push(`  ${JSON.stringify(k)}: "${v}",`);
+    for (const [k, v] of Object.entries(td.map)) if (v !== fallback) lines.push(`  ${JSON.stringify(k)}: "${v}",`);
     lines.push(`};`, ``);
+    if (fallback !== null) bodyOut = bodyOut.replace(new RegExp(`\\b${td.const}\\[([^\\]]*)\\]`, "g"), (m) => `(${m} ?? "${fallback}")`);
   }
   const el0 = tag0 === "Button" ? "button" : tag0;
   lines.push(`export function ${name}({ data, className, ...props }: { data?: Partial<${Data}> } & React.ComponentProps<"${el0}">) {`);
-  lines.push(`  const d = { ...${dflt}, ...data };`, `  return (`, body, `  );`, `}`);
+  lines.push(`  const d = { ...${dflt}, ...data };`, `  return (`, bodyOut, `  );`, `}`);
   if (rowIcons.size) {
     lines.push("", `const rowIcons: Record<string, React.ComponentType<React.ComponentProps<"svg">>> = {`);
     for (const [n, C] of rowIcons) lines.push(`  ${JSON.stringify(n)}: ${C},`);
