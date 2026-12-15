@@ -1,0 +1,497 @@
+{
+ "opts": {
+  "merge": 0.01,
+  "compose": true,
+  "snap": false,
+  "dropTextMinWidth": false
+ },
+ "palettes": {
+  "loopo": {
+   "colours": 158,
+   "tokens": 93,
+   "coverage": 98.8
+  },
+  "montra": {
+   "colours": 199,
+   "tokens": 127,
+   "coverage": 98.8
+  },
+  "abotix": {
+   "colours": 156,
+   "tokens": 93,
+   "coverage": 98
+  }
+ },
+ "results": [
+  {
+   "sys": "loopo",
+   "slug": "loopo-button-primary-19055814",
+   "name": "Button Primary",
+   "size": [
+    131,
+    59
+   ],
+   "stats": {
+    "token": 5,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 1,
+    "ui": [],
+    "tables": 0
+   },
+   "lines": {
+    "before": 24,
+    "after": 34
+   },
+   "bytes": {
+    "before": 1917,
+    "after": 1622
+   },
+   "before": {
+    "score": 100,
+    "strict": 95.5,
+    "layout": 100,
+    "ssim": 0.8711
+   },
+   "beforeBox": [
+    112.8,
+    39.39
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 95.5,
+    "layout": 99.8,
+    "ssim": 0.9018
+   },
+   "afterBox": [
+    113,
+    39
+   ],
+   "changedPx": 364,
+   "changedPct": 4.71
+  },
+  {
+   "sys": "loopo",
+   "slug": "loopo-input-18744414",
+   "name": "Input",
+   "size": [
+    656,
+    55
+   ],
+   "stats": {
+    "token": 8,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 1,
+    "ui": [],
+    "tables": 0
+   },
+   "lines": {
+    "before": 28,
+    "after": 38
+   },
+   "bytes": {
+    "before": 2385,
+    "after": 1741
+   },
+   "before": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "ssim": 0.8839
+   },
+   "beforeBox": [
+    655.19,
+    54.8
+   ],
+   "after": {
+    "score": 99.7,
+    "strict": 95.6,
+    "layout": 100,
+    "ssim": 0.6947
+   },
+   "afterBox": [
+    655,
+    55
+   ],
+   "changedPx": 208,
+   "changedPct": 0.58
+  },
+  {
+   "sys": "loopo",
+   "slug": "loopo-locations-18846052",
+   "name": "Locations",
+   "size": [
+    569,
+    261
+   ],
+   "stats": {
+    "token": 352,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 29,
+    "ui": [],
+    "tables": 1
+   },
+   "lines": {
+    "before": 305,
+    "after": 169
+   },
+   "bytes": {
+    "before": 46088,
+    "after": 9638
+   },
+   "before": {
+    "score": 61.9,
+    "strict": 73.1,
+    "layout": 59.6,
+    "ssim": 0.5601
+   },
+   "beforeBox": [
+    614.59,
+    306.69
+   ],
+   "after": {
+    "score": 96.6,
+    "strict": 81.2,
+    "layout": 97.1,
+    "ssim": 0.5109
+   },
+   "afterBox": [
+    569,
+    261
+   ],
+   "changedPx": 13331,
+   "changedPct": 8.98
+  },
+  {
+   "sys": "loopo",
+   "slug": "loopo-toast-18953120",
+   "name": "Toast",
+   "size": [
+    338,
+    88
+   ],
+   "stats": {
+    "token": 6,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 1,
+    "ui": [],
+    "tables": 0
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   },
+   "bytes": {
+    "before": 1855,
+    "after": 1629
+   },
+   "before": {
+    "score": 100,
+    "strict": 97,
+    "layout": 100,
+    "ssim": 0.9262
+   },
+   "beforeBox": [
+    293.39,
+    44.09
+   ],
+   "after": {
+    "score": 98.1,
+    "strict": 93.4,
+    "layout": 99,
+    "ssim": 0.8343
+   },
+   "afterBox": [
+    293,
+    44
+   ],
+   "changedPx": 844,
+   "changedPct": 2.84
+  },
+  {
+   "sys": "montra",
+   "slug": "montra-money-in-kpi-3819890",
+   "name": "Money In KPI",
+   "size": [
+    256,
+    123
+   ],
+   "stats": {
+    "token": 14,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 4,
+    "ui": [],
+    "tables": 0
+   },
+   "lines": {
+    "before": 36,
+    "after": 52
+   },
+   "bytes": {
+    "before": 4910,
+    "after": 3947
+   },
+   "before": {
+    "score": 100,
+    "strict": 96,
+    "layout": 100,
+    "ssim": 0.9316
+   },
+   "beforeBox": [
+    251.69,
+    118.8
+   ],
+   "after": {
+    "score": 100,
+    "strict": 92.5,
+    "layout": 100,
+    "ssim": 0.9072
+   },
+   "afterBox": [
+    252,
+    119
+   ],
+   "changedPx": 475,
+   "changedPct": 1.51
+  },
+  {
+   "sys": "montra",
+   "slug": "montra-all-transactions-card-3820250",
+   "name": "All Transactions card",
+   "size": [
+    1054,
+    309
+   ],
+   "stats": {
+    "token": 103,
+    "literal": 3,
+    "arrays": 2,
+    "fields": 3,
+    "ui": [],
+    "tables": 1
+   },
+   "lines": {
+    "before": 232,
+    "after": 231
+   },
+   "bytes": {
+    "before": 37019,
+    "after": 15252
+   },
+   "before": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "ssim": 0.9263
+   },
+   "beforeBox": [
+    1053.69,
+    309
+   ],
+   "after": {
+    "score": 99.3,
+    "strict": 96.5,
+    "layout": 99.1,
+    "ssim": 0.9133
+   },
+   "afterBox": [
+    1054,
+    309
+   ],
+   "changedPx": 6149,
+   "changedPct": 1.89
+  },
+  {
+   "sys": "montra",
+   "slug": "montra-tabs-row-3822206",
+   "name": "Tabs row",
+   "size": [
+    346,
+    41
+   ],
+   "stats": {
+    "token": 10,
+    "literal": 1,
+    "arrays": 0,
+    "fields": 5,
+    "ui": [],
+    "tables": 0
+   },
+   "lines": {
+    "before": 27,
+    "after": 47
+   },
+   "bytes": {
+    "before": 3213,
+    "after": 2493
+   },
+   "before": {
+    "score": 100,
+    "strict": 99.6,
+    "layout": 100,
+    "ssim": 0.8827
+   },
+   "beforeBox": [
+    345.45,
+    40.2
+   ],
+   "after": {
+    "score": 100,
+    "strict": 97.2,
+    "layout": 100,
+    "ssim": 0.7871
+   },
+   "afterBox": [
+    345,
+    40
+   ],
+   "changedPx": 263,
+   "changedPct": 1.85
+  },
+  {
+   "sys": "abotix",
+   "slug": "abotix-policy-table-822139",
+   "name": "Policy table",
+   "size": [
+    1042,
+    369
+   ],
+   "stats": {
+    "token": 111,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 49,
+    "ui": [],
+    "tables": 1
+   },
+   "lines": {
+    "before": 260,
+    "after": 370
+   },
+   "bytes": {
+    "before": 74987,
+    "after": 61647
+   },
+   "before": {
+    "score": 97,
+    "strict": 83.5,
+    "layout": 97.5,
+    "ssim": 0.6899
+   },
+   "beforeBox": [
+    1076,
+    402
+   ],
+   "after": {
+    "score": 100,
+    "strict": 98.2,
+    "layout": 100,
+    "ssim": 0.88
+   },
+   "afterBox": [
+    1042,
+    368
+   ],
+   "changedPx": 13342,
+   "changedPct": 3.47
+  },
+  {
+   "sys": "abotix",
+   "slug": "abotix-notification-816161",
+   "name": "Notification",
+   "size": [
+    378,
+    58
+   ],
+   "stats": {
+    "token": 8,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 3,
+    "ui": [],
+    "tables": 0
+   },
+   "lines": {
+    "before": 31,
+    "after": 45
+   },
+   "bytes": {
+    "before": 3218,
+    "after": 2492
+   },
+   "before": {
+    "score": 100,
+    "strict": 99.8,
+    "layout": 100,
+    "ssim": 0.963
+   },
+   "beforeBox": [
+    378,
+    58
+   ],
+   "after": {
+    "score": 100,
+    "strict": 99.8,
+    "layout": 100,
+    "ssim": 0.963
+   },
+   "afterBox": [
+    378,
+    58
+   ],
+   "changedPx": 0,
+   "changedPct": 0
+  },
+  {
+   "sys": "abotix",
+   "slug": "abotix-footer-modal-815633",
+   "name": "Footer modal",
+   "size": [
+    518,
+    63
+   ],
+   "stats": {
+    "token": 13,
+    "literal": 0,
+    "arrays": 0,
+    "fields": 3,
+    "ui": [],
+    "tables": 0
+   },
+   "lines": {
+    "before": 36,
+    "after": 64
+   },
+   "bytes": {
+    "before": 4274,
+    "after": 3664
+   },
+   "before": {
+    "score": 100,
+    "strict": 98.1,
+    "layout": 100,
+    "ssim": 0.9814
+   },
+   "beforeBox": [
+    518,
+    63
+   ],
+   "after": {
+    "score": 100,
+    "strict": 96.9,
+    "layout": 100,
+    "ssim": 0.9717
+   },
+   "afterBox": [
+    518,
+    63
+   ],
+   "changedPx": 255,
+   "changedPct": 0.78
+  }
+ ]
+}
