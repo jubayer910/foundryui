@@ -1,19 +1,20 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-state",
-  "type": "registry:component",
+  "type": "registry:ui",
   "title": "Empty state",
   "description": "Empty state with icon tile, title, description and one primary action.",
   "dependencies": [],
   "registryDependencies": [
+    "https://ingotui.com/r/utils.json",
+    "https://ingotui.com/r/tokens.json",
     "https://ingotui.com/r/icons.json"
   ],
   "files": [
     {
-      "path": "registry/ingot/components/empty-state.tsx",
-      "type": "registry:component",
-      "target": "components/ingot/empty-state.tsx",
-      "content": "import type { ReactNode } from \"react\";\nimport { Icon, type IconName } from \"./icons\";\n\nexport interface EmptyStateProps {\n  icon?: IconName;\n  title: string;\n  description: string;\n  action?: ReactNode;\n}\n\n/** Empty state: duo-tone icon tile, one-line title, helpful description, one primary action. */\nexport function EmptyState({ icon = \"folder\", title, description, action }: EmptyStateProps) {\n  return (\n    <div className=\"flex w-full flex-col items-center rounded-fu-lg border border-dashed border-fu-line-strong bg-fu-sunken px-6 py-10 text-center\">\n      <span className=\"relative mb-4 flex size-12 items-center justify-center rounded-fu-md border border-fu-line bg-fu-surface text-fu-ink shadow-fu-card\">\n        <Icon name={icon} size={22} />\n      </span>\n      <h3 className=\"text-[15px] font-medium tracking-[-0.01em] text-fu-ink\">{title}</h3>\n      <p className=\"mt-1 max-w-72 text-[13px] leading-relaxed text-fu-muted\">{description}</p>\n      {action && <div className=\"mt-5\">{action}</div>}\n    </div>\n  );\n}\n"
+      "path": "registry/ingot/ui/empty-state.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Icon, type IconName } from \"@/components/ui/icons\";\n\n// Empty state: duo-tone icon tile, one-line title, helpful description, one primary action.\nfunction EmptyState({\n  icon = \"folder\",\n  title,\n  description,\n  action,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  icon?: IconName;\n  title: string;\n  description: string;\n  action?: React.ReactNode;\n}) {\n  return (\n    <div\n      data-slot=\"empty-state\"\n      className={cn(\n        \"flex w-full flex-col items-center rounded-lg border border-dashed border-input bg-fu-sunken px-6 py-10 text-center\",\n        className,\n      )}\n      {...props}\n    >\n      <span\n        data-slot=\"empty-state-icon\"\n        className=\"relative mb-4 flex size-12 items-center justify-center rounded-md border border-border bg-card text-foreground shadow-fu-card\"\n      >\n        <Icon name={icon} size={22} />\n      </span>\n      <h3 data-slot=\"empty-state-title\" className=\"text-[15px] font-medium tracking-[-0.01em] text-foreground\">\n        {title}\n      </h3>\n      <p data-slot=\"empty-state-description\" className=\"mt-1 max-w-72 text-[13px] leading-relaxed text-muted-foreground\">\n        {description}\n      </p>\n      {action && (\n        <div data-slot=\"empty-state-action\" className=\"mt-5\">\n          {action}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport { EmptyState };\n"
     }
   ],
   "meta": {

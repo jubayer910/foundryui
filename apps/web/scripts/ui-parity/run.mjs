@@ -85,7 +85,12 @@ for (const [id, o] of Object.entries(overlays)) {
     await page.evaluate(() => document.fonts.ready);
     if (o.hover) await page.hover("#" + o.open); else await page.click("#" + o.open);
     await new Promise((r) => setTimeout(r, o.wait || 700));
-    shots[m] = await page.screenshot({ path: join(OUT, m + ".png"), clip: o.clip || { x: 0, y: 0, width: 800, height: 600 } });
+    // full-viewport capture, cropped here: a clipped capture can resize the viewport, which drops hover and closes Radix Select
+    const c = o.clip || { x: 0, y: 0, width: 800, height: 600 }, full = PNG.sync.read(Buffer.from(await page.screenshot()));
+    const crop = new PNG({ width: c.width * 2, height: c.height * 2 });
+    PNG.bitblt(full, crop, c.x * 2, c.y * 2, c.width * 2, c.height * 2, 0, 0);
+    shots[m] = PNG.sync.write(crop);
+    writeFileSync(join(OUT, m + ".png"), shots[m]);
   }
   res[id] = diffPair(Buffer.from(shots[id + "-old"]), Buffer.from(shots[id + "-new"]), id);
 }

@@ -26,14 +26,14 @@
     },
     {
       "name": "icons",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Ingot Icons",
       "description": "Original 24px line icons on a keyline grid: 1.5px stroke, round caps, badge zone with a 1.5px gap.",
       "category": "foundations"
     },
     {
       "name": "chart-kit",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Chart kit",
       "description": "Shared bar finish (gradient, inside stroke, highlight, hatch), grid lines, tooltip card and seeded data.",
       "category": "foundations"
@@ -47,7 +47,7 @@
     },
     {
       "name": "icon-button",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Icon button",
       "description": "Square icon button with an optional notification indicator.",
       "category": "primitives"
@@ -61,7 +61,7 @@
     },
     {
       "name": "delta-chip",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Delta chip",
       "description": "Soft trend pill with a filled triangle for KPI changes.",
       "category": "primitives"
@@ -75,21 +75,21 @@
     },
     {
       "name": "search-field",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Search field",
       "description": "Top-bar search with icon and keyboard shortcut hint.",
       "category": "primitives"
     },
     {
       "name": "select",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Select",
-      "description": "Accessible select built on Base UI with animated popup and check indicator.",
+      "description": "shadcn-style select on Radix (Select, SelectTrigger, SelectValue, SelectContent, SelectItem…) with animated popup and check indicator.",
       "category": "primitives"
     },
     {
       "name": "segmented-control",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Segmented control",
       "description": "Sliding segmented control for period switches (Daily / Weekly / Monthly).",
       "category": "primitives"
@@ -103,37 +103,37 @@
     },
     {
       "name": "switch",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Switch",
-      "description": "Toggle switch with spring-like thumb travel.",
+      "description": "shadcn-style switch on Radix with spring-like thumb travel; wrap it in your own label.",
       "category": "primitives"
     },
     {
       "name": "checkbox",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Checkbox with an ink fill and crisp check glyph.",
+      "description": "shadcn-style checkbox on Radix (checked, onCheckedChange) with an ink fill and crisp check glyph.",
       "category": "primitives"
     },
     {
       "name": "avatar-group",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Avatar group",
       "description": "Overlapping initials avatars with soft tints and an overflow count.",
       "category": "primitives"
     },
     {
       "name": "tooltip",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Hover tooltip with delay, scale-in motion and the system overlay shadow.",
+      "description": "shadcn-style tooltip on Radix (Tooltip, TooltipTrigger, TooltipContent) with delay, scale-in motion and the system overlay shadow.",
       "category": "overlays"
     },
     {
       "name": "dropdown-menu",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Dropdown menu",
-      "description": "Action menu with icons, shortcuts, separators and a danger item.",
+      "description": "shadcn-style dropdown menu on Radix (DropdownMenu, …Trigger, …Content, …Item variant=\"destructive\", …Shortcut, …Separator).",
       "category": "overlays"
     },
     {
@@ -145,77 +145,77 @@
     },
     {
       "name": "capsule-bars",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Capsule bars",
       "description": "Values as capsules in full-height pale tracks; the focused period is saturated, the rest tint with hatch.",
       "category": "charts"
     },
     {
       "name": "stacked-blocks",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Stacked blocks",
       "description": "Parts of a total over time as separate rounded blocks with a selected-slot band and tooltip.",
       "category": "charts"
     },
     {
       "name": "line-highlight",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Line with highlight band",
       "description": "Dense 52-week trend, soft area, dashed last-year comparison, dotted highlight band, annotation and hover tooltip.",
       "category": "charts"
     },
     {
       "name": "donut",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Donut",
       "description": "Thick ring with rounded ends and gaps, centre value, interactive legend with shares.",
       "category": "charts"
     },
     {
       "name": "pill-meter",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Pill meter",
       "description": "Capacity or quota as tall gradient pills with a tint remainder.",
       "category": "charts"
     },
     {
       "name": "hatch-track-list",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Hatch track list",
       "description": "Share-of-total rows: gradient fill over a hatched pale track.",
       "category": "charts"
     },
     {
       "name": "kpi-card",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "KPI card",
       "description": "Metric card with icon, value, delta pill and an area sparkline in an inner well.",
       "category": "dashboard-blocks"
     },
     {
       "name": "ranked-list",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Ranked list",
       "description": "Row-background bars: each row is its own bar, for top countries, pages or products.",
       "category": "dashboard-blocks"
     },
     {
       "name": "data-table",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Data table",
       "description": "Transactions table with sortable amount, row selection, bulk bar and status pills.",
       "category": "dashboard-blocks"
     },
     {
       "name": "empty-state",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Empty state",
       "description": "Empty state with icon tile, title, description and one primary action.",
       "category": "dashboard-blocks"
     },
     {
       "name": "sidebar-nav",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Sidebar navigation",
       "description": "Grouped sidebar with brand, active surface, count badges and the system icon set.",
       "category": "navigation"

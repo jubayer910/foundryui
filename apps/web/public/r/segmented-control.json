@@ -1,19 +1,21 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "segmented-control",
-  "type": "registry:component",
+  "type": "registry:ui",
   "title": "Segmented control",
   "description": "Sliding segmented control for period switches (Daily / Weekly / Monthly).",
-  "dependencies": [],
+  "dependencies": [
+    "@radix-ui/react-toggle-group"
+  ],
   "registryDependencies": [
-    "https://ingotui.com/r/cx.json"
+    "https://ingotui.com/r/utils.json",
+    "https://ingotui.com/r/tokens.json"
   ],
   "files": [
     {
-      "path": "registry/ingot/components/segmented-control.tsx",
-      "type": "registry:component",
-      "target": "components/ingot/segmented-control.tsx",
-      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { cx } from \"./cx\";\n\nexport interface SegmentedControlProps {\n  options: string[];\n  defaultValue?: string;\n  onChange?: (value: string) => void;\n  className?: string;\n}\n\nexport function SegmentedControl({ options, defaultValue, onChange, className }: SegmentedControlProps) {\n  const [value, setValue] = useState(defaultValue ?? options[0]);\n  const index = Math.max(0, options.indexOf(value));\n  return (\n    <div role=\"radiogroup\" className={cx(\"relative inline-grid h-8 rounded-fu-sm bg-fu-hover p-0.5\", className)} style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>\n      <span\n        aria-hidden=\"true\"\n        className=\"absolute inset-y-0.5 left-0.5 rounded-[calc(var(--fu-radius-sm)-2px)] border border-fu-line bg-fu-surface shadow-fu-card transition-transform duration-200 ease-out\"\n        style={{ width: `calc((100% - 4px) / ${options.length})`, transform: `translateX(${index * 100}%)` }}\n      />\n      {options.map((o) => (\n        <button\n          key={o}\n          role=\"radio\"\n          aria-checked={o === value}\n          onClick={() => { setValue(o); onChange?.(o); }}\n          className={cx(\"relative z-10 px-3 text-[13px] font-medium transition-colors\", o === value ? \"text-fu-ink\" : \"text-fu-muted hover:text-fu-body\")}\n        >\n          {o}\n        </button>\n      ))}\n    </div>\n  );\n}\n"
+      "path": "registry/ingot/ui/segmented-control.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport * as ToggleGroupPrimitive from \"@radix-ui/react-toggle-group\";\n\nimport { cn } from \"@/lib/utils\";\n\n// Single-choice segmented control on Radix ToggleGroup, with a sliding thumb behind the active item.\n// The active item cannot be toggled off: a click on it keeps the value.\nfunction SegmentedControl({\n  options,\n  defaultValue,\n  value: valueProp,\n  onChange,\n  className,\n  style,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"defaultValue\" | \"onChange\" | \"dir\"> & {\n  options: string[];\n  defaultValue?: string;\n  value?: string;\n  onChange?: (value: string) => void;\n}) {\n  const [inner, setInner] = React.useState(defaultValue ?? options[0]);\n  const value = valueProp ?? inner;\n  const index = Math.max(0, options.indexOf(value));\n  return (\n    <ToggleGroupPrimitive.Root\n      type=\"single\"\n      data-slot=\"segmented-control\"\n      value={value}\n      onValueChange={(v) => {\n        if (!v) return;\n        setInner(v);\n        onChange?.(v);\n      }}\n      className={cn(\"relative inline-grid h-8 rounded-sm bg-secondary p-0.5\", className)}\n      style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`, ...style }}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        data-slot=\"segmented-control-thumb\"\n        className=\"absolute inset-y-0.5 left-0.5 rounded-[calc(var(--fu-radius-sm)-2px)] border border-border bg-card shadow-fu-card transition-transform duration-200 ease-out\"\n        style={{ width: `calc((100% - 4px) / ${options.length})`, transform: `translateX(${index * 100}%)` }}\n      />\n      {options.map((o) => (\n        <ToggleGroupPrimitive.Item\n          key={o}\n          value={o}\n          data-slot=\"segmented-control-item\"\n          className=\"relative z-10 px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-fu-body data-[state=on]:text-foreground data-[state=on]:hover:text-foreground\"\n        >\n          {o}\n        </ToggleGroupPrimitive.Item>\n      ))}\n    </ToggleGroupPrimitive.Root>\n  );\n}\n\nexport { SegmentedControl };\n"
     }
   ],
   "meta": {
