@@ -26,6 +26,21 @@ writeFileSync(join(root, "lib/catalog.generated.json"), JSON.stringify(generated
 const mcpDir = join(root, "../mcp/src");
 if (existsSync(mcpDir)) writeFileSync(join(mcpDir, "catalog.generated.json"), JSON.stringify(generated));
 
+// Token CSS → the registry `cssVars` field, so `shadcn add` writes the variables into the user's globals.css
+// (light → :root, dark → .dark, theme → @theme inline) instead of dropping files nobody imports.
+function cssVarsOf(sources: string[]) {
+  const out: { theme: Record<string, string>; light: Record<string, string>; dark: Record<string, string> } = { theme: {}, light: {}, dark: {} };
+  for (const src of sources) {
+    const css = src.replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const sel = m[1].trim();
+      const bucket = sel.startsWith("@theme") ? out.theme : /dark/.test(sel) ? out.dark : out.light;
+      for (const d of m[2].matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) bucket[d[1]] = d[2].trim().replace(/\s+/g, " ");
+    }
+  }
+  return out;
+}
+
 const outDir = join(root, "public/r");
 mkdirSync(outDir, { recursive: true });
 const index = [];
@@ -53,6 +68,7 @@ for (const it of items) {
     dependencies: it.dependencies,
     registryDependencies: it.registryDependencies.map((d) => SITE + "/r/" + d + ".json"),
     files,
+    ...(it.slug === "tokens" ? { cssVars: cssVarsOf(it.files.filter((f) => f.endsWith(".css")).map((f) => it.code[f])) } : {}),
     meta: { system: "loopo", category: it.category, tier: it.tier },
   };
   writeFileSync(join(outDir, it.slug + ".json"), JSON.stringify(entry, null, 2));

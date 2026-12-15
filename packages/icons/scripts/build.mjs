@@ -241,8 +241,9 @@ const esc = (s) => JSON.stringify(s);
 const head = [
   'import { createElement as h, forwardRef } from "react";',
   "const mk = (body, name) => { const C = forwardRef(function Icon({ size = 24, strokeWidth = 1.5, ...p }, ref) {",
-  '  const html = strokeWidth == 1.5 ? body : body.replace(/stroke-width="([\\d.]+)"/g, (_, w) => `stroke-width="${(Number(w) * Number(strokeWidth)) / 1.5}"`);',
-  '  return h("svg", Object.assign({ ref, xmlns: "http://www.w3.org/2000/svg", width: size, height: size, viewBox: "0 0 24 24", fill: "none", "aria-hidden": p["aria-label"] ? undefined : true }, p, { dangerouslySetInnerHTML: { __html: html } }));',
+  // No globals in here (Number, Object, String…): this module also exports icons with those names, which would shadow them.
+  '  const html = strokeWidth == 1.5 ? body : body.replace(/stroke-width="([\\d.]+)"/g, (_, w) => `stroke-width="${(+w * +strokeWidth) / 1.5}"`);',
+  '  return h("svg", { ref, xmlns: "http://www.w3.org/2000/svg", width: size, height: size, viewBox: "0 0 24 24", fill: "none", "aria-hidden": p["aria-label"] ? undefined : true, ...p, dangerouslySetInnerHTML: { __html: html } });',
   "}); C.displayName = name; return C; };",
 ];
 const dtsHead = ['import type { ForwardRefExoticComponent, SVGProps, RefAttributes } from "react";', "type P = Omit<SVGProps<SVGSVGElement>, 'ref'> & { size?: number | string; strokeWidth?: number | string };", "type I = ForwardRefExoticComponent<P & RefAttributes<SVGSVGElement>>;"];

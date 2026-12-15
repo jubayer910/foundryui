@@ -19,7 +19,9 @@ const tabItems = [
   { value: "settings", label: "Settings", content: "Settings" },
 ];
 
-export const CASES: { id: string; old: React.ReactNode; next: React.ReactNode }[] = [
+export type Case = { id: string; old: React.ReactNode; next: React.ReactNode; open?: string; hover?: boolean; wait?: number; clip?: { x: number; y: number; width: number; height: number } };
+
+export const CASES: Case[] = [
   {
     id: "button",
     old: (
@@ -148,3 +150,5 @@ export const DIALOG_NEW = (
     </DialogContent>
   </Dialog>
 );
+
+CASES.push({ id: "dialog", old: DIALOG_OLD, next: DIALOG_NEW, open: "open", clip: { x: 520, y: 250, width: 560, height: 400 } });

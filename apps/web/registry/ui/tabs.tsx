@@ -9,11 +9,37 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
   return <TabsPrimitive.Root data-slot="tabs" className={cn("flex flex-col gap-4", className)} {...props} />;
 }
 
-function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
-  return <TabsPrimitive.List data-slot="tabs-list" className={cn("relative flex gap-5 border-b border-border", className)} {...props} />;
+// Underline tabs with a sliding indicator: the list measures the active trigger and moves one 2px bar under it.
+function TabsList({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [bar, setBar] = React.useState<{ left: number; width: number } | null>(null);
+  React.useLayoutEffect(() => {
+    const list = ref.current;
+    if (!list) return;
+    const measure = () => {
+      const active = list.querySelector<HTMLElement>('[data-slot="tabs-trigger"][data-state="active"]');
+      setBar(active ? { left: active.offsetLeft, width: active.offsetWidth } : null);
+    };
+    measure();
+    const mo = new MutationObserver(measure);
+    mo.observe(list, { subtree: true, attributes: true, attributeFilter: ["data-state"] });
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    return () => { mo.disconnect(); ro.disconnect(); };
+  }, []);
+  return (
+    <TabsPrimitive.List ref={ref} data-slot="tabs-list" className={cn("relative flex gap-5 border-b border-border", className)} {...props}>
+      {children}
+      <span
+        data-slot="tabs-indicator"
+        aria-hidden="true"
+        className={cn("pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-foreground transition-[left,width] duration-200 ease-out", !bar && "opacity-0")}
+        style={bar ? { left: bar.left, width: bar.width } : undefined}
+      />
+    </TabsPrimitive.List>
+  );
 }
 
-// Underline tabs: the active trigger draws its own 2px bar over the list's bottom border.
 function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   return (
     <TabsPrimitive.Trigger
@@ -21,7 +47,6 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
       className={cn(
         "relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap text-[13px] font-medium text-muted-foreground outline-none transition-colors",
         "hover:text-fu-body focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground",
-        "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:rounded-full after:bg-transparent after:transition-colors after:duration-200 data-[state=active]:after:bg-foreground",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
