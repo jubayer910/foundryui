@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 export type MoneyInKPIData = {
   kpiTitle: string;
   amount: string;
-  change: string;
+  share: string;
   kpiCaption: string;
 };
 
 export const moneyInKPIDefaults: MoneyInKPIData = {
   kpiTitle: "Money In",
   amount: "$14,920",
-  change: "6.4%",
+  share: "6.4%",
   kpiCaption: "Across 31 deposits",
 };
 
@@ -34,7 +34,7 @@ export function MoneyInKPI({ data, className, ...props }: { data?: Partial<Money
       <div className="flex items-center gap-[11px] absolute left-[5.5px] top-[91.4px] w-[150px] h-[16.5px]">
         <div className="flex items-center shrink-0 gap-[3.7px]">
           <svg aria-hidden="true" className="shrink-0 w-[16.5px] h-[16.5px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16.45 16.45" fill="none" overflow="visible"><path transform="matrix(1 0 0 1 4.115 4.8)" d="M0 6.85 L8.22 6.85 L4.11 0 L0 6.85 Z" fill="var(--fu-emerald-500)"/><path transform="matrix(1 0 0 1 4.115 4.8)" d="M0 6.85 L-0.62597 6.47442 C-0.761281 6.69994 -0.764825 6.98081 -0.635246 7.20967 C-0.505667 7.43853 -0.262999 7.58 -2.0849e-16 7.58 L0 6.85 Z M8.22 6.85 L8.22 7.58 C8.483 7.58 8.72567 7.43853 8.85525 7.20967 C8.98483 6.98081 8.98128 6.69994 8.84597 6.47442 L8.22 6.85 Z M4.11 0 L4.73597 -0.375582 C4.60404 -0.595462 4.36642 -0.73 4.11 -0.73 C3.85358 -0.73 3.61596 -0.595462 3.48403 -0.375582 L4.11 0 Z M0 6.85 L0 7.58 L8.22 7.58 L8.22 6.85 L8.22 6.12 L0 6.12 L0 6.85 Z M8.22 6.85 L8.84597 6.47442 L4.73597 -0.375582 L4.11 0 L3.48403 0.375582 L7.59403 7.22558 L8.22 6.85 Z M4.11 0 L3.48403 -0.375582 L-0.62597 6.47442 L0 6.85 L0.62597 7.22558 L4.73597 0.375582 L4.11 0 Z" fill="var(--fu-emerald-500)"/></svg>
-          <p className="shrink-0 min-w-[25px] font-fu text-[11px] font-normal leading-[14px] whitespace-nowrap text-fu-emerald-500">{d.change}</p>
+          <p className="shrink-0 min-w-[25px] font-fu text-[11px] font-normal leading-[14px] whitespace-nowrap text-fu-emerald-500">{d.share}</p>
         </div>
         <p className="shrink-0 min-w-[94px] font-fu text-[11px] font-normal leading-[14px] whitespace-nowrap text-fu-neutral-950">{d.kpiCaption}</p>
       </div>

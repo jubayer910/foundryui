@@ -1,6 +1,6 @@
 # Code quality: making Ingot code read like shadcn/ui
 
-Status: **prototype for owner review.** Branch `codegen/shadcn-structure`, not on main, not deployed, the library not regenerated.
+Status: **for owner review.** Branch `codegen/shadcn-structure`, not on main, not deployed. The shipped library code is unchanged.
 Origin: paying-user ticket T-E49V6M (Emre): "the generated code looks like a direct Figma-to-React export".
 
 Two different code paths ship on ingotui.com, so the fix has two parts:
@@ -14,9 +14,13 @@ Emre's complaint is about **B** (inline `style={{…}}`, hex colours, fixed px e
 
 ---
 
-## A. Core registry components: done for 5 of 29
+## A. Core registry components: all 28 done
 
-Applied to **button, badge, input, tabs, dialog** (commit `04cb7fe5`).
+The catalog's 29 entries are 28 components plus `utils`. All 28 now ship from `apps/web/registry/ui/*.tsx`. The work landed in three commits:
+
+- `04cb7fe5`: button, badge, input, tabs, dialog
+- `aa54a044`: icons, chart-kit, icon-button, delta-chip, search-field, avatar-group, segmented-control, empty-state
+- `559456d2`: select, switch, checkbox, tooltip, dropdown-menu (on Radix); capsule-bars, stacked-blocks, line-highlight, donut, pill-meter, hatch-track-list (charts); kpi-card, ranked-list, data-table, sidebar-nav (blocks)
 
 What changed, per shadcn convention:
 
@@ -32,23 +36,43 @@ What changed, per shadcn convention:
   - `--input`→line-strong, `--ring`→accent, plus `--brand` (the Ingot accent) and `--chart-1..5`
   - Radii are mapped onto shadcn's `--radius-xs..xl`. This is needed because tailwind-merge can't dedupe custom `rounded-fu-*` classes.
 
-**Pixel parity:** `apps/web/scripts/ui-parity/run.mjs` renders old vs new for every variant and size at 2x. **All 5 components differ by 0 pixels (100%).** Evidence is in `docs/codegen-quality/core/` (`*.before.png`, `*.after.png`, `parity.json`).
+**Pixel parity:** `apps/web/scripts/ui-parity/run.mjs` renders old vs new for every variant and size at 2x. The overlay cases cover the open select, the open dropdown, a shown tooltip, an open dialog, hover states and selected rows; the harness clicks or hovers, then captures the full viewport and crops it. **Every case of all 28 components differs by 0 pixels**, with two explained exceptions:
 
-**`npx shadcn add` check:** I tested this in a fresh Next + Tailwind v4 project against a local copy of `public/r`. `button`, `badge`, `input`, `tabs` and `dialog` install to `src/components/ui/*`, `utils` installs to `src/lib/utils.ts`, deps are auto-installed, and `tsc --strict` passes.
+- tabs-static shows 2 px of sub-pixel anti-aliasing
+- empty-state differs by 865 px on the shared sheet only, from a fractional y offset; its solo case is 0 px
+
+The case files are `scripts/ui-parity/cases*.tsx`. Evidence is in `docs/codegen-quality/core/` (`*.before.png`, `*.after.png`, `parity.json`).
+
+**`npx shadcn add` check:** I installed all 28 in one command into a fresh Vite + Tailwind v4 project, from a local copy of `public/r` (registry built with `SITE_URL=http://localhost:8765`). Results:
+
+- 28 files went to `src/components/ui/`, and `utils` to `src/lib/utils.ts`
+- Radix, cva and the other npm deps installed automatically
+- the token CSS was written into `src/index.css` through `cssVars`
+- `tsc --strict` passes
+
+**API changes people will notice** (the old `registry/components` API is unchanged):
+
+| Component | Change |
+|---|---|
+| Switch | No `label` prop; put a `<label>` next to it, as in shadcn. |
+| Checkbox | Radix `checked` / `onCheckedChange`. The check keeps stroke 2 for pixel parity, which breaks the 1.5px rule; it needs an owner decision. `indeterminate` shows a check. |
+| DropdownMenuItem | `variant="destructive"` replaces `danger`. |
+| data-table | The row checkbox is controlled, and "Clear" now unticks the rows. |
+| segmented-control | Gains a controlled `value` / `onValueChange`. |
+| Dropdown (open) | The trigger's hover fill is not drawn while the menu is open, because the Radix modal sets `pointer-events: none`. Static frames are identical. |
 
 ### Pixel risk and open items for A
 
 | Item | Risk | Note |
 |---|---|---|
 | shadcn variable mapping | none | measured 0 px |
-| Tabs: Radix instead of base-ui | low | The **sliding indicator animation is lost**: the active underline is now an `after:` per trigger. Static frames are identical. Re-add with a `layout` animation or keep base-ui for Tabs only. |
+| Tabs: Radix instead of base-ui | none | The sliding indicator is back (`aa54a044`). `TabsList` measures the active trigger with a MutationObserver and a ResizeObserver; static frames are identical. |
 | Dialog: Radix + tw-animate-css | none (static) | Needs `tw-animate-css` imported in the user's CSS, as stock shadcn does. |
 | `--accent` naming | trap | In shadcn, `accent` is the **hover fill**, not the brand colour. Ingot's brand colour is `--brand` / `bg-brand`. Say so in the docs page. |
-| Token CSS not auto-imported | medium (DX) | `shadcn add` drops `styles/ingot/*.css` but doesn't add an import to `globals.css`. Move tokens to the registry `cssVars` field (or a `registry:style` item) so the CLI writes them. |
-| `data-table` used the old Badge API | handled | Ships the legacy `components/badge.tsx` inside the data-table item until data-table is migrated. |
-| Site demos | none yet | The site still imports `registry/components/*`, which is untouched. Switch the demos per component as each one migrates. |
+| Token CSS | done | The `tokens` item carries `cssVars` (theme → `@theme inline`, light → `:root`, dark → `.dark`), so the CLI writes the tokens into the user's CSS. The CLI also adds harmless self-referencing `--x: var(--x)` lines in `@layer theme`; the unlayered `:root` wins. |
+| `data-table` | done | Now composes `ui/badge` and `ui/checkbox`; the legacy badge file is gone from the item. |
+| Site demos | none yet | The site still imports `registry/components/*`, which is untouched. `registry/ui` and `registry/lib` are excluded from the site's `tsconfig` (they import `@/lib/utils` the shadcn way); they are type-checked in the shadcn sandbox instead. Switching the demos is a separate step. |
 
-**Remaining 24:** same recipe. Do them in batches of 5, each gated by `ui-parity` at 0 differing pixels.
 
 ---
 
@@ -106,10 +130,10 @@ Scores are perceptual score / strict / layout against the Figma PNG. "Changed" i
 |---|---|---|---|---|---|---|
 | loopo | Button Primary | 100 / 95.5 / 100 | **100 / 94.9 / 100** | 1.68% | 24→34 | 1.9k→1.6k |
 | loopo | Input | 100 / 99.5 / 100 | **100 / 99.5 / 100** | 0.04% | 28→38 | 2.4k→1.8k |
-| loopo | Locations | 61.9 / 73.1 / 59.6 ¹ | **100 / 96.8 / 100** | 11.2% ¹ | 305→169 | 46k→9.8k |
+| loopo | Locations | 61.9 / 73.1 / 59.6 ¹ | **100 / 96.7 / 100** | 11.2% ¹ | 305→56 | 46k→3.1k |
 | loopo | Toast | 100 / 97 / 100 | **100 / 97 / 100** | 0% | 22→32 | 1.9k→1.6k |
 | montra | Money In KPI | 100 / 96 / 100 | **99.7 / 95 / 100** | 1.31% | 36→52 | 4.9k→4.0k |
-| montra | All Transactions card | 100 / 98.3 / 100 | **99.9 / 98.2 / 99.9** | 0.8% | 232→231 | 37k→15k |
+| montra | All Transactions card | 100 / 98.3 / 100 | **99.9 / 98.2 / 99.9** | 0.8% | 232→231 | 37k→15.5k |
 | montra | Tabs row | 100 / 99.6 / 100 | **100 / 97.6 / 100** | 1.72% | 27→47 | 3.2k→2.5k |
 | abotix | Policy table | 97 / 83.5 / 97.5 ¹ | **100 / 98.2 / 100** | 3.47% | 260→370 | 75k→62k |
 | abotix | Notification | 100 / 99.8 / 100 | **100 / 99.8 / 100** | 0% | 31→45 | 3.2k→2.5k |
@@ -136,12 +160,19 @@ Both Emre complaints, as they look in `after.tsx`:
 … 38 hand-written pill <div>s per row …
 
 // after
-<td className="w-[142.4px] h-5 font-fu text-[15.3px] font-medium leading-5 text-fu-neutral-950">{d.country}</td>
-<td className="flex items-start shrink-0 gap-[2.3px]">
-  {Array.from({ length: 38 }, (_, i) => (
-    <div key={i} className={cn("shrink-0 w-[3.3px] h-[13.2px] rounded-full", i < d.pillMeter2 ? "bg-gradient-…" : "bg-fu-accent/16")} />
-  ))}
-</td>
+export type LocationsRow = { code: string; country: string; count: string; share: string; filled: number };
+// rows: [{ code: "US", country: "United States", count: "7,920", share: "43%", filled: 38 }, …]
+{d.rows.map((row, i) => (
+  <tr key={i} className="flex items-center self-stretch shrink-0 gap-[13.2px] px-[8.8px] h-[41.6px] rounded-[9px]">
+    …
+    <td className="shrink-0 w-[142.4px] h-5 font-fu text-[15.3px] font-medium leading-5 text-fu-neutral-950">{row.country}</td>
+    <td className="flex items-start shrink-0 gap-[2.4px]">
+      {Array.from({ length: 38 }, (_, j) => (
+        <div key={j} className={cn("shrink-0 w-[3.3px] h-[13.2px] rounded-full",
+          j < row.filled ? (pillMeterOnTone[row.code] ?? "[background:linear-gradient(…)]") : (pillMeterOffTone[row.code] ?? "bg-fu-accent/16"))} />
+      ))}
+    </td>
+    …
 ```
 
 ### Each fix and its pixel-match risk (measured)
@@ -175,32 +206,51 @@ Each variant flips one setting from the final configuration and re-runs all 10 c
 ### What it does **not** do yet
 
 - Policy table rows each carry a different sparkline SVG, so they stay unrolled (49 fields, 370 lines). Next step: data-driven sparklines (`points: number[]` → `<path d>`), or the core chart component.
-- Locations rows aren't an array yet. The "Other countries" row has a different meter colour, which the detector rejects. Same fix as tones: allow the meter colour as a lookup.
-- Data keys are heuristic (`kPITitle`, `head2`, `sub3`). Better names need Figma layer names, or a naming pass with a small model, checked by the type-check.
+- Data keys are still partly heuristic. Values now get named by their shape (`code`, `count`, `share`, `change`, `amount`, `date`), and generic layer names (`head`, `th`, `cell`…) are skipped, but free text still falls back to its first words. A naming pass with a small model, checked by the type-check, would finish this.
 - Montra keeps 3 literal colours (one-off gradients).
-- Small components get longer (Button 24→34 lines) because of the type, defaults and data. Larger ones get much shorter (Locations 305→169, bytes −79%).
+- Small components get longer (Button 24→34 lines) because of the type, defaults and data. Larger ones get much shorter (Locations 305→56, bytes −93%).
+
+**Done since the first review:**
+
+- **Meters in repeated rows.** A run of ≥ 8 identical text-less parts is read as a meter: `filled` becomes a number field on each row, and the meter renders as `Array.from`. When a row's meter colour differs (Locations' grey "Other countries"), it becomes a lookup that lists only the exceptions and falls back to the common colour. Locations is now a 6-item `rows` array: 305→56 lines, still 100 / 96.7 / 100.
+- **Small-tile metric** (`tile`, `tileColor` in `qa-clean.mjs`). The worst 24px tile's pixel match, and the largest shift of a tile's mean ink colour, both blended over white so transparent Figma corners don't read as black ink. Injecting the status-dot bug into a correct render (558 px of indigo turned teal) moved `tileColor` from 18.8 to 43.5, a change that whole-image scores average away.
 
 ---
 
-## Rollout plan (nothing below is done)
+## Rollout: Loopo dry run done, nothing shipped
 
-1. **Generator flag.** In `regen.mjs`, `--clean` writes `public/library-code-clean/<sys>/<slug>.txt` next to the current files, so nothing is replaced yet.
-2. **Gate, per component.** The clean file ships only if:
-   - it passes the production `qa.mjs` at **score ≥ 99 and layout ≥ 99**, and its strict score is no more than 1.5 below the current file's
-   - it passes `tsc --strict` in the shadcn sandbox
-   - it gets a **visual check**: an automatic contact sheet of compare.png, and the owner skims it for each system
-   - The score alone missed the status-dot colour bug on a 1,000px-wide table, so the visual check is not optional. Add a "small-region" metric, the worst diff over 24px tiles, to catch it automatically.
+1. **Generator flag: done.** Running `DATA_ROOT=<main>/packages/figma-library/export/data node regen.mjs loopo --clean` writes `out-clean/<sys>/<slug>.tsx` plus `tokens.css` next to the shipped code, never over it. `out-clean/` is a build output and is not committed.
+2. **Gate: done.** `clean/qa-clean.mjs` renders, `clean/gate.mjs` decides, and `clean/sheet.mjs` writes `compare.png` per component and contact sheets for the visual check. A component passes when, against Figma:
+   - score ≥ 99 and layout ≥ 99
+   - its strict score is no more than 1.5 below the shipped code's
+   - its `tileColor` is ≤ max(shipped + 4, 12)
+   - it passes `tsc --strict` in a shadcn project
 
-   Anything that fails keeps the current code.
-3. **Phases.**
-   - Loopo first (it has a real `--fu-*` token file)
-   - then one Montra-scaled system to prove the tenths rule
-   - then the rest, one system per batch: palette → regen → gate → owner review → swap the `.txt` and rebuild `public/c` with `code-gate.mjs`
-4. **Token delivery.** Each system's `tokens-<sys>.css` becomes part of that system's registry `tokens` item (`cssVars`), so pasted code resolves `bg-fu-*`.
-5. **Deploy** only after the owner says "Yes, deploy", and only from the main checkout (`~/Documents/FoundryUI`), never from a worktree.
+   Anything that fails keeps the shipped code.
+3. **Loopo, all 346 components:**
+
+   | Check | Result |
+   |---|---|
+   | Converts | 346 / 346 |
+   | `tsc --strict` (all 346 together, against the `shadcn add`-installed ui) | 0 errors |
+   | Pixel gate | **230 / 346 pass (66.5%)** |
+   | Mean perceptual score vs Figma | clean 99.4, shipped code 91.8 in the same harness |
+   | Size | `.tsx` bytes about −18% overall. Lines go up (45.8k → 63.2k), because small components gain a type and defaults. |
+
+   - **The gate caught a real bug** that the scores missed. In *Canvas H (P&L snapshot)*, a list nested inside a repeated KPI tile became a shared array, so all four tiles read "Gross volume $53,650". `tileColor` flagged it (165 vs 40) while the perceptual score stayed high. It's fixed: nested lists inside a repeat template are no longer extracted. That changed only components that had already failed. The 118 failures were re-run, and Canvas H now passes.
+   - **The 116 remaining failures**, from the contact sheets (`docs/codegen-quality/loopo-gate/fails-sheet-*.png`, Figma left, clean right): every one I checked has the right content, colours and structure. They miss by a 1px vertical offset (line-height rounding in rows), or by lighter text anti-aliasing. In 41 of them the shipped code also scores below 99 against Figma; for example Amount scores 84.1 in production `qa.json`. In 25 of those 41, the clean code beats the shipped code.
+   - Per-component numbers are in `docs/codegen-quality/loopo-gate/gate.json`.
+
+   **Next fix:** the 1px offsets. The two harnesses still differ (preflight, note ¹), so align them first, then fix the row line-height rounding and re-run the gate. Expect the pass rate to rise; until then, failures keep the shipped code.
+4. **Phases after Loopo:**
+   - one Montra-scaled system, to prove the tenths rule at scale
+   - then the rest, one system per batch: palette → `regen --clean` → gate → owner skims the contact sheet → swap the passing `.txt` files and rebuild `public/c` with `code-gate.mjs`
+5. **Token delivery.** Each system's `tokens.css` becomes part of that system's registry `tokens` item (`cssVars`), so pasted code resolves `bg-fu-*`.
+6. **Deploy** only after the owner says "Yes, deploy", and only from the main checkout (`~/Documents/FoundryUI`), never from a worktree. Part A, the 28 shadcn-structured core components, can ship on its own before any of B.
 
 ## Follow-ups found along the way
 
-- **Bug in the `ingotui-icons` npm package:** `packages/icons/react/*.js` exports an icon named `Number`, which shadows the global `Number` inside the icon helper. Any `strokeWidth` other than 1.5 throws `Number3 is not a function`. This affects users of the published package. The prototype doesn't need the package, because icons are inlined as components.
+- **Bug in the `ingotui-icons` npm package: fixed in source, not published.** An icon named `Number` shadowed the global `Number` inside the icon helper, so any `strokeWidth` other than 1.5 threw `Number3 is not a function`. `packages/icons/scripts/build.mjs` no longer uses the `Number` / `Object` globals (`aa54a044`); a `Number` icon at stroke 2 renders. The published package still has the bug until a new version goes out, which needs the owner's yes.
+- **Checkbox stroke:** the migrated Checkbox keeps stroke 2 to match the old component pixel for pixel. The house rule is 1.5px. Owner call.
 - Palette size: 93–127 tokens per system is a lot for people to read. A design pass could fold the scale names into about 30 semantic tokens per system, but that changes colours, so it needs Figma first.
-- The QA harnesses differ, with and without preflight (see note ¹). Align `qa.mjs` and `qa-clean.mjs` before the gate runs at scale.
+- The QA harnesses still differ, with and without preflight (see note ¹). The tile metric is in `qa-clean.mjs` only. Align them before the gate decides swaps at scale.

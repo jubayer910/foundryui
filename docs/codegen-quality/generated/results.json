@@ -51,7 +51,17 @@
     "score": 100,
     "strict": 95.5,
     "layout": 100,
-    "ssim": 0.8711
+    "ssim": 0.8711,
+    "tile": 92,
+    "tileAt": [
+     48,
+     0
+    ],
+    "tileColor": 9.3,
+    "tileColorAt": [
+     0,
+     24
+    ]
    },
    "beforeBox": [
     112.8,
@@ -61,7 +71,17 @@
     "score": 100,
     "strict": 94.9,
     "layout": 100,
-    "ssim": 0.8655
+    "ssim": 0.8655,
+    "tile": 91,
+    "tileAt": [
+     48,
+     0
+    ],
+    "tileColor": 9,
+    "tileColorAt": [
+     0,
+     24
+    ]
    },
    "afterBox": [
     112.8,
@@ -98,7 +118,17 @@
     "score": 100,
     "strict": 99.5,
     "layout": 100,
-    "ssim": 0.8839
+    "ssim": 0.8839,
+    "tile": 94.4,
+    "tileAt": [
+     48,
+     24
+    ],
+    "tileColor": 7.3,
+    "tileColorAt": [
+     48,
+     24
+    ]
    },
    "beforeBox": [
     655.19,
@@ -108,7 +138,17 @@
     "score": 100,
     "strict": 99.5,
     "layout": 100,
-    "ssim": 0.8874
+    "ssim": 0.8874,
+    "tile": 94.4,
+    "tileAt": [
+     48,
+     24
+    ],
+    "tileColor": 7.3,
+    "tileColorAt": [
+     48,
+     24
+    ]
    },
    "afterBox": [
     655.19,
@@ -128,24 +168,34 @@
    "stats": {
     "token": 352,
     "literal": 0,
-    "arrays": 0,
-    "fields": 29,
+    "arrays": 1,
+    "fields": 0,
     "ui": [],
     "tables": 1
    },
    "lines": {
     "before": 305,
-    "after": 169
+    "after": 56
    },
    "bytes": {
     "before": 46088,
-    "after": 9814
+    "after": 3082
    },
    "before": {
     "score": 61.9,
     "strict": 73.1,
     "layout": 59.6,
-    "ssim": 0.5601
+    "ssim": 0.5601,
+    "tile": 29,
+    "tileAt": [
+     360,
+     24
+    ],
+    "tileColor": 264.2,
+    "tileColorAt": [
+     216,
+     72
+    ]
    },
    "beforeBox": [
     614.59,
@@ -153,16 +203,26 @@
    ],
    "after": {
     "score": 100,
-    "strict": 96.8,
+    "strict": 96.7,
     "layout": 100,
-    "ssim": 0.9266
+    "ssim": 0.9238,
+    "tile": 76.4,
+    "tileAt": [
+     144,
+     240
+    ],
+    "tileColor": 34.6,
+    "tileColorAt": [
+     360,
+     24
+    ]
    },
    "afterBox": [
     568.59,
     260.69
    ],
-   "changedPx": 16651,
-   "changedPct": 11.21
+   "changedPx": 16631,
+   "changedPct": 11.2
   },
   {
    "sys": "loopo",
@@ -192,7 +252,17 @@
     "score": 100,
     "strict": 97,
     "layout": 100,
-    "ssim": 0.9262
+    "ssim": 0.9262,
+    "tile": 67.6,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 25.6,
+    "tileColorAt": [
+     72,
+     0
+    ]
    },
    "beforeBox": [
     293.39,
@@ -202,7 +272,17 @@
     "score": 100,
     "strict": 97,
     "layout": 100,
-    "ssim": 0.9263
+    "ssim": 0.9263,
+    "tile": 67.6,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 25.6,
+    "tileColorAt": [
+     72,
+     0
+    ]
    },
    "afterBox": [
     293.39,
@@ -233,13 +313,23 @@
    },
    "bytes": {
     "before": 4910,
-    "after": 4008
+    "after": 4005
    },
    "before": {
     "score": 100,
     "strict": 96,
     "layout": 100,
-    "ssim": 0.9316
+    "ssim": 0.9316,
+    "tile": 75,
+    "tileAt": [
+     120,
+     96
+    ],
+    "tileColor": 15.1,
+    "tileColorAt": [
+     48,
+     96
+    ]
    },
    "beforeBox": [
     251.69,
@@ -249,7 +339,17 @@
     "score": 99.7,
     "strict": 95,
     "layout": 100,
-    "ssim": 0.9124
+    "ssim": 0.9124,
+    "tile": 66.5,
+    "tileAt": [
+     120,
+     96
+    ],
+    "tileColor": 10.5,
+    "tileColorAt": [
+     48,
+     48
+    ]
    },
    "afterBox": [
     251.69,
@@ -286,7 +386,17 @@
     "score": 100,
     "strict": 98.3,
     "layout": 100,
-    "ssim": 0.9263
+    "ssim": 0.9263,
+    "tile": 83.6,
+    "tileAt": [
+     48,
+     264
+    ],
+    "tileColor": 11.8,
+    "tileColorAt": [
+     120,
+     24
+    ]
    },
    "beforeBox": [
     1053.69,
@@ -296,7 +406,17 @@
     "score": 99.9,
     "strict": 98.2,
     "layout": 99.9,
-    "ssim": 0.9586
+    "ssim": 0.9586,
+    "tile": 68.7,
+    "tileAt": [
+     96,
+     120
+    ],
+    "tileColor": 18.8,
+    "tileColorAt": [
+     240,
+     24
+    ]
    },
    "afterBox": [
     1053.69,
@@ -333,7 +453,17 @@
     "score": 100,
     "strict": 99.6,
     "layout": 100,
-    "ssim": 0.8827
+    "ssim": 0.8827,
+    "tile": 97.2,
+    "tileAt": [
+     216,
+     0
+    ],
+    "tileColor": 2.2,
+    "tileColorAt": [
+     120,
+     24
+    ]
    },
    "beforeBox": [
     345.45,
@@ -343,7 +473,17 @@
     "score": 100,
     "strict": 97.6,
     "layout": 100,
-    "ssim": 0.793
+    "ssim": 0.793,
+    "tile": 88.9,
+    "tileAt": [
+     24,
+     0
+    ],
+    "tileColor": 8.6,
+    "tileColorAt": [
+     24,
+     0
+    ]
    },
    "afterBox": [
     345.5,
@@ -374,13 +514,23 @@
    },
    "bytes": {
     "before": 74987,
-    "after": 61647
+    "after": 61668
    },
    "before": {
     "score": 97,
     "strict": 83.5,
     "layout": 97.5,
-    "ssim": 0.6899
+    "ssim": 0.6899,
+    "tile": 37.4,
+    "tileAt": [
+     48,
+     96
+    ],
+    "tileColor": 55.7,
+    "tileColorAt": [
+     840,
+     96
+    ]
    },
    "beforeBox": [
     1076,
@@ -390,7 +540,17 @@
     "score": 100,
     "strict": 98.2,
     "layout": 100,
-    "ssim": 0.88
+    "ssim": 0.88,
+    "tile": 75,
+    "tileAt": [
+     1032,
+     0
+    ],
+    "tileColor": 21.9,
+    "tileColorAt": [
+     24,
+     24
+    ]
    },
    "afterBox": [
     1042,
@@ -427,7 +587,17 @@
     "score": 100,
     "strict": 99.8,
     "layout": 100,
-    "ssim": 0.963
+    "ssim": 0.963,
+    "tile": 97.4,
+    "tileAt": [
+     192,
+     0
+    ],
+    "tileColor": 2.2,
+    "tileColorAt": [
+     120,
+     0
+    ]
    },
    "beforeBox": [
     378,
@@ -437,7 +607,17 @@
     "score": 100,
     "strict": 99.8,
     "layout": 100,
-    "ssim": 0.963
+    "ssim": 0.963,
+    "tile": 97.6,
+    "tileAt": [
+     192,
+     0
+    ],
+    "tileColor": 2.6,
+    "tileColorAt": [
+     120,
+     0
+    ]
    },
    "afterBox": [
     378,
@@ -474,7 +654,17 @@
     "score": 100,
     "strict": 98.1,
     "layout": 100,
-    "ssim": 0.9814
+    "ssim": 0.9814,
+    "tile": 74,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 9.4,
+    "tileColorAt": [
+     288,
+     24
+    ]
    },
    "beforeBox": [
     518,
@@ -484,7 +674,17 @@
     "score": 100,
     "strict": 96.9,
     "layout": 100,
-    "ssim": 0.9717
+    "ssim": 0.9717,
+    "tile": 67.7,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 9.4,
+    "tileColorAt": [
+     288,
+     24
+    ]
    },
    "afterBox": [
     518,

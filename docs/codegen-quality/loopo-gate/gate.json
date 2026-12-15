@@ -1,0 +1,8626 @@
+{
+ "summary": {
+  "total": 346,
+  "pass": 230
+ },
+ "rows": [
+  {
+   "slug": "loopo-command-palette-18744407",
+   "name": "Command palette",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 96.4,
+    "layout": 100,
+    "tile": 56.6,
+    "tileColor": 19.6
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 96.1,
+    "layout": 99.8,
+    "tile": 48,
+    "tileColor": 41
+   },
+   "lines": {
+    "before": 114,
+    "after": 209
+   }
+  },
+  {
+   "slug": "loopo-input-18744414",
+   "name": "Input",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "tile": 94.4,
+    "tileColor": 7.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "tile": 94.4,
+    "tileColor": 7.3
+   },
+   "lines": {
+    "before": 28,
+    "after": 38
+   }
+  },
+  {
+   "slug": "loopo-notifications-popover-18744478",
+   "name": "Notifications popover",
+   "pass": false,
+   "why": [
+    "tile colour 47.7 vs 34.8 at 288,384"
+   ],
+   "after": {
+    "score": 99.6,
+    "strict": 94.3,
+    "layout": 99.8,
+    "tile": 46.4,
+    "tileColor": 47.7
+   },
+   "shipped": {
+    "score": 99.3,
+    "strict": 94.5,
+    "layout": 99.5,
+    "tile": 41.3,
+    "tileColor": 34.8
+   },
+   "lines": {
+    "before": 114,
+    "after": 192
+   }
+  },
+  {
+   "slug": "loopo-tabs-wrap-18843160",
+   "name": "Tabs wrap",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 95.8,
+    "layout": 99.8,
+    "tile": 76.2,
+    "tileColor": 4.8
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 95.6,
+    "layout": 99.7,
+    "tile": 76.1,
+    "tileColor": 4.8
+   },
+   "lines": {
+    "before": 23,
+    "after": 38
+   }
+  },
+  {
+   "slug": "loopo-workspaces-popover-18843202",
+   "name": "Workspaces popover",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 98,
+    "layout": 99.7,
+    "tile": 39.6,
+    "tileColor": 19.1
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 98.2,
+    "layout": 99.7,
+    "tile": 39.6,
+    "tileColor": 23.1
+   },
+   "lines": {
+    "before": 81,
+    "after": 142
+   }
+  },
+  {
+   "slug": "loopo-workspace-18843210",
+   "name": "Workspace",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.6,
+    "layout": 100,
+    "tile": 97,
+    "tileColor": 3.1
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.2,
+    "layout": 100,
+    "tile": 94.4,
+    "tileColor": 2.1
+   },
+   "lines": {
+    "before": 28,
+    "after": 42
+   }
+  },
+  {
+   "slug": "loopo-workspace-w-18843218",
+   "name": "Workspace, W",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 93.7,
+    "layout": 100,
+    "tile": 62.4,
+    "tileColor": 15.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 94.3,
+    "layout": 100,
+    "tile": 62.4,
+    "tileColor": 15.3
+   },
+   "lines": {
+    "before": 16,
+    "after": 33
+   }
+  },
+  {
+   "slug": "loopo-account-18843226",
+   "name": "Account",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.9,
+    "layout": 100,
+    "tile": 85.6,
+    "tileColor": 17.2
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 95.3,
+    "layout": 100,
+    "tile": 85.6,
+    "tileColor": 17.2
+   },
+   "lines": {
+    "before": 28,
+    "after": 42
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-18843366",
+   "name": "Footer modal",
+   "pass": false,
+   "why": [
+    "score 98.2",
+    "layout 97.6"
+   ],
+   "after": {
+    "score": 98.2,
+    "strict": 98.2,
+    "layout": 97.6,
+    "tile": 91.4,
+    "tileColor": 15.8
+   },
+   "shipped": {
+    "score": 98.2,
+    "strict": 96.5,
+    "layout": 97.6,
+    "tile": 68.8,
+    "tileColor": 15.6
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-kpi-card-menu-18843386",
+   "name": "KPI card menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.7,
+    "layout": 100,
+    "tile": 76.6,
+    "tileColor": 20.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.6,
+    "layout": 100,
+    "tile": 61,
+    "tileColor": 19.9
+   },
+   "lines": {
+    "before": 48,
+    "after": 96
+   }
+  },
+  {
+   "slug": "loopo-toggle-row-18843417",
+   "name": "Toggle row",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 91.4,
+    "layout": 100,
+    "tile": 68.8,
+    "tileColor": 20.2
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 88.5,
+    "layout": 100,
+    "tile": 68.8,
+    "tileColor": 20.6
+   },
+   "lines": {
+    "before": 16,
+    "after": 31
+   }
+  },
+  {
+   "slug": "loopo-page-header-18844147",
+   "name": "Page header",
+   "pass": false,
+   "why": [
+    "score 98.5",
+    "layout 98.6"
+   ],
+   "after": {
+    "score": 98.5,
+    "strict": 90.8,
+    "layout": 98.6,
+    "tile": 66.1,
+    "tileColor": 24.5
+   },
+   "shipped": {
+    "score": 96.6,
+    "strict": 88.5,
+    "layout": 97.1,
+    "tile": 50.4,
+    "tileColor": 42.2
+   },
+   "lines": {
+    "before": 37,
+    "after": 60
+   }
+  },
+  {
+   "slug": "loopo-top-locations-card-18845320",
+   "name": "Top locations card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 96.3,
+    "layout": 99.9,
+    "tile": 67.3,
+    "tileColor": 36.4
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 95,
+    "layout": 99.7,
+    "tile": 57.6,
+    "tileColor": 35.4
+   },
+   "lines": {
+    "before": 317,
+    "after": 76
+   }
+  },
+  {
+   "slug": "loopo-new-contacts-card-18845391",
+   "name": "New contacts card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.7,
+    "layout": 100,
+    "tile": 56.3,
+    "tileColor": 31.6
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.2,
+    "layout": 99.9,
+    "tile": 48.9,
+    "tileColor": 32.3
+   },
+   "lines": {
+    "before": 163,
+    "after": 140
+   }
+  },
+  {
+   "slug": "loopo-growth-chart-18845642",
+   "name": "Growth chart",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 98.4,
+    "layout": 99.7,
+    "tile": 69,
+    "tileColor": 75.3
+   },
+   "shipped": {
+    "score": 80.6,
+    "strict": 86.3,
+    "layout": 79.9,
+    "tile": 14.9,
+    "tileColor": 325.2
+   },
+   "lines": {
+    "before": 173,
+    "after": 226
+   }
+  },
+  {
+   "slug": "loopo-header-card-where-they-come-from-18845648",
+   "name": "Header card, Where they come from",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.7,
+    "layout": 100,
+    "tile": 86.2,
+    "tileColor": 18.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 96.7,
+    "layout": 100,
+    "tile": 86.2,
+    "tileColor": 18.3
+   },
+   "lines": {
+    "before": 27,
+    "after": 39
+   }
+  },
+  {
+   "slug": "loopo-header-card-top-locations-18845774",
+   "name": "Header card, Top locations",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 91.7,
+    "layout": 100,
+    "tile": 63.9,
+    "tileColor": 16.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 86.2,
+    "layout": 100,
+    "tile": 63.9,
+    "tileColor": 16.7
+   },
+   "lines": {
+    "before": 19,
+    "after": 36
+   }
+  },
+  {
+   "slug": "loopo-locations-18846052",
+   "name": "Locations",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.7,
+    "layout": 100,
+    "tile": 76.4,
+    "tileColor": 34.6
+   },
+   "shipped": {
+    "score": 61.9,
+    "strict": 73.1,
+    "layout": 59.6,
+    "tile": 29,
+    "tileColor": 264.2
+   },
+   "lines": {
+    "before": 305,
+    "after": 56
+   }
+  },
+  {
+   "slug": "loopo-header-card-new-contacts-18846065",
+   "name": "Header card, New contacts",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 83.1,
+    "layout": 99.9,
+    "tile": 54.6,
+    "tileColor": 10.2
+   },
+   "shipped": {
+    "score": 98.8,
+    "strict": 75.4,
+    "layout": 99.4,
+    "tile": 54.1,
+    "tileColor": 12.3
+   },
+   "lines": {
+    "before": 27,
+    "after": 48
+   }
+  },
+  {
+   "slug": "loopo-weekly-bars-18846123",
+   "name": "Weekly bars",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.8,
+    "layout": 100,
+    "tile": 87.2,
+    "tileColor": 20.2
+   },
+   "shipped": {
+    "score": 26,
+    "strict": 38.2,
+    "layout": 20.7,
+    "tile": 0.2,
+    "tileColor": 263.9
+   },
+   "lines": {
+    "before": 79,
+    "after": 108
+   }
+  },
+  {
+   "slug": "loopo-growth-chart-20k-18846306",
+   "name": "Growth chart, 20K",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.2,
+    "strict": 97,
+    "layout": 99.3,
+    "tile": 65.9,
+    "tileColor": 46.2
+   },
+   "shipped": {
+    "score": 82.8,
+    "strict": 84.3,
+    "layout": 83.1,
+    "tile": 4.2,
+    "tileColor": 218.7
+   },
+   "lines": {
+    "before": 214,
+    "after": 295
+   }
+  },
+  {
+   "slug": "loopo-growth-chart-20k-18846534",
+   "name": "Growth chart, 20K",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 98.4,
+    "layout": 99.7,
+    "tile": 69,
+    "tileColor": 75.3
+   },
+   "shipped": {
+    "score": 80.2,
+    "strict": 86.1,
+    "layout": 79.4,
+    "tile": 14.9,
+    "tileColor": 325.2
+   },
+   "lines": {
+    "before": 189,
+    "after": 258
+   }
+  },
+  {
+   "slug": "loopo-form-row-18846899",
+   "name": "Form row",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.2,
+    "layout": 99.9,
+    "tile": 92,
+    "tileColor": 5.4
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 92.7,
+    "tileColor": 7.2
+   },
+   "lines": {
+    "before": 78,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-form-row-footer-form-18846967",
+   "name": "Form row, Footer form",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 97.5,
+    "layout": 99.8,
+    "tile": 82.4,
+    "tileColor": 47.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 90.4,
+    "layout": 99.8,
+    "tile": 62.6,
+    "tileColor": 47.5
+   },
+   "lines": {
+    "before": 78,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-up-next-card-18847373",
+   "name": "Up next card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.6,
+    "layout": 100,
+    "tile": 71.6,
+    "tileColor": 11.5
+   },
+   "shipped": {
+    "score": 99.1,
+    "strict": 92.9,
+    "layout": 99.4,
+    "tile": 65.6,
+    "tileColor": 18.2
+   },
+   "lines": {
+    "before": 73,
+    "after": 111
+   }
+  },
+  {
+   "slug": "loopo-schedule-cards-18848985",
+   "name": "Schedule cards",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.8,
+    "layout": 100,
+    "tile": 70.4,
+    "tileColor": 19
+   },
+   "shipped": {
+    "score": 68.6,
+    "strict": 82.2,
+    "layout": 66.3,
+    "tile": 44.1,
+    "tileColor": 194.4
+   },
+   "lines": {
+    "before": 69,
+    "after": 101
+   }
+  },
+  {
+   "slug": "loopo-row-actions-menu-18849430",
+   "name": "Row actions menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.2,
+    "layout": 100,
+    "tile": 65.5,
+    "tileColor": 22
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98,
+    "layout": 99.9,
+    "tile": 58.7,
+    "tileColor": 20.1
+   },
+   "lines": {
+    "before": 57,
+    "after": 118
+   }
+  },
+  {
+   "slug": "loopo-day-grid-18850079",
+   "name": "Day grid",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.4,
+    "layout": 100,
+    "tile": 63.8,
+    "tileColor": 11.5
+   },
+   "shipped": {
+    "score": 65,
+    "strict": 80,
+    "layout": 64.1,
+    "tile": 26.7,
+    "tileColor": 214.9
+   },
+   "lines": {
+    "before": 127,
+    "after": 208
+   }
+  },
+  {
+   "slug": "loopo-posts-card-18850523",
+   "name": "Posts card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 99.7,
+    "layout": 99.9,
+    "tile": 66.3,
+    "tileColor": 36.9
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99.6,
+    "layout": 99.9,
+    "tile": 58.6,
+    "tileColor": 41.1
+   },
+   "lines": {
+    "before": 301,
+    "after": 446
+   }
+  },
+  {
+   "slug": "loopo-editor-bar-18850572",
+   "name": "Editor bar",
+   "pass": false,
+   "why": [
+    "score 96.5",
+    "layout 95.1"
+   ],
+   "after": {
+    "score": 96.5,
+    "strict": 91.3,
+    "layout": 95.1,
+    "tile": 56.1,
+    "tileColor": 16.8
+   },
+   "shipped": {
+    "score": 99.3,
+    "strict": 84.3,
+    "layout": 99.3,
+    "tile": 53.5,
+    "tileColor": 24.9
+   },
+   "lines": {
+    "before": 50,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-readability-18850800",
+   "name": "Readability",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.9,
+    "layout": 100,
+    "tile": 89.2,
+    "tileColor": 34.3
+   },
+   "shipped": {
+    "score": 59,
+    "strict": 63,
+    "layout": 59.2,
+    "tile": 27.3,
+    "tileColor": 262.3
+   },
+   "lines": {
+    "before": 70,
+    "after": 39
+   }
+  },
+  {
+   "slug": "loopo-checklist-18850817",
+   "name": "Checklist",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.3,
+    "strict": 94.1,
+    "layout": 99.5,
+    "tile": 54.1,
+    "tileColor": 33.9
+   },
+   "shipped": {
+    "score": 71,
+    "strict": 80,
+    "layout": 71.5,
+    "tile": 37.4,
+    "tileColor": 217.4
+   },
+   "lines": {
+    "before": 43,
+    "after": 68
+   }
+  },
+  {
+   "slug": "loopo-canvas-h-18850893",
+   "name": "Canvas, H",
+   "pass": false,
+   "why": [
+    "tile colour 37.2 vs 30.1 at 144,480"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 99.7,
+    "layout": 99.9,
+    "tile": 66,
+    "tileColor": 37.2
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99.7,
+    "layout": 99.9,
+    "tile": 64.1,
+    "tileColor": 30.1
+   },
+   "lines": {
+    "before": 71,
+    "after": 118
+   }
+  },
+  {
+   "slug": "loopo-insert-block-menu-18850945",
+   "name": "Insert block menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 97.1,
+    "layout": 99.5,
+    "tile": 70.7,
+    "tileColor": 18.8
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 98,
+    "layout": 99.5,
+    "tile": 75.7,
+    "tileColor": 39.3
+   },
+   "lines": {
+    "before": 98,
+    "after": 193
+   }
+  },
+  {
+   "slug": "loopo-email-paper-h-18850982",
+   "name": "Email paper, H",
+   "pass": false,
+   "why": [
+    "tile colour 33.5 vs 27 at 24,456"
+   ],
+   "after": {
+    "score": 99.7,
+    "strict": 99.3,
+    "layout": 99.7,
+    "tile": 66.1,
+    "tileColor": 33.5
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 99.3,
+    "layout": 99.9,
+    "tile": 67.9,
+    "tileColor": 27
+   },
+   "lines": {
+    "before": 69,
+    "after": 116
+   }
+  },
+  {
+   "slug": "loopo-flow-revenue-chart-18852064",
+   "name": "Flow revenue chart",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "tile": 83,
+    "tileColor": 20.3
+   },
+   "shipped": {
+    "score": 25.3,
+    "strict": 38.2,
+    "layout": 22.7,
+    "tile": 1.4,
+    "tileColor": 291.4
+   },
+   "lines": {
+    "before": 91,
+    "after": 122
+   }
+  },
+  {
+   "slug": "loopo-builder-header-18852392",
+   "name": "Builder header",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 90,
+    "layout": 99.9,
+    "tile": 50.8,
+    "tileColor": 22.2
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 86.4,
+    "layout": 99.6,
+    "tile": 52.1,
+    "tileColor": 29.8
+   },
+   "lines": {
+    "before": 49,
+    "after": 81
+   }
+  },
+  {
+   "slug": "loopo-exit-rule-18852701",
+   "name": "Exit rule",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 91,
+    "layout": 100,
+    "tile": 75.7,
+    "tileColor": 7.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 91.3,
+    "layout": 100,
+    "tile": 75.7,
+    "tileColor": 7.7
+   },
+   "lines": {
+    "before": 25,
+    "after": 33
+   }
+  },
+  {
+   "slug": "loopo-header-card-email-1-18852715",
+   "name": "Header card, Email 1",
+   "pass": false,
+   "why": [
+    "tile colour 12.1 vs 5.5 at 120,24"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 91.4,
+    "layout": 100,
+    "tile": 74.3,
+    "tileColor": 12.1
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 89.5,
+    "layout": 100,
+    "tile": 64.3,
+    "tileColor": 5.5
+   },
+   "lines": {
+    "before": 29,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-field-subject-line-18852721",
+   "name": "Field, Subject line",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.5,
+    "strict": 86.4,
+    "layout": 100,
+    "tile": 57.6,
+    "tileColor": 39.2
+   },
+   "shipped": {
+    "score": 70.2,
+    "strict": 81.3,
+    "layout": 65.5,
+    "tile": 58.8,
+    "tileColor": 205.3
+   },
+   "lines": {
+    "before": 16,
+    "after": 31
+   }
+  },
+  {
+   "slug": "loopo-field-preview-text-18852726",
+   "name": "Field, Preview text",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 88.7,
+    "layout": 100,
+    "tile": 73.7,
+    "tileColor": 30
+   },
+   "shipped": {
+    "score": 66.5,
+    "strict": 79.2,
+    "layout": 62.7,
+    "tile": 52,
+    "tileColor": 206
+   },
+   "lines": {
+    "before": 15,
+    "after": 28
+   }
+  },
+  {
+   "slug": "loopo-step-stats-18852767",
+   "name": "Step stats",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 93,
+    "layout": 100,
+    "tile": 59.2,
+    "tileColor": 30.4
+   },
+   "shipped": {
+    "score": 64.6,
+    "strict": 77,
+    "layout": 58.6,
+    "tile": 43.1,
+    "tileColor": 142.7
+   },
+   "lines": {
+    "before": 30,
+    "after": 39
+   }
+  },
+  {
+   "slug": "loopo-footer-card-18852771",
+   "name": "Footer card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 95.5,
+    "layout": 100,
+    "tile": 84.2,
+    "tileColor": 10.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 93.4,
+    "layout": 100,
+    "tile": 82.5,
+    "tileColor": 10.5
+   },
+   "lines": {
+    "before": 29,
+    "after": 48
+   }
+  },
+  {
+   "slug": "loopo-add-step-menu-18852814",
+   "name": "Add step menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 97,
+    "layout": 99.9,
+    "tile": 35.4,
+    "tileColor": 35.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.2,
+    "layout": 100,
+    "tile": 35.4,
+    "tileColor": 33.5
+   },
+   "lines": {
+    "before": 85,
+    "after": 174
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-cancel-18943161",
+   "name": "Footer modal, Cancel",
+   "pass": false,
+   "why": [
+    "score 97.8",
+    "layout 97.3",
+    "tile colour 15.9 vs 11.7 at 360,48"
+   ],
+   "after": {
+    "score": 97.8,
+    "strict": 98.4,
+    "layout": 97.3,
+    "tile": 95.5,
+    "tileColor": 15.9
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 92.9,
+    "layout": 99.8,
+    "tile": 58,
+    "tileColor": 11.7
+   },
+   "lines": {
+    "before": 29,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-cohort-retention-card-18944484",
+   "name": "Cohort retention card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.2,
+    "layout": 100,
+    "tile": 58.9,
+    "tileColor": 43.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.4,
+    "layout": 100,
+    "tile": 51.7,
+    "tileColor": 42.3
+   },
+   "lines": {
+    "before": 158,
+    "after": 257
+   }
+  },
+  {
+   "slug": "loopo-header-card-revenue-by-channel-18944547",
+   "name": "Header card, Revenue by channel",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 86.6,
+    "layout": 100,
+    "tile": 54.5,
+    "tileColor": 9.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 83.3,
+    "layout": 100,
+    "tile": 55.3,
+    "tileColor": 11
+   },
+   "lines": {
+    "before": 19,
+    "after": 36
+   }
+  },
+  {
+   "slug": "loopo-cohort-grid-18944841",
+   "name": "Cohort grid",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.5,
+    "strict": 97.3,
+    "layout": 99.5,
+    "tile": 48,
+    "tileColor": 111.6
+   },
+   "shipped": {
+    "score": 72.9,
+    "strict": 81.7,
+    "layout": 69,
+    "tile": 6.7,
+    "tileColor": 234.7
+   },
+   "lines": {
+    "before": 146,
+    "after": 237
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-cancel-18945040",
+   "name": "Footer modal, Cancel",
+   "pass": false,
+   "why": [
+    "score 98.2",
+    "layout 98.3"
+   ],
+   "after": {
+    "score": 98.2,
+    "strict": 94.5,
+    "layout": 98.3,
+    "tile": 68.8,
+    "tileColor": 21.4
+   },
+   "shipped": {
+    "score": 98.7,
+    "strict": 91.8,
+    "layout": 98.8,
+    "tile": 54.4,
+    "tileColor": 19.5
+   },
+   "lines": {
+    "before": 26,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-cancel-18945138",
+   "name": "Footer modal, Cancel",
+   "pass": false,
+   "why": [
+    "score 98.5",
+    "layout 98",
+    "tile colour 15.8 vs 11.7 at 408,48"
+   ],
+   "after": {
+    "score": 98.5,
+    "strict": 97,
+    "layout": 98,
+    "tile": 79.2,
+    "tileColor": 15.8
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 92.6,
+    "layout": 99.5,
+    "tile": 53.2,
+    "tileColor": 11.7
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-people-card-18946109",
+   "name": "People card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 94.8,
+    "layout": 99.8,
+    "tile": 49.2,
+    "tileColor": 51.8
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 92.6,
+    "layout": 99.7,
+    "tile": 48.3,
+    "tileColor": 58
+   },
+   "lines": {
+    "before": 672,
+    "after": 863
+   }
+  },
+  {
+   "slug": "loopo-people-table-18946573",
+   "name": "People table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 94.2,
+    "layout": 99.8,
+    "tile": 47,
+    "tileColor": 40.2
+   },
+   "shipped": {
+    "score": 63,
+    "strict": 80.8,
+    "layout": 60.1,
+    "tile": 37.3,
+    "tileColor": 243.2
+   },
+   "lines": {
+    "before": 653,
+    "after": 826
+   }
+  },
+  {
+   "slug": "loopo-pagination-18946580",
+   "name": "Pagination",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.8,
+    "layout": 100,
+    "tile": 74.8,
+    "tileColor": 12
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.6,
+    "layout": 100,
+    "tile": 63,
+    "tileColor": 10.1
+   },
+   "lines": {
+    "before": 35,
+    "after": 52
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-add-tag-18946740",
+   "name": "Footer modal, Add tag",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 95.7,
+    "layout": 100,
+    "tile": 73.9,
+    "tileColor": 12.1
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 94.6,
+    "layout": 100,
+    "tile": 61.3,
+    "tileColor": 11.7
+   },
+   "lines": {
+    "before": 36,
+    "after": 62
+   }
+  },
+  {
+   "slug": "loopo-action-unsubscribe-18946766",
+   "name": "Action, Unsubscribe",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 89.2,
+    "layout": 100,
+    "tile": 82.5,
+    "tileColor": 5.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 89.2,
+    "layout": 100,
+    "tile": 82.5,
+    "tileColor": 5.7
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   }
+  },
+  {
+   "slug": "loopo-footer-menu-18946810",
+   "name": "Footer menu",
+   "pass": false,
+   "why": [
+    "score 97.1",
+    "layout 96.3"
+   ],
+   "after": {
+    "score": 97.1,
+    "strict": 95.7,
+    "layout": 96.3,
+    "tile": 90.2,
+    "tileColor": 35.1
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 90.3,
+    "layout": 99.5,
+    "tile": 68.6,
+    "tileColor": 31.6
+   },
+   "lines": {
+    "before": 21,
+    "after": 36
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-cancel-18948331",
+   "name": "Footer modal, Cancel",
+   "pass": false,
+   "why": [
+    "score 98.5",
+    "layout 98"
+   ],
+   "after": {
+    "score": 98.5,
+    "strict": 97.1,
+    "layout": 98,
+    "tile": 65.2,
+    "tileColor": 15.8
+   },
+   "shipped": {
+    "score": 98.5,
+    "strict": 95,
+    "layout": 98,
+    "tile": 60.1,
+    "tileColor": 16.1
+   },
+   "lines": {
+    "before": 34,
+    "after": 46
+   }
+  },
+  {
+   "slug": "loopo-segment-actions-menu-18948562",
+   "name": "Segment actions menu",
+   "pass": false,
+   "why": [
+    "tile colour 39.8 vs 28.8 at 168,0"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 98.1,
+    "layout": 100,
+    "tile": 63,
+    "tileColor": 39.8
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 96.8,
+    "layout": 99.9,
+    "tile": 47.8,
+    "tileColor": 28.8
+   },
+   "lines": {
+    "before": 54,
+    "after": 102
+   }
+  },
+  {
+   "slug": "loopo-your-forms-card-18949286",
+   "name": "Your forms card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 98.8,
+    "layout": 99.7,
+    "tile": 66.3,
+    "tileColor": 31.1
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 98.1,
+    "layout": 99.7,
+    "tile": 56.6,
+    "tileColor": 42
+   },
+   "lines": {
+    "before": 263,
+    "after": 415
+   }
+  },
+  {
+   "slug": "loopo-signups-chart-18949336",
+   "name": "Signups chart",
+   "pass": false,
+   "why": [
+    "score 98.9",
+    "layout 98.8"
+   ],
+   "after": {
+    "score": 98.9,
+    "strict": 96.1,
+    "layout": 98.8,
+    "tile": 78.6,
+    "tileColor": 46.2
+   },
+   "shipped": {
+    "score": 56.3,
+    "strict": 69.3,
+    "layout": 55.4,
+    "tile": 3.9,
+    "tileColor": 259
+   },
+   "lines": {
+    "before": 49,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-header-card-best-converting-18949344",
+   "name": "Header card, Best converting",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.7,
+    "layout": 100,
+    "tile": 82,
+    "tileColor": 9.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 91.9,
+    "layout": 100,
+    "tile": 66.3,
+    "tileColor": 9.8
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-header-card-your-forms-18949476",
+   "name": "Header card, Your forms",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.1,
+    "layout": 100,
+    "tile": 69,
+    "tileColor": 13.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 89.4,
+    "layout": 100,
+    "tile": 58.5,
+    "tileColor": 21.5
+   },
+   "lines": {
+    "before": 19,
+    "after": 36
+   }
+  },
+  {
+   "slug": "loopo-form-cards-18949643",
+   "name": "Form cards",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.7,
+    "layout": 100,
+    "tile": 64.2,
+    "tileColor": 28.8
+   },
+   "shipped": {
+    "score": 80.5,
+    "strict": 88.6,
+    "layout": 77.6,
+    "tile": 37.4,
+    "tileColor": 246.1
+   },
+   "lines": {
+    "before": 251,
+    "after": 395
+   }
+  },
+  {
+   "slug": "loopo-schedule-18949833",
+   "name": "Schedule",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.2,
+    "strict": 92.7,
+    "layout": 100,
+    "tile": 68,
+    "tileColor": 12.6
+   },
+   "shipped": {
+    "score": 68.5,
+    "strict": 79.5,
+    "layout": 62.2,
+    "tile": 61.7,
+    "tileColor": 212.2
+   },
+   "lines": {
+    "before": 36,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-toast-18953120",
+   "name": "Toast",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97,
+    "layout": 100,
+    "tile": 67.6,
+    "tileColor": 25.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97,
+    "layout": 100,
+    "tile": 67.6,
+    "tileColor": 25.6
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-email-to-developer-18953134",
+   "name": "Footer modal, Email to developer",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.2,
+    "strict": 95,
+    "layout": 99.1,
+    "tile": 67.4,
+    "tileColor": 18.1
+   },
+   "shipped": {
+    "score": 99.2,
+    "strict": 94.3,
+    "layout": 99.1,
+    "tile": 67.4,
+    "tileColor": 18.6
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-homepage-pop-up-menu-18953161",
+   "name": "Homepage pop-up menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99,
+    "layout": 100,
+    "tile": 72.6,
+    "tileColor": 20.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 63.3,
+    "tileColor": 17.3
+   },
+   "lines": {
+    "before": 59,
+    "after": 120
+   }
+  },
+  {
+   "slug": "loopo-stripe-integration-card-18953517",
+   "name": "Stripe integration card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99,
+    "strict": 92.1,
+    "layout": 99,
+    "tile": 70.1,
+    "tileColor": 28.2
+   },
+   "shipped": {
+    "score": 97.9,
+    "strict": 90.6,
+    "layout": 98.1,
+    "tile": 48.1,
+    "tileColor": 38.9
+   },
+   "lines": {
+    "before": 54,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-shopify-integration-card-18953541",
+   "name": "Shopify integration card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 89.2,
+    "layout": 99.8,
+    "tile": 54.8,
+    "tileColor": 36.9
+   },
+   "shipped": {
+    "score": 98.7,
+    "strict": 90.7,
+    "layout": 98.8,
+    "tile": 54.5,
+    "tileColor": 36.2
+   },
+   "lines": {
+    "before": 54,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-square-pos-integration-card-18953565",
+   "name": "Square POS integration card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 90,
+    "layout": 99.3,
+    "tile": 48.4,
+    "tileColor": 43.4
+   },
+   "shipped": {
+    "score": 99.1,
+    "strict": 89.4,
+    "layout": 98.9,
+    "tile": 48,
+    "tileColor": 43.4
+   },
+   "lines": {
+    "before": 55,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-slack-integration-card-18953589",
+   "name": "Slack integration card",
+   "pass": false,
+   "why": [
+    "score 98.8",
+    "layout 98.9"
+   ],
+   "after": {
+    "score": 98.8,
+    "strict": 93,
+    "layout": 98.9,
+    "tile": 71.1,
+    "tileColor": 24.8
+   },
+   "shipped": {
+    "score": 98.1,
+    "strict": 92.7,
+    "layout": 98.2,
+    "tile": 52.7,
+    "tileColor": 35.4
+   },
+   "lines": {
+    "before": 54,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-google-analytics-integration-card-18953613",
+   "name": "Google Analytics integration card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99,
+    "strict": 91.5,
+    "layout": 99.1,
+    "tile": 63.6,
+    "tileColor": 33.2
+   },
+   "shipped": {
+    "score": 98.1,
+    "strict": 90.2,
+    "layout": 98.5,
+    "tile": 47.4,
+    "tileColor": 35.3
+   },
+   "lines": {
+    "before": 54,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-card-header-18953806",
+   "name": "Card header",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.8,
+    "layout": 100,
+    "tile": 96.5,
+    "tileColor": 6.4
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 96.4,
+    "layout": 100,
+    "tile": 83.9,
+    "tileColor": 11
+   },
+   "lines": {
+    "before": 34,
+    "after": 56
+   }
+  },
+  {
+   "slug": "loopo-card-header-paypal-18953814",
+   "name": "Card header, PayPal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "tile": 90.9,
+    "tileColor": 15.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "tile": 90.4,
+    "tileColor": 16.3
+   },
+   "lines": {
+    "before": 19,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-sign-in-happens-on-paypal-18953885",
+   "name": "Footer modal, Sign-in happens on PayPal",
+   "pass": false,
+   "why": [
+    "score 98.1",
+    "layout 97.5"
+   ],
+   "after": {
+    "score": 98.1,
+    "strict": 98.2,
+    "layout": 97.5,
+    "tile": 92.3,
+    "tileColor": 15.8
+   },
+   "shipped": {
+    "score": 99.3,
+    "strict": 92.8,
+    "layout": 99.4,
+    "tile": 53.1,
+    "tileColor": 21.7
+   },
+   "lines": {
+    "before": 34,
+    "after": 55
+   }
+  },
+  {
+   "slug": "loopo-stripe-actions-menu-18954035",
+   "name": "Stripe actions menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.5,
+    "layout": 100,
+    "tile": 78.1,
+    "tileColor": 13.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "tile": 66.9,
+    "tileColor": 20.9
+   },
+   "lines": {
+    "before": 48,
+    "after": 96
+   }
+  },
+  {
+   "slug": "loopo-best-time-to-send-card-18954594",
+   "name": "Best time to send card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "tile": 72.4,
+    "tileColor": 12.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99,
+    "layout": 99.9,
+    "tile": 54.6,
+    "tileColor": 23.9
+   },
+   "lines": {
+    "before": 106,
+    "after": 159
+   }
+  },
+  {
+   "slug": "loopo-channel-performance-card-18954770",
+   "name": "Channel performance card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.5,
+    "strict": 92.4,
+    "layout": 99.7,
+    "tile": 53.9,
+    "tileColor": 45.6
+   },
+   "shipped": {
+    "score": 99.2,
+    "strict": 90,
+    "layout": 99.5,
+    "tile": 45.3,
+    "tileColor": 48.4
+   },
+   "lines": {
+    "before": 212,
+    "after": 271
+   }
+  },
+  {
+   "slug": "loopo-top-products-card-18954964",
+   "name": "Top products card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.1,
+    "strict": 93.7,
+    "layout": 99.4,
+    "tile": 55.6,
+    "tileColor": 61
+   },
+   "shipped": {
+    "score": 99,
+    "strict": 91.8,
+    "layout": 99.4,
+    "tile": 51.8,
+    "tileColor": 64.2
+   },
+   "lines": {
+    "before": 233,
+    "after": 72
+   }
+  },
+  {
+   "slug": "loopo-heatmap-18955054",
+   "name": "Heatmap",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.9,
+    "layout": 100,
+    "tile": 70,
+    "tileColor": 38.7
+   },
+   "shipped": {
+    "score": 69.3,
+    "strict": 80.5,
+    "layout": 60.2,
+    "tile": 0,
+    "tileColor": 182.4
+   },
+   "lines": {
+    "before": 83,
+    "after": 124
+   }
+  },
+  {
+   "slug": "loopo-header-card-email-funnel-18955060",
+   "name": "Header card, Email funnel",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 91.4,
+    "layout": 100,
+    "tile": 76.8,
+    "tileColor": 10.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 89.1,
+    "layout": 100,
+    "tile": 60.5,
+    "tileColor": 14.8
+   },
+   "lines": {
+    "before": 27,
+    "after": 39
+   }
+  },
+  {
+   "slug": "loopo-heatmap-mon-18955470",
+   "name": "Heatmap, Mon",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 66.3,
+    "tileColor": 38.7
+   },
+   "shipped": {
+    "score": 62,
+    "strict": 73.9,
+    "layout": 55.2,
+    "tile": 0,
+    "tileColor": 207.9
+   },
+   "lines": {
+    "before": 109,
+    "after": 166
+   }
+  },
+  {
+   "slug": "loopo-outcome-18955936",
+   "name": "Outcome",
+   "pass": false,
+   "why": [
+    "tile colour 29.5 vs 9.9 at 120,0"
+   ],
+   "after": {
+    "score": 99.6,
+    "strict": 97.2,
+    "layout": 99.4,
+    "tile": 71.2,
+    "tileColor": 29.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 95.2,
+    "layout": 99.9,
+    "tile": 63.7,
+    "tileColor": 9.9
+   },
+   "lines": {
+    "before": 26,
+    "after": 37
+   }
+  },
+  {
+   "slug": "loopo-template-monthly-p-l-snapshot-18956398",
+   "name": "Template, Monthly P&L snapshot",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 95.2,
+    "layout": 100,
+    "tile": 71.2,
+    "tileColor": 14.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 94,
+    "layout": 99.9,
+    "tile": 57.7,
+    "tileColor": 12.6
+   },
+   "lines": {
+    "before": 81,
+    "after": 97
+   }
+  },
+  {
+   "slug": "loopo-template-campaign-performance-18956414",
+   "name": "Template, Campaign performance",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 92.7,
+    "layout": 99.9,
+    "tile": 62.7,
+    "tileColor": 11.1
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 91.8,
+    "layout": 100,
+    "tile": 58.8,
+    "tileColor": 11.3
+   },
+   "lines": {
+    "before": 36,
+    "after": 52
+   }
+  },
+  {
+   "slug": "loopo-template-subscription-health-18956441",
+   "name": "Template, Subscription health",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96,
+    "layout": 100,
+    "tile": 70.8,
+    "tileColor": 17.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.4,
+    "layout": 100,
+    "tile": 46.8,
+    "tileColor": 15.3
+   },
+   "lines": {
+    "before": 58,
+    "after": 80
+   }
+  },
+  {
+   "slug": "loopo-template-sales-tax-summary-18956481",
+   "name": "Template, Sales tax summary",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.2,
+    "layout": 100,
+    "tile": 69.9,
+    "tileColor": 10.4
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 94,
+    "layout": 100,
+    "tile": 57.5,
+    "tileColor": 10.4
+   },
+   "lines": {
+    "before": 67,
+    "after": 87
+   }
+  },
+  {
+   "slug": "loopo-page-header-november-p-l-snapshot-18957044",
+   "name": "Page header, November P&L snapshot",
+   "pass": false,
+   "why": [
+    "score 98.9"
+   ],
+   "after": {
+    "score": 98.9,
+    "strict": 90.5,
+    "layout": 99.3,
+    "tile": 62.2,
+    "tileColor": 13.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 88.8,
+    "layout": 100,
+    "tile": 60.6,
+    "tileColor": 15.9
+   },
+   "lines": {
+    "before": 35,
+    "after": 58
+   }
+  },
+  {
+   "slug": "loopo-preview-card-18957240",
+   "name": "Preview card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 99.1,
+    "layout": 99.9,
+    "tile": 66.4,
+    "tileColor": 44.6
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.7,
+    "layout": 99.9,
+    "tile": 50,
+    "tileColor": 59.7
+   },
+   "lines": {
+    "before": 306,
+    "after": 443
+   }
+  },
+  {
+   "slug": "loopo-header-card-preview-18957324",
+   "name": "Header card, Preview",
+   "pass": false,
+   "why": [
+    "tile colour 15.4 vs 10.9 at 96,24"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 94.8,
+    "layout": 100,
+    "tile": 81.9,
+    "tileColor": 15.4
+   },
+   "shipped": {
+    "score": 99.4,
+    "strict": 94.2,
+    "layout": 99.6,
+    "tile": 70.9,
+    "tileColor": 10.9
+   },
+   "lines": {
+    "before": 23,
+    "after": 42
+   }
+  },
+  {
+   "slug": "loopo-canvas-h-18957509",
+   "name": "Canvas, H",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 99.1,
+    "layout": 99.8,
+    "tile": 63.8,
+    "tileColor": 40
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 45.5,
+    "tileColor": 40
+   },
+   "lines": {
+    "before": 288,
+    "after": 417
+   }
+  },
+  {
+   "slug": "loopo-field-message-18957525",
+   "name": "Field, Message",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.2,
+    "strict": 76.2,
+    "layout": 99.7,
+    "tile": 45,
+    "tileColor": 23.3
+   },
+   "shipped": {
+    "score": 60.2,
+    "strict": 64.3,
+    "layout": 61.8,
+    "tile": 44.4,
+    "tileColor": 223.9
+   },
+   "lines": {
+    "before": 15,
+    "after": 28
+   }
+  },
+  {
+   "slug": "loopo-format-18957545",
+   "name": "Format",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 99.2,
+    "layout": 100,
+    "tile": 72.7,
+    "tileColor": 8.8
+   },
+   "shipped": {
+    "score": 76.7,
+    "strict": 89.3,
+    "layout": 74.7,
+    "tile": 61.4,
+    "tileColor": 196.5
+   },
+   "lines": {
+    "before": 50,
+    "after": 73
+   }
+  },
+  {
+   "slug": "loopo-share-link-18957553",
+   "name": "Share link",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "tile": 97.7,
+    "tileColor": 10.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.2,
+    "layout": 100,
+    "tile": 79.4,
+    "tileColor": 12
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-export-black-friday-recap-menu-18957680",
+   "name": "Export Black Friday recap menu",
+   "pass": false,
+   "why": [
+    "tile colour 32.8 vs 17.7 at 24,72"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 98.7,
+    "layout": 99.9,
+    "tile": 76.4,
+    "tileColor": 32.8
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.1,
+    "layout": 99.9,
+    "tile": 61,
+    "tileColor": 17.7
+   },
+   "lines": {
+    "before": 56,
+    "after": 115
+   }
+  },
+  {
+   "slug": "loopo-transactions-card-18958554",
+   "name": "Transactions card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 92.5,
+    "layout": 99.9,
+    "tile": 58.3,
+    "tileColor": 44.4
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 90.7,
+    "layout": 99.8,
+    "tile": 51.5,
+    "tileColor": 44.4
+   },
+   "lines": {
+    "before": 339,
+    "after": 510
+   }
+  },
+  {
+   "slug": "loopo-revenue-chart-80k-18958647",
+   "name": "Revenue chart, $80K",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98,
+    "layout": 100,
+    "tile": 52.1,
+    "tileColor": 59.6
+   },
+   "shipped": {
+    "score": 21,
+    "strict": 25.4,
+    "layout": 19.2,
+    "tile": 4.8,
+    "tileColor": 272.5
+   },
+   "lines": {
+    "before": 90,
+    "after": 135
+   }
+  },
+  {
+   "slug": "loopo-header-card-transactions-18958811",
+   "name": "Header card, Transactions",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 92,
+    "layout": 99.5,
+    "tile": 68.4,
+    "tileColor": 19.5
+   },
+   "shipped": {
+    "score": 99.4,
+    "strict": 87.2,
+    "layout": 99.4,
+    "tile": 51.9,
+    "tileColor": 23
+   },
+   "lines": {
+    "before": 34,
+    "after": 55
+   }
+  },
+  {
+   "slug": "loopo-revenue-chart-80k-18959089",
+   "name": "Revenue chart, $80K",
+   "pass": false,
+   "why": [
+    "score 92.7",
+    "layout 92.5"
+   ],
+   "after": {
+    "score": 92.7,
+    "strict": 91.9,
+    "layout": 92.5,
+    "tile": 50,
+    "tileColor": 61.4
+   },
+   "shipped": {
+    "score": 69.8,
+    "strict": 72.8,
+    "layout": 67.9,
+    "tile": 0,
+    "tileColor": 234.8
+   },
+   "lines": {
+    "before": 121,
+    "after": 186
+   }
+  },
+  {
+   "slug": "loopo-contact-status-card-18963710",
+   "name": "Contact & status card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 92.6,
+    "layout": 100,
+    "tile": 66.7,
+    "tileColor": 41.2
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 88.1,
+    "layout": 99.8,
+    "tile": 61,
+    "tileColor": 40.8
+   },
+   "lines": {
+    "before": 218,
+    "after": 155
+   }
+  },
+  {
+   "slug": "loopo-header-card-getting-started-18963748",
+   "name": "Header card, Getting started",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.6,
+    "layout": 100,
+    "tile": 69.7,
+    "tileColor": 10.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.2,
+    "layout": 100,
+    "tile": 70,
+    "tileColor": 10.9
+   },
+   "lines": {
+    "before": 27,
+    "after": 39
+   }
+  },
+  {
+   "slug": "loopo-header-card-popular-articles-18963780",
+   "name": "Header card, Popular articles",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 88.8,
+    "layout": 100,
+    "tile": 64.1,
+    "tileColor": 15.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 84.9,
+    "layout": 100,
+    "tile": 56.4,
+    "tileColor": 15.5
+   },
+   "lines": {
+    "before": 17,
+    "after": 34
+   }
+  },
+  {
+   "slug": "loopo-header-card-contact-status-18963838",
+   "name": "Header card, Contact & status",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 90.5,
+    "layout": 100,
+    "tile": 71,
+    "tileColor": 13.7
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 88.4,
+    "layout": 100,
+    "tile": 69.1,
+    "tileColor": 13.7
+   },
+   "lines": {
+    "before": 27,
+    "after": 39
+   }
+  },
+  {
+   "slug": "loopo-support-team-18963850",
+   "name": "Support team",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.1,
+    "layout": 100,
+    "tile": 83.6,
+    "tileColor": 18.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 91.4,
+    "layout": 100,
+    "tile": 68.3,
+    "tileColor": 17.4
+   },
+   "lines": {
+    "before": 23,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-services-18964000",
+   "name": "Services",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 93,
+    "layout": 99.9,
+    "tile": 63.7,
+    "tileColor": 29.3
+   },
+   "shipped": {
+    "score": 69.7,
+    "strict": 70.9,
+    "layout": 70.8,
+    "tile": 23.5,
+    "tileColor": 257.1
+   },
+   "lines": {
+    "before": 178,
+    "after": 98
+   }
+  },
+  {
+   "slug": "loopo-composer-18964221",
+   "name": "Composer",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97,
+    "layout": 99.9,
+    "tile": 83.1,
+    "tileColor": 30.6
+   },
+   "shipped": {
+    "score": 48.9,
+    "strict": 55.3,
+    "layout": 44.7,
+    "tile": 7.1,
+    "tileColor": 262.2
+   },
+   "lines": {
+    "before": 37,
+    "after": 56
+   }
+  },
+  {
+   "slug": "loopo-article-bar-18964229",
+   "name": "Article bar",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.5,
+    "layout": 100,
+    "tile": 91.7,
+    "tileColor": 34.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.2,
+    "layout": 100,
+    "tile": 90.4,
+    "tileColor": 35.6
+   },
+   "lines": {
+    "before": 35,
+    "after": 61
+   }
+  },
+  {
+   "slug": "loopo-on-this-page-18964252",
+   "name": "On this page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.8,
+    "layout": 100,
+    "tile": 59.3,
+    "tileColor": 67.6
+   },
+   "shipped": {
+    "score": 75.4,
+    "strict": 83.6,
+    "layout": 72.5,
+    "tile": 53.7,
+    "tileColor": 214.2
+   },
+   "lines": {
+    "before": 41,
+    "after": 74
+   }
+  },
+  {
+   "slug": "loopo-still-need-help-card-18964278",
+   "name": "Still need help card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 95.1,
+    "layout": 100,
+    "tile": 75,
+    "tileColor": 9.4
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 89.6,
+    "layout": 99.9,
+    "tile": 64,
+    "tileColor": 23.2
+   },
+   "lines": {
+    "before": 28,
+    "after": 42
+   }
+  },
+  {
+   "slug": "loopo-page-header-workspace-settings-18964672",
+   "name": "Page header, Workspace settings",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 88.1,
+    "layout": 99.8,
+    "tile": 42.1,
+    "tileColor": 22.1
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 86.2,
+    "layout": 99.9,
+    "tile": 42.1,
+    "tileColor": 22.1
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-form-row-workspace-name-18964884",
+   "name": "Form row, Workspace name",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 90.7,
+    "layout": 100,
+    "tile": 49.3,
+    "tileColor": 24.8
+   },
+   "shipped": {
+    "score": 70.7,
+    "strict": 81.6,
+    "layout": 64.3,
+    "tile": 52,
+    "tileColor": 119.1
+   },
+   "lines": {
+    "before": 27,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-form-row-brand-colour-18964923",
+   "name": "Form row, Brand colour",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 94.1,
+    "layout": 99.7,
+    "tile": 72.5,
+    "tileColor": 28.4
+   },
+   "shipped": {
+    "score": 45.6,
+    "strict": 52.9,
+    "layout": 43.9,
+    "tile": 13.9,
+    "tileColor": 339.1
+   },
+   "lines": {
+    "before": 40,
+    "after": 59
+   }
+  },
+  {
+   "slug": "loopo-plan-card-18965711",
+   "name": "Plan card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.3,
+    "strict": 93.3,
+    "layout": 99.5,
+    "tile": 55.1,
+    "tileColor": 45.4
+   },
+   "shipped": {
+    "score": 99.1,
+    "strict": 91.3,
+    "layout": 99.3,
+    "tile": 61,
+    "tileColor": 87.4
+   },
+   "lines": {
+    "before": 114,
+    "after": 162
+   }
+  },
+  {
+   "slug": "loopo-header-card-plan-18965888",
+   "name": "Header card, Plan",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 90.5,
+    "layout": 100,
+    "tile": 78.6,
+    "tileColor": 36.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 84.7,
+    "layout": 100,
+    "tile": 60.8,
+    "tileColor": 36.8
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-usage-18965930",
+   "name": "Usage",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 99.3,
+    "layout": 100,
+    "tile": 79.6,
+    "tileColor": 16.7
+   },
+   "shipped": {
+    "score": 47.1,
+    "strict": 41,
+    "layout": 44,
+    "tile": 2.4,
+    "tileColor": 237.8
+   },
+   "lines": {
+    "before": 65,
+    "after": 86
+   }
+  },
+  {
+   "slug": "loopo-usage-note-18965934",
+   "name": "Usage note",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 88.2,
+    "layout": 100,
+    "tile": 66,
+    "tileColor": 12.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 86.2,
+    "layout": 100,
+    "tile": 68.8,
+    "tileColor": 11.9
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   }
+  },
+  {
+   "slug": "loopo-auto-top-up-18965945",
+   "name": "Auto top-up",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 96.3,
+    "layout": 100,
+    "tile": 85.8,
+    "tileColor": 13.2
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 86.3,
+    "layout": 100,
+    "tile": 55,
+    "tileColor": 17.2
+   },
+   "lines": {
+    "before": 16,
+    "after": 31
+   }
+  },
+  {
+   "slug": "loopo-header-card-invoices-18965952",
+   "name": "Header card, Invoices",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 83,
+    "layout": 100,
+    "tile": 57.1,
+    "tileColor": 37.1
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 76.3,
+    "layout": 100,
+    "tile": 58.8,
+    "tileColor": 37.2
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-payout-account-card-18966160",
+   "name": "Payout account card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.3,
+    "layout": 100,
+    "tile": 49,
+    "tileColor": 13.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 93.6,
+    "layout": 100,
+    "tile": 49,
+    "tileColor": 13.8
+   },
+   "lines": {
+    "before": 61,
+    "after": 89
+   }
+  },
+  {
+   "slug": "loopo-bank-chase-18966283",
+   "name": "Bank, Chase",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98,
+    "layout": 100,
+    "tile": 86.6,
+    "tileColor": 10.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 96.2,
+    "layout": 100,
+    "tile": 81.4,
+    "tileColor": 10.8
+   },
+   "lines": {
+    "before": 27,
+    "after": 39
+   }
+  },
+  {
+   "slug": "loopo-form-row-instant-payouts-18966328",
+   "name": "Form row, Instant payouts",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 81.2,
+    "layout": 100,
+    "tile": 41.3,
+    "tileColor": 21.1
+   },
+   "shipped": {
+    "score": 60.3,
+    "strict": 70,
+    "layout": 63,
+    "tile": 51.2,
+    "tileColor": 262.8
+   },
+   "lines": {
+    "before": 45,
+    "after": 59
+   }
+  },
+  {
+   "slug": "loopo-button-primary-19055814",
+   "name": "Button Primary",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.9,
+    "layout": 100,
+    "tile": 91,
+    "tileColor": 9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 95.5,
+    "layout": 100,
+    "tile": 92,
+    "tileColor": 9.3
+   },
+   "lines": {
+    "before": 24,
+    "after": 34
+   }
+  },
+  {
+   "slug": "loopo-button-secondary-19055818",
+   "name": "Button Secondary",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.5,
+    "layout": 100,
+    "tile": 91.3,
+    "tileColor": 15
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.5,
+    "layout": 100,
+    "tile": 91.3,
+    "tileColor": 15
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   }
+  },
+  {
+   "slug": "loopo-button-small-19055825",
+   "name": "Button Small",
+   "pass": false,
+   "why": [
+    "strict 96.4 vs 98.4"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 96.4,
+    "layout": 100,
+    "tile": 93.1,
+    "tileColor": 3.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.4,
+    "layout": 100,
+    "tile": 96.4,
+    "tileColor": 3.5
+   },
+   "lines": {
+    "before": 11,
+    "after": 24
+   }
+  },
+  {
+   "slug": "loopo-button-icon-19055829",
+   "name": "Button Icon",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 100,
+    "layout": 100,
+    "tile": 100,
+    "tileColor": 2.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 100,
+    "layout": 100,
+    "tile": 100,
+    "tileColor": 2.5
+   },
+   "lines": {
+    "before": 21,
+    "after": 29
+   }
+  },
+  {
+   "slug": "loopo-badge-count-19055831",
+   "name": "Badge Count",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.6,
+    "layout": 100,
+    "tile": 99.3,
+    "tileColor": 20.2
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.9,
+    "layout": 100,
+    "tile": 99.8,
+    "tileColor": 23.4
+   },
+   "lines": {
+    "before": 10,
+    "after": 23
+   }
+  },
+  {
+   "slug": "loopo-suggestions-18947855",
+   "name": "Suggestions",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.7,
+    "layout": 100,
+    "tile": 72,
+    "tileColor": 31.5
+   },
+   "shipped": {
+    "score": 68.2,
+    "strict": 79.1,
+    "layout": 68.9,
+    "tile": 41.8,
+    "tileColor": 144.3
+   },
+   "lines": {
+    "before": 125,
+    "after": 157
+   }
+  },
+  {
+   "slug": "loopo-tab-bar-content-18949809",
+   "name": "Tab bar, Content",
+   "pass": false,
+   "why": [
+    "strict 89.4 vs 94.3",
+    "tile colour 22.3 vs 15 at 192,24"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 89.4,
+    "layout": 100,
+    "tile": 72,
+    "tileColor": 22.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 94.3,
+    "layout": 100,
+    "tile": 80.6,
+    "tileColor": 15
+   },
+   "lines": {
+    "before": 21,
+    "after": 36
+   }
+  },
+  {
+   "slug": "loopo-tabs-18953796",
+   "name": "Tabs",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.5,
+    "layout": 100,
+    "tile": 76.9,
+    "tileColor": 2.7
+   },
+   "shipped": {
+    "score": 99.4,
+    "strict": 95.4,
+    "layout": 99.4,
+    "tile": 70.1,
+    "tileColor": 14.9
+   },
+   "lines": {
+    "before": 32,
+    "after": 61
+   }
+  },
+  {
+   "slug": "loopo-channel-table-18955189",
+   "name": "Channel table",
+   "pass": false,
+   "why": [
+    "score 97.5",
+    "layout 97.9"
+   ],
+   "after": {
+    "score": 97.5,
+    "strict": 89.7,
+    "layout": 97.9,
+    "tile": 44.4,
+    "tileColor": 100.9
+   },
+   "shipped": {
+    "score": 64.9,
+    "strict": 77.6,
+    "layout": 63.6,
+    "tile": 49.2,
+    "tileColor": 207.4
+   },
+   "lines": {
+    "before": 200,
+    "after": 251
+   }
+  },
+  {
+   "slug": "loopo-transactions-table-18958987",
+   "name": "Transactions table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 94.4,
+    "layout": 99.7,
+    "tile": 61.4,
+    "tileColor": 30.4
+   },
+   "shipped": {
+    "score": 67.6,
+    "strict": 77.5,
+    "layout": 68.1,
+    "tile": 44.4,
+    "tileColor": 263.1
+   },
+   "lines": {
+    "before": 312,
+    "after": 471
+   }
+  },
+  {
+   "slug": "loopo-article-head-18964420",
+   "name": "Article head",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.1,
+    "layout": 100,
+    "tile": 77.9,
+    "tileColor": 12.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.1,
+    "layout": 100,
+    "tile": 76.6,
+    "tileColor": 22.5
+   },
+   "lines": {
+    "before": 20,
+    "after": 37
+   }
+  },
+  {
+   "slug": "loopo-permissions-matrix-18965593",
+   "name": "Permissions matrix",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 90.7,
+    "layout": 100,
+    "tile": 46.3,
+    "tileColor": 105.2
+   },
+   "shipped": {
+    "score": 64.8,
+    "strict": 77,
+    "layout": 63.6,
+    "tile": 45.9,
+    "tileColor": 231
+   },
+   "lines": {
+    "before": 224,
+    "after": 300
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-cancel-18846548",
+   "name": "Footer modal, Cancel",
+   "pass": false,
+   "why": [
+    "score 98.3",
+    "layout 97.8"
+   ],
+   "after": {
+    "score": 98.3,
+    "strict": 95.7,
+    "layout": 97.8,
+    "tile": 74.9,
+    "tileColor": 15.8
+   },
+   "shipped": {
+    "score": 98.8,
+    "strict": 91.6,
+    "layout": 99,
+    "tile": 45.8,
+    "tileColor": 22
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-field-18850734",
+   "name": "Field",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 81.9,
+    "layout": 99.6,
+    "tile": 45.9,
+    "tileColor": 40.4
+   },
+   "shipped": {
+    "score": 55.7,
+    "strict": 74,
+    "layout": 49.8,
+    "tile": 43.2,
+    "tileColor": 121.3
+   },
+   "lines": {
+    "before": 16,
+    "after": 31
+   }
+  },
+  {
+   "slug": "loopo-note-18945183",
+   "name": "Note",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99,
+    "strict": 73.4,
+    "layout": 99.6,
+    "tile": 45.2,
+    "tileColor": 55.4
+   },
+   "shipped": {
+    "score": 58.8,
+    "strict": 62.1,
+    "layout": 59.2,
+    "tile": 46.2,
+    "tileColor": 207.3
+   },
+   "lines": {
+    "before": 26,
+    "after": 38
+   }
+  },
+  {
+   "slug": "loopo-products-18955376",
+   "name": "Products",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.1,
+    "strict": 95.2,
+    "layout": 99.8,
+    "tile": 55,
+    "tileColor": 44.2
+   },
+   "shipped": {
+    "score": 55.2,
+    "strict": 71.6,
+    "layout": 52.7,
+    "tile": 43.7,
+    "tileColor": 271.6
+   },
+   "lines": {
+    "before": 221,
+    "after": 52
+   }
+  },
+  {
+   "slug": "loopo-clicked-popover-18955787",
+   "name": "Clicked popover",
+   "pass": false,
+   "why": [
+    "score 98.2",
+    "layout 98.9"
+   ],
+   "after": {
+    "score": 98.2,
+    "strict": 94.7,
+    "layout": 98.9,
+    "tile": 54.3,
+    "tileColor": 41.6
+   },
+   "shipped": {
+    "score": 98.3,
+    "strict": 94.2,
+    "layout": 99,
+    "tile": 59.9,
+    "tileColor": 43.4
+   },
+   "lines": {
+    "before": 358,
+    "after": 178
+   }
+  },
+  {
+   "slug": "loopo-footer-card-delivery-log-18957036",
+   "name": "Footer card, Delivery log",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 90.4,
+    "layout": 99.8,
+    "tile": 50.8,
+    "tileColor": 27.7
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 89.3,
+    "layout": 99.3,
+    "tile": 50.8,
+    "tileColor": 26.8
+   },
+   "lines": {
+    "before": 17,
+    "after": 30
+   }
+  },
+  {
+   "slug": "loopo-workspace-identity-18964863",
+   "name": "Workspace identity",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99,
+    "strict": 95.3,
+    "layout": 100,
+    "tile": 79.6,
+    "tileColor": 27.4
+   },
+   "shipped": {
+    "score": 99,
+    "strict": 91.7,
+    "layout": 100,
+    "tile": 66.1,
+    "tileColor": 26.9
+   },
+   "lines": {
+    "before": 16,
+    "after": 33
+   }
+  },
+  {
+   "slug": "loopo-previous-payouts-18966276",
+   "name": "Previous payouts",
+   "pass": false,
+   "why": [
+    "tile colour 31.2 vs 26.8 at 240,0"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 94.8,
+    "layout": 100,
+    "tile": 78.6,
+    "tileColor": 31.2
+   },
+   "shipped": {
+    "score": 98.4,
+    "strict": 80.8,
+    "layout": 99.7,
+    "tile": 60,
+    "tileColor": 26.8
+   },
+   "lines": {
+    "before": 24,
+    "after": 49
+   }
+  },
+  {
+   "slug": "loopo-kpi-strip-18744127",
+   "name": "KPI strip",
+   "pass": false,
+   "why": [
+    "score 96.5",
+    "layout 96.5",
+    "tile colour 62.3 vs 42.8 at 384,96"
+   ],
+   "after": {
+    "score": 96.5,
+    "strict": 91.6,
+    "layout": 96.5,
+    "tile": 48.5,
+    "tileColor": 62.3
+   },
+   "shipped": {
+    "score": 98.5,
+    "strict": 92.1,
+    "layout": 99.1,
+    "tile": 64.5,
+    "tileColor": 42.8
+   },
+   "lines": {
+    "before": 337,
+    "after": 216
+   }
+  },
+  {
+   "slug": "loopo-kpi-strip-total-audience-18844725",
+   "name": "KPI strip, Total audience",
+   "pass": false,
+   "why": [
+    "score 96.4",
+    "layout 96.2"
+   ],
+   "after": {
+    "score": 96.4,
+    "strict": 91.7,
+    "layout": 96.2,
+    "tile": 46.5,
+    "tileColor": 59.4
+   },
+   "shipped": {
+    "score": 98.4,
+    "strict": 92.1,
+    "layout": 98.9,
+    "tile": 61.6,
+    "tileColor": 88.2
+   },
+   "lines": {
+    "before": 338,
+    "after": 224
+   }
+  },
+  {
+   "slug": "loopo-kpi-1-18845458",
+   "name": "KPI 1",
+   "pass": false,
+   "why": [
+    "score 96",
+    "layout 96.7",
+    "strict 90.1 vs 92.8",
+    "tile colour 50.7 vs 42.8 at 120,96"
+   ],
+   "after": {
+    "score": 96,
+    "strict": 90.1,
+    "layout": 96.7,
+    "tile": 46.5,
+    "tileColor": 50.7
+   },
+   "shipped": {
+    "score": 97.8,
+    "strict": 92.8,
+    "layout": 98.7,
+    "tile": 74.5,
+    "tileColor": 42.8
+   },
+   "lines": {
+    "before": 98,
+    "after": 79
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-17-980-sends-8-99-18849404",
+   "name": "Footer modal, 17,980 sends \u00b7 $8.99",
+   "pass": false,
+   "why": [
+    "score 98.6",
+    "layout 98.9"
+   ],
+   "after": {
+    "score": 98.6,
+    "strict": 92,
+    "layout": 98.9,
+    "tile": 63.8,
+    "tileColor": 53
+   },
+   "shipped": {
+    "score": 98.9,
+    "strict": 92.2,
+    "layout": 99.2,
+    "tile": 57.5,
+    "tileColor": 49.4
+   },
+   "lines": {
+    "before": 37,
+    "after": 51
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-5-day-attribution-18849886",
+   "name": "Footer modal, 5-day attribution",
+   "pass": false,
+   "why": [
+    "tile colour 77.6 vs 71.3 at 216,24"
+   ],
+   "after": {
+    "score": 99,
+    "strict": 94.7,
+    "layout": 99.1,
+    "tile": 65.7,
+    "tileColor": 77.6
+   },
+   "shipped": {
+    "score": 98.8,
+    "strict": 92.2,
+    "layout": 99,
+    "tile": 52,
+    "tileColor": 71.3
+   },
+   "lines": {
+    "before": 32,
+    "after": 53
+   }
+  },
+  {
+   "slug": "loopo-header-card-posts-18850559",
+   "name": "Header card, Posts",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99,
+    "strict": 94.3,
+    "layout": 99,
+    "tile": 69.1,
+    "tileColor": 9.9
+   },
+   "shipped": {
+    "score": 99,
+    "strict": 94.3,
+    "layout": 98.9,
+    "tile": 74.1,
+    "tileColor": 9.1
+   },
+   "lines": {
+    "before": 29,
+    "after": 48
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-cancel-18851128",
+   "name": "Footer modal, Cancel",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 95.3,
+    "layout": 99.8,
+    "tile": 74,
+    "tileColor": 12.1
+   },
+   "shipped": {
+    "score": 99,
+    "strict": 93,
+    "layout": 99.2,
+    "tile": 49,
+    "tileColor": 11.8
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-preview-18852751",
+   "name": "Preview",
+   "pass": false,
+   "why": [
+    "score 98.1",
+    "layout 97.5"
+   ],
+   "after": {
+    "score": 98.1,
+    "strict": 96.8,
+    "layout": 97.5,
+    "tile": 65.8,
+    "tileColor": 25.2
+   },
+   "shipped": {
+    "score": 73.9,
+    "strict": 86.7,
+    "layout": 73.8,
+    "tile": 37.4,
+    "tileColor": 279.9
+   },
+   "lines": {
+    "before": 35,
+    "after": 58
+   }
+  },
+  {
+   "slug": "loopo-kpi-strip-metric-selector-18944120",
+   "name": "KPI strip, Metric selector",
+   "pass": false,
+   "why": [
+    "score 96.5",
+    "layout 96.4"
+   ],
+   "after": {
+    "score": 96.5,
+    "strict": 94,
+    "layout": 96.4,
+    "tile": 49.8,
+    "tileColor": 84.3
+   },
+   "shipped": {
+    "score": 98.5,
+    "strict": 94.1,
+    "layout": 98.9,
+    "tile": 59.5,
+    "tileColor": 93.1
+   },
+   "lines": {
+    "before": 337,
+    "after": 216
+   }
+  },
+  {
+   "slug": "loopo-footer-modal-back-18946962",
+   "name": "Footer modal, Back",
+   "pass": false,
+   "why": [
+    "score 98.3",
+    "layout 97.8"
+   ],
+   "after": {
+    "score": 98.3,
+    "strict": 95.3,
+    "layout": 97.8,
+    "tile": 62.5,
+    "tileColor": 15.8
+   },
+   "shipped": {
+    "score": 97.8,
+    "strict": 93.6,
+    "layout": 97.2,
+    "tile": 57.1,
+    "tileColor": 30.5
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-email-funnel-card-18954634",
+   "name": "Email funnel card",
+   "pass": false,
+   "why": [
+    "layout 98.9"
+   ],
+   "after": {
+    "score": 99.1,
+    "strict": 97.5,
+    "layout": 98.9,
+    "tile": 69.9,
+    "tileColor": 46.9
+   },
+   "shipped": {
+    "score": 99.1,
+    "strict": 97.6,
+    "layout": 98.8,
+    "tile": 74.1,
+    "tileColor": 47.4
+   },
+   "lines": {
+    "before": 84,
+    "after": 114
+   }
+  },
+  {
+   "slug": "loopo-header-card-best-time-to-send-18954980",
+   "name": "Header card, Best time to send",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 90.7,
+    "layout": 100,
+    "tile": 74.4,
+    "tileColor": 10.9
+   },
+   "shipped": {
+    "score": 98.7,
+    "strict": 78.6,
+    "layout": 98.8,
+    "tile": 51.3,
+    "tileColor": 24.6
+   },
+   "lines": {
+    "before": 30,
+    "after": 51
+   }
+  },
+  {
+   "slug": "loopo-link-row-18955857",
+   "name": "Link row",
+   "pass": false,
+   "why": [
+    "score 97",
+    "layout 98.2",
+    "strict 95.8 vs 98.5"
+   ],
+   "after": {
+    "score": 97,
+    "strict": 95.8,
+    "layout": 98.2,
+    "tile": 83.3,
+    "tileColor": 11.3
+   },
+   "shipped": {
+    "score": 98.8,
+    "strict": 98.5,
+    "layout": 99.8,
+    "tile": 94.4,
+    "tileColor": 5.7
+   },
+   "lines": {
+    "before": 80,
+    "after": 38
+   }
+  },
+  {
+   "slug": "loopo-link-row-cast-iron-skillet-18955927",
+   "name": "Link row, Cast Iron Skillet",
+   "pass": false,
+   "why": [
+    "score 96.1",
+    "layout 98.8",
+    "tile colour 34.9 vs 25.7 at 0,24"
+   ],
+   "after": {
+    "score": 96.1,
+    "strict": 94.1,
+    "layout": 98.8,
+    "tile": 73.1,
+    "tileColor": 34.9
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 94.4,
+    "layout": 99.7,
+    "tile": 62.3,
+    "tileColor": 25.7
+   },
+   "lines": {
+    "before": 80,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-header-card-harbor-club-plans-18958655",
+   "name": "Header card, Harbor Club plans",
+   "pass": false,
+   "why": [
+    "score 93.6",
+    "layout 95.3"
+   ],
+   "after": {
+    "score": 93.6,
+    "strict": 97.9,
+    "layout": 95.3,
+    "tile": 88.5,
+    "tileColor": 28.9
+   },
+   "shipped": {
+    "score": 92,
+    "strict": 86.3,
+    "layout": 94.1,
+    "tile": 46.6,
+    "tileColor": 30
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-callout-next-payout-18964467",
+   "name": "Callout, Next payout",
+   "pass": false,
+   "why": [
+    "score 96.3",
+    "layout 96.4"
+   ],
+   "after": {
+    "score": 96.3,
+    "strict": 95.7,
+    "layout": 96.4,
+    "tile": 78.5,
+    "tileColor": 15.3
+   },
+   "shipped": {
+    "score": 98,
+    "strict": 96.2,
+    "layout": 97.8,
+    "tile": 83.5,
+    "tileColor": 14.9
+   },
+   "lines": {
+    "before": 26,
+    "after": 34
+   }
+  },
+  {
+   "slug": "loopo-form-row-danger-zone-18964984",
+   "name": "Form row, Danger zone",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 87.6,
+    "layout": 100,
+    "tile": 48.6,
+    "tileColor": 38.7
+   },
+   "shipped": {
+    "score": 61,
+    "strict": 70.9,
+    "layout": 58,
+    "tile": 49.8,
+    "tileColor": 183.4
+   },
+   "lines": {
+    "before": 38,
+    "after": 54
+   }
+  },
+  {
+   "slug": "loopo-plan-card-growth-18965898",
+   "name": "Plan card, Growth",
+   "pass": false,
+   "why": [
+    "score 98.6"
+   ],
+   "after": {
+    "score": 98.6,
+    "strict": 94,
+    "layout": 99.5,
+    "tile": 63.4,
+    "tileColor": 28
+   },
+   "shipped": {
+    "score": 97,
+    "strict": 91.3,
+    "layout": 98.5,
+    "tile": 48.2,
+    "tileColor": 35.5
+   },
+   "lines": {
+    "before": 37,
+    "after": 51
+   }
+  },
+  {
+   "slug": "loopo-balance-18965938",
+   "name": "Balance",
+   "pass": false,
+   "why": [
+    "score 91.7",
+    "layout 92.2"
+   ],
+   "after": {
+    "score": 91.7,
+    "strict": 97.6,
+    "layout": 92.2,
+    "tile": 88.1,
+    "tileColor": 19.7
+   },
+   "shipped": {
+    "score": 51.2,
+    "strict": 60.9,
+    "layout": 44.9,
+    "tile": 49.4,
+    "tileColor": 269
+   },
+   "lines": {
+    "before": 13,
+    "after": 26
+   }
+  },
+  {
+   "slug": "loopo-amount-18966242",
+   "name": "Amount",
+   "pass": false,
+   "why": [
+    "score 86",
+    "layout 88.8"
+   ],
+   "after": {
+    "score": 86,
+    "strict": 88.7,
+    "layout": 88.8,
+    "tile": 55.1,
+    "tileColor": 36.7
+   },
+   "shipped": {
+    "score": 36.4,
+    "strict": 59,
+    "layout": 37.3,
+    "tile": 47.7,
+    "tileColor": 264.3
+   },
+   "lines": {
+    "before": 16,
+    "after": 27
+   }
+  },
+  {
+   "slug": "loopo-granularity-menu-18843410",
+   "name": "Granularity menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.5,
+    "layout": 100,
+    "tile": 59.6,
+    "tileColor": 24.7
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 97.1,
+    "layout": 99.9,
+    "tile": 66.4,
+    "tileColor": 26
+   },
+   "lines": {
+    "before": 51,
+    "after": 79
+   }
+  },
+  {
+   "slug": "loopo-signup-forms-popover-18846831",
+   "name": "Signup forms popover",
+   "pass": false,
+   "why": [
+    "tile colour 39.7 vs 24.1 at 216,144"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 98.1,
+    "layout": 99.8,
+    "tile": 63.1,
+    "tileColor": 39.7
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 97.8,
+    "layout": 99.8,
+    "tile": 77.9,
+    "tileColor": 24.1
+   },
+   "lines": {
+    "before": 324,
+    "after": 153
+   }
+  },
+  {
+   "slug": "loopo-toolbar-18849011",
+   "name": "Toolbar",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.3,
+    "strict": 95.5,
+    "layout": 99.5,
+    "tile": 81.6,
+    "tileColor": 8.3
+   },
+   "shipped": {
+    "score": 98.7,
+    "strict": 95.1,
+    "layout": 98.9,
+    "tile": 71.5,
+    "tileColor": 11.2
+   },
+   "lines": {
+    "before": 50,
+    "after": 77
+   }
+  },
+  {
+   "slug": "loopo-time-row-18850087",
+   "name": "Time row",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "tile": 87.6,
+    "tileColor": 16.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 91.2,
+    "layout": 100,
+    "tile": 67.2,
+    "tileColor": 72.6
+   },
+   "lines": {
+    "before": 29,
+    "after": 48
+   }
+  },
+  {
+   "slug": "loopo-tab-bar-18850343",
+   "name": "Tab bar",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 98.1,
+    "layout": 100,
+    "tile": 83.2,
+    "tileColor": 21.2
+   },
+   "shipped": {
+    "score": 98.6,
+    "strict": 89.7,
+    "layout": 98.8,
+    "tile": 54,
+    "tileColor": 36.5
+   },
+   "lines": {
+    "before": 73,
+    "after": 135
+   }
+  },
+  {
+   "slug": "loopo-tools-18850543",
+   "name": "Tools",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.5,
+    "strict": 97.9,
+    "layout": 99.8,
+    "tile": 73.2,
+    "tileColor": 9.5
+   },
+   "shipped": {
+    "score": 99.1,
+    "strict": 95.5,
+    "layout": 99,
+    "tile": 67,
+    "tileColor": 9.5
+   },
+   "lines": {
+    "before": 46,
+    "after": 92
+   }
+  },
+  {
+   "slug": "loopo-template-picker-modal-18851114",
+   "name": "Template picker modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 98.4,
+    "layout": 99.8,
+    "tile": 68,
+    "tileColor": 44.9
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 98.5,
+    "layout": 99.7,
+    "tile": 60.4,
+    "tileColor": 48
+   },
+   "lines": {
+    "before": 207,
+    "after": 292
+   }
+  },
+  {
+   "slug": "loopo-step-settings-card-18852697",
+   "name": "Step settings card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 94.8,
+    "layout": 99.5,
+    "tile": 53.9,
+    "tileColor": 65.5
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 95.5,
+    "layout": 99.1,
+    "tile": 53.1,
+    "tileColor": 66.8
+   },
+   "lines": {
+    "before": 121,
+    "after": 197
+   }
+  },
+  {
+   "slug": "loopo-zoom-controls-18852708",
+   "name": "Zoom controls",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 95.4,
+    "layout": 100,
+    "tile": 82.4,
+    "tileColor": 10.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 94.5,
+    "layout": 100,
+    "tile": 82,
+    "tileColor": 12
+   },
+   "lines": {
+    "before": 27,
+    "after": 51
+   }
+  },
+  {
+   "slug": "loopo-revenue-comparison-card-18944176",
+   "name": "Revenue comparison card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 97.6,
+    "layout": 99.7,
+    "tile": 60.9,
+    "tileColor": 63.5
+   },
+   "shipped": {
+    "score": 98.8,
+    "strict": 97.6,
+    "layout": 99.1,
+    "tile": 59.6,
+    "tileColor": 62.5
+   },
+   "lines": {
+    "before": 92,
+    "after": 150
+   }
+  },
+  {
+   "slug": "loopo-filter-toolbar-18945675",
+   "name": "Filter toolbar",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 92.6,
+    "layout": 100,
+    "tile": 63,
+    "tileColor": 32.7
+   },
+   "shipped": {
+    "score": 98.7,
+    "strict": 85.7,
+    "layout": 99.1,
+    "tile": 58.4,
+    "tileColor": 36.6
+   },
+   "lines": {
+    "before": 59,
+    "after": 102
+   }
+  },
+  {
+   "slug": "loopo-filter-chips-18946130",
+   "name": "Filter chips",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 93.2,
+    "layout": 100,
+    "tile": 77.1,
+    "tileColor": 10.1
+   },
+   "shipped": {
+    "score": 99.1,
+    "strict": 86.9,
+    "layout": 99.3,
+    "tile": 59.5,
+    "tileColor": 16.1
+   },
+   "lines": {
+    "before": 41,
+    "after": 66
+   }
+  },
+  {
+   "slug": "loopo-olivia-bennett-drawer-18946722",
+   "name": "Olivia Bennett drawer",
+   "pass": false,
+   "why": [
+    "tile colour 38.8 vs 30.7 at 432,888"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 94.1,
+    "layout": 99.9,
+    "tile": 43.8,
+    "tileColor": 38.8
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 95.2,
+    "layout": 99.8,
+    "tile": 53.7,
+    "tileColor": 30.7
+   },
+   "lines": {
+    "before": 233,
+    "after": 387
+   }
+  },
+  {
+   "slug": "loopo-toolbar-created-by-anyone-18947888",
+   "name": "Toolbar, Created by: Anyone",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 93.7,
+    "layout": 99.5,
+    "tile": 67.6,
+    "tileColor": 4.4
+   },
+   "shipped": {
+    "score": 98,
+    "strict": 86.7,
+    "layout": 98,
+    "tile": 52.3,
+    "tileColor": 16.1
+   },
+   "lines": {
+    "before": 37,
+    "after": 53
+   }
+  },
+  {
+   "slug": "loopo-segment-builder-modal-new-segment-18948487",
+   "name": "Segment builder modal, New segment",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 95.4,
+    "layout": 99.6,
+    "tile": 50,
+    "tileColor": 62.8
+   },
+   "shipped": {
+    "score": 98.7,
+    "strict": 94.6,
+    "layout": 98.6,
+    "tile": 46.8,
+    "tileColor": 93.9
+   },
+   "lines": {
+    "before": 257,
+    "after": 393
+   }
+  },
+  {
+   "slug": "loopo-header-card-signups-by-form-18949298",
+   "name": "Header card, Signups by form",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 85.2,
+    "layout": 100,
+    "tile": 64.3,
+    "tileColor": 9.1
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 80,
+    "layout": 99.5,
+    "tile": 50.8,
+    "tileColor": 14.2
+   },
+   "lines": {
+    "before": 39,
+    "after": 62
+   }
+  },
+  {
+   "slug": "loopo-canvas-card-18949799",
+   "name": "Canvas card",
+   "pass": false,
+   "why": [
+    "tile colour 97.3 vs 27.8 at 624,24"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 99.2,
+    "layout": 99.9,
+    "tile": 42.7,
+    "tileColor": 97.3
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99.2,
+    "layout": 99.9,
+    "tile": 41.5,
+    "tileColor": 27.8
+   },
+   "lines": {
+    "before": 121,
+    "after": 196
+   }
+  },
+  {
+   "slug": "loopo-canvas-toolbar-18953003",
+   "name": "Canvas toolbar",
+   "pass": false,
+   "why": [
+    "score 98.1",
+    "layout 97.9",
+    "strict 91.9 vs 93.9",
+    "tile colour 97.1 vs 13.9 at 600,0"
+   ],
+   "after": {
+    "score": 98.1,
+    "strict": 91.9,
+    "layout": 97.9,
+    "tile": 63.4,
+    "tileColor": 97.1
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 93.9,
+    "layout": 99.5,
+    "tile": 70,
+    "tileColor": 13.9
+   },
+   "lines": {
+    "before": 39,
+    "after": 60
+   }
+  },
+  {
+   "slug": "loopo-embed-code-modal-18953115",
+   "name": "Embed code modal",
+   "pass": false,
+   "why": [
+    "score 98.3",
+    "layout 98.2",
+    "tile colour 144.1 vs 72.2 at 312,288"
+   ],
+   "after": {
+    "score": 98.3,
+    "strict": 95.2,
+    "layout": 98.2,
+    "tile": 39.6,
+    "tileColor": 144.1
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 96,
+    "layout": 99.8,
+    "tile": 35.4,
+    "tileColor": 72.2
+   },
+   "lines": {
+    "before": 120,
+    "after": 227
+   }
+  },
+  {
+   "slug": "loopo-paypal-integration-card-18953638",
+   "name": "PayPal integration card",
+   "pass": false,
+   "why": [
+    "strict 88.7 vs 91.3"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 88.7,
+    "layout": 99.9,
+    "tile": 46.6,
+    "tileColor": 18.1
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 91.3,
+    "layout": 99.5,
+    "tile": 66.7,
+    "tileColor": 33.4
+   },
+   "lines": {
+    "before": 55,
+    "after": 86
+   }
+  },
+  {
+   "slug": "loopo-google-sheets-integration-card-18953755",
+   "name": "Google Sheets integration card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 90,
+    "layout": 100,
+    "tile": 50.8,
+    "tileColor": 17.4
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 91.3,
+    "layout": 99.6,
+    "tile": 66.4,
+    "tileColor": 39.6
+   },
+   "lines": {
+    "before": 55,
+    "after": 86
+   }
+  },
+  {
+   "slug": "loopo-webhooks-integration-card-18953778",
+   "name": "Webhooks integration card",
+   "pass": false,
+   "why": [
+    "strict 88.3 vs 91.1"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 88.3,
+    "layout": 99.9,
+    "tile": 52,
+    "tileColor": 35.6
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 91.1,
+    "layout": 99.9,
+    "tile": 52.5,
+    "tileColor": 38.5
+   },
+   "lines": {
+    "before": 53,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-shopify-settings-drawer-18954004",
+   "name": "Shopify settings drawer",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 94.8,
+    "layout": 99.9,
+    "tile": 39.7,
+    "tileColor": 95.9
+   },
+   "shipped": {
+    "score": 99.3,
+    "strict": 93.8,
+    "layout": 99.5,
+    "tile": 42.5,
+    "tileColor": 95.3
+   },
+   "lines": {
+    "before": 211,
+    "after": 373
+   }
+  },
+  {
+   "slug": "loopo-header-drawer-shopify-18954015",
+   "name": "Header drawer, Shopify",
+   "pass": false,
+   "why": [
+    "score 97.9",
+    "layout 98",
+    "strict 87.3 vs 90.9"
+   ],
+   "after": {
+    "score": 97.9,
+    "strict": 87.3,
+    "layout": 98,
+    "tile": 55.6,
+    "tileColor": 38.3
+   },
+   "shipped": {
+    "score": 97.8,
+    "strict": 90.9,
+    "layout": 97.9,
+    "tile": 66.7,
+    "tileColor": 35.9
+   },
+   "lines": {
+    "before": 36,
+    "after": 58
+   }
+  },
+  {
+   "slug": "loopo-toolbar-all-18956778",
+   "name": "Toolbar, All",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 94.3,
+    "layout": 99.8,
+    "tile": 79.4,
+    "tileColor": 6.5
+   },
+   "shipped": {
+    "score": 99.2,
+    "strict": 94.2,
+    "layout": 99.5,
+    "tile": 70,
+    "tileColor": 8.6
+   },
+   "lines": {
+    "before": 44,
+    "after": 60
+   }
+  },
+  {
+   "slug": "loopo-field-to-18957520",
+   "name": "Field, To",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 95.2,
+    "layout": 100,
+    "tile": 79.6,
+    "tileColor": 11.9
+   },
+   "shipped": {
+    "score": 74.9,
+    "strict": 84.3,
+    "layout": 73,
+    "tile": 62,
+    "tileColor": 48.8
+   },
+   "lines": {
+    "before": 34,
+    "after": 48
+   }
+  },
+  {
+   "slug": "loopo-recent-deliveries-18957569",
+   "name": "Recent deliveries",
+   "pass": false,
+   "why": [
+    "score 98",
+    "layout 98.6"
+   ],
+   "after": {
+    "score": 98,
+    "strict": 82.5,
+    "layout": 98.6,
+    "tile": 46.9,
+    "tileColor": 10
+   },
+   "shipped": {
+    "score": 61.1,
+    "strict": 69.9,
+    "layout": 56.9,
+    "tile": 41.4,
+    "tileColor": 224.1
+   },
+   "lines": {
+    "before": 44,
+    "after": 67
+   }
+  },
+  {
+   "slug": "loopo-payment-tx-48213-drawer-18959201",
+   "name": "Payment #TX-48213 drawer",
+   "pass": false,
+   "why": [
+    "score 98.8"
+   ],
+   "after": {
+    "score": 98.8,
+    "strict": 94.8,
+    "layout": 99.1,
+    "tile": 59.6,
+    "tileColor": 72.5
+   },
+   "shipped": {
+    "score": 99.4,
+    "strict": 93.8,
+    "layout": 99.6,
+    "tile": 47.4,
+    "tileColor": 86.6
+   },
+   "lines": {
+    "before": 199,
+    "after": 348
+   }
+  },
+  {
+   "slug": "loopo-chat-panel-support-18964161",
+   "name": "Chat panel, Support",
+   "pass": false,
+   "why": [
+    "score 98.5",
+    "layout 98.5"
+   ],
+   "after": {
+    "score": 98.5,
+    "strict": 94,
+    "layout": 98.5,
+    "tile": 43.8,
+    "tileColor": 97.2
+   },
+   "shipped": {
+    "score": 96.6,
+    "strict": 92,
+    "layout": 97,
+    "tile": 43.5,
+    "tileColor": 97.3
+   },
+   "lines": {
+    "before": 119,
+    "after": 191
+   }
+  },
+  {
+   "slug": "loopo-related-card-18964272",
+   "name": "Related card",
+   "pass": false,
+   "why": [
+    "score 96.9",
+    "layout 97.4",
+    "strict 87.5 vs 91.8"
+   ],
+   "after": {
+    "score": 96.9,
+    "strict": 87.5,
+    "layout": 97.4,
+    "tile": 56.9,
+    "tileColor": 19.1
+   },
+   "shipped": {
+    "score": 97,
+    "strict": 91.8,
+    "layout": 97.4,
+    "tile": 59.5,
+    "tileColor": 17.3
+   },
+   "lines": {
+    "before": 44,
+    "after": 69
+   }
+  },
+  {
+   "slug": "loopo-form-row-workspace-url-18964895",
+   "name": "Form row, Workspace URL",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 90,
+    "layout": 100,
+    "tile": 64.1,
+    "tileColor": 23.3
+   },
+   "shipped": {
+    "score": 64.9,
+    "strict": 75.2,
+    "layout": 56.8,
+    "tile": 54.7,
+    "tileColor": 123.9
+   },
+   "lines": {
+    "before": 35,
+    "after": 49
+   }
+  },
+  {
+   "slug": "loopo-roles-permissions-card-18965292",
+   "name": "Roles & permissions card",
+   "pass": false,
+   "why": [
+    "score 95.9",
+    "layout 96.2",
+    "strict 84.8 vs 88.9",
+    "tile colour 150.6 vs 70.8 at 72,360"
+   ],
+   "after": {
+    "score": 95.9,
+    "strict": 84.8,
+    "layout": 96.2,
+    "tile": 45.3,
+    "tileColor": 150.6
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 88.9,
+    "layout": 99.5,
+    "tile": 42.7,
+    "tileColor": 70.8
+   },
+   "lines": {
+    "before": 246,
+    "after": 338
+   }
+  },
+  {
+   "slug": "loopo-seats-18965321",
+   "name": "Seats",
+   "pass": false,
+   "why": [
+    "score 90.3",
+    "layout 92.5",
+    "strict 82.7 vs 84.9",
+    "tile colour 95.2 vs 25.2 at 264,0"
+   ],
+   "after": {
+    "score": 90.3,
+    "strict": 82.7,
+    "layout": 92.5,
+    "tile": 60.6,
+    "tileColor": 95.2
+   },
+   "shipped": {
+    "score": 97.9,
+    "strict": 84.9,
+    "layout": 98.5,
+    "tile": 41.5,
+    "tileColor": 25.2
+   },
+   "lines": {
+    "before": 41,
+    "after": 47
+   }
+  },
+  {
+   "slug": "loopo-header-card-roles-permissions-18965459",
+   "name": "Header card, Roles & permissions",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 80,
+    "layout": 100,
+    "tile": 51.3,
+    "tileColor": 15.1
+   },
+   "shipped": {
+    "score": 99.3,
+    "strict": 78.8,
+    "layout": 99.4,
+    "tile": 43.3,
+    "tileColor": 19.6
+   },
+   "lines": {
+    "before": 40,
+    "after": 62
+   }
+  },
+  {
+   "slug": "loopo-payout-timeline-18966262",
+   "name": "Payout timeline",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 95.3,
+    "layout": 100,
+    "tile": 50,
+    "tileColor": 11.2
+   },
+   "shipped": {
+    "score": 65.9,
+    "strict": 71.3,
+    "layout": 65.2,
+    "tile": 30.6,
+    "tileColor": 235.2
+   },
+   "lines": {
+    "before": 47,
+    "after": 65
+   }
+  },
+  {
+   "slug": "loopo-form-row-payout-schedule-18966313",
+   "name": "Form row, Payout schedule",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.5,
+    "layout": 100,
+    "tile": 71.5,
+    "tileColor": 12
+   },
+   "shipped": {
+    "score": 61.7,
+    "strict": 77.1,
+    "layout": 57.4,
+    "tile": 51.6,
+    "tileColor": 226.6
+   },
+   "lines": {
+    "before": 61,
+    "after": 96
+   }
+  },
+  {
+   "slug": "loopo-sidebar-18743504",
+   "name": "Sidebar",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.7,
+    "layout": 100,
+    "tile": 93.6,
+    "tileColor": 6.7
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 99.5,
+    "layout": 99.8,
+    "tile": 76.9,
+    "tileColor": 37.4
+   },
+   "lines": {
+    "before": 232,
+    "after": 380
+   }
+  },
+  {
+   "slug": "loopo-top-bar-18743552",
+   "name": "Top bar",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 100,
+    "layout": 100,
+    "tile": 96,
+    "tileColor": 6.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.8,
+    "layout": 100,
+    "tile": 88.5,
+    "tileColor": 5
+   },
+   "lines": {
+    "before": 42,
+    "after": 77
+   }
+  },
+  {
+   "slug": "loopo-transaction-value-trend-18744178",
+   "name": "Transaction value trend",
+   "pass": false,
+   "why": [
+    "tile colour 72 vs 67.9 at 96,72"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 96.2,
+    "layout": 100,
+    "tile": 45.8,
+    "tileColor": 72
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 96.6,
+    "layout": 100,
+    "tile": 45.8,
+    "tileColor": 67.9
+   },
+   "lines": {
+    "before": 69,
+    "after": 116
+   }
+  },
+  {
+   "slug": "loopo-transaction-value-trend-jan-18744332",
+   "name": "Transaction value trend, Jan",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 97,
+    "layout": 99.8,
+    "tile": 60.8,
+    "tileColor": 26.5
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 96.5,
+    "layout": 99.8,
+    "tile": 50,
+    "tileColor": 89.2
+   },
+   "lines": {
+    "before": 79,
+    "after": 144
+   }
+  },
+  {
+   "slug": "loopo-export-menu-18843254",
+   "name": "Export menu",
+   "pass": false,
+   "why": [
+    "tile colour 22.6 vs 17 at 24,72"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 98,
+    "layout": 99.9,
+    "tile": 70.1,
+    "tileColor": 22.6
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 97.8,
+    "layout": 99.9,
+    "tile": 72.1,
+    "tileColor": 17
+   },
+   "lines": {
+    "before": 57,
+    "after": 121
+   }
+  },
+  {
+   "slug": "loopo-add-funds-modal-18843352",
+   "name": "Add funds modal",
+   "pass": false,
+   "why": [
+    "tile colour 86.7 vs 52.2 at 192,168"
+   ],
+   "after": {
+    "score": 99.7,
+    "strict": 95.9,
+    "layout": 99.8,
+    "tile": 51.8,
+    "tileColor": 86.7
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 96.3,
+    "layout": 99.9,
+    "tile": 53.3,
+    "tileColor": 52.2
+   },
+   "lines": {
+    "before": 156,
+    "after": 225
+   }
+  },
+  {
+   "slug": "loopo-header-modal-18843361",
+   "name": "Header modal",
+   "pass": false,
+   "why": [
+    "strict 94.5 vs 99.1"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 94.5,
+    "layout": 100,
+    "tile": 74.6,
+    "tileColor": 18.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.1,
+    "layout": 100,
+    "tile": 80.7,
+    "tileColor": 16.5
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-gross-volume-menu-18843442",
+   "name": "Gross volume menu",
+   "pass": false,
+   "why": [
+    "tile colour 34.7 vs 19.3 at 24,240"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 64.3,
+    "tileColor": 34.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.7,
+    "layout": 100,
+    "tile": 66,
+    "tileColor": 19.3
+   },
+   "lines": {
+    "before": 54,
+    "after": 103
+   }
+  },
+  {
+   "slug": "loopo-year-menu-18843464",
+   "name": "Year menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.2,
+    "layout": 100,
+    "tile": 77.2,
+    "tileColor": 25.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.7,
+    "layout": 100,
+    "tile": 67.7,
+    "tileColor": 24.9
+   },
+   "lines": {
+    "before": 49,
+    "after": 89
+   }
+  },
+  {
+   "slug": "loopo-audience-growth-card-18844909",
+   "name": "Audience growth card",
+   "pass": false,
+   "why": [
+    "tile colour 70.9 vs 61 at 792,144"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 98,
+    "layout": 99.7,
+    "tile": 50,
+    "tileColor": 70.9
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 97.4,
+    "layout": 99.8,
+    "tile": 41.7,
+    "tileColor": 61
+   },
+   "lines": {
+    "before": 216,
+    "after": 287
+   }
+  },
+  {
+   "slug": "loopo-sources-card-18845034",
+   "name": "Sources card",
+   "pass": false,
+   "why": [
+    "tile colour 45.4 vs 15.5 at 72,192"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 98.6,
+    "layout": 99.8,
+    "tile": 68.3,
+    "tileColor": 45.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.3,
+    "layout": 100,
+    "tile": 81,
+    "tileColor": 15.5
+   },
+   "lines": {
+    "before": 160,
+    "after": 184
+   }
+  },
+  {
+   "slug": "loopo-header-card-18845478",
+   "name": "Header card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 80.7,
+    "layout": 100,
+    "tile": 52.1,
+    "tileColor": 16
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 79.7,
+    "layout": 100,
+    "tile": 52.1,
+    "tileColor": 16.2
+   },
+   "lines": {
+    "before": 50,
+    "after": 77
+   }
+  },
+  {
+   "slug": "loopo-sources-18845767",
+   "name": "Sources",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "tile": 84.5,
+    "tileColor": 44.9
+   },
+   "shipped": {
+    "score": 42.2,
+    "strict": 49.3,
+    "layout": 40.3,
+    "tile": 5.2,
+    "tileColor": 275.1
+   },
+   "lines": {
+    "before": 140,
+    "after": 161
+   }
+  },
+  {
+   "slug": "loopo-add-contacts-modal-18846370",
+   "name": "Add contacts modal",
+   "pass": false,
+   "why": [
+    "tile colour 53.7 vs 47.7 at 336,456"
+   ],
+   "after": {
+    "score": 99.6,
+    "strict": 95,
+    "layout": 99.3,
+    "tile": 46.9,
+    "tileColor": 53.7
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 95.2,
+    "layout": 99.4,
+    "tile": 47.5,
+    "tileColor": 47.7
+   },
+   "lines": {
+    "before": 126,
+    "after": 231
+   }
+  },
+  {
+   "slug": "loopo-header-modal-add-contacts-18846543",
+   "name": "Header modal, Add contacts",
+   "pass": false,
+   "why": [
+    "strict 90 vs 98.4"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 90,
+    "layout": 100,
+    "tile": 62.1,
+    "tileColor": 13
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.4,
+    "layout": 100,
+    "tile": 79.1,
+    "tileColor": 9
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-new-campaign-modal-18849397",
+   "name": "New campaign modal",
+   "pass": false,
+   "why": [
+    "tile colour 108.5 vs 68 at 192,648"
+   ],
+   "after": {
+    "score": 99.4,
+    "strict": 95.3,
+    "layout": 99.4,
+    "tile": 49.4,
+    "tileColor": 108.5
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 95.2,
+    "layout": 99.7,
+    "tile": 48.2,
+    "tileColor": 68
+   },
+   "lines": {
+    "before": 166,
+    "after": 310
+   }
+  },
+  {
+   "slug": "loopo-header-modal-black-friday-25-off-18849881",
+   "name": "Header modal, Black Friday \u2014 25% off",
+   "pass": false,
+   "why": [
+    "strict 93.3 vs 95.8"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 93.3,
+    "layout": 100,
+    "tile": 53.8,
+    "tileColor": 44.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 95.8,
+    "layout": 100,
+    "tile": 67.5,
+    "tileColor": 45.5
+   },
+   "lines": {
+    "before": 37,
+    "after": 58
+   }
+  },
+  {
+   "slug": "loopo-reschedule-popover-18850001",
+   "name": "Reschedule popover",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 96.4,
+    "layout": 99.9,
+    "tile": 55.2,
+    "tileColor": 61.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 96,
+    "layout": 100,
+    "tile": 55.5,
+    "tileColor": 61.2
+   },
+   "lines": {
+    "before": 202,
+    "after": 320
+   }
+  },
+  {
+   "slug": "loopo-canvas-18850710",
+   "name": "Canvas",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 99.7,
+    "layout": 99.9,
+    "tile": 66,
+    "tileColor": 32.4
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99.8,
+    "layout": 99.9,
+    "tile": 64.1,
+    "tileColor": 30.8
+   },
+   "lines": {
+    "before": 75,
+    "after": 127
+   }
+  },
+  {
+   "slug": "loopo-field-sending-to-18850741",
+   "name": "Field, Sending to",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 89.4,
+    "layout": 100,
+    "tile": 64.8,
+    "tileColor": 18.1
+   },
+   "shipped": {
+    "score": 70.3,
+    "strict": 81.9,
+    "layout": 64.4,
+    "tile": 56.2,
+    "tileColor": 218.4
+   },
+   "lines": {
+    "before": 29,
+    "after": 46
+   }
+  },
+  {
+   "slug": "loopo-email-paper-18850855",
+   "name": "Email paper",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 99.3,
+    "layout": 99.7,
+    "tile": 66.1,
+    "tileColor": 19.9
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 99.4,
+    "layout": 99.9,
+    "tile": 67.9,
+    "tileColor": 19.2
+   },
+   "lines": {
+    "before": 73,
+    "after": 125
+   }
+  },
+  {
+   "slug": "loopo-header-modal-start-from-a-template-18851123",
+   "name": "Header modal, Start from a template",
+   "pass": false,
+   "why": [
+    "strict 91.3 vs 97.9"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 91.3,
+    "layout": 100,
+    "tile": 61.8,
+    "tileColor": 35.1
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.9,
+    "layout": 100,
+    "tile": 76.1,
+    "tileColor": 35.9
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-card-actions-menu-18851155",
+   "name": "Card actions menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.4,
+    "layout": 100,
+    "tile": 72.6,
+    "tileColor": 22.2
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.1,
+    "layout": 99.9,
+    "tile": 62.8,
+    "tileColor": 21.6
+   },
+   "lines": {
+    "before": 60,
+    "after": 126
+   }
+  },
+  {
+   "slug": "loopo-flow-revenue-card-18851657",
+   "name": "Flow revenue card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97,
+    "layout": 100,
+    "tile": 52.1,
+    "tileColor": 28.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.1,
+    "layout": 100,
+    "tile": 48.6,
+    "tileColor": 27.5
+   },
+   "lines": {
+    "before": 128,
+    "after": 177
+   }
+  },
+  {
+   "slug": "loopo-top-flows-card-18851788",
+   "name": "Top flows card",
+   "pass": false,
+   "why": [
+    "tile colour 51.3 vs 25.3 at 72,192"
+   ],
+   "after": {
+    "score": 99.7,
+    "strict": 98.6,
+    "layout": 99.6,
+    "tile": 66.7,
+    "tileColor": 51.3
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 98.7,
+    "layout": 99.8,
+    "tile": 62.6,
+    "tileColor": 25.3
+   },
+   "lines": {
+    "before": 166,
+    "after": 190
+   }
+  },
+  {
+   "slug": "loopo-header-card-flow-revenue-18851995",
+   "name": "Header card, Flow revenue",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 83.6,
+    "layout": 100,
+    "tile": 54.4,
+    "tileColor": 17.5
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 79.6,
+    "layout": 99.5,
+    "tile": 50.6,
+    "tileColor": 25.3
+   },
+   "lines": {
+    "before": 44,
+    "after": 71
+   }
+  },
+  {
+   "slug": "loopo-flows-18852189",
+   "name": "Flows",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.7,
+    "layout": 100,
+    "tile": 84.1,
+    "tileColor": 38.6
+   },
+   "shipped": {
+    "score": 62.3,
+    "strict": 75.4,
+    "layout": 61.3,
+    "tile": 10.1,
+    "tileColor": 273.3
+   },
+   "lines": {
+    "before": 146,
+    "after": 167
+   }
+  },
+  {
+   "slug": "loopo-header-card-all-flows-18852212",
+   "name": "Header card, All flows",
+   "pass": false,
+   "why": [
+    "score 97.8",
+    "layout 98.1"
+   ],
+   "after": {
+    "score": 97.8,
+    "strict": 94,
+    "layout": 98.1,
+    "tile": 69.3,
+    "tileColor": 30.4
+   },
+   "shipped": {
+    "score": 98,
+    "strict": 92.9,
+    "layout": 98.1,
+    "tile": 69.2,
+    "tileColor": 28.6
+   },
+   "lines": {
+    "before": 50,
+    "after": 65
+   }
+  },
+  {
+   "slug": "loopo-canvas-trigger-18852632",
+   "name": "Canvas, Trigger",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 98.1,
+    "layout": 99.9,
+    "tile": 71.3,
+    "tileColor": 24.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 70.8,
+    "tileColor": 26.1
+   },
+   "lines": {
+    "before": 304,
+    "after": 317
+   }
+  },
+  {
+   "slug": "loopo-field-from-18852732",
+   "name": "Field, From",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 89.2,
+    "layout": 100,
+    "tile": 73.9,
+    "tileColor": 19.1
+   },
+   "shipped": {
+    "score": 75.4,
+    "strict": 87.6,
+    "layout": 67.1,
+    "tile": 64.6,
+    "tileColor": 195.1
+   },
+   "lines": {
+    "before": 27,
+    "after": 37
+   }
+  },
+  {
+   "slug": "loopo-pause-flow-modal-18852841",
+   "name": "Pause flow modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 95.1,
+    "layout": 99.8,
+    "tile": 47.7,
+    "tileColor": 21.9
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 96.1,
+    "layout": 99.9,
+    "tile": 60.4,
+    "tileColor": 23.1
+   },
+   "lines": {
+    "before": 66,
+    "after": 113
+   }
+  },
+  {
+   "slug": "loopo-header-modal-pause-abandoned-cart-18943157",
+   "name": "Header modal, Pause Abandoned cart?",
+   "pass": false,
+   "why": [
+    "strict 90.4 vs 97.3"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 90.4,
+    "layout": 100,
+    "tile": 60,
+    "tileColor": 9.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.3,
+    "layout": 100,
+    "tile": 84.6,
+    "tileColor": 7.2
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-page-header-analytics-18943543",
+   "name": "Page header, Analytics",
+   "pass": false,
+   "why": [
+    "strict 91.9 vs 94.4",
+    "tile colour 51.7 vs 27.1 at 96,0"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 91.9,
+    "layout": 100,
+    "tile": 54.4,
+    "tileColor": 51.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 94.4,
+    "layout": 100,
+    "tile": 62.4,
+    "tileColor": 27.1
+   },
+   "lines": {
+    "before": 37,
+    "after": 67
+   }
+  },
+  {
+   "slug": "loopo-revenue-by-channel-card-18944380",
+   "name": "Revenue by channel card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.9,
+    "layout": 100,
+    "tile": 59.7,
+    "tileColor": 37.2
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "tile": 68.6,
+    "tileColor": 33.8
+   },
+   "lines": {
+    "before": 233,
+    "after": 268
+   }
+  },
+  {
+   "slug": "loopo-header-card-revenue-18944502",
+   "name": "Header card, Revenue",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 83.6,
+    "layout": 100,
+    "tile": 61.6,
+    "tileColor": 9.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 80.5,
+    "layout": 100,
+    "tile": 55.8,
+    "tileColor": 10.1
+   },
+   "lines": {
+    "before": 46,
+    "after": 73
+   }
+  },
+  {
+   "slug": "loopo-revenue-chart-18944540",
+   "name": "Revenue chart",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 98.8,
+    "layout": 99.6,
+    "tile": 74.6,
+    "tileColor": 65.7
+   },
+   "shipped": {
+    "score": 80.7,
+    "strict": 88.2,
+    "layout": 78.1,
+    "tile": 11.1,
+    "tileColor": 280.7
+   },
+   "lines": {
+    "before": 63,
+    "after": 93
+   }
+  },
+  {
+   "slug": "loopo-channels-18944744",
+   "name": "Channels",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.2,
+    "layout": 100,
+    "tile": 76,
+    "tileColor": 21.7
+   },
+   "shipped": {
+    "score": 49,
+    "strict": 48.5,
+    "layout": 47.3,
+    "tile": 3.1,
+    "tileColor": 270.1
+   },
+   "lines": {
+    "before": 221,
+    "after": 248
+   }
+  },
+  {
+   "slug": "loopo-date-range-popover-18945032",
+   "name": "Date range popover",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 96.6,
+    "layout": 99.9,
+    "tile": 60.5,
+    "tileColor": 26.4
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 95.9,
+    "layout": 99.9,
+    "tile": 54.9,
+    "tileColor": 36.9
+   },
+   "lines": {
+    "before": 276,
+    "after": 481
+   }
+  },
+  {
+   "slug": "loopo-compare-to-menu-18945062",
+   "name": "Compare to menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.5,
+    "layout": 100,
+    "tile": 77.3,
+    "tileColor": 13.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.1,
+    "layout": 100,
+    "tile": 75,
+    "tileColor": 15.6
+   },
+   "lines": {
+    "before": 51,
+    "after": 108
+   }
+  },
+  {
+   "slug": "loopo-save-view-modal-18945124",
+   "name": "Save view modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 96.3,
+    "layout": 99.9,
+    "tile": 48.7,
+    "tileColor": 103.2
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 96.3,
+    "layout": 99.8,
+    "tile": 54.1,
+    "tileColor": 114.7
+   },
+   "lines": {
+    "before": 124,
+    "after": 237
+   }
+  },
+  {
+   "slug": "loopo-header-modal-save-view-18945133",
+   "name": "Header modal, Save view",
+   "pass": false,
+   "why": [
+    "strict 90.4 vs 98.4"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 90.4,
+    "layout": 100,
+    "tile": 64.4,
+    "tileColor": 11.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.4,
+    "layout": 100,
+    "tile": 87.7,
+    "tileColor": 7.4
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-annotation-popover-18945170",
+   "name": "Annotation popover",
+   "pass": false,
+   "why": [
+    "strict 92.7 vs 94.5"
+   ],
+   "after": {
+    "score": 99.2,
+    "strict": 92.7,
+    "layout": 99.5,
+    "tile": 45.9,
+    "tileColor": 50.4
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 94.5,
+    "layout": 99.8,
+    "tile": 54.2,
+    "tileColor": 49.5
+   },
+   "lines": {
+    "before": 67,
+    "after": 105
+   }
+  },
+  {
+   "slug": "loopo-search-field-18946113",
+   "name": "Search field",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.3,
+    "layout": 100,
+    "tile": 97.5,
+    "tileColor": 6.1
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.9,
+    "layout": 100,
+    "tile": 99.4,
+    "tileColor": 3.9
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   }
+  },
+  {
+   "slug": "loopo-sort-select-18946147",
+   "name": "Sort select",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 100,
+    "layout": 100,
+    "tile": 100,
+    "tileColor": 5.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.4,
+    "layout": 100,
+    "tile": 87.7,
+    "tileColor": 5.2
+   },
+   "lines": {
+    "before": 24,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-header-drawer-18946734",
+   "name": "Header drawer",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 86.7,
+    "tileColor": 16.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.1,
+    "layout": 100,
+    "tile": 84.5,
+    "tileColor": 16.2
+   },
+   "lines": {
+    "before": 40,
+    "after": 58
+   }
+  },
+  {
+   "slug": "loopo-bulk-action-bar-18946762",
+   "name": "Bulk action bar",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.4,
+    "layout": 100,
+    "tile": 81.7,
+    "tileColor": 15.9
+   },
+   "shipped": {
+    "score": 98.6,
+    "strict": 95.4,
+    "layout": 98.8,
+    "tile": 40.2,
+    "tileColor": 30.2
+   },
+   "lines": {
+    "before": 52,
+    "after": 102
+   }
+  },
+  {
+   "slug": "loopo-plan-filter-menu-18946800",
+   "name": "Plan filter menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 97.5,
+    "layout": 99.7,
+    "tile": 61.8,
+    "tileColor": 17.4
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 98,
+    "layout": 99.8,
+    "tile": 55.8,
+    "tileColor": 36.4
+   },
+   "lines": {
+    "before": 74,
+    "after": 113
+   }
+  },
+  {
+   "slug": "loopo-search-wrap-18946805",
+   "name": "Search wrap",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.6,
+    "layout": 100,
+    "tile": 97.4,
+    "tileColor": 3.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.6,
+    "layout": 100,
+    "tile": 97.5,
+    "tileColor": 3.1
+   },
+   "lines": {
+    "before": 24,
+    "after": 34
+   }
+  },
+  {
+   "slug": "loopo-import-contacts-modal-18946948",
+   "name": "Import contacts modal",
+   "pass": false,
+   "why": [
+    "tile colour 82.4 vs 68 at 624,456"
+   ],
+   "after": {
+    "score": 99.4,
+    "strict": 95.3,
+    "layout": 99.5,
+    "tile": 44,
+    "tileColor": 82.4
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 95.2,
+    "layout": 99.7,
+    "tile": 36.5,
+    "tileColor": 68
+   },
+   "lines": {
+    "before": 246,
+    "after": 390
+   }
+  },
+  {
+   "slug": "loopo-header-modal-import-contacts-18946957",
+   "name": "Header modal, Import contacts",
+   "pass": false,
+   "why": [
+    "score 98.6",
+    "strict 75.9 vs 81.3"
+   ],
+   "after": {
+    "score": 98.6,
+    "strict": 75.9,
+    "layout": 99.2,
+    "tile": 48,
+    "tileColor": 22
+   },
+   "shipped": {
+    "score": 99,
+    "strict": 81.3,
+    "layout": 99.6,
+    "tile": 61.7,
+    "tileColor": 22.4
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-suggested-card-18947458",
+   "name": "Suggested card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.4,
+    "layout": 100,
+    "tile": 56.6,
+    "tileColor": 11.9
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 90.6,
+    "layout": 99.7,
+    "tile": 48.8,
+    "tileColor": 48.4
+   },
+   "lines": {
+    "before": 136,
+    "after": 183
+   }
+  },
+  {
+   "slug": "loopo-header-card-all-segments-18947875",
+   "name": "Header card, All segments",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.2,
+    "strict": 91.7,
+    "layout": 99.2,
+    "tile": 67.6,
+    "tileColor": 21.1
+   },
+   "shipped": {
+    "score": 99.1,
+    "strict": 93.2,
+    "layout": 99.1,
+    "tile": 70.9,
+    "tileColor": 24.8
+   },
+   "lines": {
+    "before": 46,
+    "after": 64
+   }
+  },
+  {
+   "slug": "loopo-segment-builder-modal-18948317",
+   "name": "Segment builder modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 94.4,
+    "layout": 99.5,
+    "tile": 47.6,
+    "tileColor": 45.9
+   },
+   "shipped": {
+    "score": 99,
+    "strict": 94.2,
+    "layout": 99,
+    "tile": 46.8,
+    "tileColor": 93.9
+   },
+   "lines": {
+    "before": 233,
+    "after": 354
+   }
+  },
+  {
+   "slug": "loopo-header-modal-new-segment-18948326",
+   "name": "Header modal, New segment",
+   "pass": false,
+   "why": [
+    "score 98.8",
+    "strict 87.3 vs 98.1",
+    "tile colour 13.2 vs 8.5 at 48,48"
+   ],
+   "after": {
+    "score": 98.8,
+    "strict": 87.3,
+    "layout": 99.2,
+    "tile": 52.7,
+    "tileColor": 13.2
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.1,
+    "layout": 100,
+    "tile": 87.9,
+    "tileColor": 8.5
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-field-picker-menu-18948535",
+   "name": "Field picker menu",
+   "pass": false,
+   "why": [
+    "score 97.9",
+    "layout 97",
+    "strict 94.5 vs 97.4",
+    "tile colour 65.4 vs 42.6 at 96,48"
+   ],
+   "after": {
+    "score": 97.9,
+    "strict": 94.5,
+    "layout": 97,
+    "tile": 52.4,
+    "tileColor": 65.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 97.4,
+    "layout": 100,
+    "tile": 62.6,
+    "tileColor": 42.6
+   },
+   "lines": {
+    "before": 89,
+    "after": 204
+   }
+  },
+  {
+   "slug": "loopo-search-wrap-search-fields-18948540",
+   "name": "Search wrap, Search fields",
+   "pass": false,
+   "why": [
+    "layout 88.3"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 85.4,
+    "layout": 88.3,
+    "tile": 66.7,
+    "tileColor": 29.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 86.1,
+    "layout": 88.2,
+    "tile": 66.7,
+    "tileColor": 29.7
+   },
+   "lines": {
+    "before": 24,
+    "after": 34
+   }
+  },
+  {
+   "slug": "loopo-signups-by-form-card-18948979",
+   "name": "Signups by form card",
+   "pass": false,
+   "why": [
+    "score 98.4",
+    "layout 98.1"
+   ],
+   "after": {
+    "score": 98.4,
+    "strict": 95.3,
+    "layout": 98.1,
+    "tile": 65,
+    "tileColor": 48.7
+   },
+   "shipped": {
+    "score": 98.5,
+    "strict": 95.5,
+    "layout": 98.1,
+    "tile": 62.9,
+    "tileColor": 47.4
+   },
+   "lines": {
+    "before": 81,
+    "after": 130
+   }
+  },
+  {
+   "slug": "loopo-best-converting-card-18949112",
+   "name": "Best converting card",
+   "pass": false,
+   "why": [
+    "tile colour 54.4 vs 27.2 at 48,192"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 98.6,
+    "layout": 100,
+    "tile": 64.2,
+    "tileColor": 54.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 63.2,
+    "tileColor": 27.2
+   },
+   "lines": {
+    "before": 169,
+    "after": 195
+   }
+  },
+  {
+   "slug": "loopo-forms-by-conversion-18949469",
+   "name": "Forms by conversion",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.7,
+    "layout": 100,
+    "tile": 90.4,
+    "tileColor": 19.5
+   },
+   "shipped": {
+    "score": 32.7,
+    "strict": 35.3,
+    "layout": 33.4,
+    "tile": 1.8,
+    "tileColor": 265.3
+   },
+   "lines": {
+    "before": 146,
+    "after": 167
+   }
+  },
+  {
+   "slug": "loopo-form-settings-card-18949732",
+   "name": "Form settings card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.3,
+    "strict": 94.6,
+    "layout": 99.5,
+    "tile": 43.3,
+    "tileColor": 68.9
+   },
+   "shipped": {
+    "score": 99.3,
+    "strict": 95.4,
+    "layout": 99.5,
+    "tile": 48.1,
+    "tileColor": 68.9
+   },
+   "lines": {
+    "before": 157,
+    "after": 275
+   }
+  },
+  {
+   "slug": "loopo-devices-18949821",
+   "name": "Devices",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98,
+    "layout": 100,
+    "tile": 78.5,
+    "tileColor": 17.8
+   },
+   "shipped": {
+    "score": 83.4,
+    "strict": 93.4,
+    "layout": 82,
+    "tile": 58.5,
+    "tileColor": 197.4
+   },
+   "lines": {
+    "before": 37,
+    "after": 58
+   }
+  },
+  {
+   "slug": "loopo-draft-note-18949837",
+   "name": "Draft note",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 92.4,
+    "tileColor": 2
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 100,
+    "layout": 100,
+    "tile": 99.7,
+    "tileColor": 0.9
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   }
+  },
+  {
+   "slug": "loopo-canvas-harbor-co-18953058",
+   "name": "Canvas, Harbor & Co.",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 99.3,
+    "layout": 99.8,
+    "tile": 37.2,
+    "tileColor": 53.6
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99.4,
+    "layout": 99.9,
+    "tile": 23.4,
+    "tileColor": 51.7
+   },
+   "lines": {
+    "before": 97,
+    "after": 152
+   }
+  },
+  {
+   "slug": "loopo-header-modal-install-homepage-pop-up-18953129",
+   "name": "Header modal, Install Homepage pop-up",
+   "pass": false,
+   "why": [
+    "strict 87.3 vs 95.1",
+    "tile colour 19.6 vs 11.5 at 264,24"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 87.3,
+    "layout": 100,
+    "tile": 46,
+    "tileColor": 19.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 95.1,
+    "layout": 100,
+    "tile": 72.1,
+    "tileColor": 11.5
+   },
+   "lines": {
+    "before": 31,
+    "after": 50
+   }
+  },
+  {
+   "slug": "loopo-toolbar-all-18953493",
+   "name": "Toolbar, All",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.8,
+    "layout": 100,
+    "tile": 73.8,
+    "tileColor": 29.4
+   },
+   "shipped": {
+    "score": 99.2,
+    "strict": 93.8,
+    "layout": 99.3,
+    "tile": 80.1,
+    "tileColor": 30.2
+   },
+   "lines": {
+    "before": 52,
+    "after": 82
+   }
+  },
+  {
+   "slug": "loopo-instagram-integration-card-18953661",
+   "name": "Instagram integration card",
+   "pass": false,
+   "why": [
+    "strict 89 vs 92.1"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 89,
+    "layout": 100,
+    "tile": 52.5,
+    "tileColor": 32.3
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 92.1,
+    "layout": 100,
+    "tile": 66.7,
+    "tileColor": 41.1
+   },
+   "lines": {
+    "before": 52,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-meta-ads-integration-card-18953684",
+   "name": "Meta Ads integration card",
+   "pass": false,
+   "why": [
+    "strict 88.5 vs 90.5"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 88.5,
+    "layout": 99.9,
+    "tile": 62.6,
+    "tileColor": 35.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 90.5,
+    "layout": 100,
+    "tile": 66.7,
+    "tileColor": 33.4
+   },
+   "lines": {
+    "before": 53,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-wordpress-integration-card-18953707",
+   "name": "WordPress integration card",
+   "pass": false,
+   "why": [
+    "strict 88.6 vs 91.8"
+   ],
+   "after": {
+    "score": 99.7,
+    "strict": 88.6,
+    "layout": 99.9,
+    "tile": 47.6,
+    "tileColor": 22.4
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 91.8,
+    "layout": 100,
+    "tile": 59.8,
+    "tileColor": 43.7
+   },
+   "lines": {
+    "before": 52,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-webflow-integration-card-18953730",
+   "name": "Webflow integration card",
+   "pass": false,
+   "why": [
+    "strict 88.5 vs 91.3"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 88.5,
+    "layout": 99.9,
+    "tile": 50.5,
+    "tileColor": 22.7
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 91.3,
+    "layout": 99.5,
+    "tile": 64,
+    "tileColor": 38.5
+   },
+   "lines": {
+    "before": 52,
+    "after": 84
+   }
+  },
+  {
+   "slug": "loopo-connect-paypal-modal-18953878",
+   "name": "Connect PayPal modal",
+   "pass": false,
+   "why": [
+    "strict 91 vs 94",
+    "tile colour 59.3 vs 47.5 at 360,576"
+   ],
+   "after": {
+    "score": 99.1,
+    "strict": 91,
+    "layout": 99.2,
+    "tile": 40.5,
+    "tileColor": 59.3
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 94,
+    "layout": 99.6,
+    "tile": 55.3,
+    "tileColor": 47.5
+   },
+   "lines": {
+    "before": 124,
+    "after": 213
+   }
+  },
+  {
+   "slug": "loopo-heatmap-metric-menu-18955487",
+   "name": "Heatmap metric menu",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.9,
+    "layout": 100,
+    "tile": 70.5,
+    "tileColor": 18.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.1,
+    "layout": 100,
+    "tile": 70.5,
+    "tileColor": 16.6
+   },
+   "lines": {
+    "before": 44,
+    "after": 90
+   }
+  },
+  {
+   "slug": "loopo-schedule-report-modal-18957653",
+   "name": "Schedule report modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.5,
+    "strict": 94.9,
+    "layout": 99.6,
+    "tile": 51.2,
+    "tileColor": 48.2
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 95.3,
+    "layout": 99.5,
+    "tile": 48.2,
+    "tileColor": 185.2
+   },
+   "lines": {
+    "before": 153,
+    "after": 261
+   }
+  },
+  {
+   "slug": "loopo-monthly-revenue-card-18958215",
+   "name": "Monthly revenue card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.2,
+    "layout": 100,
+    "tile": 62,
+    "tileColor": 43.3
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 96.8,
+    "layout": 99.9,
+    "tile": 47.4,
+    "tileColor": 49.9
+   },
+   "lines": {
+    "before": 127,
+    "after": 190
+   }
+  },
+  {
+   "slug": "loopo-harbor-club-plans-card-18958361",
+   "name": "Harbor Club plans card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.2,
+    "strict": 98.8,
+    "layout": 99.2,
+    "tile": 72.6,
+    "tileColor": 19.1
+   },
+   "shipped": {
+    "score": 98.8,
+    "strict": 96.9,
+    "layout": 99,
+    "tile": 53.1,
+    "tileColor": 18.9
+   },
+   "lines": {
+    "before": 193,
+    "after": 241
+   }
+  },
+  {
+   "slug": "loopo-header-card-monthly-revenue-18958570",
+   "name": "Header card, Monthly revenue",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 87.8,
+    "layout": 100,
+    "tile": 65,
+    "tileColor": 14.7
+   },
+   "shipped": {
+    "score": 99,
+    "strict": 82.7,
+    "layout": 98.9,
+    "tile": 47.6,
+    "tileColor": 23.8
+   },
+   "lines": {
+    "before": 44,
+    "after": 71
+   }
+  },
+  {
+   "slug": "loopo-plans-18958786",
+   "name": "Plans",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.7,
+    "layout": 100,
+    "tile": 89.2,
+    "tileColor": 15.3
+   },
+   "shipped": {
+    "score": 46.1,
+    "strict": 50.4,
+    "layout": 44.3,
+    "tile": 5.9,
+    "tileColor": 235.5
+   },
+   "lines": {
+    "before": 155,
+    "after": 182
+   }
+  },
+  {
+   "slug": "loopo-next-payout-18958794",
+   "name": "Next payout",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 94.6,
+    "layout": 99.8,
+    "tile": 69.1,
+    "tileColor": 17.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 93.8,
+    "layout": 100,
+    "tile": 67.3,
+    "tileColor": 17.5
+   },
+   "lines": {
+    "before": 32,
+    "after": 49
+   }
+  },
+  {
+   "slug": "loopo-create-payment-link-modal-18959308",
+   "name": "Create payment link modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 95.7,
+    "layout": 99.6,
+    "tile": 50.5,
+    "tileColor": 62.9
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 95.9,
+    "layout": 99.5,
+    "tile": 50,
+    "tileColor": 76.7
+   },
+   "lines": {
+    "before": 194,
+    "after": 390
+   }
+  },
+  {
+   "slug": "loopo-search-help-card-18959702",
+   "name": "Search help card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 95,
+    "layout": 99.9,
+    "tile": 61.7,
+    "tileColor": 60.1
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 93.5,
+    "layout": 99.6,
+    "tile": 54.6,
+    "tileColor": 60.9
+   },
+   "lines": {
+    "before": 69,
+    "after": 139
+   }
+  },
+  {
+   "slug": "loopo-getting-started-card-18959734",
+   "name": "Getting started card",
+   "pass": false,
+   "why": [
+    "strict 88.4 vs 92.8",
+    "tile colour 26.6 vs 20.4 at 192,216"
+   ],
+   "after": {
+    "score": 99.6,
+    "strict": 88.4,
+    "layout": 99.7,
+    "tile": 41.1,
+    "tileColor": 26.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.8,
+    "layout": 100,
+    "tile": 53.6,
+    "tileColor": 20.4
+   },
+   "lines": {
+    "before": 64,
+    "after": 74
+   }
+  },
+  {
+   "slug": "loopo-payments-payouts-card-18959766",
+   "name": "Payments & payouts card",
+   "pass": false,
+   "why": [
+    "strict 91.1 vs 96.4",
+    "tile colour 51.9 vs 14.1 at 312,264"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 91.1,
+    "layout": 100,
+    "tile": 62,
+    "tileColor": 51.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 96.4,
+    "layout": 100,
+    "tile": 81.3,
+    "tileColor": 14.1
+   },
+   "lines": {
+    "before": 64,
+    "after": 74
+   }
+  },
+  {
+   "slug": "loopo-email-automations-card-18959798",
+   "name": "Email & automations card",
+   "pass": false,
+   "why": [
+    "strict 90 vs 94.7",
+    "tile colour 26.3 vs 17.1 at 240,264"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 90,
+    "layout": 99.9,
+    "tile": 57.6,
+    "tileColor": 26.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 94.7,
+    "layout": 100,
+    "tile": 73.3,
+    "tileColor": 17.1
+   },
+   "lines": {
+    "before": 64,
+    "after": 74
+   }
+  },
+  {
+   "slug": "loopo-popular-articles-card-18963540",
+   "name": "Popular articles card",
+   "pass": false,
+   "why": [
+    "strict 93.2 vs 95.5",
+    "tile colour 37.6 vs 27.6 at 288,288"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 93.2,
+    "layout": 100,
+    "tile": 59.1,
+    "tileColor": 37.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 95.5,
+    "layout": 100,
+    "tile": 70.9,
+    "tileColor": 27.6
+   },
+   "lines": {
+    "before": 107,
+    "after": 198
+   }
+  },
+  {
+   "slug": "loopo-search-row-18963741",
+   "name": "Search row",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 93.6,
+    "layout": 99.9,
+    "tile": 62.3,
+    "tileColor": 23.4
+   },
+   "shipped": {
+    "score": 72.8,
+    "strict": 80.8,
+    "layout": 64.5,
+    "tile": 44.1,
+    "tileColor": 141.4
+   },
+   "lines": {
+    "before": 69,
+    "after": 137
+   }
+  },
+  {
+   "slug": "loopo-articles-18963770",
+   "name": "Articles",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 83.7,
+    "layout": 99.7,
+    "tile": 50.3,
+    "tileColor": 46.8
+   },
+   "shipped": {
+    "score": 44.2,
+    "strict": 60.7,
+    "layout": 42.3,
+    "tile": 43,
+    "tileColor": 250.8
+   },
+   "lines": {
+    "before": 50,
+    "after": 45
+   }
+  },
+  {
+   "slug": "loopo-articles-3-1k-18963832",
+   "name": "Articles, 3.1k",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 93.6,
+    "layout": 100,
+    "tile": 64.9,
+    "tileColor": 24.3
+   },
+   "shipped": {
+    "score": 58.8,
+    "strict": 71.2,
+    "layout": 54.6,
+    "tile": 50.3,
+    "tileColor": 235.8
+   },
+   "lines": {
+    "before": 97,
+    "after": 180
+   }
+  },
+  {
+   "slug": "loopo-dropdown-search-results-18964068",
+   "name": "Dropdown, Search results",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97.4,
+    "layout": 100,
+    "tile": 54,
+    "tileColor": 18
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.1,
+    "layout": 100,
+    "tile": 73.6,
+    "tileColor": 36.8
+   },
+   "lines": {
+    "before": 141,
+    "after": 215
+   }
+  },
+  {
+   "slug": "loopo-search-row-how-can-we-help-jordan-18964102",
+   "name": "Search row, How can we help, Jordan?",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.2,
+    "layout": 100,
+    "tile": 53.6,
+    "tileColor": 38.4
+   },
+   "shipped": {
+    "score": 52.7,
+    "strict": 76.8,
+    "layout": 47.4,
+    "tile": 42.1,
+    "tileColor": 267.1
+   },
+   "lines": {
+    "before": 73,
+    "after": 141
+   }
+  },
+  {
+   "slug": "loopo-chat-header-18964174",
+   "name": "Chat header",
+   "pass": false,
+   "why": [
+    "strict 97.1 vs 98.8"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 97.1,
+    "layout": 100,
+    "tile": 79.5,
+    "tileColor": 11.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 84.7,
+    "tileColor": 12.7
+   },
+   "lines": {
+    "before": 37,
+    "after": 58
+   }
+  },
+  {
+   "slug": "loopo-thread-18964212",
+   "name": "Thread",
+   "pass": false,
+   "why": [
+    "score 98.4",
+    "layout 98.4"
+   ],
+   "after": {
+    "score": 98.4,
+    "strict": 90.9,
+    "layout": 98.4,
+    "tile": 38.1,
+    "tileColor": 43.3
+   },
+   "shipped": {
+    "score": 97.4,
+    "strict": 92.2,
+    "layout": 97.7,
+    "tile": 45.1,
+    "tileColor": 70.3
+   },
+   "lines": {
+    "before": 79,
+    "after": 111
+   }
+  },
+  {
+   "slug": "loopo-article-18964362",
+   "name": "Article",
+   "pass": false,
+   "why": [
+    "score 96.8",
+    "layout 97.5"
+   ],
+   "after": {
+    "score": 96.8,
+    "strict": 83.6,
+    "layout": 97.5,
+    "tile": 37.8,
+    "tileColor": 71.5
+   },
+   "shipped": {
+    "score": 54.5,
+    "strict": 76.6,
+    "layout": 53.3,
+    "tile": 40.8,
+    "tileColor": 289.7
+   },
+   "lines": {
+    "before": 156,
+    "after": 229
+   }
+  },
+  {
+   "slug": "loopo-related-why-is-my-instant-payout-delayed-18964383",
+   "name": "Related, Why is my instant payout delayed?",
+   "pass": false,
+   "why": [
+    "strict 79.7 vs 87"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 79.7,
+    "layout": 100,
+    "tile": 68.2,
+    "tileColor": 23.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 87,
+    "layout": 100,
+    "tile": 77.9,
+    "tileColor": 24
+   },
+   "lines": {
+    "before": 24,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-payout-speeds-table-18964463",
+   "name": "Payout speeds table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.4,
+    "layout": 100,
+    "tile": 72.3,
+    "tileColor": 21
+   },
+   "shipped": {
+    "score": 53.6,
+    "strict": 73.3,
+    "layout": 51.2,
+    "tile": 43.2,
+    "tileColor": 220.4
+   },
+   "lines": {
+    "before": 78,
+    "after": 115
+   }
+  },
+  {
+   "slug": "loopo-helpful-18964480",
+   "name": "Helpful",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 90.1,
+    "layout": 100,
+    "tile": 65.2,
+    "tileColor": 12.1
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 90.3,
+    "layout": 100,
+    "tile": 61,
+    "tileColor": 11.8
+   },
+   "lines": {
+    "before": 31,
+    "after": 54
+   }
+  },
+  {
+   "slug": "loopo-settings-nav-card-18964717",
+   "name": "Settings nav card",
+   "pass": false,
+   "why": [
+    "strict 94.5 vs 97.1",
+    "tile colour 22.8 vs 11.4 at 24,360"
+   ],
+   "after": {
+    "score": 99.6,
+    "strict": 94.5,
+    "layout": 99.5,
+    "tile": 44.1,
+    "tileColor": 22.8
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 97.1,
+    "layout": 99.7,
+    "tile": 52.4,
+    "tileColor": 11.4
+   },
+   "lines": {
+    "before": 91,
+    "after": 174
+   }
+  },
+  {
+   "slug": "loopo-general-card-18964848",
+   "name": "General card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 90.9,
+    "layout": 99.4,
+    "tile": 50.6,
+    "tileColor": 66.1
+   },
+   "shipped": {
+    "score": 97.2,
+    "strict": 90.6,
+    "layout": 97.3,
+    "tile": 38.9,
+    "tileColor": 119.5
+   },
+   "lines": {
+    "before": 209,
+    "after": 352
+   }
+  },
+  {
+   "slug": "loopo-nav-slot-18964853",
+   "name": "Nav slot",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.1,
+    "layout": 100,
+    "tile": 91.1,
+    "tileColor": 3.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.4,
+    "layout": 100,
+    "tile": 91.3,
+    "tileColor": 4.1
+   },
+   "lines": {
+    "before": 24,
+    "after": 34
+   }
+  },
+  {
+   "slug": "loopo-header-card-general-18964872",
+   "name": "Header card, General",
+   "pass": false,
+   "why": [
+    "strict 83 vs 87"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 83,
+    "layout": 99.9,
+    "tile": 60.5,
+    "tileColor": 16.8
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 87,
+    "layout": 99.9,
+    "tile": 68.8,
+    "tileColor": 14.8
+   },
+   "lines": {
+    "before": 30,
+    "after": 44
+   }
+  },
+  {
+   "slug": "loopo-form-row-region-18964943",
+   "name": "Form row, Region",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 93.4,
+    "layout": 100,
+    "tile": 66.7,
+    "tileColor": 26.6
+   },
+   "shipped": {
+    "score": 66.2,
+    "strict": 75,
+    "layout": 64.8,
+    "tile": 54.2,
+    "tileColor": 174.6
+   },
+   "lines": {
+    "before": 50,
+    "after": 91
+   }
+  },
+  {
+   "slug": "loopo-form-row-business-address-18964973",
+   "name": "Form row, Business address",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 89.8,
+    "layout": 100,
+    "tile": 55.9,
+    "tileColor": 41.2
+   },
+   "shipped": {
+    "score": 59.5,
+    "strict": 75.6,
+    "layout": 56.2,
+    "tile": 47.6,
+    "tileColor": 169
+   },
+   "lines": {
+    "before": 64,
+    "after": 101
+   }
+  },
+  {
+   "slug": "loopo-footer-workspace-meta-card-18964992",
+   "name": "Footer, Workspace meta card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.8,
+    "layout": 100,
+    "tile": 94.7,
+    "tileColor": 7.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.9,
+    "layout": 100,
+    "tile": 90.2,
+    "tileColor": 5.2
+   },
+   "lines": {
+    "before": 28,
+    "after": 42
+   }
+  },
+  {
+   "slug": "loopo-header-card-members-18965303",
+   "name": "Header card, Members",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94,
+    "layout": 100,
+    "tile": 75,
+    "tileColor": 18.7
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 93.2,
+    "layout": 100,
+    "tile": 83.2,
+    "tileColor": 17.1
+   },
+   "lines": {
+    "before": 39,
+    "after": 62
+   }
+  },
+  {
+   "slug": "loopo-invite-members-modal-18965659",
+   "name": "Invite members modal",
+   "pass": false,
+   "why": [
+    "strict 93.8 vs 95.4"
+   ],
+   "after": {
+    "score": 99.4,
+    "strict": 93.8,
+    "layout": 99.5,
+    "tile": 34.7,
+    "tileColor": 58.7
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 95.4,
+    "layout": 99.8,
+    "tile": 47.3,
+    "tileColor": 55.4
+   },
+   "lines": {
+    "before": 129,
+    "after": 229
+   }
+  },
+  {
+   "slug": "loopo-next-payout-card-18966134",
+   "name": "Next payout card",
+   "pass": false,
+   "why": [
+    "score 98.5",
+    "layout 98.7"
+   ],
+   "after": {
+    "score": 98.5,
+    "strict": 90.6,
+    "layout": 98.7,
+    "tile": 51.7,
+    "tileColor": 35.1
+   },
+   "shipped": {
+    "score": 97.6,
+    "strict": 86.4,
+    "layout": 97.8,
+    "tile": 43.1,
+    "tileColor": 64.2
+   },
+   "lines": {
+    "before": 85,
+    "after": 134
+   }
+  },
+  {
+   "slug": "loopo-payout-settings-card-18966238",
+   "name": "Payout settings card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 92.6,
+    "layout": 99.7,
+    "tile": 0,
+    "tileColor": 46
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.5,
+    "layout": 100,
+    "tile": 58.3,
+    "tileColor": 51.8
+   },
+   "lines": {
+    "before": 143,
+    "after": 247
+   }
+  },
+  {
+   "slug": "loopo-form-row-payout-emails-18966348",
+   "name": "Form row, Payout emails",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 95.8,
+    "layout": 100,
+    "tile": 67.1,
+    "tileColor": 8.7
+   },
+   "shipped": {
+    "score": 74.2,
+    "strict": 85.4,
+    "layout": 64.7,
+    "tile": 49.8,
+    "tileColor": 125.4
+   },
+   "lines": {
+    "before": 49,
+    "after": 76
+   }
+  },
+  {
+   "slug": "loopo-button-select-19055821",
+   "name": "Button Select",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99,
+    "layout": 100,
+    "tile": 94.3,
+    "tileColor": 4.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 98.1,
+    "layout": 100,
+    "tile": 94.3,
+    "tileColor": 9.9
+   },
+   "lines": {
+    "before": 24,
+    "after": 41
+   }
+  },
+  {
+   "slug": "loopo-content-page-18850310",
+   "name": "Content page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 99.5,
+    "layout": 99.9,
+    "tile": 46.4,
+    "tileColor": 65
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.7,
+    "layout": 100,
+    "tile": 50.3,
+    "tileColor": 65
+   },
+   "lines": {
+    "before": 620,
+    "after": 1027
+   }
+  },
+  {
+   "slug": "loopo-subscribers-page-18945651",
+   "name": "Subscribers page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 98.2,
+    "layout": 99.7,
+    "tile": 42.1,
+    "tileColor": 85.5
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 98.4,
+    "layout": 99.8,
+    "tile": 51.1,
+    "tileColor": 88.2
+   },
+   "lines": {
+    "before": 980,
+    "after": 1420
+   }
+  },
+  {
+   "slug": "loopo-signup-forms-page-18948929",
+   "name": "Signup forms page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 99.1,
+    "layout": 99.9,
+    "tile": 57.1,
+    "tileColor": 116.4
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 99.3,
+    "layout": 99.8,
+    "tile": 61.1,
+    "tileColor": 117.4
+   },
+   "lines": {
+    "before": 1066,
+    "after": 1372
+   }
+  },
+  {
+   "slug": "loopo-integrations-page-18953469",
+   "name": "Integrations page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 97.2,
+    "layout": 99.9,
+    "tile": 47.8,
+    "tileColor": 85.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.2,
+    "layout": 99.9,
+    "tile": 58.7,
+    "tileColor": 85.7
+   },
+   "lines": {
+    "before": 747,
+    "after": 1263
+   }
+  },
+  {
+   "slug": "loopo-performance-page-18954504",
+   "name": "Performance page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 98.9,
+    "layout": 99.8,
+    "tile": 45.8,
+    "tileColor": 115.9
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99.2,
+    "layout": 99.8,
+    "tile": 56.3,
+    "tileColor": 114.2
+   },
+   "lines": {
+    "before": 1191,
+    "after": 1232
+   }
+  },
+  {
+   "slug": "loopo-revenue-page-18958122",
+   "name": "Revenue page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 98,
+    "layout": 99.9,
+    "tile": 49.8,
+    "tileColor": 98.4
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 98.4,
+    "layout": 99.9,
+    "tile": 59.7,
+    "tileColor": 99.4
+   },
+   "lines": {
+    "before": 1212,
+    "after": 1568
+   }
+  },
+  {
+   "slug": "loopo-help-support-page-18959670",
+   "name": "Help & support page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 98.1,
+    "layout": 99.9,
+    "tile": 44.2,
+    "tileColor": 55
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.5,
+    "layout": 99.9,
+    "tile": 56.7,
+    "tileColor": 55
+   },
+   "lines": {
+    "before": 758,
+    "after": 1025
+   }
+  },
+  {
+   "slug": "loopo-general-page-18964665",
+   "name": "General page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.5,
+    "strict": 97.4,
+    "layout": 99.5,
+    "tile": 44.9,
+    "tileColor": 132.3
+   },
+   "shipped": {
+    "score": 99.2,
+    "strict": 97.6,
+    "layout": 99.2,
+    "tile": 45.2,
+    "tileColor": 132.1
+   },
+   "lines": {
+    "before": 542,
+    "after": 965
+   }
+  },
+  {
+   "slug": "loopo-audience-page-18844138",
+   "name": "Audience page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 98.9,
+    "layout": 99.9,
+    "tile": 53.7,
+    "tileColor": 50.3
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99.3,
+    "layout": 99.9,
+    "tile": 63.6,
+    "tileColor": 63.8
+   },
+   "lines": {
+    "before": 1344,
+    "after": 1295
+   }
+  },
+  {
+   "slug": "loopo-campaigns-table-18849309",
+   "name": "Campaigns table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 94.1,
+    "layout": 99.8,
+    "tile": 64,
+    "tileColor": 62.6
+   },
+   "shipped": {
+    "score": 61.5,
+    "strict": 78.9,
+    "layout": 59.3,
+    "tile": 41.4,
+    "tileColor": 263.8
+   },
+   "lines": {
+    "before": 469,
+    "after": 568
+   }
+  },
+  {
+   "slug": "loopo-automations-page-18851572",
+   "name": "Automations page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 98.3,
+    "layout": 99.7,
+    "tile": 34.6,
+    "tileColor": 94
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 99,
+    "layout": 99.9,
+    "tile": 64.2,
+    "tileColor": 94.4
+   },
+   "lines": {
+    "before": 1146,
+    "after": 1436
+   }
+  },
+  {
+   "slug": "loopo-all-flows-card-18851979",
+   "name": "All flows card",
+   "pass": false,
+   "why": [
+    "score 98.7",
+    "strict 92.3 vs 95",
+    "tile colour 46.9 vs 29 at 912,264"
+   ],
+   "after": {
+    "score": 98.7,
+    "strict": 92.3,
+    "layout": 99,
+    "tile": 32.7,
+    "tileColor": 46.9
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 95,
+    "layout": 99.9,
+    "tile": 46.4,
+    "tileColor": 29
+   },
+   "lines": {
+    "before": 305,
+    "after": 451
+   }
+  },
+  {
+   "slug": "loopo-flows-table-18852380",
+   "name": "Flows table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 92.7,
+    "layout": 100,
+    "tile": 56.7,
+    "tileColor": 45.2
+   },
+   "shipped": {
+    "score": 75.1,
+    "strict": 78.7,
+    "layout": 73.1,
+    "tile": 43.7,
+    "tileColor": 223.7
+   },
+   "lines": {
+    "before": 272,
+    "after": 402
+   }
+  },
+  {
+   "slug": "loopo-segments-page-18947377",
+   "name": "Segments page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 97.5,
+    "layout": 99.6,
+    "tile": 47.2,
+    "tileColor": 57.8
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 98.2,
+    "layout": 99.6,
+    "tile": 45,
+    "tileColor": 141.7
+   },
+   "lines": {
+    "before": 878,
+    "after": 1370
+   }
+  },
+  {
+   "slug": "loopo-all-segments-card-18947782",
+   "name": "All segments card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 93.4,
+    "layout": 99.8,
+    "tile": 55.6,
+    "tileColor": 32.6
+   },
+   "shipped": {
+    "score": 98.6,
+    "strict": 93.1,
+    "layout": 98.6,
+    "tile": 49.2,
+    "tileColor": 69.9
+   },
+   "lines": {
+    "before": 494,
+    "after": 756
+   }
+  },
+  {
+   "slug": "loopo-segments-table-18948176",
+   "name": "Segments table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 93.6,
+    "layout": 99.9,
+    "tile": 61,
+    "tileColor": 32.5
+   },
+   "shipped": {
+    "score": 63.8,
+    "strict": 81.5,
+    "layout": 61.4,
+    "tile": 41.6,
+    "tileColor": 257.6
+   },
+   "lines": {
+    "before": 440,
+    "after": 664
+   }
+  },
+  {
+   "slug": "loopo-reports-table-18957032",
+   "name": "Reports table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 95.9,
+    "layout": 100,
+    "tile": 65.2,
+    "tileColor": 35.3
+   },
+   "shipped": {
+    "score": 65.5,
+    "strict": 81.6,
+    "layout": 62.2,
+    "tile": 29.5,
+    "tileColor": 219
+   },
+   "lines": {
+    "before": 448,
+    "after": 697
+   }
+  },
+  {
+   "slug": "loopo-members-card-18965142",
+   "name": "Members card",
+   "pass": false,
+   "why": [
+    "tile colour 97.3 vs 46.5 at 288,96"
+   ],
+   "after": {
+    "score": 99,
+    "strict": 93,
+    "layout": 99.1,
+    "tile": 47,
+    "tileColor": 97.3
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 94.4,
+    "layout": 99.9,
+    "tile": 51.8,
+    "tileColor": 46.5
+   },
+   "lines": {
+    "before": 290,
+    "after": 407
+   }
+  },
+  {
+   "slug": "loopo-members-table-18965443",
+   "name": "Members table",
+   "pass": false,
+   "why": [
+    "score 98.2",
+    "layout 98.9"
+   ],
+   "after": {
+    "score": 98.2,
+    "strict": 92.5,
+    "layout": 98.9,
+    "tile": 46.3,
+    "tileColor": 77.6
+   },
+   "shipped": {
+    "score": 65.9,
+    "strict": 81.8,
+    "layout": 62.3,
+    "tile": 44,
+    "tileColor": 212.7
+   },
+   "lines": {
+    "before": 244,
+    "after": 332
+   }
+  },
+  {
+   "slug": "loopo-invoices-card-18965881",
+   "name": "Invoices card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 92.8,
+    "layout": 99.9,
+    "tile": 48.8,
+    "tileColor": 37.2
+   },
+   "shipped": {
+    "score": 99.4,
+    "strict": 93.8,
+    "layout": 99.6,
+    "tile": 49.1,
+    "tileColor": 47.8
+   },
+   "lines": {
+    "before": 268,
+    "after": 375
+   }
+  },
+  {
+   "slug": "loopo-invoices-table-18966090",
+   "name": "Invoices table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 93,
+    "layout": 100,
+    "tile": 56.4,
+    "tileColor": 31.4
+   },
+   "shipped": {
+    "score": 53.6,
+    "strict": 77.6,
+    "layout": 54,
+    "tile": 49.8,
+    "tileColor": 122.5
+   },
+   "lines": {
+    "before": 256,
+    "after": 355
+   }
+  },
+  {
+   "slug": "loopo-badge-status-19055842",
+   "name": "Badge Status",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.5,
+    "strict": 94.8,
+    "layout": 99.9,
+    "tile": 52.4,
+    "tileColor": 11.1
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 96.1,
+    "layout": 99.9,
+    "tile": 52.4,
+    "tileColor": 11.1
+   },
+   "lines": {
+    "before": 33,
+    "after": 56
+   }
+  },
+  {
+   "slug": "loopo-comparison-tooltip-18744343",
+   "name": "Comparison tooltip",
+   "pass": false,
+   "why": [
+    "strict 89.9 vs 92.6"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 89.9,
+    "layout": 100,
+    "tile": 63.6,
+    "tileColor": 15.8
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.6,
+    "layout": 100,
+    "tile": 64.8,
+    "tileColor": 19.4
+   },
+   "lines": {
+    "before": 21,
+    "after": 38
+   }
+  },
+  {
+   "slug": "loopo-campaigns-page-18847341",
+   "name": "Campaigns page",
+   "pass": false,
+   "why": [
+    "tile colour 79.5 vs 53 at 792,1008"
+   ],
+   "after": {
+    "score": 99.7,
+    "strict": 98.2,
+    "layout": 99.7,
+    "tile": 50,
+    "tileColor": 79.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 98.8,
+    "layout": 99.9,
+    "tile": 55.6,
+    "tileColor": 53
+   },
+   "lines": {
+    "before": 843,
+    "after": 1223
+   }
+  },
+  {
+   "slug": "loopo-all-campaigns-card-18848957",
+   "name": "All campaigns card",
+   "pass": false,
+   "why": [
+    "score 98.7",
+    "layout 98.8",
+    "tile colour 137.7 vs 68.7 at 1128,528"
+   ],
+   "after": {
+    "score": 98.7,
+    "strict": 91.1,
+    "layout": 98.8,
+    "tile": 41.7,
+    "tileColor": 137.7
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 92.5,
+    "layout": 99.8,
+    "tile": 59.3,
+    "tileColor": 68.7
+   },
+   "lines": {
+    "before": 525,
+    "after": 674
+   }
+  },
+  {
+   "slug": "loopo-header-card-all-campaigns-18848991",
+   "name": "Header card, All campaigns",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 91.8,
+    "layout": 100,
+    "tile": 80,
+    "tileColor": 6.6
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 87.8,
+    "layout": 100,
+    "tile": 74.8,
+    "tileColor": 8.4
+   },
+   "lines": {
+    "before": 15,
+    "after": 30
+   }
+  },
+  {
+   "slug": "loopo-campaign-report-drawer-18849870",
+   "name": "Campaign report drawer",
+   "pass": false,
+   "why": [
+    "tile colour 96.3 vs 86.4 at 240,696"
+   ],
+   "after": {
+    "score": 99.5,
+    "strict": 96.6,
+    "layout": 99.5,
+    "tile": 55.6,
+    "tileColor": 96.3
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 96.6,
+    "layout": 99.7,
+    "tile": 63.2,
+    "tileColor": 86.4
+   },
+   "lines": {
+    "before": 517,
+    "after": 393
+   }
+  },
+  {
+   "slug": "loopo-email-settings-card-18850671",
+   "name": "Email settings card",
+   "pass": false,
+   "why": [
+    "score 98",
+    "layout 98.2"
+   ],
+   "after": {
+    "score": 98,
+    "strict": 89.8,
+    "layout": 98.2,
+    "tile": 42.5,
+    "tileColor": 117.7
+   },
+   "shipped": {
+    "score": 98.1,
+    "strict": 90.6,
+    "layout": 98.3,
+    "tile": 45.7,
+    "tileColor": 121.2
+   },
+   "lines": {
+    "before": 138,
+    "after": 159
+   }
+  },
+  {
+   "slug": "loopo-header-card-email-settings-18850728",
+   "name": "Header card, Email settings",
+   "pass": false,
+   "why": [
+    "strict 89.6 vs 92.2"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 89.6,
+    "layout": 100,
+    "tile": 75.8,
+    "tileColor": 8.9
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.2,
+    "layout": 100,
+    "tile": 75.8,
+    "tileColor": 8
+   },
+   "lines": {
+    "before": 15,
+    "after": 30
+   }
+  },
+  {
+   "slug": "loopo-reports-page-18956352",
+   "name": "Reports page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.8,
+    "strict": 98.2,
+    "layout": 99.8,
+    "tile": 45.1,
+    "tileColor": 76
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99,
+    "layout": 100,
+    "tile": 59.4,
+    "tileColor": 72.9
+   },
+   "lines": {
+    "before": 930,
+    "after": 1443
+   }
+  },
+  {
+   "slug": "loopo-all-reports-card-18956761",
+   "name": "All reports card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.6,
+    "strict": 93.7,
+    "layout": 99.5,
+    "tile": 46.9,
+    "tileColor": 85.3
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 94.9,
+    "layout": 99.6,
+    "tile": 58.3,
+    "tileColor": 88.6
+   },
+   "lines": {
+    "before": 494,
+    "after": 766
+   }
+  },
+  {
+   "slug": "loopo-share-card-18957313",
+   "name": "Share card",
+   "pass": false,
+   "why": [
+    "strict 92.8 vs 94.8",
+    "tile colour 81.6 vs 76.5 at 144,720"
+   ],
+   "after": {
+    "score": 99.8,
+    "strict": 92.8,
+    "layout": 99.9,
+    "tile": 47.3,
+    "tileColor": 81.6
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 94.8,
+    "layout": 99.8,
+    "tile": 52.8,
+    "tileColor": 76.5
+   },
+   "lines": {
+    "before": 142,
+    "after": 251
+   }
+  },
+  {
+   "slug": "loopo-loopo-balance-card-18965736",
+   "name": "Loopo balance card",
+   "pass": false,
+   "why": [
+    "score 98.5",
+    "layout 98.6",
+    "strict 93.4 vs 97.1"
+   ],
+   "after": {
+    "score": 98.5,
+    "strict": 93.4,
+    "layout": 98.6,
+    "tile": 51.1,
+    "tileColor": 44.2
+   },
+   "shipped": {
+    "score": 98.5,
+    "strict": 97.1,
+    "layout": 98.7,
+    "tile": 79.8,
+    "tileColor": 45.7
+   },
+   "lines": {
+    "before": 59,
+    "after": 91
+   }
+  },
+  {
+   "slug": "loopo-tooltip-data-19055833",
+   "name": "Tooltip Data",
+   "pass": false,
+   "why": [
+    "strict 89.9 vs 92.6"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 89.9,
+    "layout": 100,
+    "tile": 63.6,
+    "tileColor": 15.5
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 92.6,
+    "layout": 100,
+    "tile": 64.8,
+    "tileColor": 19.2
+   },
+   "lines": {
+    "before": 21,
+    "after": 38
+   }
+  },
+  {
+   "slug": "loopo-wallet-card-25066749",
+   "name": "Wallet card",
+   "pass": false,
+   "why": [
+    "score 97.5",
+    "layout 97.8"
+   ],
+   "after": {
+    "score": 97.5,
+    "strict": 92,
+    "layout": 97.8,
+    "tile": 56.9,
+    "tileColor": 53.8
+   },
+   "shipped": {
+    "score": 97.7,
+    "strict": 91.9,
+    "layout": 97.9,
+    "tile": 49.8,
+    "tileColor": 108.5
+   },
+   "lines": {
+    "before": 107,
+    "after": 203
+   }
+  },
+  {
+   "slug": "loopo-credit-card-widget-25152578",
+   "name": "Credit card widget",
+   "pass": false,
+   "why": [
+    "tile colour 25.4 vs 19.2 at 264,456"
+   ],
+   "after": {
+    "score": 99.6,
+    "strict": 98.3,
+    "layout": 99.5,
+    "tile": 59.4,
+    "tileColor": 25.4
+   },
+   "shipped": {
+    "score": 99.8,
+    "strict": 98.6,
+    "layout": 99.9,
+    "tile": 55.6,
+    "tileColor": 19.2
+   },
+   "lines": {
+    "before": 139,
+    "after": 155
+   }
+  },
+  {
+   "slug": "loopo-payment-methods-card-25252578",
+   "name": "Payment methods card",
+   "pass": false,
+   "why": [
+    "strict 92.6 vs 94.2"
+   ],
+   "after": {
+    "score": 99.5,
+    "strict": 92.6,
+    "layout": 99.5,
+    "tile": 63.5,
+    "tileColor": 100.3
+   },
+   "shipped": {
+    "score": 99.6,
+    "strict": 94.2,
+    "layout": 99.7,
+    "tile": 61.8,
+    "tileColor": 98.1
+   },
+   "lines": {
+    "before": 76,
+    "after": 124
+   }
+  },
+  {
+   "slug": "loopo-add-card-modal-25252640",
+   "name": "Add card modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.4,
+    "strict": 96.1,
+    "layout": 99.3,
+    "tile": 37.4,
+    "tileColor": 54.4
+   },
+   "shipped": {
+    "score": 99.5,
+    "strict": 96.5,
+    "layout": 99.4,
+    "tile": 42.2,
+    "tileColor": 53.4
+   },
+   "lines": {
+    "before": 123,
+    "after": 250
+   }
+  },
+  {
+   "slug": "loopo-sign-in-page-25352578",
+   "name": "Sign in page",
+   "pass": false,
+   "why": [
+    "tile colour 136.3 vs 36.2 at 888,792"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 99.4,
+    "layout": 99.9,
+    "tile": 44.7,
+    "tileColor": 136.3
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.6,
+    "layout": 100,
+    "tile": 54.1,
+    "tileColor": 36.2
+   },
+   "lines": {
+    "before": 435,
+    "after": 551
+   }
+  },
+  {
+   "slug": "loopo-sign-up-page-25452578",
+   "name": "Sign up page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 99.2,
+    "layout": 99.7,
+    "tile": 43.8,
+    "tileColor": 67.2
+   },
+   "shipped": {
+    "score": 99.7,
+    "strict": 99.4,
+    "layout": 99.8,
+    "tile": 43.9,
+    "tileColor": 89.9
+   },
+   "lines": {
+    "before": 454,
+    "after": 583
+   }
+  },
+  {
+   "slug": "loopo-forgot-password-page-25552578",
+   "name": "Forgot password page",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.9,
+    "layout": 100,
+    "tile": 63.6,
+    "tileColor": 35
+   },
+   "shipped": {
+    "score": 100,
+    "strict": 99.9,
+    "layout": 100,
+    "tile": 64.7,
+    "tileColor": 34.6
+   },
+   "lines": {
+    "before": 63,
+    "after": 103
+   }
+  },
+  {
+   "slug": "loopo-reset-link-sent-card-25552624",
+   "name": "Reset link sent card",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.9,
+    "strict": 94.6,
+    "layout": 100,
+    "tile": 46,
+    "tileColor": 39.5
+   },
+   "shipped": {
+    "score": 99.9,
+    "strict": 95.5,
+    "layout": 99.9,
+    "tile": 53.8,
+    "tileColor": 39.4
+   },
+   "lines": {
+    "before": 53,
+    "after": 104
+   }
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "summary": {
+  "total": 10,
+  "pass": 8,
+  "rate": 80
+ },
+ "rows": [
+  {
+   "sys": "loopo",
+   "slug": "loopo-button-primary-19055814",
+   "name": "Button Primary",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 94.9,
+    "layout": 100,
+    "ssim": 0.8655,
+    "tile": 91,
+    "tileAt": [
+     48,
+     0
+    ],
+    "tileColor": 9,
+    "tileColorAt": [
+     0,
+     24
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 95.5,
+    "layout": 100,
+    "ssim": 0.8711,
+    "tile": 92,
+    "tileAt": [
+     48,
+     0
+    ],
+    "tileColor": 9.3,
+    "tileColorAt": [
+     0,
+     24
+    ]
+   },
+   "lines": {
+    "before": 24,
+    "after": 34
+   }
+  },
+  {
+   "sys": "loopo",
+   "slug": "loopo-input-18744414",
+   "name": "Input",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "ssim": 0.8874,
+    "tile": 94.4,
+    "tileAt": [
+     48,
+     24
+    ],
+    "tileColor": 7.3,
+    "tileColorAt": [
+     48,
+     24
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 99.5,
+    "layout": 100,
+    "ssim": 0.8839,
+    "tile": 94.4,
+    "tileAt": [
+     48,
+     24
+    ],
+    "tileColor": 7.3,
+    "tileColorAt": [
+     48,
+     24
+    ]
+   },
+   "lines": {
+    "before": 28,
+    "after": 38
+   }
+  },
+  {
+   "sys": "loopo",
+   "slug": "loopo-locations-18846052",
+   "name": "Locations",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.7,
+    "layout": 100,
+    "ssim": 0.9238,
+    "tile": 76.4,
+    "tileAt": [
+     144,
+     240
+    ],
+    "tileColor": 34.6,
+    "tileColorAt": [
+     360,
+     24
+    ]
+   },
+   "before": {
+    "score": 61.9,
+    "strict": 73.1,
+    "layout": 59.6,
+    "ssim": 0.5601,
+    "tile": 29,
+    "tileAt": [
+     360,
+     24
+    ],
+    "tileColor": 264.2,
+    "tileColorAt": [
+     216,
+     72
+    ]
+   },
+   "lines": {
+    "before": 305,
+    "after": 56
+   }
+  },
+  {
+   "sys": "loopo",
+   "slug": "loopo-toast-18953120",
+   "name": "Toast",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 97,
+    "layout": 100,
+    "ssim": 0.9263,
+    "tile": 67.6,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 25.6,
+    "tileColorAt": [
+     72,
+     0
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 97,
+    "layout": 100,
+    "ssim": 0.9262,
+    "tile": 67.6,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 25.6,
+    "tileColorAt": [
+     72,
+     0
+    ]
+   },
+   "lines": {
+    "before": 22,
+    "after": 32
+   }
+  },
+  {
+   "sys": "montra",
+   "slug": "montra-money-in-kpi-3819890",
+   "name": "Money In KPI",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 99.7,
+    "strict": 95,
+    "layout": 100,
+    "ssim": 0.9124,
+    "tile": 66.5,
+    "tileAt": [
+     120,
+     96
+    ],
+    "tileColor": 10.5,
+    "tileColorAt": [
+     48,
+     48
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 96,
+    "layout": 100,
+    "ssim": 0.9316,
+    "tile": 75,
+    "tileAt": [
+     120,
+     96
+    ],
+    "tileColor": 15.1,
+    "tileColorAt": [
+     48,
+     96
+    ]
+   },
+   "lines": {
+    "before": 36,
+    "after": 52
+   }
+  },
+  {
+   "sys": "montra",
+   "slug": "montra-all-transactions-card-3820250",
+   "name": "All Transactions card",
+   "pass": false,
+   "why": [
+    "tile colour 18.8 vs 11.8 at 240,24"
+   ],
+   "after": {
+    "score": 99.9,
+    "strict": 98.2,
+    "layout": 99.9,
+    "ssim": 0.9586,
+    "tile": 68.7,
+    "tileAt": [
+     96,
+     120
+    ],
+    "tileColor": 18.8,
+    "tileColorAt": [
+     240,
+     24
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 98.3,
+    "layout": 100,
+    "ssim": 0.9263,
+    "tile": 83.6,
+    "tileAt": [
+     48,
+     264
+    ],
+    "tileColor": 11.8,
+    "tileColorAt": [
+     120,
+     24
+    ]
+   },
+   "lines": {
+    "before": 232,
+    "after": 231
+   }
+  },
+  {
+   "sys": "montra",
+   "slug": "montra-tabs-row-3822206",
+   "name": "Tabs row",
+   "pass": false,
+   "why": [
+    "strict 97.6 vs 99.6"
+   ],
+   "after": {
+    "score": 100,
+    "strict": 97.6,
+    "layout": 100,
+    "ssim": 0.793,
+    "tile": 88.9,
+    "tileAt": [
+     24,
+     0
+    ],
+    "tileColor": 8.6,
+    "tileColorAt": [
+     24,
+     0
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 99.6,
+    "layout": 100,
+    "ssim": 0.8827,
+    "tile": 97.2,
+    "tileAt": [
+     216,
+     0
+    ],
+    "tileColor": 2.2,
+    "tileColorAt": [
+     120,
+     24
+    ]
+   },
+   "lines": {
+    "before": 27,
+    "after": 47
+   }
+  },
+  {
+   "sys": "abotix",
+   "slug": "abotix-policy-table-822139",
+   "name": "Policy table",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 98.2,
+    "layout": 100,
+    "ssim": 0.88,
+    "tile": 75,
+    "tileAt": [
+     1032,
+     0
+    ],
+    "tileColor": 21.9,
+    "tileColorAt": [
+     24,
+     24
+    ]
+   },
+   "before": {
+    "score": 97,
+    "strict": 83.5,
+    "layout": 97.5,
+    "ssim": 0.6899,
+    "tile": 37.4,
+    "tileAt": [
+     48,
+     96
+    ],
+    "tileColor": 55.7,
+    "tileColorAt": [
+     840,
+     96
+    ]
+   },
+   "lines": {
+    "before": 260,
+    "after": 370
+   }
+  },
+  {
+   "sys": "abotix",
+   "slug": "abotix-notification-816161",
+   "name": "Notification",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 99.8,
+    "layout": 100,
+    "ssim": 0.963,
+    "tile": 97.6,
+    "tileAt": [
+     192,
+     0
+    ],
+    "tileColor": 2.6,
+    "tileColorAt": [
+     120,
+     0
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 99.8,
+    "layout": 100,
+    "ssim": 0.963,
+    "tile": 97.4,
+    "tileAt": [
+     192,
+     0
+    ],
+    "tileColor": 2.2,
+    "tileColorAt": [
+     120,
+     0
+    ]
+   },
+   "lines": {
+    "before": 31,
+    "after": 45
+   }
+  },
+  {
+   "sys": "abotix",
+   "slug": "abotix-footer-modal-815633",
+   "name": "Footer modal",
+   "pass": true,
+   "why": [],
+   "after": {
+    "score": 100,
+    "strict": 96.9,
+    "layout": 100,
+    "ssim": 0.9717,
+    "tile": 67.7,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 9.4,
+    "tileColorAt": [
+     288,
+     24
+    ]
+   },
+   "before": {
+    "score": 100,
+    "strict": 98.1,
+    "layout": 100,
+    "ssim": 0.9814,
+    "tile": 74,
+    "tileAt": [
+     264,
+     24
+    ],
+    "tileColor": 9.4,
+    "tileColorAt": [
+     288,
+     24
+    ]
+   },
+   "lines": {
+    "before": 36,
+    "after": 64
+   }
+  }
+ ]
+}

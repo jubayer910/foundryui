@@ -298,7 +298,8 @@ function findRepeats(el, color) {
     if (ok && tones.length <= 6) { el.repeat = { body, rows, tones, iconVary, meters }; for (const k of body) k.repeated = true; }
     else rows.forEach((r, ri) => r.forEach((n, ni) => { n.cls = savedCls[ri][ni]; delete n._svgCurrent; }));
   }
-  for (const k of el.kids || []) findRepeats(k, color);
+  // inside an accepted repeat the template is printed once per item: a nested list there would be shared by every item
+  for (const k of el.kids || []) if (!k.repeated) findRepeats(k, color);
 }
 
 /** buttons, tabs, list items */
