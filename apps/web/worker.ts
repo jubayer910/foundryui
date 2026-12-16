@@ -33,6 +33,12 @@ const worker = {
       if (!/\.(txt|json)$/.test(url.pathname)) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
       return (env as unknown as { ASSETS: { fetch(r: Request): Promise<Response> } }).ASSETS.fetch(req);
     }
+    // Library previews used to be asked for without ".html" (html_handling auto). With html_handling "none" an
+    // extensionless address no longer matches the file, so serve the .html for any old link or cached page.
+    if (url.pathname.startsWith("/library-preview/") && !/\.[a-z0-9]+$/i.test(url.pathname)) {
+      const r = await (env as unknown as { ASSETS: { fetch(u: string): Promise<Response> } }).ASSETS.fetch(new URL(url.pathname + ".html", url.origin).toString());
+      if (r.ok) return r;
+    }
     // Page loads always get a full body, so an old browser copy (from before an edit) can't win with a 304.
     if (req.method === "GET" && (req.headers.get("accept") || "").includes("text/html") && (req.headers.has("if-none-match") || req.headers.has("if-modified-since"))) {
       req = new Request(req);

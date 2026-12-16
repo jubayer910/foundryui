@@ -5,4 +5,6 @@
  * (8-16 redirects per library page). In production ask for "/x" directly. `next dev` serves public/ by exact file
  * name only, so it keeps the extension.
  */
-export const staticHtml = (path: string) => (process.env.NODE_ENV === "production" ? path.replace(/\.html$/, "") : path);
+// Dec 16 2026: assets run with html_handling "none" (wrangler.jsonc), so "/x.html" is served directly with no
+// redirect and the extensionless form is only kept working by worker.ts for old links. Ask for the file name.
+export const staticHtml = (path: string) => path;

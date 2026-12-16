@@ -8,7 +8,9 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // /c/* goes through worker.ts first: Figma clipboard payloads there are never served to a browser directly (see worker.ts).
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "run_worker_first": ["/c/*"] },
+  // OpenNext requires html_handling "none" with run_worker_first: .html files are served only at their exact path,
+  // and worker.ts answers the old extensionless /library-preview/<sys>/<slug> addresses.
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "run_worker_first": ["/c/*"], "html_handling": "none", "not_found_handling": "none" },
   "d1_databases": [
     { "binding": "DB", "database_name": "foundry-ui-db", "database_id": "94a18a8e-7d72-45e3-9b45-733f8d74c02b", "migrations_dir": "migrations" }
   ],
