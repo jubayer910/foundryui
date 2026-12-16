@@ -146,8 +146,10 @@ function classes(el, ctx, color, opts) {
   if (st.textAlign === "center") push("text-center"); else if (st.textAlign === "right") push("text-right"); else if (st.textAlign === "justify") push("text-justify");
   if (st.WebkitLineClamp) push(`line-clamp-${st.WebkitLineClamp}`);
   else if (st.textOverflow === "ellipsis") push("truncate");
-  else if (st.whiteSpace === "pre") push(/^\S(.*\S)?$/.test(el.text ?? "x") && !/\s{2}/.test(el.text ?? "") ? "whitespace-nowrap" : "whitespace-pre");
-  else if (st.whiteSpace === "pre-wrap" && /\n|\s{2}/.test(el.text ?? "")) push("whitespace-pre-wrap");
+  // rich text keeps its words in <span> children: judge the spaces on the whole run
+  const allText = el.text ?? ((el.kids || []).some((k) => k.text !== undefined) ? (el.kids || []).map((k) => k.text ?? "").join("") : undefined);
+  if (st.whiteSpace === "pre") push(/^\S(.*\S)?$/s.test(allText ?? "x") && !/\s{2}|\n/.test(allText ?? "") ? "whitespace-nowrap" : "whitespace-pre");
+  else if (st.whiteSpace === "pre-wrap" && /\n|\s{2}/.test(allText ?? "")) push("whitespace-pre-wrap");
   if (st.textTransform) push(st.textTransform === "uppercase" ? "uppercase" : st.textTransform === "lowercase" ? "lowercase" : "capitalize");
   if (st.textDecoration) push(st.textDecoration === "underline" ? "underline" : "line-through");
   if (st.textBox) push(`[text-box:${arb(st.textBox)}]`);
@@ -235,14 +237,21 @@ function findRepeats(el, color) {
     // inside a repeated row a text's measured min-width is per-row noise: the text sizes itself
     const savedCls = rows.map((r) => r.map((n) => n.cls));
     let ok = true;
-    for (const r of rows) for (const n of r) if (n.text !== undefined) n.cls = n.cls.filter((c) => !/^min-w-/.test(c));
+    // (QA switch KEEP_MINW=1 keeps them, to prove a failure is only this list text sizing)
+    if (process.env.KEEP_MINW !== "1") for (const r of rows) for (const n of r) if (n.text !== undefined) n.cls = n.cls.filter((c) => !/^min-w-/.test(c));
     // drawings that change only their one colour per row (status dots): fill with currentColor, colour as a class
     const hexes = (svg) => [...new Set((svg.match(/#[0-9a-fA-F]{6}\b/g) || []).map((h) => h.toLowerCase()))];
     rows[0].forEach((n, i) => {
       if (!n.svg || rows.every((r) => r[i].svg === n.svg)) return;
       const strip = (svg) => svg.replace(/#[0-9a-fA-F]{6}\b/g, "#");
-      if (!rows.every((r) => strip(r[i].svg) === strip(n.svg) && hexes(r[i].svg).length === 1)) return;
-      for (const r of rows) { const c = color.suffix(hexes(r[i].svg)[0]); r[i]._svgCurrent = true; r[i].cls = [...r[i].cls, "text-" + c]; }
+      if (!rows.every((r) => strip(r[i].svg) === strip(n.svg))) { ok = false; return; } // a different drawing per row
+      // the one colour that changes per row becomes currentColor; colours every row shares stay as they are
+      const seq = (svg) => (svg.match(/#[0-9a-fA-F]{6}\b/g) || []).map((h) => h.toLowerCase());
+      const seqs = rows.map((r) => seq(r[i].svg));
+      const varyPos = seqs[0].map((_, p) => p).filter((p) => seqs.some((q) => q[p] !== seqs[0][p]));
+      const vary = rows.map((_, ri) => new Set(varyPos.map((p) => seqs[ri][p])));
+      if (vary.some((v) => v.size !== 1) || rows.some((_, ri) => seqs[ri].some((h, p) => !varyPos.includes(p) && h === [...vary[ri]][0]))) { ok = false; return; }
+      for (const [ri, r] of rows.entries()) { const h = [...vary[ri]][0]; r[i]._svgCurrent = h; r[i].cls = [...r[i].cls, "text-" + color.suffix(h)]; }
     });
     const styleKey = (n) => JSON.stringify(n.cls.filter((c) => !(n.text !== undefined && /^(w-|min-w-)/.test(c))));
     const varying = rows[0].map((_, i) => rows.some((r) => styleKey(r[i]) !== styleKey(rows[0][i])));
@@ -254,7 +263,8 @@ function findRepeats(el, color) {
       if (!varying[i]) return;
       // the text that decides this node's look: the node's own first text, else the first text of its table cell
       const cellOf = (r) => r.find((x, j) => j > 0 && (x.tag === "td" || x.tag === "th") && flat(x).includes(r[i])) || r[i];
-      const keyIdx = rows[0].indexOf(texts(node)[0] || texts(cellOf(rows[0]))[0]);
+      // a dot or mark with no text of its own goes by the row's first text
+      const keyIdx = rows[0].indexOf(texts(node)[0] || texts(cellOf(rows[0]))[0] || texts(rows[0][0])[0]);
       if (keyIdx < 0) { ok = false; return; }
       const common = rows[0][i].cls.filter((c) => rows.every((r) => r[i].cls.includes(c)));
       const map = {};
@@ -398,7 +408,7 @@ export function toCleanTSX(tree, meta, opts) {
       const C = iconComp(e.icon);
       return `${pad}<${C}${clsAttr(e.cls)} />`;
     }
-    if (e.svg) return pad + jsxSvg((e._svgCurrent ? e.svg.replace(/#[0-9a-fA-F]{6}\b/g, "currentColor") : color.inValue(e.svg)).replace(/(fill|stroke|stopColor)="color-mix\(in srgb, (var\(--fu-[\w-]+\)) (\d+)%, transparent\)"/g, "$1=\"$2\" $1Opacity=\"0.$3\"")).replace(/^<svg/, `<svg aria-hidden="true"${clsAttr(e.cls)}`).replace(/\s(width|height)="[\d.]+"/g, "");
+    if (e.svg) return pad + jsxSvg((e._svgCurrent ? color.inValue(e.svg.replace(new RegExp(e._svgCurrent, "gi"), "currentColor")) : color.inValue(e.svg)).replace(/(fill|stroke|stopColor)="color-mix\(in srgb, (var\(--fu-[\w-]+\)) (\d+)%, transparent\)"/g, "$1=\"$2\" $1Opacity=\"0.$3\"")).replace(/^<svg/, `<svg aria-hidden="true"${clsAttr(e.cls)}`).replace(/\s(width|height)="[\d.]+"/g, "");
     if (asCoreBadge(e)) {
       ui.add("Badge");
       const t = texts(e)[0];
