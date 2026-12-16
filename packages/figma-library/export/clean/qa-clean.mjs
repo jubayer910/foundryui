@@ -79,7 +79,7 @@ await esbuild({
     "@/components/ui/badge": join(HERE, "../../../../apps/web/registry/ui/badge.tsx"),
     "@radix-ui/react-slot": join(SBX, "node_modules/@radix-ui/react-slot"),
     "class-variance-authority": join(SBX, "node_modules/class-variance-authority"),
-    "ingotui-icons/react": join(MAIN, "packages/icons/react"),
+    "ingotui-icons/react": process.env.ICONS || join(MAIN, "packages/icons/react"),
   },
 });
 const sysCss = Object.entries(palettes).map(([sys, p]) => p.css.replace(`[data-system="${sys}"], :root`, `[data-system="${sys}"]`) + `[data-system="${sys}"] { --fu-font: "${SYSTEMS[sys] || "Geist"}", ui-sans-serif, system-ui, sans-serif; }\n`).join("\n");
@@ -88,10 +88,21 @@ writeFileSync(join(SBX, "clean-in-" + basename(OUT) + ".css"), `@import "tailwin
 execFileSync(join(SBX, "node_modules/.bin/tailwindcss"), ["-i", join(SBX, "clean-in-" + basename(OUT) + ".css"), "-o", join(WORK, "app.css")], { cwd: SBX, stdio: "pipe" });
 
 // 3. render + score
-const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: ["--font-render-hinting=none", "--allow-file-access-from-files"] });
-const page = await browser.newPage();
+// Chrome can crash on long runs ("Target closed"): relaunch it and retry the component.
+let browser, page;
 const errors = [];
-page.on("pageerror", (e) => errors.push(e.message));
+const launch = async () => {
+  try { await Promise.race([browser?.close(), new Promise((r) => setTimeout(r, 5000))]); } catch {}
+  try { browser?.process()?.kill("SIGKILL"); } catch {}
+  for (let t = 0; ; t++) try {
+    browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, timeout: 90000, protocolTimeout: 120000, args: ["--font-render-hinting=none", "--allow-file-access-from-files"] });
+    page = await browser.newPage();
+    page.setDefaultNavigationTimeout(90000);
+    page.on("pageerror", (e) => errors.push(e.message));
+    return;
+  } catch (e) { if (t >= 4) throw e; console.log(`Chrome did not start (${e.message}); retrying`); await new Promise((r) => setTimeout(r, 10000)); }
+};
+await launch();
 const soft = async (png, div, blur) => {
   const { data, info } = await sharp(PNG.sync.write(png)).resize(Math.max(1, Math.round(png.width / div)), Math.max(1, Math.round(png.height / div))).blur(blur).removeAlpha().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   return { data, w: info.width, h: info.height };
@@ -136,8 +147,11 @@ export function tiles(ref, shot, diff, T = 24) {
   }
   return { tile: Math.round(worst * 1000) / 10, tileAt: at, tileColor: Math.round(worstColor * 10) / 10, tileColorAt: atColor };
 }
-const results = [];
-for (const [i, j] of jobs.entries()) {
+// resume: components already scored in <out>/partial.json are kept, not rendered again
+const PARTIAL = join(OUT, "partial.json");
+const results = existsSync(PARTIAL) ? JSON.parse(readFileSync(PARTIAL, "utf8")) : [];
+const done = new Set(results.map((r) => r.slug));
+for (const [i, j] of jobs.entries()) for (let attempt = 0; !done.has(j.slug); attempt++) try {
   const bl = expectedBleed(j.tree);
   const PAD = Math.max(bl[0], bl[1]) + 16;
   setPad(PAD, [PAD - bl[0], PAD - bl[1]]);
@@ -172,7 +186,13 @@ for (const [i, j] of jobs.entries()) {
   writeFileSync(join(j.d, "diff-vs-before.png"), PNG.sync.write(dd));
   res.changedPx = moved; res.changedPct = Math.round((moved / (ref.width * ref.height)) * 10000) / 100;
   results.push(res);
+  if (results.length % 20 === 0) writeFileSync(PARTIAL, JSON.stringify(results));
   console.log(`${j.sys}/${j.name}: before ${res.before.score}/${res.before.strict}/${res.before.layout} tile ${res.before.tile}/${res.before.tileColor}  after ${res.after.score}/${res.after.strict}/${res.after.layout} tile ${res.after.tile}/${res.after.tileColor}  changed ${res.changedPct}%  lines ${res.lines.before}→${res.lines.after}`);
+  break;
+} catch (e) {
+  if (attempt >= 2) { console.log(`${j.sys}/${j.name}: SKIPPED after 3 render errors: ${e.message}`); break; }
+  console.log(`${j.sys}/${j.name}: render error, relaunching Chrome: ${e.message}`);
+  await launch();
 }
 await browser.close();
 if (errors.length) console.log("page errors:", [...new Set(errors)].slice(0, 5).join(" | "));

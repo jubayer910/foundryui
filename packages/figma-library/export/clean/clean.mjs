@@ -295,6 +295,9 @@ function findRepeats(el, color) {
       node._meterShared = shared;
       meters.push({ i, keyIdx, onMap, offMap, onSame: new Set(Object.values(onMap)).size === 1, offSame: new Set(Object.values(offMap)).size === 1 });
     });
+    // a per-row change of flex sizing means the rows play different parts (prefix / value / suffix of a field), not a list
+    const LAYOUT = /^(flex-1|flex-none|flex-auto|grow|shrink-0|basis-|self-|absolute|relative)/;
+    if (tones.some((t) => Object.values(t.map).some((v) => v.split(" ").some((c) => LAYOUT.test(c))))) ok = false;
     const sels = new Set(tones.filter((t) => t.sel >= 0).map((t) => t.sel));
     if (sels.size > 1) for (const t of tones) t.sel = -1;
     if (ok && tones.length <= 6) { el.repeat = { body, rows, tones, iconVary, meters }; for (const k of body) k.repeated = true; }
@@ -312,6 +315,8 @@ function markSemantics(el, parent = null) {
     else if (/\b(tab|segment)\b/i.test(name) && parent && /tabs?\b|tab bar|tabs row|segmented/i.test(parent.name || "") ) { el.tag = "button"; el.roleTab = true; }
   }
   if (el.repeated && el.tag === "div" && parent && parent.tag !== "table") { el.tag = "li"; parent.tag = parent.tag === "div" ? "ul" : parent.tag; }
+  // <button> and <th> centre text by default; the Figma div was left-aligned (a sub-pixel glyph shift otherwise)
+  if ((el.tag === "button" || el.tag === "th") && el.cls && !el.cls.some((c) => /^text-(left|center|right|justify)$/.test(c))) el.cls = [...el.cls, "text-left"];
   for (const k of el.kids || []) markSemantics(k, el);
 }
 
