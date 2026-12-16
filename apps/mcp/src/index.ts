@@ -399,8 +399,20 @@ function buildServer(env: Env, user: User) {
 
   server.registerTool(
     "get_tokens",
-    { description: "Design tokens for a system in a chosen format.", inputSchema: { system: z.string().default("loopo"), format: z.enum(["css", "tailwind", "json"]).default("css") } },
-    guard("get_tokens", async ({ format }: { system: string; format: "css" | "tailwind" | "json" }) => {
+    {
+      description: "Design tokens (--fu-* CSS variables) in a chosen format. Only Loopo has a token file; every other system has its colours and type built into each component.",
+      inputSchema: { system: z.string().default("loopo"), format: z.enum(["css", "tailwind", "json"]).default("css") },
+    },
+    guard("get_tokens", async ({ system, format }: { system: string; format: "css" | "tailwind" | "json" }) => {
+      const slug = (system || "loopo").trim().toLowerCase();
+      const s = SYSTEMS.find((x) => x.slug === slug);
+      if (!s) return text("Unknown system. Available: " + SYSTEMS.map((x) => x.slug).join(", "));
+      // Never hand back Loopo's tokens under another system's name: only Loopo has a token file today.
+      if (s.slug !== "loopo")
+        return text(
+          s.name + " has no separate token file. Its colours, type, radii and shadows are built into each " + s.name + " component, so components pulled with search_components (system: '" + s.slug + "'), get_component_code or add_components already look like " + s.name + ". " +
+            "Only Loopo ships --fu-* tokens (get_tokens with system 'loopo'); use them for Loopo and for the shared core components, not as " + s.name + "'s palette.",
+        );
       const t = getItem("tokens")!.code;
       if (format === "tailwind") return text(t["tokens/theme.css"]);
       if (format === "json") {
