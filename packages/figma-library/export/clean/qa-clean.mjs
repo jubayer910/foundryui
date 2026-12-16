@@ -153,7 +153,7 @@ const results = existsSync(PARTIAL) ? JSON.parse(readFileSync(PARTIAL, "utf8")) 
 const done = new Set(results.map((r) => r.slug));
 for (const [i, j] of jobs.entries()) for (let attempt = 0; !done.has(j.slug); attempt++) try {
   const bl = expectedBleed(j.tree);
-  const PAD = Math.max(bl[0], bl[1]) + 40; // room for children that stick out past the root (a dragged row), not only its shadow
+  const PAD = Math.max(bl[0], bl[1]) + Number(process.env.PADX || 40); // room for children that stick out past the root (a dragged row), not only its shadow
   setPad(PAD, [PAD - bl[0], PAD - bl[1]]);
   const ref = PNG.sync.read(readFileSync(join(j.d, "figma.png")));
   let clear = false;
@@ -167,7 +167,9 @@ for (const [i, j] of jobs.entries()) for (let attempt = 0; !done.has(j.slug); at
     await page.setViewport({ width: Math.max(ref.width + 2 * PAD, 50), height: Math.max(ref.height + 2 * PAD, 50), deviceScaleFactor: 1 });
     await page.goto("about:blank");
     await page.goto("file://" + join(WORK, `p${i}.html#${w}${i}`), { waitUntil: "networkidle0" });
-    await page.evaluate(async (fams) => { const t0 = Date.now(); while (Date.now() - t0 < 10000) { await document.fonts.ready; if (fams.every((f) => document.fonts.check(`16px "${f}"`))) return; await new Promise((r) => setTimeout(r, 150)); } }, j.fonts.filter((f) => FONTS[f]));
+    // a page shot before its web font arrived scores a fallback serif: wait up to 25s, else retry the component
+    const fontsOk = await page.evaluate(async (fams) => { const t0 = Date.now(); while (Date.now() - t0 < 25000) { await document.fonts.ready; if (fams.every((f) => [...document.fonts].some((ff) => ff.family.replace(/["']/g, "") === f && ff.status === "loaded") && document.fonts.check(`16px "${f}"`))) return true; await new Promise((r) => setTimeout(r, 150)); } return false; }, j.fonts.filter((f) => FONTS[f]));
+    if (!fontsOk) throw new Error("web font did not load");
     await new Promise((r) => setTimeout(r, 150));
     const big = PNG.sync.read(await page.screenshot({ clip: { x: 0, y: 0, width: ref.width + 2 * PAD, height: ref.height + 2 * PAD }, omitBackground: clear }));
     if (clear) for (let k = 0; k < big.data.length; k += 4) { const a = big.data[k + 3] / 255; for (let c = 0; c < 3; c++) big.data[k + c] = Math.round(big.data[k + c] * a + 255 * (1 - a)); big.data[k + 3] = 255; }
