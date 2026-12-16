@@ -423,7 +423,7 @@ export function PricingForm({ initial, sold, action, creem }: { initial: Values;
           <p className="mb-3 rounded-[8px] bg-tile px-3 py-2 text-center text-[12px] text-mute">Announcement bar is off, so the countdown shows only on the pricing card.</p>
         )}
         <div className="grid grid-cols-2 gap-3">
-          <PreviewCard name="Free" price="$0" per="forever" note="5 free copies, every system to browse" />
+          <PreviewCard name="Free" price="$0" per="forever" note="2 free copies, every system to browse" />
           <PreviewCard name="Pro" price={usd(v.price_proMonthly)} per="per month" note="Every component in code and Figma" missing={!v.variant_proMonthly && !v.creem_proMonthly && !v.ext_proMonthly} />
           <PreviewCard
             name="Pro yearly"

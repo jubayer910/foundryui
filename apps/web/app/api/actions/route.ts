@@ -7,7 +7,7 @@ import { vueCodePath, vueFiles } from "@/lib/vue";
 
 const Body = z.object({ slug: z.string().min(1), action: z.enum(ACTIONS), framework: z.enum(["react", "vue"]).optional() });
 
-/** Every copy / download goes through here: checks the 5-action gate, records usage, returns code when needed. */
+/** Every copy / download goes through here: checks the free-copy and Pro gate, records usage, returns code when needed. */
 export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "bad_request" }, { status: 400 });

@@ -6,7 +6,7 @@ import { getItem, systems } from "./catalog";
 import { getFigmaItem, figmaQA, isFreeTemplate } from "./library";
 import { getEffectivePlan, isPaid } from "./plans";
 
-export const ANON_LIMIT = 5;
+export const ANON_LIMIT = 2;
 export const ACTIONS = ["copy_code", "copy_figma", "download_png", "download_svg", "download_jpeg", "install", "open_v0"] as const;
 export type Action = (typeof ACTIONS)[number];
 
@@ -46,6 +46,9 @@ export async function checkAndRecord(slug: string, action: Action, client = "web
     await db.insert(schema.usageEvent).values({ userId: user.id, action, target: slug, client, createdAt: new Date() });
     return { ok: true, user, remaining: null };
   }
+  // Pro items need a paid plan for every action, so a visitor without an account never gets one (owner, 2026-12-16).
+  // The free copies without an account cover free items only (Loopo, free templates, icons).
+  if (item.tier === "pro") return { ok: false, reason: "upgrade_required", remaining: 0 };
   const env = await getEnv();
   const u = await anonUsage();
   if (u.used >= ANON_LIMIT) return { ok: false, reason: "login_required", remaining: 0 };

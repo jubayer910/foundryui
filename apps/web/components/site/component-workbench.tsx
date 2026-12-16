@@ -140,7 +140,7 @@ export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, in
         </details>
         {!signedIn && remaining !== null && (
           <p className="text-[12px] leading-snug text-mute">
-            {remaining > 0 ? remaining + " of 5 free copies left without an account. " : "You’ve used your 5 free copies. "}
+            {remaining > 0 ? remaining + " of 2 free copies left without an account. " : "You’ve used your 2 free copies. "}
             <Link href={"/sign-up?next=/components/" + slug} className="font-medium text-ink underline underline-offset-2">
               Create a free account
             </Link>{" "}
@@ -195,10 +195,15 @@ export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, in
             <D.Description className="mt-2 text-sm leading-relaxed text-fu-muted">
               {gate === "upgrade_required"
                 ? "Upgrade to Pro or Lifetime to copy " + name + " and every other Pro component."
-                : "You've used the 5 free actions. Sign up free for unlimited copies of free components, plus MCP access for your AI agent. It takes 20 seconds."}
+                : "You've used the 2 free copies. Sign up free for unlimited copies of free components, plus MCP access for your AI agent. It takes 20 seconds."}
             </D.Description>
             <div className="mt-6 flex justify-end gap-2">
               <D.Close className="h-9 rounded-[10px] px-4 text-sm font-medium text-fu-body hover:bg-fu-hover">Not now</D.Close>
+              {gate === "upgrade_required" && !signedIn && (
+                <Link href={"/sign-in?next=/components/" + slug} className="flex h-9 items-center rounded-[10px] px-4 text-sm font-medium text-fu-body hover:bg-fu-hover">
+                  Log in
+                </Link>
+              )}
               <Link href={gate === "upgrade_required" ? "/pricing" : "/sign-up?next=/components/" + slug} className="flex h-9 items-center rounded-[10px] px-4 text-sm font-medium text-white bg-ink hover:bg-[#23262c]">
                 {gate === "upgrade_required" ? "See plans" : "Create free account"}
               </Link>

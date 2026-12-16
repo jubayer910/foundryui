@@ -78,7 +78,7 @@ function faq(pb: PriceBook): [string, string][] {
   out.push(
     ["Do you have an agency or enterprise plan?", "Not as a checkout plan. If you need seats for a team, terms for client work, custom invoices or SSO, write to us from the support page and we will set it up."],
     ["Is there a refund?", "Yes. 7 days on every paid plan, no questions asked. Write to " + pb.settings.support.email + "."],
-    ["Can I try before paying?", "Yes. Browse and preview everything, copy 5 items without an account, then a free account gives unlimited copies of free components and the Loopo system."],
+    ["Can I try before paying?", "Yes. Browse and preview everything, copy 2 free items without an account, then a free account gives unlimited copies of free components and the Loopo system. Copying from Pro systems needs Pro or Lifetime."],
     ["Can I use the Free plan for commercial work?", "Loopo, yes: it is open source under MIT, so you can use it in a paid SaaS, client work or a product you sell. The other free items are for personal, learning and non-commercial projects; commercial use of those needs Pro or Lifetime. Buying for a team? Write to us and we will set up a deal that covers it."],
     ["Which icons come with Free?", "All " + fmt(iconStats.line) + " icons in the stroke styles (rounded and sharp). Solid, bulk, duotone and twotone come with Pro and Lifetime, " + fmt(iconStats.total) + " icons in all " + iconStats.styles + " styles."],
     ["What happens to my code if I stop paying?", "Everything you already copied stays yours to ship. You just can’t copy new Pro items."],

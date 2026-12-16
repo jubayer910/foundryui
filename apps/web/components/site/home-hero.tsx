@@ -54,7 +54,7 @@ export function HomeHero() {
             Browse the free system
           </Link>
         </div>
-        <p className="mt-2.5 text-[12px] text-mute" {...ed("home.showcase.loopo-is-free-five-copies")}>Loopo is free. Five copies of any Pro component free, no account needed.</p>
+        <p className="mt-2.5 text-[12px] text-mute" {...ed("home.showcase.loopo-is-free-five-copies")}>Loopo is free: two copies without an account, unlimited with a free one. Pro systems need Pro.</p>
         <dl className="mt-5 grid max-w-[640px] grid-cols-2 gap-x-4 gap-y-3 border-t border-hair pt-4 sm:flex sm:flex-wrap sm:gap-x-8">
           {facts.map((f) => (
             <div key={f.l} className="flex min-w-0 flex-col-reverse justify-end">

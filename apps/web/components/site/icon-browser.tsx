@@ -75,7 +75,7 @@ export function IconBrowser({ initialQuery = "" }: { initialQuery?: string }) {
     if (!body) return;
     const r = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: "icon:" + current.n, action }) });
     const res = await r.json().catch(() => ({}));
-    if (r.status === 403) return setNote({ text: "You've used your 5 free actions. Create a free account to keep copying.", login: true });
+    if (r.status === 403) return setNote({ text: "You've used your 2 free copies. Create a free account to keep copying.", login: true });
     if (!r.ok) return setNote({ text: "Something went wrong. Try again." });
     const svg = svgOf(body, stroke);
     if (action === "download_svg") {
