@@ -1,4 +1,5 @@
 "use client";
+import { PRO_GATE, openProGate } from "@/lib/pro-gate";
 import { HoverLink as Link } from "./hover-link";
 import { useRouter } from "next/navigation";
 import { memo, useEffect, useState } from "react";
@@ -134,13 +135,13 @@ export const ItemCard = memo(function ItemCard({ item }: { item: Entry }) {
     const nav: { to: string | null } = { to: null };
     const body = (async () => {
       const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: item.slug, action: what === "code" ? "copy_code" : "copy_figma" }) });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; files?: { path: string; content: string }[]; codeUrl?: string; figmaUrl?: string };
+      const data = (await res.json().catch(() => ({}))) as { error?: string; files?: { path: string; content: string }[]; codeUrl?: string; figmaHtml?: string };
       if (data.error === "login_required") nav.to = "/sign-up?next=/components/" + item.slug;
-      else if (data.error === "upgrade_required") nav.to = "/pricing?from=" + item.slug;
+      else if (data.error === "upgrade_required") nav.to = PRO_GATE;
       if (nav.to || !res.ok) throw new Error("copy blocked");
       if (what === "figma") {
-        if (!data.figmaUrl) throw new Error("no figma payload");
-        return (await fetch(data.figmaUrl)).text();
+        if (!data.figmaHtml) throw new Error("no figma payload");
+        return data.figmaHtml;
       }
       if (data.codeUrl) return (await fetch(data.codeUrl)).text();
       if (data.files) return data.files.map((f) => "// " + f.path + "\n" + f.content).join("\n\n");
@@ -159,7 +160,7 @@ export const ItemCard = memo(function ItemCard({ item }: { item: Entry }) {
       setDone(what);
     } catch {
       await body.catch(() => null);
-      if (nav.to) return router.push(nav.to);
+      if (nav.to) return nav.to === PRO_GATE ? openProGate(item.name) : router.push(nav.to);
       setNote("Couldn’t copy");
     } finally {
       setBusy(null);

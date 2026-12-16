@@ -1,4 +1,5 @@
 "use client";
+import { PRO_GATE, openProGate } from "@/lib/pro-gate";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { pushRecent } from "@/lib/local-library";
@@ -22,7 +23,7 @@ export function TemplateCopy({ slug, label }: { slug: string; label: string }) {
       const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action: "copy_code" }) });
       const data = (await res.json().catch(() => ({}))) as { error?: string; codeUrl?: string };
       if (data.error === "login_required") nav.to = "/sign-up?next=/templates";
-      else if (data.error === "upgrade_required") nav.to = "/pricing?from=" + slug;
+      else if (data.error === "upgrade_required") nav.to = PRO_GATE;
       if (nav.to || !res.ok || !data.codeUrl) throw new Error("copy blocked");
       return (await fetch(data.codeUrl)).text();
     })();
@@ -38,6 +39,10 @@ export function TemplateCopy({ slug, label }: { slug: string; label: string }) {
       setTimeout(() => setState("idle"), 2000);
     } catch {
       await code.catch(() => null);
+      if (nav.to === PRO_GATE) {
+        setState("idle");
+        return openProGate();
+      }
       if (nav.to) return router.push(nav.to);
       setState("error");
       setTimeout(() => setState("idle"), 2000);

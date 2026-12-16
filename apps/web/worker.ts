@@ -25,6 +25,14 @@ const worker = {
       url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
     }
+    // Gated files (scripts/code-gate.mjs). Figma clipboard payloads (/c/<token>.html, asked for as /c/<token>) are
+    // never served to a browser: /api/actions reads them through the ASSETS binding after the plan check and returns
+    // the payload itself, so a shared link opens nothing (owner, 2026-12-16). Code and icon files (.txt, .json) are
+    // still fetched by the MCP worker through its service binding, so they pass through unchanged.
+    if (url.pathname.startsWith("/c/")) {
+      if (!/\.(txt|json)$/.test(url.pathname)) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
+      return (env as unknown as { ASSETS: { fetch(r: Request): Promise<Response> } }).ASSETS.fetch(req);
+    }
     // Page loads always get a full body, so an old browser copy (from before an edit) can't win with a 304.
     if (req.method === "GET" && (req.headers.get("accept") || "").includes("text/html") && (req.headers.has("if-none-match") || req.headers.has("if-modified-since"))) {
       req = new Request(req);

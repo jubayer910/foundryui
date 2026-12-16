@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { pushRecent } from "@/lib/local-library";
+import { openProGate } from "@/lib/pro-gate";
 import { Icon } from "@/registry/components/icons";
 import { useFramework } from "./framework-switch";
 
@@ -36,7 +37,7 @@ export function FigmaCodePanel({ slug, compact = false, hasVue = false }: { slug
     const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action: "copy_code", framework: fw }) });
     const data = (await res.json().catch(() => ({}))) as { error?: string; codeUrl?: string };
     if (data.error === "login_required") return router.push("/sign-up?next=/components/" + slug);
-    if (data.error === "upgrade_required") return router.push("/pricing?from=" + slug);
+    if (data.error === "upgrade_required") return openProGate();
     if (!res.ok || !data.codeUrl) return setNote("Couldn’t copy");
     await navigator.clipboard.writeText(await (await fetch(data.codeUrl)).text()).catch(() => {});
     pushRecent(slug);
@@ -63,9 +64,16 @@ export function FigmaCodePanel({ slug, compact = false, hasVue = false }: { slug
         <div className="card mt-2 p-3 text-[13px] leading-snug">
           <p className="font-medium">This component is in a Pro system</p>
           <p className="mt-1 text-mute">Its code is included in Pro, Team and Lifetime. The live preview above is free to explore.</p>
-          <Link href={locked === "login_required" ? "/sign-in?next=/components/" + slug : "/pricing?from=" + slug} className="btn-ink mt-3">
-            {locked === "login_required" ? "Log in to see the code" : "See plans"}
-          </Link>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => openProGate()} className="btn-ink">
+              Get Pro
+            </button>
+            {locked === "login_required" && (
+              <Link href={"/sign-in?next=/components/" + slug} className="text-mute underline underline-offset-2 hover:text-ink">
+                Already bought? Log in
+              </Link>
+            )}
+          </div>
         </div>
       )}
       {open && !locked && (

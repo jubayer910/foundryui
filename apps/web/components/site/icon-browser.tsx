@@ -1,5 +1,6 @@
 "use client";
 import { sharedJson } from "@/lib/shared-fetch";
+import { openProGate } from "@/lib/pro-gate";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/registry/components/icons";
@@ -137,7 +138,7 @@ export function IconBrowser({ initialQuery = "" }: { initialQuery?: string }) {
         {locked && (
           <p className="mb-3 flex items-center gap-1.5 text-[13px] text-ink-2">
             <Icon name="lock" size={14} className="text-mute" />
-            {LABEL[style]} icons are for viewing on Free. Copy and download come with <Link href="/pricing#lifetime" className="font-medium text-ink underline underline-offset-2">Pro or Lifetime</Link>.
+            {LABEL[style]} icons are for viewing on Free. Copy and download come with <button type="button" onClick={() => openProGate()} className="font-medium text-ink underline underline-offset-2">Pro or Lifetime</button>.
           </p>
         )}
         <p className="mb-3 font-fu-mono text-[11px] text-mute">{meta ? `${shown.length.toLocaleString("en-US")} icons` : "Loading the library…"}</p>
@@ -188,7 +189,7 @@ export function IconBrowser({ initialQuery = "" }: { initialQuery?: string }) {
               </p>
               <p className="mt-1 text-[12px] leading-relaxed text-mute">Free covers copy and download in Stroke and Sharp. Pro and Lifetime unlock SVG, JSX and files in every style.</p>
               <div className="mt-3 flex gap-2">
-                <Link href="/pricing#lifetime" className="btn-ink !h-9 !px-3 !text-[13px]">Get Pro or Lifetime</Link>
+                <button type="button" onClick={() => openProGate()} className="btn-ink !h-9 !px-3 !text-[13px]">Get Pro or Lifetime</button>
                 <button onClick={() => setStyle("stroke-rounded")} className="btn-line !h-9 !px-3 !text-[13px]">Use Stroke</button>
               </div>
             </div>

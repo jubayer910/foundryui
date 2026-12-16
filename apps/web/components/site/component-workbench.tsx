@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { pushRecent, toggleSaved, useLibrary } from "@/lib/local-library";
 import { CIcon } from "./chrome-icon";
 import Link from "next/link";
+import { openProGate } from "@/lib/pro-gate";
 import { toJpeg, toPng, toSvg } from "html-to-image";
 import { Preview } from "./preview";
 import { Icon } from "@/registry/components/icons";
@@ -54,7 +55,8 @@ export function ComponentWorkbench({ slug, name, files: reactFiles, vueFiles, in
       const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action, framework: fw }) });
       const data = (await res.json()) as Gate;
       if (!res.ok) {
-        if (data.error === "login_required" || data.error === "upgrade_required") setGate(data.error);
+        if (data.error === "upgrade_required") openProGate(name);
+        else if (data.error === "login_required") setGate(data.error);
         else setToast("Something went wrong");
         return;
       }

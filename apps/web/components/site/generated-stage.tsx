@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { openProGate } from "@/lib/pro-gate";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LivePreview } from "./live-preview";
 import { FrameworkSwitch, useFramework } from "./framework-switch";
@@ -92,9 +93,16 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
             <div className="max-w-sm text-center text-[13px] leading-snug">
               <p className="font-medium">This component is in a Pro system</p>
               <p className="mt-1 text-mute">Its code is included in Pro, Team and Lifetime. The live preview is free to explore.</p>
-              <Link href={locked === "login_required" ? "/sign-in?next=/components/" + slug : "/pricing?from=" + slug} className="btn-ink mt-3 inline-flex">
-                {locked === "login_required" ? "Log in to see the code" : "See plans"}
-              </Link>
+              <div className="mt-3 flex flex-col items-center gap-2">
+                <button type="button" onClick={() => openProGate()} className="btn-ink inline-flex">
+                  Get Pro
+                </button>
+                {locked === "login_required" && (
+                  <Link href={"/sign-in?next=/components/" + slug} className="text-mute underline underline-offset-2 hover:text-ink">
+                    Already bought? Log in
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         ) : (

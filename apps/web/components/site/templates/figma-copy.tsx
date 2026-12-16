@@ -1,4 +1,5 @@
 "use client";
+import { PRO_GATE, openProGate } from "@/lib/pro-gate";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { pushRecent } from "@/lib/local-library";
@@ -29,11 +30,11 @@ export function FigmaCopy({ slug, label, variant = "pill", next = "/templates" }
     const nav: { to: string | null } = { to: null };
     const html = (async () => {
       const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action: "copy_figma" }) });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; figmaUrl?: string };
+      const data = (await res.json().catch(() => ({}))) as { error?: string; figmaHtml?: string };
       if (data.error === "login_required") nav.to = "/sign-up?next=" + encodeURIComponent(next);
-      else if (data.error === "upgrade_required") nav.to = "/pricing?from=" + slug;
-      if (nav.to || !res.ok || !data.figmaUrl) throw new Error("copy blocked");
-      return (await fetch(data.figmaUrl)).text();
+      else if (data.error === "upgrade_required") nav.to = PRO_GATE;
+      if (nav.to || !res.ok || !data.figmaHtml) throw new Error("copy blocked");
+      return data.figmaHtml;
     })();
     try {
       await navigator.clipboard.write([new ClipboardItem({ "text/html": html.then((t) => new Blob([t], { type: "text/html" })) })]);
@@ -43,6 +44,10 @@ export function FigmaCopy({ slug, label, variant = "pill", next = "/templates" }
       setTimeout(() => setState("idle"), 2500);
     } catch {
       await html.catch(() => null);
+      if (nav.to === PRO_GATE) {
+        setState("idle");
+        return openProGate();
+      }
       if (nav.to) return router.push(nav.to);
       setState("error");
       setTimeout(() => setState("idle"), 2500);
