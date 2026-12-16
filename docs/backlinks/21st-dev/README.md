@@ -57,7 +57,7 @@ Task `ingot-21st-publisher` publishes one component every Tuesday and Friday at 
 | # | Source (out/loopo) | Name | Slug | Done |
 |---|---|---|---|---|
 | 6 | loopo-heatmap-18955054 | Send-Time Heatmap | send-time-heatmap | 2026-12-10 |
-| 7 | loopo-cohort-grid-18944841 | Cohort Retention Grid | cohort-retention-grid | |
+| 7 | loopo-cohort-grid-18944841 | Cohort Retention Grid | cohort-retention-grid | 2026-12-16 |
 | 8 | loopo-command-palette-18744407 | Command Palette | command-palette-dashboard | |
 | 9 | loopo-email-funnel-card-18954634 | Funnel Card | funnel-card | |
 | 10 | loopo-date-range-popover-18945032 | Date Range Popover | date-range-popover | |
