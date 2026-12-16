@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import PRICING_ICONS from "@/components/site/pricing-icons.json";
 import { SystemLogo } from "@/components/site/system-logo";
 import { pppPrice } from "@/lib/ppp";
-import { PRO_GATE_EVENT } from "@/lib/pro-gate";
 import { sharedJson } from "@/lib/shared-fetch";
 import { usePppDiscount } from "@/lib/use-ppp-offer";
 import { useViewer } from "@/lib/viewer";
@@ -23,8 +22,6 @@ import { useViewer } from "@/lib/viewer";
  *
  * Prices come from /api/site and /api/ppp, the same sources as the top bar and the hero button, so the price
  * shown is the price Creem charges. The launch deal never takes the regional percent.
- * The same dialog opens on demand from Pro-only buttons (copy, Figma, code) through openProGate() in lib/pro-gate.ts,
- * with a "This is a Pro component" heading, at any time and on any page, so nobody is sent away to /pricing.
  * Texts carry data-edit keys (offer.*): the owner's admin overrides apply, and hide:offer switches it off.
  */
 
@@ -73,12 +70,10 @@ function endsIn(iso: string) {
 
 export function LifetimePopup({ systems, components }: { systems: { slug: string; name: string }[]; components: number }) {
   const path = usePathname();
-  const { paid, loading, signedIn } = useViewer();
+  const { paid, loading } = useViewer();
   const off = usePppDiscount();
   const [site, setSite] = useState<Site | null>(null);
   const [open, setOpen] = useState(false);
-  // set when a Pro-only button opened it (openProGate): { name } of the component, if known
-  const [gate, setGate] = useState<{ name?: string } | null>(null);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const ref = useRef<HTMLDialogElement>(null);
   const skip = SKIP.test(path || "/");
@@ -96,20 +91,6 @@ export function LifetimePopup({ systems, components }: { systems: { slug: string
   }, []);
 
   const can = !!site && site.lifetimeOpen !== false && site.plans?.lifetime !== false && !!site.lifetime && !paid && !loading && !edits["hide:offer"];
-
-  // Pro-only buttons ask for the popup. When it can't show (Lifetime closed, prices still loading), go to /pricing.
-  const canGate = !!site?.lifetime && site.lifetimeOpen !== false && site.plans?.lifetime !== false && !edits["hide:offer"];
-  const canGateRef = useRef(canGate);
-  canGateRef.current = canGate;
-  useEffect(() => {
-    const on = (e: Event) => {
-      if (!canGateRef.current) return void (location.href = "/pricing");
-      setGate({ name: (e as CustomEvent<{ name?: string }>).detail?.name });
-      setOpen(true);
-    };
-    window.addEventListener(PRO_GATE_EVENT, on);
-    return () => window.removeEventListener(PRO_GATE_EVENT, on);
-  }, []);
 
   // The timer: visible seconds across pages of one visit, after the first sign of engagement.
   useEffect(() => {
@@ -172,10 +153,7 @@ export function LifetimePopup({ systems, components }: { systems: { slug: string
       id="lifetime-offer"
       ref={ref}
       aria-labelledby="lifetime-offer-h"
-      onClose={() => {
-        setOpen(false);
-        setGate(null);
-      }}
+      onClose={() => setOpen(false)}
       onClick={(e) => e.target === e.currentTarget && close()}
       className="lifetime-offer m-0 mt-auto w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-black/45 backdrop:backdrop-blur-[2px] sm:m-auto sm:w-[440px]"
     >
@@ -188,12 +166,7 @@ export function LifetimePopup({ systems, components }: { systems: { slug: string
           <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full bg-[#4b55e6] opacity-50 blur-[70px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-10 size-56 rounded-full bg-[#ff5a2c] opacity-25 blur-[70px]" />
           <div className="relative">
-            {gate ? (
-              <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[12px] text-white/85">
-                <I name="key-01" size={14} />
-                <span {...E("gate-eyebrow")}>{t("gate-eyebrow", "Pro component")}</span>
-              </p>
-            ) : left && !hidden("ends") ? (
+            {left && !hidden("ends") ? (
               <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[12px] text-white/85">
                 <I name="timer-02" size={14} />
                 <span>Launch price ends in {left}</span>
@@ -205,17 +178,8 @@ export function LifetimePopup({ systems, components }: { systems: { slug: string
               </p>
             )}
             <h2 id="lifetime-offer-h" className="mt-4 text-[30px] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[34px]">
-              {gate ? (
-                <>
-                  <span className="block" {...E("gate-title-1")}>{t("gate-title-1", "This one is Pro.")}</span>
-                  <span className="block text-[#aeb3ff]" {...E("gate-title-2")}>{t("gate-title-2", "Unlock all of it.")}</span>
-                </>
-              ) : (
-                <>
-                  <span className="block" {...E("title-1")}>{t("title-1", "Pay once.")}</span>
-                  <span className="block text-[#aeb3ff]" {...E("title-2")}>{t("title-2", "Keep every update.")}</span>
-                </>
-              )}
+              <span className="block" {...E("title-1")}>{t("title-1", "Pay once.")}</span>
+              <span className="block text-[#aeb3ff]" {...E("title-2")}>{t("title-2", "Keep every update.")}</span>
             </h2>
             <div className="mt-5 flex items-center">
               {systems.slice(0, 11).map((s, i) => (
@@ -229,11 +193,6 @@ export function LifetimePopup({ systems, components }: { systems: { slug: string
         </div>
 
         <div className="px-4 pb-4 pt-5 sm:px-5">
-          {gate && (
-            <p className="mb-2 text-[14px] font-medium leading-snug">
-              {gate.name ? <>&ldquo;{gate.name}&rdquo; is in a Pro design system.</> : "This component is in a Pro design system."} Copying, Figma layers, code and downloads come with Lifetime.
-            </p>
-          )}
           {!hidden("body") && (
             <p className="text-[14px] leading-relaxed text-ink-2" {...E("body")}>
               {t("body", `All ${systems.length} design systems and ${fmt(components)} components in React and Figma, the MCP server for your AI agent, and every system we add later. No renewals.`)}
@@ -266,12 +225,6 @@ export function LifetimePopup({ systems, components }: { systems: { slug: string
               <I name="layers-01" size={14} />
               <Link href="/pricing" onClick={close} className="hover:text-ink">All plans</Link>
             </li>
-            {gate && !signedIn && (
-              <li className="inline-flex items-center gap-1.5">
-                <I name="user-account" size={14} />
-                <Link href={"/sign-in?next=" + encodeURIComponent(path || "/")} onClick={close} className="hover:text-ink">Already bought? Log in</Link>
-              </li>
-            )}
           </ul>
         </div>
       </div>
