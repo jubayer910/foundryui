@@ -416,8 +416,11 @@ function buildServer(env: Env, user: User) {
       const t = getItem("tokens")!.code;
       if (format === "tailwind") return text(t["tokens/theme.css"]);
       if (format === "json") {
-        const vars = Object.fromEntries([...t["tokens/loopo.css"].matchAll(/--fu-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
-        return json(vars);
+        // light and dark kept apart: one flat object let the dark block overwrite every light value
+        const css = t["tokens/loopo.css"];
+        const cut = css.search(/\[data-theme="dark"\]/);
+        const vars = (block: string) => Object.fromEntries([...block.matchAll(/--fu-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+        return json(cut < 0 ? { light: vars(css) } : { light: vars(css.slice(0, cut)), dark: vars(css.slice(cut)) });
       }
       return text(t["tokens/loopo.css"]);
     }),
