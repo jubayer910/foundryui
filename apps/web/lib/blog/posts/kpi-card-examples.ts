@@ -100,7 +100,7 @@ export const post: Post = {
       "**Contrast:** muted labels and green-on-green chips still need 4.5:1 against their background. Check the dark versions too.",
       "**Colour:** pair it with a sign or arrow and text, so the meaning survives for colour-blind readers.",
     ] },
-    { t: "p", x: "For charts that sit under a KPI row, see [chart design examples](/blog/chart-design-examples). For where the row sits on the page, see [dashboard design best practices](/blog/dashboard-design-best-practices). To try a card in your own project, start with the free [Loopo system](/systems/loopo), or let your coding agent fetch any of these through the [MCP server](/mcp)." },
+    { t: "p", x: "For charts that sit under a KPI row, see [chart design examples](/blog/chart-design-examples). For where the row sits on the page, see [dashboard design best practices](/blog/dashboard-design-best-practices). For how much height the row should get next to the main chart, see the measurements in [analytics dashboard design](/blog/analytics-dashboard-design). To try a card in your own project, start with the free [Loopo system](/systems/loopo), or let your coding agent fetch any of these through the [MCP server](/mcp)." },
     { t: "h2", x: "Common mistakes" },
     { t: "ul", items: [
       "Stacking every extra layer on one card: sparkline, progress bar and breakdown together. Pick one.",

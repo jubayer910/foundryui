@@ -75,6 +75,11 @@ export const SITES = {
   "govuk-design": "https://design-system.service.gov.uk",
   fluent2: "https://fluent2.microsoft.design",
   spectrum: "https://spectrum.adobe.com",
+  // analytics tools (each one's official product page)
+  "ga4": "https://marketingplatform.google.com/about/analytics/",
+  mixpanel: "https://mixpanel.com",
+  "amplitude-analytics": "https://amplitude.com/amplitude-analytics",
+  "posthog-web-analytics": "https://posthog.com/web-analytics",
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SITES);

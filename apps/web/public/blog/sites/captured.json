@@ -194,5 +194,21 @@
  "spectrum": {
   "url": "https://spectrum.adobe.com",
   "at": "2026-12-14"
+ },
+ "ga4": {
+  "url": "https://marketingplatform.google.com/about/analytics/",
+  "at": "2026-12-16"
+ },
+ "mixpanel": {
+  "url": "https://mixpanel.com",
+  "at": "2026-12-16"
+ },
+ "amplitude-analytics": {
+  "url": "https://amplitude.com/amplitude-analytics",
+  "at": "2026-12-16"
+ },
+ "posthog-web-analytics": {
+  "url": "https://posthog.com/web-analytics",
+  "at": "2026-12-16"
  }
 }

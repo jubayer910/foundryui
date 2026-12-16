@@ -6,7 +6,7 @@ export const post: Post = {
   metaTitle: "Analytics dashboard design: examples, layout and metrics",
   description: "Analytics dashboard design with real examples: KPI strips, revenue trends, cohort retention, channel breakdowns, date ranges, drill-downs and a template.",
   date: "2026-11-20",
-  updated: "2026-11-27",
+  updated: "2026-12-16",
   category: "Guides",
   keyword: "analytics dashboard design",
   intent: "informational",
@@ -14,6 +14,15 @@ export const post: Post = {
   body: [
     { t: "p", x: "This guide uses the [Loopo](/systems/loopo) design system as its running example. Loopo was built from an audience and revenue analytics product, and it has {figma:loopo} components across {screens:loopo} source screens, {cat:loopo:Charts} of them charts. Loopo is free and open source under MIT, so you can open every component mentioned here, copy the code and ship it, commercial products included." },
     { t: "shot", system: "loopo", caption: "The Loopo analytics page: four KPIs with deltas, a revenue trend against the previous period with a campaign annotation, revenue by channel and a cohort retention grid." },
+
+    { t: "h2", x: "What is an analytics dashboard?" },
+    { t: "p", x: "An analytics dashboard is one screen that shows how a product, site or business is performing over a period of time: a few headline metrics, how they changed, and the breakdowns that explain the change. People use it to decide, not to do. The four kinds you will meet most often differ mainly in which metric sits at the top:" },
+    { t: "table", head: ["Type", "Who reads it", "Headline metrics", "Breakdowns underneath"], rows: [
+      ["Web analytics", "Marketing, content, founders", "Visitors, page views, sessions, bounce rate", "Pages, referrers and channels, countries"],
+      ["Product analytics", "Product managers, growth", "Active users, new users, retention, feature use", "Funnels, cohorts, user paths"],
+      ["Marketing analytics", "Campaign and channel owners", "Traffic by channel, conversions, cost per result", "Campaigns, ads, landing pages"],
+      ["Revenue analytics", "Founders, finance, sales", "Revenue, orders, conversion rate, average order value", "Channels, plans, cohorts, refunds"],
+    ], caption: "The layout stays the same across all four. Only the metrics change." },
 
     { t: "h2", x: "What makes analytics dashboards different" },
     { t: "p", x: "An operational dashboard tells people what to do next: a queue, a list of failures, approvals waiting. An analytics dashboard tells people what is going on, so they can decide what to do. That changes the design in three ways:" },
@@ -23,6 +32,24 @@ export const post: Post = {
       "**Trust matters more than looks.** If two pages show different totals for the same period, people stop believing either. Definitions, time zones and data freshness must be visible.",
     ] },
     { t: "takeaway", x: "An analytics dashboard is a set of connected answers, not a gallery of charts." },
+
+    { t: "h2", x: "What the big analytics tools put first" },
+    { t: "p", x: "Before designing your own, look at what four widely used analytics products show on their first screen. We read each vendor’s own documentation on Dec 16, 2026 and noted what the default view holds, where the date range lives and what a user can change. The screenshots are the first screen of each official site, captured the same day. We did not test paid plans, so anything the docs do not state is marked “not documented”." },
+    { t: "site", id: "ga4", name: "Google Analytics", url: "https://marketingplatform.google.com/about/analytics/", caption: "Source: marketingplatform.google.com, captured Dec 2026." },
+    { t: "p", x: "[Google Analytics](https://marketingplatform.google.com/about/analytics/) opens on a Home page that is personal to each user. The overview card shows “metrics that are relevant to you” with a trend line for each, next to a Realtime card with active users in the last 30 minutes. Under that sit Recently accessed, Suggested for you and Insights. Each Home card has its own date menu, set to the last 7 days by default, and changing one card does not change the others ([Home page help](https://support.google.com/analytics/answer/11197963)). The Reports snapshot is the first report in the Reports menu and comes in three templates: user behavior, sales and revenue, and marketing performance ([Reports snapshot help](https://support.google.com/analytics/answer/10668965))." },
+    { t: "site", id: "mixpanel", name: "Mixpanel", url: "https://mixpanel.com", caption: "Source: mixpanel.com, captured Dec 2026." },
+    { t: "p", x: "[Mixpanel](https://mixpanel.com) has no fixed overview. The unit is a Board: a collection of reports, text and media that a team arranges itself. Boards hold four report types (Insights, Funnels, Flows and Retention), and a date range or filter set at the top applies to every report on the board, or can be left on “Default” so each report keeps its own range ([Boards docs](https://docs.mixpanel.com/docs/boards)). Admins can pin boards for everyone, and templates such as Company KPI build a board once you map your events ([templates](https://docs.mixpanel.com/docs/boards/templates))." },
+    { t: "site", id: "amplitude-analytics", name: "Amplitude", url: "https://amplitude.com/amplitude-analytics", caption: "Source: amplitude.com, captured Dec 2026." },
+    { t: "p", x: "[Amplitude](https://amplitude.com/amplitude-analytics) opens on a Home page with overview charts that answer four questions: how many users, how many are new, where they are and what they do. A real-time event stream and your last five visited items sit beside them ([Home page docs](https://amplitude.com/docs/get-started/amplitude-home-page)). Its ready-made Product Overview leads with active users, new users, average session duration and new-user retention ([product analytics docs](https://amplitude.com/docs/analytics/product-analytics)). On a dashboard, one filter sets the date range, interval and segment for all charts ([dashboard filter docs](https://amplitude.com/docs/analytics/dashboard-filter))." },
+    { t: "site", id: "posthog-web-analytics", name: "PostHog", url: "https://posthog.com/web-analytics", caption: "Source: posthog.com, captured Dec 2026." },
+    { t: "p", x: "[PostHog](https://posthog.com/web-analytics) ships a pre-built web analytics dashboard. The top row is five tiles (visitors, views, sessions, average session duration and bounce rate), each compared with the previous time range. Below come paths, referrers and channels, a world map, retention and an active-hours heatmap, with the date range and “Add filter” at the top of the page ([web analytics docs](https://posthog.com/docs/web-analytics/dashboard)). Custom dashboards default to no date override, so each insight keeps its own range until someone sets one for the page ([dashboards docs](https://posthog.com/docs/product-analytics/dashboards))." },
+    { t: "table", head: ["Tool", "First thing on the default screen", "Date range", "Comparison", "What users can change"], rows: [
+      ["Google Analytics", "Personal overview card with a trend line per metric, plus Realtime (last 30 minutes)", "Per card on Home, last 7 days by default", "Not documented for Home", "Swap the metric on a card; editors rebuild the Reports snapshot from cards"],
+      ["Mixpanel", "A Board the team built or pinned", "One board-level range, or each report’s own", "Set inside each report", "Everything: reports, text and media cards, pinned filters"],
+      ["Amplitude", "Overview charts: users, new users, location, activity, plus a live event stream", "One dashboard filter for all charts", "Not documented for Home", "Replace the Home charts with your own; start a dashboard from a template"],
+      ["PostHog", "Five summary tiles: visitors, views, sessions, session duration, bounce rate", "One selector at the top of the page", "Every tile shows change vs the previous range", "Filters and goals on web analytics; full control on custom dashboards"],
+    ], caption: "From each vendor’s documentation, read Dec 16, 2026. “Not documented” means the docs we read did not say." },
+    { t: "p", x: "Three patterns come out of this. First, all four lead with **counts of people** (users, visitors, active users), not revenue, because that is the metric every customer of theirs has on day one. Your dashboard can lead with the metric your readers are paid to move. Second, the general-purpose tools give up on one fixed layout: Mixpanel hands the whole page to the team and Google personalises it per user. A dashboard built for one product can be more opinionated than that, which is its main advantage. Third, only PostHog’s web dashboard shows a comparison on every headline number by default. In the others, a comparison is something you add. Showing it by default is the cheapest improvement you can make." },
 
     { t: "h2", x: "Analytics dashboard examples" },
     { t: "p", x: "Before the step-by-step guide, here are real analytics dashboard examples to look at. Seven come from Loopo and two from [MailPulse](/systems/mailpulse), the email analytics system. They are our own systems, so we are biased; each opens with its Figma layers, and most with React and Tailwind code. For a wider gallery across product types, see [dashboard design examples](/blog/dashboard-design-examples)." },
@@ -114,6 +141,20 @@ export const post: Post = {
     { t: "p", x: "Open the [Loopo overview page](/components/loopo-overview-page-18743155) to see this order on a real screen. Then consider connecting the KPI strip to the main chart, so choosing a metric in the strip redraws the chart. That one interaction can replace four separate charts." },
     { t: "components", slugs: ["loopo-overview-page-18743155", "loopo-kpi-strip-metric-selector-18944120", "loopo-growth-chart-18845642", "loopo-sources-card-18845034"], caption: "Loopo overview, its KPI strip, main trend chart and a source breakdown." },
 
+    { t: "h3", x: "How much room each zone gets: what we measured" },
+    { t: "p", x: "On Dec 16, 2026 we rendered the [Loopo analytics page](/components/loopo-analytics-page-18943535) in Chrome and measured each zone in the browser, to put numbers on “KPIs, then one chart, then breakdowns”." },
+    { t: "img", src: "/blog/shots/analytics-dashboard-design-zones.webp", alt: "Loopo analytics page: sidebar on the left, a page header with a date range, four KPI cards for revenue, orders, conversion rate and average order value, a large revenue trend chart with a previous-period line and a campaign annotation, and the tops of the revenue by channel and cohort retention cards", url: "ingotui.com/components/loopo-analytics-page-18943535", caption: "The first screen of the Loopo analytics page, captured Dec 16, 2026 and scaled to 1,440 px wide." },
+    { t: "table", head: ["Zone", "Height", "Share of the content column", "What it holds"], rows: [
+      ["Page header", "90 px", "9%", "Title, one line of description, date range, Save view"],
+      ["KPI strip", "148 px", "14%", "Four cards of 299 px, each with a value and a change vs the prior period"],
+      ["Main trend chart", "420 px", "40%", "This period, previous period, compare and granularity controls, one annotation"],
+      ["Breakdown row", "340 px", "33%", "Two cards of 612 px: revenue by channel and cohort retention"],
+    ], caption: "Measured on a 1,642 px wide frame with a 1,246 px content column. Gaps of about 20 px make up the rest." },
+    { t: "ul", items: [
+      "**What worked:** the chart is 2.8 times the height of the KPI strip, so the eye lands on the trend, and the KPI strip plus the whole chart end at 810 px. On a 900 px tall laptop screen the answer to “what happened?” needs no scrolling, and the two breakdown titles show just above the fold, which tells people there is more.",
+      "**What did not:** the page has one date range but the cohort card has its own Monthly selector, which breaks the “one range per page” rule below unless the label makes clear it sets the cohort size, not the period. And the published preview is a fixed 1,642 px frame: in a 1,440 px window the fourth KPI card and the Save view button are cut off. The four-card strip needs to drop to two rows of two below about 1,500 px, and that is work you do in code, not something the design file gives you.",
+    ] },
+
     { t: "h2", x: "Step 3: date ranges and comparisons" },
     { t: "p", x: "The date control is the heart of an analytics dashboard, so it deserves more design time than it usually gets." },
     { t: "ul", items: [
@@ -191,6 +232,23 @@ export const post: Post = {
     { t: "code", label: "Prompt", x: "Using the Ingot UI Loopo system, build app/(app)/analytics/page.tsx: page header with a date range (presets: last 7 days, last 30 days, this quarter) and a compare-to control kept in the URL; KPI strip for new contacts, open rate, click rate and revenue with deltas; a revenue trend with the comparison period as a second line; breakdown cards by source and by channel; a channel table that filters the page when a row is clicked. Data from lib/data/analytics.ts. Include empty and loading states. Run audit_ui at the end." },
     { t: "p", x: "Read [MCP for UI components](/blog/mcp-server-ui-components-ai-agents) for setup, and [figma to React](/blog/figma-to-react-code) if your designer works in Figma first." },
 
+    { t: "h2", x: "Customizable analytics dashboards: how much to allow" },
+    { t: "p", x: "Every tool in the comparison above lets users change the page, but each draws the line in a different place. Google Analytics lets editors add, remove and reorder cards on the Reports snapshot. Amplitude lets you replace the Home charts. PostHog has an “Add to home” action on any insight. Mixpanel makes the whole board editable. For a product dashboard, three levels cover most needs:" },
+    { t: "table", head: ["Level", "What the user can change", "Build cost", "Good for"], rows: [
+      ["Saved views", "Date range, comparison, filters and segment, saved under a name", "Low: it is the URL state with a label", "Most products. Start here."],
+      ["Metric choice", "Which metrics appear in the KPI strip and which one drives the main chart", "Medium: a metric picker and per-user settings", "Teams with different goals reading the same page"],
+      ["Free layout", "Add, remove, resize and reorder cards", "High: a grid editor, empty states and a default to reset to", "Analytics tools where the dashboard is the product"],
+    ] },
+    { t: "p", x: "Whatever the level, keep a default layout that someone designed, and a way back to it. A blank canvas on day one is why so many self-built boards end up as a wall of unrelated charts." },
+
+    { t: "h2", x: "Which one should you pick?" },
+    { t: "ul", items: [
+      "**You need website traffic numbers and nothing custom:** use a ready-made web analytics dashboard. PostHog’s web analytics and the Google Analytics Reports snapshot both work without any design effort. Building your own would be wasted time.",
+      "**You want to study product behavior (funnels, retention, paths):** use Mixpanel, Amplitude or PostHog product analytics. Design a board inside the tool with the layout from Step 2.",
+      "**Your customers need analytics inside your product:** build it. A third-party tool cannot sit in your app with your navigation, permissions and brand. Start from a system with analytics pages; the Loopo system in Ingot UI (our product) is one, free and MIT-licensed, and [Tremor](https://tremor.so) is a solid open-source alternative for React charts and KPI cards.",
+      "**You report to executives once a week:** a five-metric page with comparisons and one chart beats any tool’s default screen. Use the checklist below, in whatever tool the data already lives in.",
+    ] },
+
     { t: "h2", x: "Analytics dashboard checklist" },
     { t: "ol", items: [
       "Every metric has a clear name, a definition on hover and a period.",
@@ -208,7 +266,7 @@ export const post: Post = {
     { q: "What should an analytics dashboard include?", a: "A page header with date range and comparison, a KPI strip of three to five metrics with deltas, one main trend chart, breakdown cards by source or segment, a detail table, and export. Definitions and data freshness should be visible." },
     { q: "How do I choose metrics for an analytics dashboard?", a: "List the decisions the dashboard supports, then choose one metric per stage (reach, engagement, conversion, value). Include at least one leading metric next to lagging ones like revenue." },
     { q: "What is the difference between an analytics and an operational dashboard?", a: "An analytics dashboard explains what happened over time so people can decide what to do. An operational dashboard shows what needs action now, usually as a queue or a list of statuses." },
-    { q: "Is there a free analytics dashboard UI kit?", a: "Yes. The Loopo system in Ingot UI is free in Figma and React + Tailwind code, and it was built from a real audience and revenue analytics product. Commercial products need a Pro, Lifetime or team plan." },
+    { q: "Is there a free analytics dashboard UI kit?", a: "Yes. The Loopo system in Ingot UI is free in Figma and React + Tailwind code under the MIT licence, and it was built from a real audience and revenue analytics product." },
     { q: "What are good analytics dashboard examples?", a: "Look for pages that pair every KPI with a comparison and follow each chart with a breakdown: a revenue page with a channel split, an audience page with a goal line, a performance page with a funnel, and a cohort retention grid. This guide shows nine, from the Loopo and MailPulse systems." },
     { q: "Where can I get an analytics dashboard template?", a: "Start from a design system that already has analytics pages. Loopo in Ingot UI has overview, analytics, audience, performance, revenue and reports pages in Figma and React, free and open source under MIT." },
   ],
