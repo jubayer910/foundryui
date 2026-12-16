@@ -153,7 +153,7 @@ const results = existsSync(PARTIAL) ? JSON.parse(readFileSync(PARTIAL, "utf8")) 
 const done = new Set(results.map((r) => r.slug));
 for (const [i, j] of jobs.entries()) for (let attempt = 0; !done.has(j.slug); attempt++) try {
   const bl = expectedBleed(j.tree);
-  const PAD = Math.max(bl[0], bl[1]) + 16;
+  const PAD = Math.max(bl[0], bl[1]) + 40; // room for children that stick out past the root (a dragged row), not only its shadow
   setPad(PAD, [PAD - bl[0], PAD - bl[1]]);
   const ref = PNG.sync.read(readFileSync(join(j.d, "figma.png")));
   let clear = false;

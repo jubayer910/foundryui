@@ -298,6 +298,10 @@ function findRepeats(el, color) {
     // a per-row change of flex sizing means the rows play different parts (prefix / value / suffix of a field), not a list
     const LAYOUT = /^(flex-1|flex-none|flex-auto|grow|shrink-0|basis-|self-|absolute|relative)/;
     if (tones.some((t) => Object.values(t.map).some((v) => v.split(" ").some((c) => LAYOUT.test(c))))) ok = false;
+    // list items share one type size: rows that change font size or line height are different parts (value, delta, caption)
+    const TYPE = /^(text-(xs|sm|base|lg|[2-9]?xl|\[[\d.]+px\])|leading-)/;
+    const typeOf = (v) => v.split(" ").filter((c) => TYPE.test(c)).sort().join(" ");
+    if (tones.some((t) => new Set(Object.values(t.map).map(typeOf)).size > 1)) ok = false;
     const sels = new Set(tones.filter((t) => t.sel >= 0).map((t) => t.sel));
     if (sels.size > 1) for (const t of tones) t.sel = -1;
     if (ok && tones.length <= 6) { el.repeat = { body, rows, tones, iconVary, meters }; for (const k of body) k.repeated = true; }
@@ -495,14 +499,19 @@ export function toCleanTSX(tree, meta, opts) {
       const tpl = print(tmpl, depth + (e.table ? 6 : 4), tb).replace(/^(\s*<\w+)/, `$1 key={i}`);
       for (const [node, c] of saved) node.cls = c;
       e.toneDefs = toneDefs;
-      const others = flowKids(e).filter((k) => !body.includes(k) && k !== e.tableHeader).map((k) => print(k, depth + 2, bind));
       const loop = `${pad}${e.table ? "    " : "  "}{d.${ak}.map((${v}, i) => (\n${tpl}\n${pad}${e.table ? "    " : "  "}))}`;
-      inner = e.table ? `${header}${pad}  <tbody className="contents">\n${loop}\n${pad}  </tbody>` : loop;
-      if (others.length) inner += "\n" + others.join("\n");
+      // the other children keep their place around the list, absolute decorations (a highlight band) included
+      const parts = []; let placed = false;
+      for (const k of e.kids || []) {
+        if (body.includes(k) || k === e.tableHeader) { if (!placed) { parts.push(e.table ? `${header}${pad}  <tbody className="contents">\n${loop}\n${pad}  </tbody>` : loop); placed = true; } continue; }
+        parts.push(print(k, depth + 2, bind));
+      }
+      inner = parts.join("\n");
       (opts._tones ||= []).push(...toneDefs);
     } else if (e.table) {
       const fk = flowKids(e);
-      inner = (e.tableHeader ? `${pad}  <thead className="contents">\n${print(e.tableHeader, depth + 4, bind)}\n${pad}  </thead>\n` : "") + `${pad}  <tbody className="contents">\n${fk.filter((r) => r !== e.tableHeader).map((r) => print(r, depth + 4, bind)).join("\n")}\n${pad}  </tbody>`;
+      const deco = (e.kids || []).filter((k) => !fk.includes(k)).map((k) => print(k, depth + 2, bind));
+      inner = (deco.length ? deco.join("\n") + "\n" : "") + (e.tableHeader ? `${pad}  <thead className="contents">\n${print(e.tableHeader, depth + 4, bind)}\n${pad}  </thead>\n` : "") + `${pad}  <tbody className="contents">\n${fk.filter((r) => r !== e.tableHeader).map((r) => print(r, depth + 4, bind)).join("\n")}\n${pad}  </tbody>`;
     } else inner = e.kids.map((k) => (k.tag === "span" ? `${pad}  <span${clsAttr(k.cls)}>${esc(k.text)}</span>` : print(k, depth + 2, bind))).join("\n");
     return `${open}>\n${inner}\n${pad}</${tag}>`;
   }
