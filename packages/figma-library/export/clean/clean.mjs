@@ -378,7 +378,9 @@ export function toCleanTSX(tree, meta, opts) {
 
   // core component composition: only where the part is really the core part (same size class), never by override pile-up
   const asCoreBadge = (e) => opts.compose && e.tag !== "button" && texts(e).length === 1 && (e.kids || []).length <= 2 && e.cls.includes("rounded-full") && Math.abs(num(e.st.height || 0) - 24) <= 1 && /text-(xs|\[12px\])/.test(texts(e)[0].cls.join(" "));
-  const asCoreButton = (e) => opts.compose && e.tag === "button" && e.cls.includes("rounded-full") && [32, 36, 44].some((h) => Math.abs(num(e.st.height || 0) - h) <= 0.5);
+  // the core Button paints its variant's background with [background:…], which a bg-* class cannot override:
+  // a part with a look of its own (background, ring, shadow) stays a plain <button>
+  const asCoreButton = (e) => opts.compose && e.tag === "button" && !e.cls.some((c) => /^(bg-|ring-|shadow-|\[background)/.test(c)) && e.cls.includes("rounded-full") && [32, 36, 44].some((h) => Math.abs(num(e.st.height || 0) - h) <= 0.5);
 
   function print(e, depth, bind) {
     const pad = " ".repeat(depth);
