@@ -283,7 +283,12 @@ Each variant flips one setting from the final configuration and re-runs all 10 c
    - a colour-based settle of the alignment (repeated rows fooled the edge match, so auton List scored 84 at a wrong offset)
    - shots taken only after the web font has really loaded: `fonts.check()` is true for an undeclared family, and serif fallbacks cost ~30 points
    - `ICONS=` for an icons build without the `Number` bug
-5. **Swap, per system, after the owner looks at it:** swap the passing `.txt` files (pass and list width) and rebuild `public/c` with `code-gate.mjs`. Every other component keeps the shipped code.
+5. **Shipped as a second version, not a swap (owner's choice, 2026-12-17).** The plain inline-style code stays: it pastes anywhere, and previews, Vue and Figma payloads still come from it. Components that passed (3,718 of the 3,745: 26 have no published page and 1 imports a shadcn Badge) also get a Tailwind version.
+   - Flow: `clean/publish-tailwind.mjs --web=<main>/apps/web` writes `public/library-code/<sys>/<slug>.tailwind.tsx`. Then `code-gate.mjs` puts it behind the token `tw:<slug>` and writes `lib/tailwind-code.generated.json`.
+   - Component pages: the code tab has a **Tailwind / Plain** switch (Tailwind by default, remembered per browser). `/api/code?style=tailwind` and `/api/actions {style}` hand out the Tailwind URL. The copy button reads "Copy React code (Tailwind)".
+   - Tokens: `clean/tokens-registry.mjs` writes `/r/<sys>-tokens.json` for all 11 systems. Installing it with `npx shadcn@latest add https://ingotui.com/r/<sys>-tokens.json` gives the colours, the `bg-fu-*`/`text-fu-*`/`font-fu` utilities and `cn()`. Every Tailwind file names this command in its second line.
+   - User path proven: in a fresh shadcn project with the installed tokens, hue Legend and vigil Zoom row render 0 px different from the gated render, and loopo Add funds modal is identical by eye.
+   - `apps/web/tsconfig.json` now excludes `public/`, so the site never type-checks the users' files.
 6. **Token delivery.** Each system's `tokens.css` becomes part of that system's registry `tokens` item (`cssVars`), so pasted code resolves `bg-fu-*`.
 7. **Deploy** only after the owner says "Yes, deploy", and only from the main checkout (`~/Documents/FoundryUI`), never from a worktree. Part A, the 28 shadcn-structured core components, can ship on its own before any of B.
 
