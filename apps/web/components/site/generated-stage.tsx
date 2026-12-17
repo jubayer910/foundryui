@@ -3,7 +3,7 @@ import Link from "next/link";
 import { openProGate } from "@/lib/pro-gate";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LivePreview } from "./live-preview";
-import { FrameworkSwitch, useFramework } from "./framework-switch";
+import { CodeStyleSwitch, FrameworkSwitch, useCodeStyle, useFramework } from "./framework-switch";
 import { VueVote } from "./vue-vote";
 import { CIcon } from "./chrome-icon";
 import { darkThumb, hasDarkPreview, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
@@ -14,8 +14,10 @@ import { staticHtml } from "@/lib/static-html";
  * Preview / Code tabs and a stage that fills the column.
  * The preview is the real code's output and reacts to the pointer (hover, tooltips, tabs).
  */
-export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, interactive, surface, hasVue = false }: { slug: string; system: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties; hasVue?: boolean }) {
+export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, interactive, surface, hasVue = false, hasTailwind = false }: { slug: string; system: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties; hasVue?: boolean; hasTailwind?: boolean }) {
   const [fw, setFw] = useFramework(hasVue);
+  const [style, setStyle] = useCodeStyle(hasTailwind);
+  const tw = fw === "react" && style === "tailwind";
   const [tab, setTab] = useState<"preview" | "code">("preview");
   // preview mode: follows the site theme until the visitor flips the switch on this page
   const site = useSiteTheme();
@@ -26,14 +28,14 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
   const shown = src && dark ? staticHtml(`/library-preview/${system}/${slug}.dark.html`) : src && staticHtml(src);
   const [code, setCode] = useState<string | null>(null);
   const [locked, setLocked] = useState<null | "login_required" | "upgrade_required">(null);
-  const [codeFw, setCodeFw] = useState(fw);
-  if (codeFw !== fw) {
-    setCodeFw(fw);
+  const [codeFw, setCodeFw] = useState(fw + (tw ? ":tw" : ""));
+  if (codeFw !== fw + (tw ? ":tw" : "")) {
+    setCodeFw(fw + (tw ? ":tw" : ""));
     setCode(null);
   }
   useEffect(() => {
     if (tab !== "code" || code !== null || locked) return;
-    fetch("/api/code?slug=" + encodeURIComponent(slug) + (fw === "vue" ? "&framework=vue" : ""))
+    fetch("/api/code?slug=" + encodeURIComponent(slug) + (fw === "vue" ? "&framework=vue" : tw ? "&style=tailwind" : ""))
       .then((r) => r.json() as Promise<{ codeUrl?: string; locked?: boolean; reason?: "login_required" | "upgrade_required" }>)
       .then(async (d) => {
         if (d.locked) return setLocked(d.reason ?? "upgrade_required");
@@ -41,7 +43,7 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
         setCode(await (await fetch(d.codeUrl)).text());
       })
       .catch(() => setCode("// Couldn’t load the code."));
-  }, [tab, code, locked, slug, fw]);
+  }, [tab, code, locked, slug, fw, tw]);
 
   return (
     <div className="flex min-w-0 flex-1 flex-col">
@@ -51,7 +53,8 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
             {t}
           </button>
         ))}
-        {hasVue && tab === "code" && !locked && <FrameworkSwitch value={fw} onChange={setFw} className="ml-auto" />}
+        {hasTailwind && fw === "react" && tab === "code" && !locked && <CodeStyleSwitch value={style} onChange={setStyle} className="ml-auto" />}
+        {hasVue && tab === "code" && !locked && <FrameworkSwitch value={fw} onChange={setFw} className={hasTailwind && fw === "react" ? "" : "ml-auto"} />}
         {!hasVue && hasCode && <VueVote slug={slug} className="ml-auto" />}
         {tab === "preview" && (src || darkThumb(slug)) && (
           <div role="radiogroup" aria-label="Preview theme" className={"inline-flex items-center gap-px rounded-full bg-chip p-0.5 " + (hasVue || !hasCode ? "ml-auto" : "")}>
@@ -111,6 +114,11 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
           </pre>
         )}
       </div>
+      {tab === "code" && tw && !locked && (
+        <p className="mt-2 text-[12px] leading-snug text-mute">
+          Tailwind version. Install the tokens once: <code className="font-fu-mono text-ink">npx shadcn@latest add https://ingotui.com/r/{system}-tokens.json</code>
+        </p>
+      )}
       {src && interactive && tab === "preview" && <p className="mt-2 text-[12px] text-mute">Live preview from the React code. Hover the marks, rows and tabs.</p>}
     </div>
   );

@@ -80,5 +80,19 @@ export function align(ref, big) {
     const d = Math.abs(ox - cx) + Math.abs(oy - cy);
     if (e < bestErr || (e === bestErr && d < bestD)) { bestErr = e; bestD = d; best = [ox, oy]; }
   }
+  // 3) settle on colour within +-10px: repeated rows (drag handles, checkboxes) can make the edge map agree at a wrong
+  // offset. Sampled every 2nd pixel; the same step runs for the shipped and the clean render.
+  const colErr = (ox, oy, limit) => {
+    let e = 0;
+    for (let y = 0; y < ref.height; y += 2) { for (let x = 0; x < ref.width; x += 2) { const i = (y * ref.width + x) * 4, j = ((y + oy) * big.width + x + ox) * 4; e += Math.abs(ref.data[i] - big.data[j]) + Math.abs(ref.data[i + 1] - big.data[j + 1]) + Math.abs(ref.data[i + 2] - big.data[j + 2]); } if (e > limit) return e; }
+    return e;
+  };
+  if (process.env.NOSETTLE === "1") return best;
+  const [ex2, ey2] = best; let cErr = colErr(ex2, ey2, Infinity);
+  for (let oy = Math.max(0, ey2 - 10); oy <= ey2 + 10; oy++) for (let ox = Math.max(0, ex2 - 10); ox <= ex2 + 10; ox++) {
+    if (oy + ref.height > big.height || ox + ref.width > big.width || (ox === ex2 && oy === ey2)) continue;
+    const e = colErr(ox, oy, cErr * 0.97); // only a clearly better place moves it
+    if (e < cErr * 0.97) { cErr = e; best = [ox, oy]; }
+  }
   return best;
 }

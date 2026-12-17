@@ -17,7 +17,9 @@ const isPx = (v) => typeof v === "number" || (typeof v === "string" && /^-?[\d.]
 // ---------- value → class helpers ----------
 const fmt = (n) => String(Math.round(n * 100) / 100);
 /** whole px unless the value is really fractional (scaled Figma files): then tenths, so repeated parts don't drift */
-const q = (n) => (Math.abs(n - Math.round(n)) <= 0.15 || process.env.ROUND_INT === "1" ? Math.round(n) : Math.round(n * 10) / 10);
+// PRECISION=2 keeps hundredths (17.53px): tenths drift ~1px across a long text line on 0.91-scaled files.
+const PREC = process.env.PRECISION === "1" ? 1 : 2;
+const q = (n) => (process.env.ROUND_INT === "1" || Math.abs(n - Math.round(n)) <= (PREC === 2 ? 0.02 : 0.15) ? Math.round(n) : Math.round(n * 10 ** PREC) / 10 ** PREC);
 /** spacing (padding, gap, margin, inset): nearest even px, written on Tailwind's 4px scale (p-3.5 = 14px) */
 const sp = (v, snap) => {
   let n = num(v);
@@ -144,8 +146,10 @@ function classes(el, ctx, color, opts) {
   if (st.textAlign === "center") push("text-center"); else if (st.textAlign === "right") push("text-right"); else if (st.textAlign === "justify") push("text-justify");
   if (st.WebkitLineClamp) push(`line-clamp-${st.WebkitLineClamp}`);
   else if (st.textOverflow === "ellipsis") push("truncate");
-  else if (st.whiteSpace === "pre") push(/^\S(.*\S)?$/.test(el.text ?? "x") && !/\s{2}/.test(el.text ?? "") ? "whitespace-nowrap" : "whitespace-pre");
-  else if (st.whiteSpace === "pre-wrap" && /\n|\s{2}/.test(el.text ?? "")) push("whitespace-pre-wrap");
+  // rich text keeps its words in <span> children: judge the spaces on the whole run
+  const allText = el.text ?? ((el.kids || []).some((k) => k.text !== undefined) ? (el.kids || []).map((k) => k.text ?? "").join("") : undefined);
+  if (st.whiteSpace === "pre") push(/^\S(.*\S)?$/s.test(allText ?? "x") && !/\s{2}|\n/.test(allText ?? "") ? "whitespace-nowrap" : "whitespace-pre");
+  else if (st.whiteSpace === "pre-wrap" && /\n|\s{2}/.test(allText ?? "")) push("whitespace-pre-wrap");
   if (st.textTransform) push(st.textTransform === "uppercase" ? "uppercase" : st.textTransform === "lowercase" ? "lowercase" : "capitalize");
   if (st.textDecoration) push(st.textDecoration === "underline" ? "underline" : "line-through");
   if (st.textBox) push(`[text-box:${arb(st.textBox)}]`);
@@ -233,14 +237,23 @@ function findRepeats(el, color) {
     // inside a repeated row a text's measured min-width is per-row noise: the text sizes itself
     const savedCls = rows.map((r) => r.map((n) => n.cls));
     let ok = true;
-    for (const r of rows) for (const n of r) if (n.text !== undefined) n.cls = n.cls.filter((c) => !/^min-w-/.test(c));
+    // rich text (<span> runs) is printed from the first row: rows whose runs differ are not one template
+    rows[0].forEach((n, i) => { if (n.tag === "span" && rows.some((r) => r[i].text !== n.text)) ok = false; });
+    // (QA switch KEEP_MINW=1 keeps them, to prove a failure is only this list text sizing)
+    if (process.env.KEEP_MINW !== "1") for (const r of rows) for (const n of r) if (n.text !== undefined) n.cls = n.cls.filter((c) => !/^min-w-/.test(c));
     // drawings that change only their one colour per row (status dots): fill with currentColor, colour as a class
     const hexes = (svg) => [...new Set((svg.match(/#[0-9a-fA-F]{6}\b/g) || []).map((h) => h.toLowerCase()))];
     rows[0].forEach((n, i) => {
       if (!n.svg || rows.every((r) => r[i].svg === n.svg)) return;
       const strip = (svg) => svg.replace(/#[0-9a-fA-F]{6}\b/g, "#");
-      if (!rows.every((r) => strip(r[i].svg) === strip(n.svg) && hexes(r[i].svg).length === 1)) return;
-      for (const r of rows) { const c = color.suffix(hexes(r[i].svg)[0]); r[i]._svgCurrent = true; r[i].cls = [...r[i].cls, "text-" + c]; }
+      if (!rows.every((r) => strip(r[i].svg) === strip(n.svg))) { ok = false; return; } // a different drawing per row
+      // the one colour that changes per row becomes currentColor; colours every row shares stay as they are
+      const seq = (svg) => (svg.match(/#[0-9a-fA-F]{6}\b/g) || []).map((h) => h.toLowerCase());
+      const seqs = rows.map((r) => seq(r[i].svg));
+      const varyPos = seqs[0].map((_, p) => p).filter((p) => seqs.some((q) => q[p] !== seqs[0][p]));
+      const vary = rows.map((_, ri) => new Set(varyPos.map((p) => seqs[ri][p])));
+      if (vary.some((v) => v.size !== 1) || rows.some((_, ri) => seqs[ri].some((h, p) => !varyPos.includes(p) && h === [...vary[ri]][0]))) { ok = false; return; }
+      for (const [ri, r] of rows.entries()) { const h = [...vary[ri]][0]; r[i]._svgCurrent = h; r[i].cls = [...r[i].cls, "text-" + color.suffix(h)]; }
     });
     const styleKey = (n) => JSON.stringify(n.cls.filter((c) => !(n.text !== undefined && /^(w-|min-w-)/.test(c))));
     const varying = rows[0].map((_, i) => rows.some((r) => styleKey(r[i]) !== styleKey(rows[0][i])));
@@ -252,7 +265,9 @@ function findRepeats(el, color) {
       if (!varying[i]) return;
       // the text that decides this node's look: the node's own first text, else the first text of its table cell
       const cellOf = (r) => r.find((x, j) => j > 0 && (x.tag === "td" || x.tag === "th") && flat(x).includes(r[i])) || r[i];
-      const keyIdx = rows[0].indexOf(texts(node)[0] || texts(cellOf(rows[0]))[0]);
+      // a dot or mark with no text of its own goes by the row's first text
+      const hasWords = (x) => x.text !== undefined || (x.kids || []).some(hasWords);
+      const keyIdx = rows[0].indexOf(texts(node)[0] || texts(cellOf(rows[0]))[0] || (!hasWords(node) && (node.svg || node.icon) ? texts(rows[0][0])[0] : undefined));
       if (keyIdx < 0) { ok = false; return; }
       const common = rows[0][i].cls.filter((c) => rows.every((r) => r[i].cls.includes(c)));
       const map = {};
@@ -293,6 +308,13 @@ function findRepeats(el, color) {
       node._meterShared = shared;
       meters.push({ i, keyIdx, onMap, offMap, onSame: new Set(Object.values(onMap)).size === 1, offSame: new Set(Object.values(offMap)).size === 1 });
     });
+    // a per-row change of flex sizing means the rows play different parts (prefix / value / suffix of a field), not a list
+    const LAYOUT = /^(flex-1|flex-none|flex-auto|grow|shrink-0|basis-|self-|absolute|relative)/;
+    if (tones.some((t) => Object.values(t.map).some((v) => v.split(" ").some((c) => LAYOUT.test(c))))) ok = false;
+    // list items share one type size: rows that change font size or line height are different parts (value, delta, caption)
+    const TYPE = /^(text-(xs|sm|base|lg|[2-9]?xl|\[[\d.]+px\])|leading-)/;
+    const typeOf = (v) => v.split(" ").filter((c) => TYPE.test(c)).sort().join(" ");
+    if (tones.some((t) => new Set(Object.values(t.map).map(typeOf)).size > 1)) ok = false;
     const sels = new Set(tones.filter((t) => t.sel >= 0).map((t) => t.sel));
     if (sels.size > 1) for (const t of tones) t.sel = -1;
     if (ok && tones.length <= 6) { el.repeat = { body, rows, tones, iconVary, meters }; for (const k of body) k.repeated = true; }
@@ -310,6 +332,8 @@ function markSemantics(el, parent = null) {
     else if (/\b(tab|segment)\b/i.test(name) && parent && /tabs?\b|tab bar|tabs row|segmented/i.test(parent.name || "") ) { el.tag = "button"; el.roleTab = true; }
   }
   if (el.repeated && el.tag === "div" && parent && parent.tag !== "table") { el.tag = "li"; parent.tag = parent.tag === "div" ? "ul" : parent.tag; }
+  // <button> and <th> centre text by default; the Figma div was left-aligned (a sub-pixel glyph shift otherwise)
+  if ((el.tag === "button" || el.tag === "th") && el.cls && !el.cls.some((c) => /^text-(left|center|right|justify)$/.test(c))) el.cls = [...el.cls, "text-left"];
   for (const k of el.kids || []) markSemantics(k, el);
 }
 
@@ -371,7 +395,9 @@ export function toCleanTSX(tree, meta, opts) {
 
   // core component composition: only where the part is really the core part (same size class), never by override pile-up
   const asCoreBadge = (e) => opts.compose && e.tag !== "button" && texts(e).length === 1 && (e.kids || []).length <= 2 && e.cls.includes("rounded-full") && Math.abs(num(e.st.height || 0) - 24) <= 1 && /text-(xs|\[12px\])/.test(texts(e)[0].cls.join(" "));
-  const asCoreButton = (e) => opts.compose && e.tag === "button" && e.cls.includes("rounded-full") && [32, 36, 44].some((h) => Math.abs(num(e.st.height || 0) - h) <= 0.5);
+  // the core Button paints its variant's background with [background:…], which a bg-* class cannot override:
+  // a part with a look of its own (background, ring, shadow) stays a plain <button>
+  const asCoreButton = (e) => opts.compose && e.tag === "button" && !e.cls.some((c) => /^(bg-|ring-|shadow-|\[background)/.test(c)) && e.cls.includes("rounded-full") && [32, 36, 44].some((h) => Math.abs(num(e.st.height || 0) - h) <= 0.5);
 
   function print(e, depth, bind) {
     const pad = " ".repeat(depth);
@@ -385,7 +411,7 @@ export function toCleanTSX(tree, meta, opts) {
       const C = iconComp(e.icon);
       return `${pad}<${C}${clsAttr(e.cls)} />`;
     }
-    if (e.svg) return pad + jsxSvg((e._svgCurrent ? e.svg.replace(/#[0-9a-fA-F]{6}\b/g, "currentColor") : color.inValue(e.svg)).replace(/(fill|stroke|stopColor)="color-mix\(in srgb, (var\(--fu-[\w-]+\)) (\d+)%, transparent\)"/g, "$1=\"$2\" $1Opacity=\"0.$3\"")).replace(/^<svg/, `<svg aria-hidden="true"${clsAttr(e.cls)}`).replace(/\s(width|height)="[\d.]+"/g, "");
+    if (e.svg) return pad + jsxSvg((e._svgCurrent ? color.inValue(e.svg.replace(new RegExp(e._svgCurrent, "gi"), "currentColor")) : color.inValue(e.svg)).replace(/(fill|stroke|stopColor)="color-mix\(in srgb, (var\(--fu-[\w-]+\)) (\d+)%, transparent\)"/g, "$1=\"$2\" $1Opacity=\"0.$3\"")).replace(/^<svg/, `<svg aria-hidden="true"${clsAttr(e.cls)}`).replace(/\s(width|height)="[\d.]+"/g, "");
     if (asCoreBadge(e)) {
       ui.add("Badge");
       const t = texts(e)[0];
@@ -486,14 +512,19 @@ export function toCleanTSX(tree, meta, opts) {
       const tpl = print(tmpl, depth + (e.table ? 6 : 4), tb).replace(/^(\s*<\w+)/, `$1 key={i}`);
       for (const [node, c] of saved) node.cls = c;
       e.toneDefs = toneDefs;
-      const others = flowKids(e).filter((k) => !body.includes(k) && k !== e.tableHeader).map((k) => print(k, depth + 2, bind));
       const loop = `${pad}${e.table ? "    " : "  "}{d.${ak}.map((${v}, i) => (\n${tpl}\n${pad}${e.table ? "    " : "  "}))}`;
-      inner = e.table ? `${header}${pad}  <tbody className="contents">\n${loop}\n${pad}  </tbody>` : loop;
-      if (others.length) inner += "\n" + others.join("\n");
+      // the other children keep their place around the list, absolute decorations (a highlight band) included
+      const parts = []; let placed = false;
+      for (const k of e.kids || []) {
+        if (body.includes(k) || k === e.tableHeader) { if (!placed) { parts.push(e.table ? `${header}${pad}  <tbody className="contents">\n${loop}\n${pad}  </tbody>` : loop); placed = true; } continue; }
+        parts.push(print(k, depth + 2, bind));
+      }
+      inner = parts.join("\n");
       (opts._tones ||= []).push(...toneDefs);
     } else if (e.table) {
       const fk = flowKids(e);
-      inner = (e.tableHeader ? `${pad}  <thead className="contents">\n${print(e.tableHeader, depth + 4, bind)}\n${pad}  </thead>\n` : "") + `${pad}  <tbody className="contents">\n${fk.filter((r) => r !== e.tableHeader).map((r) => print(r, depth + 4, bind)).join("\n")}\n${pad}  </tbody>`;
+      const deco = (e.kids || []).filter((k) => !fk.includes(k)).map((k) => print(k, depth + 2, bind));
+      inner = (deco.length ? deco.join("\n") + "\n" : "") + (e.tableHeader ? `${pad}  <thead className="contents">\n${print(e.tableHeader, depth + 4, bind)}\n${pad}  </thead>\n` : "") + `${pad}  <tbody className="contents">\n${fk.filter((r) => r !== e.tableHeader).map((r) => print(r, depth + 4, bind)).join("\n")}\n${pad}  </tbody>`;
     } else inner = e.kids.map((k) => (k.tag === "span" ? `${pad}  <span${clsAttr(k.cls)}>${esc(k.text)}</span>` : print(k, depth + 2, bind))).join("\n");
     return `${open}>\n${inner}\n${pad}</${tag}>`;
   }

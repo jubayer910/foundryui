@@ -217,7 +217,7 @@ Each variant flips one setting from the final configuration and re-runs all 10 c
 
 ---
 
-## Rollout: Loopo dry run done, nothing shipped
+## Rollout: all 11 systems gated, nothing swapped yet
 
 1. **Generator flag: done.** Running `DATA_ROOT=<main>/packages/figma-library/export/data node regen.mjs loopo --clean` writes `out-clean/<sys>/<slug>.tsx` plus `tokens.css` next to the shipped code, never over it. `out-clean/` is a build output and is not committed.
 2. **Gate: done.** `clean/qa-clean.mjs` renders, `clean/gate.mjs` decides, and `clean/sheet.mjs` writes `compare.png` per component and contact sheets for the visual check. A component passes when, against Figma:
@@ -241,16 +241,56 @@ Each variant flips one setting from the final configuration and re-runs all 10 c
    - **The 116 remaining failures**, from the contact sheets (`docs/codegen-quality/loopo-gate/fails-sheet-*.png`, Figma left, clean right): every one I checked has the right content, colours and structure. They miss by a 1px vertical offset (line-height rounding in rows), or by lighter text anti-aliasing. In 41 of them the shipped code also scores below 99 against Figma; for example Amount scores 84.1 in production `qa.json`. In 25 of those 41, the clean code beats the shipped code.
    - Per-component numbers are in `docs/codegen-quality/loopo-gate/gate.json`.
 
-   **Next fix:** the 1px offsets. The two harnesses still differ (preflight, note ¹), so align them first, then fix the row line-height rounding and re-run the gate. Expect the pass rate to rise; until then, failures keep the shipped code.
-4. **Phases after Loopo:**
-   - one Montra-scaled system, to prove the tenths rule at scale
-   - then the rest, one system per batch: palette → `regen --clean` → gate → owner skims the contact sheet → swap the passing `.txt` files and rebuild `public/c` with `code-gate.mjs`
-5. **Token delivery.** Each system's `tokens.css` becomes part of that system's registry `tokens` item (`cssVars`), so pasted code resolves `bg-fu-*`.
-6. **Deploy** only after the owner says "Yes, deploy", and only from the main checkout (`~/Documents/FoundryUI`), never from a worktree. Part A, the 28 shadcn-structured core components, can ship on its own before any of B.
+   That Loopo run is superseded by the all-systems gate below.
+4. **All 11 systems gated (2026-12-17), nothing swapped.** All 4,211 components convert, and all of them pass `tsc --strict` together. Every component was rendered with the shipped and the clean code against its Figma PNG. Failures and every component whose code changed were re-run with the final converter.
+
+   | System | Pass | + list width only | = OK | Shipped fails too | Sub-pixel | Worse |
+   |---|---|---|---|---|---|---|
+   | vigil | 592 | 11 | 603/627 (96.2%) | 11 | 6 | 7 |
+   | abotix | 155 | 15 | 170/179 (95.0%) | 4 | 1 | 4 |
+   | spendix | 242 | 7 | 249/264 (94.3%) | 8 | 2 | 5 |
+   | montra | 311 | 7 | 318/350 (90.9%) | 22 | 5 | 5 |
+   | hue | 776 | 19 | 795/902 (88.1%) | 87 | 9 | 11 |
+   | mailpulse | 263 | 7 | 270/308 (87.7%) | 23 | 1 | 14 |
+   | veriq | 223 | 6 | 229/261 (87.7%) | 16 | 0 | 16 |
+   | vantage | 333 | 5 | 338/390 (86.7%) | 38 | 2 | 12 |
+   | loopo | 293 | 4 | 297/346 (85.8%) | 26 | 1 | 22 |
+   | auton | 212 | 21 | 233/285 (81.8%) | 40 | 0 | 12 |
+   | axon | 220 | 23 | 243/299 (81.3%) | 46 | 0 | 10 |
+   | **Total** | **3,620** | **125** | **3,745/4,211 (88.9%)** | **321** | **27** | **118** |
+
+   What the columns mean:
+   - **List width only.** List items size to their own text. Figma's text boxes are up to 1px wider per item, so a long tab bar drifts a few px. Re-running with Figma's widths kept (`KEEP_MINW=1`) makes these pass or match the shipped code, which proves the drift is their only difference. Keeping per-item widths would put Figma measurements into data, so it is left out on purpose.
+   - **Shipped fails too.** The shipped code fails just as badly against Figma (the Figma data is hard: missing glyphs, effects); the clean code is not worse.
+   - **Sub-pixel.** Only the strict metric fails, and only by sub-pixel shifts.
+   - **Worse.** Strictly behind the shipped code on a metric. All 118 were checked by eye on zoomed sheets (`all-gate/worse-sheet-*.png`: Figma | shipped | clean at the flagged spot). None has a wrong colour, wrong text or missing part: they are 1–2px shifts and anti-aliasing, and several sit closer to Figma than the shipped code.
+
+   Per-component verdicts: `docs/codegen-quality/all-gate/verdicts.json`. The table: `all-gate/summary.txt`.
+
+   **Real bugs the gate and the sheets found, all fixed:**
+   - `<button>` and `<th>` centred their text (needs `text-left`)
+   - a URL field's prefix, value and suffix became a list with an "active" item
+   - the core `<Button>` painted its gradient over 54 icon buttons' own fill; it is now composed only for parts without a look of their own
+   - a list dropped its absolute siblings (a highlight band) and moved earlier siblings after it
+   - a value, delta and caption in different type sizes became a list
+   - rich text in `<span>`s lost double spaces and code indentation (`whitespace-pre` now judged on the whole run)
+   - two-colour legend dots printed the first row's colour on every row
+   - rows whose `<span>` text differs became one template showing the first row's words
+
+   **QA harness fixes:**
+   - Chrome crash recovery, with resume from `partial.json`
+   - a 40px render margin
+   - a colour-based settle of the alignment (repeated rows fooled the edge match, so auton List scored 84 at a wrong offset)
+   - shots taken only after the web font has really loaded: `fonts.check()` is true for an undeclared family, and serif fallbacks cost ~30 points
+   - `ICONS=` for an icons build without the `Number` bug
+5. **Swap, per system, after the owner looks at it:** swap the passing `.txt` files (pass and list width) and rebuild `public/c` with `code-gate.mjs`. Every other component keeps the shipped code.
+6. **Token delivery.** Each system's `tokens.css` becomes part of that system's registry `tokens` item (`cssVars`), so pasted code resolves `bg-fu-*`.
+7. **Deploy** only after the owner says "Yes, deploy", and only from the main checkout (`~/Documents/FoundryUI`), never from a worktree. Part A, the 28 shadcn-structured core components, can ship on its own before any of B.
 
 ## Follow-ups found along the way
 
 - **Bug in the `ingotui-icons` npm package: fixed in source, not published.** An icon named `Number` shadowed the global `Number` inside the icon helper, so any `strokeWidth` other than 1.5 threw `Number3 is not a function`. `packages/icons/scripts/build.mjs` no longer uses the `Number` / `Object` globals (`aa54a044`); a `Number` icon at stroke 2 renders. The published package still has the bug until a new version goes out, which needs the owner's yes.
 - **Checkbox stroke:** the migrated Checkbox keeps stroke 2 to match the old component pixel for pixel. The house rule is 1.5px. Owner call.
 - Palette size: 93–127 tokens per system is a lot for people to read. A design pass could fold the scale names into about 30 semantic tokens per system, but that changes colours, so it needs Figma first.
-- The QA harnesses still differ, with and without preflight (see note ¹). The tile metric is in `qa-clean.mjs` only. Align them before the gate decides swaps at scale.
+- The QA harnesses still differ, with and without preflight (see note ¹). The tile metric is in `qa-clean.mjs` only. The gate decisions above all come from `qa-clean.mjs`.
+- Chrome auto-updates (159.0.8154.59 → .107 on 2026-12-16). Re-gate a system before its swap if Chrome changed since.

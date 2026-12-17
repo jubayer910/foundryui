@@ -8,6 +8,12 @@ export function codePath(slug: string): string | null {
   return token ? "/c/" + token + ".txt" : null;
 }
 
+/** Unguessable URL of a generated component's Tailwind (shadcn-style) version, when it passed the gate. */
+export function tailwindCodePath(slug: string): string | null {
+  const token = (paths as Record<string, string>)["tw:" + slug];
+  return token ? "/c/" + token + ".txt" : null;
+}
+
 /** Unguessable URL of a template's Figma clipboard payload (paste = editable layers). Hand it out only after the plan check. */
 export function figmaPath(slug: string): string | null {
   const token = (paths as Record<string, string>)["figma:" + slug];

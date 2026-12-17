@@ -1,0 +1,12 @@
+loopo      pass  293  +list-sizing   4 =  297/346 (85.8%) | shipped-fails-too  26  sub-pixel  1  worse  22  missing 0
+auton      pass  212  +list-sizing  21 =  233/285 (81.8%) | shipped-fails-too  40  sub-pixel  0  worse  12  missing 0
+mailpulse  pass  263  +list-sizing   7 =  270/308 (87.7%) | shipped-fails-too  23  sub-pixel  1  worse  14  missing 0
+axon       pass  220  +list-sizing  23 =  243/299 (81.3%) | shipped-fails-too  46  sub-pixel  0  worse  10  missing 0
+veriq      pass  223  +list-sizing   6 =  229/261 (87.7%) | shipped-fails-too  16  sub-pixel  0  worse  16  missing 0
+vantage    pass  333  +list-sizing   5 =  338/390 (86.7%) | shipped-fails-too  38  sub-pixel  2  worse  12  missing 0
+montra     pass  311  +list-sizing   7 =  318/350 (90.9%) | shipped-fails-too  22  sub-pixel  5  worse   5  missing 0
+spendix    pass  242  +list-sizing   7 =  249/264 (94.3%) | shipped-fails-too   8  sub-pixel  2  worse   5  missing 0
+abotix     pass  155  +list-sizing  15 =  170/179 (95.0%) | shipped-fails-too   4  sub-pixel  1  worse   4  missing 0
+vigil      pass  592  +list-sizing  11 =  603/627 (96.2%) | shipped-fails-too  11  sub-pixel  6  worse   7  missing 0
+hue        pass  776  +list-sizing  19 =  795/902 (88.1%) | shipped-fails-too  87  sub-pixel  9  worse  11  missing 0
+TOTAL      pass 3620  +list-sizing 125 = 3745/4211 (88.9%) | shipped-fails-too 321  sub-pixel 27  worse 118  missing 0
