@@ -237,6 +237,8 @@ function findRepeats(el, color) {
     // inside a repeated row a text's measured min-width is per-row noise: the text sizes itself
     const savedCls = rows.map((r) => r.map((n) => n.cls));
     let ok = true;
+    // rich text (<span> runs) is printed from the first row: rows whose runs differ are not one template
+    rows[0].forEach((n, i) => { if (n.tag === "span" && rows.some((r) => r[i].text !== n.text)) ok = false; });
     // (QA switch KEEP_MINW=1 keeps them, to prove a failure is only this list text sizing)
     if (process.env.KEEP_MINW !== "1") for (const r of rows) for (const n of r) if (n.text !== undefined) n.cls = n.cls.filter((c) => !/^min-w-/.test(c));
     // drawings that change only their one colour per row (status dots): fill with currentColor, colour as a class
@@ -264,7 +266,8 @@ function findRepeats(el, color) {
       // the text that decides this node's look: the node's own first text, else the first text of its table cell
       const cellOf = (r) => r.find((x, j) => j > 0 && (x.tag === "td" || x.tag === "th") && flat(x).includes(r[i])) || r[i];
       // a dot or mark with no text of its own goes by the row's first text
-      const keyIdx = rows[0].indexOf(texts(node)[0] || texts(cellOf(rows[0]))[0] || texts(rows[0][0])[0]);
+      const hasWords = (x) => x.text !== undefined || (x.kids || []).some(hasWords);
+      const keyIdx = rows[0].indexOf(texts(node)[0] || texts(cellOf(rows[0]))[0] || (!hasWords(node) && (node.svg || node.icon) ? texts(rows[0][0])[0] : undefined));
       if (keyIdx < 0) { ok = false; return; }
       const common = rows[0][i].cls.filter((c) => rows.every((r) => r[i].cls.includes(c)));
       const map = {};
