@@ -54,10 +54,11 @@ if (existsSync(SRC)) {
       // <slug>.txt = React code, <slug>.figma.html = Figma clipboard payload (captured from Figma desktop)
       // <slug>.steps.json = Figma build steps for the MCP tool get_figma_design (scripts/figma-steps-export.mjs)
       // <slug>.vue.txt = Vue port (scripts/vue/build-vue.mjs), key "vue:<slug>"
-      const figma = f.endsWith(".figma.html"), steps = f.endsWith(".steps.json"), vue = f.endsWith(".vue.txt");
-      if (!figma && !steps && !f.endsWith(".txt")) continue;
-      const slug = figma ? f.slice(0, -".figma.html".length) : steps ? f.slice(0, -".steps.json".length) : vue ? f.slice(0, -".vue.txt".length) : f.slice(0, -4);
-      const key = figma ? "figma:" + slug : steps ? "steps:" + slug : vue ? "vue:" + slug : slug;
+      // <slug>.tailwind.tsx = Tailwind (shadcn-style) version (packages/figma-library/export/clean/publish-tailwind.mjs), key "tw:<slug>"
+      const figma = f.endsWith(".figma.html"), steps = f.endsWith(".steps.json"), vue = f.endsWith(".vue.txt"), tw = f.endsWith(".tailwind.tsx");
+      if (!figma && !steps && !tw && !f.endsWith(".txt")) continue;
+      const slug = figma ? f.slice(0, -".figma.html".length) : steps ? f.slice(0, -".steps.json".length) : vue ? f.slice(0, -".vue.txt".length) : tw ? f.slice(0, -".tailwind.tsx".length) : f.slice(0, -4);
+      const key = figma ? "figma:" + slug : steps ? "steps:" + slug : vue ? "vue:" + slug : tw ? "tw:" + slug : slug;
       map[key] = tokenOf(key);
       copyNewer(join(dir, f), join(OUT, map[key] + extOf(key)));
     }
@@ -68,6 +69,9 @@ const keep = new Set(Object.entries(map).map(([k, t]) => t + extOf(k)));
 for (const f of readdirSync(OUT)) if (!keep.has(f)) rmSync(join(OUT, f));
 const json = JSON.stringify(map);
 for (const m of MAPS) if (existsSync(dirname(m))) writeFileSync(m, json);
+// Which slugs have a Tailwind version: slugs only, so pages can show the Tailwind / Plain switch.
+const twSlugs = Object.keys(map).filter((k) => k.startsWith("tw:")).map((k) => k.slice(3)).sort();
+writeFileSync(join(WEB, "lib/tailwind-code.generated.json"), JSON.stringify(twSlugs) + "\n");
 // Which slugs have a Copy to Figma payload: slugs only, no tokens, so library cards (client side) can show the button.
 const figmaSlugs = Object.keys(map).filter((k) => k.startsWith("figma:")).map((k) => k.slice(6)).sort();
 writeFileSync(join(WEB, "lib/figma-paste.generated.json"), JSON.stringify(figmaSlugs) + "\n");

@@ -2,16 +2,16 @@ import { z } from "zod";
 import { ACTIONS, checkAndRecord } from "@/lib/gate";
 import { getItem, resolveFiles } from "@/lib/catalog";
 import { getFigmaItem } from "@/lib/library";
-import { codePath, figmaPath } from "@/lib/code-paths";
+import { codePath, figmaPath, tailwindCodePath } from "@/lib/code-paths";
 import { vueCodePath, vueFiles } from "@/lib/vue";
 
-const Body = z.object({ slug: z.string().min(1), action: z.enum(ACTIONS), framework: z.enum(["react", "vue"]).optional() });
+const Body = z.object({ slug: z.string().min(1), action: z.enum(ACTIONS), framework: z.enum(["react", "vue"]).optional(), style: z.enum(["tailwind", "plain"]).optional() });
 
 /** Every copy / download goes through here: checks the 5-action gate, records usage, returns code when needed. */
 export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "bad_request" }, { status: 400 });
-  const { slug, action, framework } = parsed.data;
+  const { slug, action, framework, style } = parsed.data;
   const vue = framework === "vue" && action === "copy_code";
   const gate = await checkAndRecord(slug, action);
   if (!gate.ok) return Response.json({ error: gate.reason, remaining: gate.remaining }, { status: gate.reason === "not_found" ? 404 : 403 });
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     return Response.json({
       ok: true,
       remaining: gate.remaining,
-      codeUrl: action === "copy_code" ? (vue ? vueCodePath(slug) : codePath(slug)) ?? undefined : undefined,
+      codeUrl: action === "copy_code" ? (vue ? vueCodePath(slug) : (style === "tailwind" && tailwindCodePath(slug)) || codePath(slug)) ?? undefined : undefined,
       // templates with a captured Figma clipboard payload: pasting it in Figma gives editable layers
       figmaUrl: action === "copy_figma" ? figmaPath(slug) ?? undefined : undefined,
     });

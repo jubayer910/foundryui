@@ -4,11 +4,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { pushRecent } from "@/lib/local-library";
 import { Icon } from "@/registry/components/icons";
-import { useFramework } from "./framework-switch";
+import { useCodeStyle, useFramework } from "./framework-switch";
 
 /** Copy and view the generated React code of a Figma component that passed visual QA. */
-export function FigmaCodePanel({ slug, compact = false, hasVue = false }: { slug: string; score?: number; compact?: boolean; hasVue?: boolean }) {
+export function FigmaCodePanel({ slug, compact = false, hasVue = false, hasTailwind = false }: { slug: string; score?: number; compact?: boolean; hasVue?: boolean; hasTailwind?: boolean }) {
   const [fw] = useFramework(hasVue);
+  const [style] = useCodeStyle(hasTailwind);
   const router = useRouter();
   const [code, setCode] = useState<string | null>(null);
   const [locked, setLocked] = useState<null | "login_required" | "upgrade_required">(null);
@@ -22,7 +23,7 @@ export function FigmaCodePanel({ slug, compact = false, hasVue = false }: { slug
   useEffect(() => {
     if (!open || code !== null || locked) return;
     // Ask the server first: Pro-system code is only shown to paid plans.
-    fetch("/api/code?slug=" + encodeURIComponent(slug))
+    fetch("/api/code?slug=" + encodeURIComponent(slug) + (style === "tailwind" ? "&style=tailwind" : ""))
       .then((r) => r.json() as Promise<{ codeUrl?: string; locked?: boolean; reason?: "login_required" | "upgrade_required" }>)
       .then(async (d) => {
         if (d.locked) return setLocked(d.reason ?? "upgrade_required");
@@ -30,10 +31,10 @@ export function FigmaCodePanel({ slug, compact = false, hasVue = false }: { slug
         setCode(await (await fetch(d.codeUrl)).text());
       })
       .catch(() => setCode("// Couldn’t load the code."));
-  }, [open, code, locked, slug]);
+  }, [open, code, locked, slug, style]);
 
   async function copy() {
-    const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action: "copy_code", framework: fw }) });
+    const res = await fetch("/api/actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug, action: "copy_code", framework: fw, style: fw === "react" ? style : undefined }) });
     const data = (await res.json().catch(() => ({}))) as { error?: string; codeUrl?: string };
     if (data.error === "login_required") return router.push("/sign-up?next=/components/" + slug);
     if (data.error === "upgrade_required") return router.push("/pricing?from=" + slug);
@@ -47,7 +48,7 @@ export function FigmaCodePanel({ slug, compact = false, hasVue = false }: { slug
   return (
     <div className="flex flex-col gap-1.5">
       <button onClick={copy} className="btn-ink w-full !justify-start !px-3">
-        <Icon name="code" size={15} /> {note ?? (fw === "vue" ? "Copy Vue code" : "Copy React code")}
+        <Icon name="code" size={15} /> {note ?? (fw === "vue" ? "Copy Vue code" : style === "tailwind" ? "Copy React code (Tailwind)" : "Copy React code")}
       </button>
       {!compact && (
         <button onClick={() => setOpen((o) => !o)} className="flex h-8 w-full items-center gap-2 rounded-full bg-chip px-3 text-[13px] hover:bg-chip-2" aria-expanded={open}>

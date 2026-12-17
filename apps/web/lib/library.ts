@@ -3,6 +3,7 @@ import figmaItems from "./figma-items.json";
 import generatedCode from "./figma-code.json";
 import templateCode from "./template-code.json";
 import figmaPaste from "./figma-paste.generated.json";
+import tailwindCode from "./tailwind-code.generated.json";
 import dropsData from "./drops.json";
 import { isListed } from "./figma-library";
 
@@ -14,6 +15,9 @@ const NEW_UNTIL = new Map(
 );
 /** slugs that can be copied to Figma as editable layers (written by scripts/code-gate.mjs) */
 const figmaPasteSet = new Set<string>(figmaPaste as string[]);
+const tailwindSet = new Set<string>(tailwindCode as string[]);
+/** Does this generated component have a Tailwind (shadcn-style) version? (written by scripts/code-gate.mjs) */
+export const hasTailwind = (slug: string) => tailwindSet.has(slug);
 
 /** QA scores of every generated file that can be copied: components (publish.mjs) and dashboard templates (scripts/templates-export.mjs). */
 const figmaCode: Record<string, { score: number; strict: number }> = { ...generatedCode, ...templateCode };

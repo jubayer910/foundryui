@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { thinReason } from "@/lib/index-policy";
 import { getSystem } from "@/lib/catalog";
-import { entries, figmaQA, isFreeTemplate, type FigmaItem } from "@/lib/library";
+import { entries, figmaQA, hasTailwind, isFreeTemplate, type FigmaItem } from "@/lib/library";
 import { FigmaCodePanel } from "./figma-code-panel";
 import { FigmaCopy } from "./templates/figma-copy";
 import { figmaPath } from "@/lib/code-paths";
@@ -80,7 +80,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
             ))}
           </dl>
           <div className="flex flex-col gap-1.5">
-            {qa && <FigmaCodePanel slug={item.slug} score={qa.score} compact hasVue={free && hasVue(item.slug)} />}
+            {qa && <FigmaCodePanel slug={item.slug} score={qa.score} compact hasVue={free && hasVue(item.slug)} hasTailwind={hasTailwind(item.slug)} />}
             {figmaPath(item.slug) && <FigmaCopy slug={item.slug} label={item.name} variant="wide" next={"/components/" + item.slug} />}
             {v0Kind(item.slug) && <OpenInV0 slug={item.slug} href={v0OpenUrl(item.slug)} className="btn-line w-full" />}
             <SaveButton slug={item.slug} quiet={!!qa} />
@@ -102,6 +102,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
           interactive={!!specs?.interactive}
           surface={surfaceStyle(item.system)}
           hasVue={hasVue(item.slug)}
+          hasTailwind={hasTailwind(item.slug)}
         />
       </div>
       {free && <FreeItemOffer system={sys?.name ?? item.system} systemCount={entries.filter((e) => e.system === item.system).length} freeSystem={sys?.tier === "free"} systems={systems.length} total={STATS.components} />}
