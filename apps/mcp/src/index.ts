@@ -55,6 +55,26 @@ async function libCode(env: Env, l: Lib) {
   return siteText(env, "/c/" + token + ".txt");
 }
 
+/** Tailwind (shadcn-style) version of a library component, where it passed the pixel gate (key "tw:<slug>"). */
+const hasTw = (slug: string) => !!(codePaths as Record<string, string>)["tw:" + slug];
+async function libTwCode(env: Env, l: Lib) {
+  const token = (codePaths as Record<string, string>)["tw:" + l.slug];
+  return token ? siteText(env, "/c/" + token + ".txt") : null;
+}
+/** What the Tailwind files need once per project: cn() and each system's colour tokens as a CSS file (from /r/<sys>-tokens.json). */
+async function twSetup(env: Env, systems: string[]) {
+  const files: { path: string; content: string }[] = [{ path: "lib/utils.ts", content: getItem("utils")!.code["lib/utils.ts"] }];
+  for (const sys of [...new Set(systems)]) {
+    const raw = await siteText(env, "/r/" + sys + "-tokens.json");
+    if (!raw) continue;
+    const v = JSON.parse(raw).cssVars as { theme: Record<string, string>; light: Record<string, string> };
+    const block = (o: Record<string, string>) => Object.entries(o).map(([k, x]) => "  --" + k + ": " + x + ";").join("\n");
+    files.push({ path: "styles/ingot/" + sys + "-tokens.css", content: "/* " + sys + " colour tokens for the Tailwind version of Ingot components (" + site0 + "/r/" + sys + "-tokens.json). */\n[data-system=\"" + sys + "\"], :root {\n" + block(v.light) + "\n}\n@theme inline {\n" + block(v.theme) + "\n}\n" });
+  }
+  const css = [...new Set(systems)].map((sys) => '@import "./styles/ingot/' + sys + '-tokens.css";').join(" ");
+  return { files, install: "npm install clsx tailwind-merge", note: "Tailwind version: import the token file(s) in your global CSS right after @import \"tailwindcss\" (" + css + ", adjust the path to where you write them), and make sure the @/ alias points at the folder holding lib/utils.ts. Or run npx shadcn@latest add " + site0 + "/r/<system>-tokens.json in a shadcn project." };
+}
+
 /** A file from the site through the service binding, or straight over the network if the binding can't serve it. */
 async function siteText(env: Env, path: string) {
   const r = await env.SITE.fetch(env.SITE_URL + path).catch(() => null);
@@ -456,7 +476,7 @@ function buildServer(env: Env, user: User) {
       if (!it) {
         const l = getLib(slug);
         if (!l) return text("Unknown component: " + slug);
-        return json({ ...l, tier: libTier(l), figmaMatch: l.score + "%", url: site + "/components/" + slug, file: libTarget(l), frameworks: hasVue(slug) ? ["react", "vue"] : ["react"], note: "Self-contained file: React + Tailwind v4, Ingot icons inlined, no extra packages." });
+        return json({ ...l, tier: libTier(l), figmaMatch: l.score + "%", url: site + "/components/" + slug, file: libTarget(l), frameworks: hasVue(slug) ? ["react", "vue"] : ["react"], styles: hasTw(slug) ? ["plain", "tailwind"] : ["plain"], note: "Self-contained file: React + Tailwind v4, Ingot icons inlined, no extra packages." + (hasTw(slug) ? " A shadcn-style version (Tailwind classes, --fu-* tokens, cn()) is also available: get_component_code with style 'tailwind'." : "") });
       }
       const { code: _code, ...meta } = it;
       return json({ ...meta, url: site + "/components/" + slug, install: "npx ingotui add " + slug, files: it.files.map(target), frameworks: hasVue(slug) ? ["react", "vue"] : ["react"] });
@@ -465,8 +485,8 @@ function buildServer(env: Env, user: User) {
 
   server.registerTool(
     "get_component_code",
-    { description: "All source files a component needs (registry dependencies included), with the target path to write each file to. framework: 'vue' returns the Vue 3 version (<script setup>, TypeScript, Tailwind v4) where one exists.", inputSchema: { slug: z.string(), framework: z.enum(["react", "vue"]).default("react").describe("react (default) or vue") } },
-    guard("get_component_code", async ({ slug, framework }: { slug: string; framework?: "react" | "vue" }) => {
+    { description: "All source files a component needs (registry dependencies included), with the target path to write each file to. framework: 'vue' returns the Vue 3 version (<script setup>, TypeScript, Tailwind v4) where one exists. style (React library components): 'plain' (default) is one self-contained file with inline styles; 'tailwind' is the shadcn-style version (Tailwind classes, --fu-* tokens, cn()) where it passed the Figma check, returned with the token CSS and cn() it needs; components without one fall back to plain.", inputSchema: { slug: z.string(), framework: z.enum(["react", "vue"]).default("react").describe("react (default) or vue"), style: z.enum(["plain", "tailwind"]).default("plain").describe("plain (default) or tailwind (shadcn-style)") } },
+    guard("get_component_code", async ({ slug, framework, style }: { slug: string; framework?: "react" | "vue"; style?: "plain" | "tailwind" }) => {
       const it = getItem(slug);
       if (framework === "vue") {
         const l = !it ? getLib(slug) : undefined;
@@ -482,7 +502,15 @@ function buildServer(env: Env, user: User) {
         const l = getLib(slug);
         if (!l) return text("Unknown component: " + slug);
         if (libTier(l) === "pro" && !isPaid(user.plan)) return text(l.name + " is in a Pro system. Pro, Team or Lifetime unlocks it: " + site + "/pricing");
+        if (style === "tailwind" && hasTw(slug)) {
+          const tw = await libTwCode(env, l);
+          if (tw) {
+            const setup = await twSetup(env, [l.system]);
+            return json({ style: "tailwind", files: [{ path: libTarget(l), content: tw }, ...setup.files], install: setup.install, note: setup.note });
+          }
+        }
         const code = await libCode(env, l);
+        if (code && style === "tailwind") return json({ style: "plain", files: [{ path: libTarget(l), content: code }], note: "No Tailwind version of " + slug + " yet (it hasn't passed the Figma check in that form), so this is the plain, self-contained version." });
         return code ? json([{ path: libTarget(l), content: code }]) : text("Could not load " + slug + " right now. Try again.");
       }
       if (locked(it)) return text(it.name + " is a Pro component. Pro or Lifetime unlocks it: " + site + "/pricing");
@@ -524,8 +552,8 @@ function buildServer(env: Env, user: User) {
 
   server.registerTool(
     "add_components",
-    { description: "Everything needed to add several components: deduped files with target paths plus the npm install command. Write every file, then run the command. framework: 'vue' adds the Vue 3 versions; components without one are listed under noVue.", inputSchema: { slugs: z.array(z.string()).min(1), framework: z.enum(["react", "vue"]).default("react").describe("react (default) or vue") } },
-    guard("add_components", async ({ slugs, framework }: { slugs: string[]; framework?: "react" | "vue" }) => {
+    { description: "Everything needed to add several components: deduped files with target paths plus the npm install command. Write every file, then run the command. framework: 'vue' adds the Vue 3 versions; components without one are listed under noVue. style: 'tailwind' gives library components their shadcn-style version (plus token CSS and cn()) where one exists; the rest stay plain and are listed under plainOnly.", inputSchema: { slugs: z.array(z.string()).min(1), framework: z.enum(["react", "vue"]).default("react").describe("react (default) or vue"), style: z.enum(["plain", "tailwind"]).default("plain").describe("plain (default) or tailwind (shadcn-style)") } },
+    guard("add_components", async ({ slugs, framework, style }: { slugs: string[]; framework?: "react" | "vue"; style?: "plain" | "tailwind" }) => {
       const seen = new Set<string>();
       if (framework === "vue") {
         const missing = slugs.filter((s) => !getItem(s) && !getLib(s));
@@ -550,10 +578,17 @@ function buildServer(env: Env, user: User) {
       ];
       const files = slugs.filter((s) => getItem(s) && !blocked.includes(s)).flatMap((s) => resolveFiles(s, seen));
       const deps = [...new Set(files.flatMap((f) => getItem(f.slug)?.dependencies ?? []))];
-      const libFiles = (await Promise.all(libs.filter((l) => !blocked.includes(l.slug)).map(async (l) => ({ l, code: await libCode(env, l) }))))
-        .filter((x) => x.code)
-        .map((x) => ({ path: libTarget(x.l), content: x.code as string }));
-      return json({ files: [...files.map((f) => ({ path: target(f.path), content: f.content })), ...libFiles], install: deps.length ? "npm install " + deps.join(" ") : null, missing, blocked });
+      const tw = style === "tailwind";
+      const got = await Promise.all(libs.filter((l) => !blocked.includes(l.slug)).map(async (l) => {
+        const t = tw && hasTw(l.slug) ? await libTwCode(env, l) : null;
+        return { l, code: t ?? (await libCode(env, l)), tailwind: !!t };
+      }));
+      const libFiles = got.filter((x) => x.code).map((x) => ({ path: libTarget(x.l), content: x.code as string }));
+      const twSystems = got.filter((x) => x.code && x.tailwind).map((x) => x.l.system);
+      const setup = twSystems.length ? await twSetup(env, twSystems) : null;
+      const plainOnly = tw ? got.filter((x) => x.code && !x.tailwind).map((x) => x.l.slug) : [];
+      const install = [...deps, ...(setup ? ["clsx", "tailwind-merge"] : [])];
+      return json({ ...(tw ? { style: "tailwind" } : {}), files: [...files.map((f) => ({ path: target(f.path), content: f.content })), ...libFiles, ...(setup?.files ?? [])], install: install.length ? "npm install " + [...new Set(install)].join(" ") : null, missing, blocked, ...(tw ? { plainOnly } : {}), ...(setup ? { note: setup.note } : {}) });
     }),
   );
 
