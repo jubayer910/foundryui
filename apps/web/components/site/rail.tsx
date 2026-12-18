@@ -12,7 +12,7 @@ import { Logo } from "./logo";
 import { XFooterLink } from "./follow-x";
 import { DiscordFooterLink } from "./join-discord";
 import { ThemeToggle } from "./theme-toggle";
-import { RailFooterLinks } from "./rail-footer-links";
+import { SoundToggle } from "./sound-toggle";
 
 export const railSystems = systems.map((s) => ({ slug: s.slug, name: s.name, accent: s.accent, live: s.status === "live" || codeCount(s.slug) > 0 }));
 
@@ -67,11 +67,13 @@ export function Rail() {
         <SignupCard />
         <div className="flex items-center justify-between px-2">
           <span className="text-[12px] text-mute">Theme</span>
-          <ThemeToggle />
+          <span className="flex items-center gap-1.5">
+            <ThemeToggle />
+            <SoundToggle />
+          </span>
         </div>
         <p className="flex flex-wrap gap-x-3 border-t border-hair px-2 pt-3 text-[12px] text-mute">
-          {/* footer links only; Roadmap, License, Accessibility, Terms and Privacy live at the end of /about */}
-          <RailFooterLinks />
+          {/* owner, 2026-12-18: no About / Changelog / Support / Resources / Docs links in the rail; they stay in the home footer */}
           <XFooterLink />
           <DiscordFooterLink />
         </p>

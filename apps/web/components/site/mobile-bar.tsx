@@ -32,11 +32,6 @@ export function MobileBar({ systems, counts, hubs }: { systems: RailSystem[]; co
             <ThemeToggle />
           </div>
           <p className="mt-4 flex flex-wrap gap-x-5 border-t border-hair px-2 pt-2 text-[13px] text-mute">
-            <Link href="/about" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">About</Link>
-            <Link href="/changelog" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Changelog</Link>
-            <Link href="/support" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Support</Link>
-            <Link href="/blog" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Resources</Link>
-            <Link href="/docs" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center hover:text-ink">Docs and CLI</Link>
             <XFooterLink onClick={() => setOpen(false)} />
             <DiscordFooterLink onClick={() => setOpen(false)} label />
           </p>

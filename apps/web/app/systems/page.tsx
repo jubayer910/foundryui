@@ -1,5 +1,6 @@
 import { ed, edv, sec } from "@/lib/content/edit";
 import type { Metadata } from "next";
+import { TPL_SHOT, TPL_WELL } from "@/lib/template-well";
 import Link from "next/link";
 import { items, systems } from "@/lib/catalog";
 import { figmaCount, FIGMA_TOTAL } from "@/lib/figma-library";
@@ -7,7 +8,7 @@ import { codeCount } from "@/lib/library";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, fmt, pageMeta } from "@/lib/seo";
 import { PageHead } from "@/components/site/page-head";
 import { Icon } from "@/registry/components/icons";
-import { CARD, PRODUCT_TYPES, cardSrc, fitFor, lc, shotAlt, shotSrc } from "./fit";
+import { PRODUCT_TYPES, fitFor, midSrc, lc, shotAlt, shotSrc } from "./fit";
 import { NewMark } from "@/components/site/new-mark";
 import { NEW_SYSTEMS } from "@/lib/new-systems";
 import { SystemLogo } from "@/components/site/system-logo";
@@ -64,25 +65,16 @@ export default function SystemsPage() {
           const f = fitFor(s.slug);
           return (
             <li key={s.slug} className="min-w-0">
-              <Link href={"/systems/" + s.slug} className="card group block h-full overflow-hidden transition-colors hover:bg-tile">
-                <div className="relative aspect-[16/10] overflow-hidden border-b border-hair bg-tile">
+              <Link href={"/systems/" + s.slug} className="group block h-full">
+                <div className={TPL_WELL}>
                   {f ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={cardSrc(s.slug)}
-                      width={CARD.w}
-                      height={CARD.h}
-                      alt={shotAlt(s.name, f)}
-                      loading={i < 3 ? "eager" : "lazy"}
-                      fetchPriority={i === 0 ? "high" : undefined}
-                      decoding="async"
-                      className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
+                    <img src={midSrc(s.slug)} width={1200} height={Math.round((1200 * f.h) / f.w)} alt={shotAlt(s.name, f)} loading={i < 3 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" className={"block h-auto w-full " + TPL_SHOT} />
                   ) : (
-                    <span className="absolute inset-0 grid place-items-center" style={{ background: s.accent + "14" }} aria-hidden="true"><SystemLogo slug={s.slug} size={56} /></span>
+                    <span className={"grid aspect-[16/10] place-items-center " + TPL_SHOT} style={{ background: s.accent + "14" }} aria-hidden="true"><SystemLogo slug={s.slug} size={56} /></span>
                   )}
                 </div>
-                <div className="p-4">
+                <div className="px-0.5 pt-3">
                   <div className="flex items-center gap-2">
                     <SystemLogo slug={s.slug} size={16} />
                     <h3 className="text-[14px] font-medium" {...edv("systems", s.name)}>{s.name}</h3>

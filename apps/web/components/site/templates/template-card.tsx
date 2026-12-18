@@ -6,10 +6,11 @@ import { TemplateCopy } from "./template-copy";
 import { FigmaCopy } from "./figma-copy";
 import { figmaPath } from "@/lib/code-paths";
 import { SystemLogo } from "@/components/site/system-logo";
+import { TPL_SHOT, TPL_WELL } from "@/lib/template-well";
 
 
-/** Fixed preview box: every screen is scaled to the card width and cropped at the bottom, so all cards line up. */
-const PREVIEW = "relative aspect-[16/11] overflow-hidden bg-tile";
+/** Same look as every full-template card (lib/template-well.ts): #F0F0F0 well, 20px around the whole screen, nothing cut, no stroke. */
+const PREVIEW = "relative aspect-[16/10] overflow-hidden";
 
 /** A template: the whole card links to its detail page (stretched link), and coded templates can be copied right here. Coded screens render live; the others show the Figma export. */
 export function TemplateCard({ t, eager = false }: { t: Template; eager?: boolean }) {
@@ -18,11 +19,13 @@ export function TemplateCard({ t, eager = false }: { t: Template; eager?: boolea
     ? `${t.systemName} ${t.title} dashboard template, rendered live from its React code`
     : `${t.systemName} ${t.title} dashboard template, preview from the Figma screen`;
   return (
-    <div className="card group relative flex h-full flex-col p-2 transition-[background-color,box-shadow] duration-200 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ink/30 hover:bg-tile hover:shadow-[inset_0_0_0_1px_var(--color-hair-2)]">
-      <div role="img" aria-label={label} className={PREVIEW + " rounded-[6px] shadow-[inset_0_0_0_1px_var(--color-hair)]"}>
-        <ScreenPreview screen={t.screen} eager={eager} />
+    <div className="group relative flex h-full flex-col rounded-[8px] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ink/30">
+      <div className={TPL_WELL}>
+        <div role="img" aria-label={label} className={"relative " + TPL_SHOT}>
+          <ScreenPreview screen={t.screen} eager={eager} />
+        </div>
       </div>
-      <div className="flex flex-1 flex-col px-2 pb-2 pt-3.5">
+      <div className="flex flex-1 flex-col px-0.5 pt-3">
         <div className="flex items-start gap-3">
           <div className="min-w-0">
             <h2 className="truncate text-[15px] font-medium leading-tight tracking-[-0.01em]">
@@ -41,7 +44,7 @@ export function TemplateCard({ t, eager = false }: { t: Template; eager?: boolea
             {coded && <li className="rounded-[4px] bg-chip px-1.5 py-px text-[11px] text-ink">Figma</li>}
           </ul>
         </div>
-        <p className="mt-auto flex items-center justify-end gap-1.5 pt-3 text-[12px] text-mute">
+        <p className="mt-auto flex items-center justify-end gap-1.5 pt-2 text-[12px] text-mute">
           {coded ? (
             <span className="ml-auto flex items-center gap-1.5">
               {figmaPath(t.slug) && <FigmaCopy slug={t.slug} label={t.systemName + " " + t.title} />}
@@ -61,8 +64,9 @@ export function TemplateCard({ t, eager = false }: { t: Template; eager?: boolea
 /** Last tile: not a link, says plainly that more are coming. */
 export function MoreSoonCard() {
   return (
-    <div className="card flex h-full flex-col p-2">
-      <div className={PREVIEW + " flex flex-col items-center justify-center gap-3 rounded-[6px] px-6 text-center shadow-[inset_0_0_0_1px_var(--color-hair)]"}>
+    <div className="flex h-full flex-col">
+      <div className={TPL_WELL}>
+      <div className={PREVIEW + " flex flex-col items-center justify-center gap-3 px-6 text-center " + TPL_SHOT}>
           <span className="grid size-10 place-items-center rounded-[10px] bg-white text-ink shadow-[inset_0_0_0_1px_var(--color-hair-2)]">
             <CIcon name="template" size={20} />
           </span>
@@ -71,7 +75,8 @@ export function MoreSoonCard() {
             We are adding more full screens from the twelve systems. New ones show up here and in the changelog.
           </p>
       </div>
-      <div className="px-2 pb-2 pt-3.5">
+      </div>
+      <div className="px-0.5 pt-3">
         <Link href="/changelog" className="inline-flex items-center gap-1 text-[13px] font-medium underline-offset-2 hover:underline">
           See the changelog <CIcon name="arrow" size={14} />
         </Link>
