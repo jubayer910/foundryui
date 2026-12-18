@@ -95,6 +95,15 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noise: AudioBuffer | null = null;
 
+/**
+ * The shared audio engine (one AudioContext for click and hover sounds). `create: false` returns null until a
+ * press has built it: hover is not a user gesture, so hover sounds never create or resume the context themselves.
+ */
+export function audioEngine(create = true) {
+  if (!create && !ctx) return null;
+  return engine();
+}
+
 function engine() {
   if (typeof window === "undefined") return null;
   if (!ctx) {

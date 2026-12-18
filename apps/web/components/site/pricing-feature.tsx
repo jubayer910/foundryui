@@ -49,7 +49,7 @@ export function FeatureLi({ pt, tone, dark = false }: { pt: Point; tone: "free" 
   return (
     <li className={"fli relative flex items-center gap-3 text-[13px] leading-[1.4] " + (dark ? "text-[#fff]/85" : "")}>
       <span className={"ficon relative flex size-7 shrink-0 items-center justify-center rounded-[8px] " + tile} data-icon={n} data-dark={dark || undefined} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width={15} height={15} dangerouslySetInnerHTML={{ __html: DRAWABLE[n] }} />
+        <svg viewBox="0 0 24 24" width={15} height={15} data-icon={n} dangerouslySetInnerHTML={{ __html: DRAWABLE[n] }} />
       </span>
       <span className="min-w-0">
         <span {...edv("pricing", pt.t)}>{pt.t}</span>

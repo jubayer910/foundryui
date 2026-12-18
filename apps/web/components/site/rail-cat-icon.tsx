@@ -179,7 +179,7 @@ export function RailCatIcon({ k, size = 15 }: { k: string; size?: number }) {
   const parts = ICONS[k];
   if (!parts) return null;
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} className="rc shrink-0 overflow-visible" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width={size} height={size} className="rc shrink-0 overflow-visible" aria-hidden="true" data-icon={"cat-" + k}>
       {parts.map((p, i) =>
         p.fill ? (
           <path key={i} className={p.c} d={p.d} fill="currentColor" />

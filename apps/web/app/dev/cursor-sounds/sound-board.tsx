@@ -2,6 +2,9 @@
 import { useState, useSyncExternalStore } from "react";
 import { SOUNDS, playClickSound, readSoundPref, writeSoundPref, type SoundName } from "@/components/site/cursor/click-sounds";
 import { CLICK_SOUND } from "@/components/site/cursor/custom-cursor";
+import { HOVER_VOICES, previewHover, type HoverKind } from "@/components/site/cursor/hover-sounds";
+
+const KINDS = Object.keys(HOVER_VOICES) as HoverKind[];
 
 const NAMES = Object.keys(SOUNDS) as SoundName[];
 
@@ -49,6 +52,34 @@ export function SoundBoard() {
               >
                 Play
               </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="hover-h">
+        <h2 id="hover-h" className="eyebrow">Hover sounds</h2>
+        <p className="mt-1 max-w-prose text-ink-2">
+          Each icon plays the real sound of the thing it shows (card swipe, table knock, heartbeat, bell, page turn…). On the site each is
+          panned by the element&rsquo;s x position and sent through a short airy room. Play hears it left, centre and right.
+        </p>
+        <ul className="mt-4 divide-y divide-hair rounded-card border border-hair-2">
+          {KINDS.map((k, i) => (
+            <li key={k} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+              <span className="w-5 font-mono text-[12px] text-faint">{i + 1}</span>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">
+                  {HOVER_VOICES[k].label} <code className="ml-1 font-mono text-[12px] text-mute">{k}</code>
+                </p>
+                <p className="text-mute">{HOVER_VOICES[k].description}</p>
+              </div>
+              <div className="flex gap-1" data-hover-sound="none">
+                {([["L", 0.05], ["C", 0.5], ["R", 0.95]] as const).map(([n, x]) => (
+                  <button key={n} type="button" data-no-click-sound aria-label={`Play ${HOVER_VOICES[k].label} ${n === "L" ? "left" : n === "R" ? "right" : "centre"}`} onClick={() => previewHover(k, x, 0.5)} className="h-9 w-9 rounded-btn bg-chip text-[13px] hover:bg-chip-2">
+                    {n}
+                  </button>
+                ))}
+              </div>
             </li>
           ))}
         </ul>

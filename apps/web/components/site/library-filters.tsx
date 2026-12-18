@@ -17,7 +17,7 @@ export type Kind = "all" | "code" | "figma";
 export type Order = "featured" | "code" | "az";
 
 export function I({ n, size = 16, className = "" }: { n: keyof typeof ICONS; size?: number; className?: string }) {
-  return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={"shrink-0 " + className} dangerouslySetInnerHTML={{ __html: ICONS[n] }} />;
+  return <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" data-icon={n} className={"shrink-0 " + className} dangerouslySetInnerHTML={{ __html: ICONS[n] }} />;
 }
 export const CAT_ICON: Record<string, keyof typeof ICONS> = {
   Templates: "layout-01", Navigation: "navigation-03", Headers: "heading", "KPI and stats": "dashboard-speed-02", Charts: "chart-line-data-01",
