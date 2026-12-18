@@ -95,7 +95,7 @@ export const SYNONYMS: string[][] = [
   ["security", "safe", "secure", "2fa", "two factor", "mfa", "hash", "hashed"],
   // Support and problems
   ["support", "help", "contact", "customer service", "helpdesk", "help desk", "shahajjo"],
-  ["human", "person", "real person", "agent person", "talk to someone", "someone", "staff", "team member", "manush", "live chat", "operator"],
+  ["human", "person", "real person", "agent person", "talk to someone", "someone", "staff", "team member", "manush", "live chat", "operator", "complain", "complaint", "complaints", "not happy", "unhappy", "disappointed", "obhijog"],
   ["broken", "not working", "doesnt work", "does not work", "doesn't work", "error", "bug", "issue", "problem", "fail", "fails", "crash", "kaj korche na", "kaj kore na", "somossa"],
   ["404", "not found", "e404", "package not found", "does not exist"],
   ["401", "unauthorized", "invalid key", "missing key", "not authenticated", "-32001"],

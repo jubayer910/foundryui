@@ -123,6 +123,9 @@ await flow("unknown -> clarify -> human", [
   ["zzzz qqqq", (r, s) => r.intent === "unknown" && s.pending?.kind === "confirm"],
   ["yes", (r) => r.intent === "human" && !!r.handoff],
 ]);
+await flow("a complaint goes to a person, not the privacy article", [
+  ["I have complain", (r) => r.intent === "human" && !!r.handoff && r.article?.slug !== "data-export"],
+]);
 await flow("system -> its components", [
   ["tell me about montra", (r) => r.intent === "show_system" && r.cards?.[0]?.type === "system"],
   ["Show Montra components", (r) => !!comps(r) && comps(r)!.items.every((i) => i.system === "montra")],
