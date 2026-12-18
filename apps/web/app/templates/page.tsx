@@ -5,9 +5,12 @@ import { MoreSoonCard, TemplateCard } from "@/components/site/templates/template
 import { TEMPLATES, isCoded } from "@/components/site/templates/data";
 import { JsonLd, abs, breadcrumbLd, pageMeta, SITE_NAME } from "@/lib/seo";
 
+// counts come from the data so they never go stale (owner OK 2026-12-18: was "10 screens" / "nine systems")
+const SYSTEM_COUNT = new Set(TEMPLATES.map((t) => t.system)).size;
+
 export const metadata: Metadata = pageMeta({
   title: "Free dashboard templates in React and Figma",
-  description: "Free dashboard templates: 10 complete screens (analytics, campaigns, agents, customers, security) as React code checked against Figma and as editable Figma layers.",
+  description: `Free dashboard templates: ${TEMPLATES.length} complete screens from ${SYSTEM_COUNT} design systems, as React code checked against Figma and as editable Figma layers.`,
   path: "/templates", image: "/templates/opengraph-image",
 });
 
@@ -45,7 +48,7 @@ export default function Templates() {
       />
       <PageHero width={1100} edit="templates" art="templates" title="Free templates" sub="Full dashboard screens to start from, free with an account." />
       <p className="mt-3 max-w-2xl text-[13px] leading-snug text-mute" {...sec("templates.intro", "Intro")}>
-        Complete dashboard screens built from the nine Ingot UI systems, each made from that system&rsquo;s own components, charts and tokens.{" "}
+        Complete dashboard screens built from {SYSTEM_COUNT} Ingot UI systems, each made from that system&rsquo;s own components, charts and tokens.{" "}
         {coded === TEMPLATES.length
           ? "Every one is free: copy it as React code checked against its Figma screen, or paste it into Figma as editable layers."
           : `${WORDS[coded] ?? coded} already ship as React code checked against Figma; the rest are Figma screens, with their code in progress.`}{" "}
