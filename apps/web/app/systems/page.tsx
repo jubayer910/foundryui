@@ -15,7 +15,7 @@ import { SystemLogo } from "@/components/site/system-logo";
 
 export const metadata: Metadata = pageMeta({
   title: "Dashboard templates for React and Figma: 12 systems",
-  description: "Twelve complete dashboard design systems: analytics, email, AI agent, workflow, security, marketing and SaaS admin. Real screens in Figma, React + Tailwind code checked against Figma.",
+  description: "Twelve complete dashboard design systems: analytics, email, AI agent, workflow, security, marketing and SaaS admin. Figma screens with React + Tailwind code.",
   path: "/systems", image: "/systems/opengraph-image",
 });
 
