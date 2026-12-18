@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { thinReason } from "@/lib/index-policy";
 import { getSystem } from "@/lib/catalog";
-import { entries, figmaQA, hasTailwind, isFreeTemplate, type FigmaItem } from "@/lib/library";
+import { catArticle, catWord, entries, figmaQA, hasTailwind, isFreeTemplate, type FigmaItem } from "@/lib/library";
 import { FigmaCodePanel } from "./figma-code-panel";
 import { FigmaCopy } from "./templates/figma-copy";
 import { figmaPath } from "@/lib/code-paths";
@@ -67,7 +67,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
             </nav>
             <h1 className="mt-2 text-[20px] font-medium tracking-[-0.02em]">{item.name}</h1>
             <p className="mt-1 text-[13px] leading-snug text-mute">
-              A {item.category.toLowerCase()} component from the {sys?.name} design system, taken from a real product screen and kept in its Figma library.
+              {catArticle(item.category) === "an" ? "An" : "A"} {catWord(item.category)} component from the {sys?.name} design system, taken from a real product screen and kept in its Figma library.
             </p>
             <QaBadge slug={item.slug} className="mt-3" />
           </div>
@@ -97,7 +97,7 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
           w={item.w}
           h={item.h}
           thumb={item.thumb}
-          alt={qa ? item.name + ", rendered from its React code" : item.name + ", " + item.category.toLowerCase() + " component from the " + (sys?.name ?? item.system) + " design system"}
+          alt={qa ? item.name + ", rendered from its React code" : item.name + ", " + catWord(item.category) + " component from the " + (sys?.name ?? item.system) + " design system"}
           hasCode={!!qa}
           interactive={!!specs?.interactive}
           surface={surfaceStyle(item.system)}
@@ -112,14 +112,14 @@ export function FigmaItemPage({ item }: { item: FigmaItem }) {
       </MoreDetails>
       {related.length > 0 && (
         <section className="mt-14">
-          <h2 className="text-[13px] font-medium">More {item.category.toLowerCase()} in {sys?.name}</h2>
+          <h2 className="text-[13px] font-medium">More {catWord(item.category)} in {sys?.name}</h2>
           <div className="mt-3 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
             {related.map((r) => (
               <ItemCard key={r.slug} item={r} />
             ))}
           </div>
           {moreLinks.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={"More " + item.category.toLowerCase()}>
+            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={"More " + catWord(item.category)}>
               {moreLinks.map((r) => <li key={r.slug}><Link href={"/components/" + r.slug} className="pill">{r.name}</Link></li>)}
             </ul>
           )}

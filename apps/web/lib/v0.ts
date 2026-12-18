@@ -1,5 +1,5 @@
 import { SITE_URL, getItem, getSystem, items, resolveFiles } from "./catalog";
-import { figmaQA, getFigmaItem, isFreeTemplate } from "./library";
+import { catArticle, catWord, figmaQA, getFigmaItem, isFreeTemplate } from "./library";
 import demos from "./v0-demos.generated.json";
 
 /**
@@ -83,7 +83,7 @@ export function generatedItem(slug: string, code: string) {
     "",
   ].join("\n");
   return {
-    ...base(slug, f.name, f.name + ", a " + f.category.toLowerCase() + " component from the " + (sys?.name ?? f.system) + " dashboard design system (React + Tailwind v4, checked against Figma)."),
+    ...base(slug, f.name, f.name + ", " + catArticle(f.category) + " " + catWord(f.category) + " component from the " + (sys?.name ?? f.system) + " dashboard design system (React + Tailwind v4, checked against Figma)."),
     dependencies: [],
     files: [
       { path: file, type: "registry:component", target: file, content: code },

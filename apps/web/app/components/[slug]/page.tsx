@@ -10,7 +10,7 @@ import { ItemCard } from "@/components/site/item-card";
 import { FigmaItemPage } from "@/components/site/figma-item-page";
 import { A11yNotes } from "@/components/site/a11y-notes";
 import { MoreDetails } from "@/components/site/more-details";
-import { entries, figmaQA, getFigmaItem } from "@/lib/library";
+import { catArticle, catWord, entries, figmaQA, getFigmaItem } from "@/lib/library";
 import { getSystem } from "@/lib/catalog";
 import { postsFor } from "@/lib/blog";
 import { categoryHref } from "@/lib/hubs";
@@ -121,7 +121,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
     const sys = getSystem(f.system);
     return (
       <>
-        <JsonLd data={componentLd({ slug, name: f.name, description: `${f.name}, a ${f.category.toLowerCase()} component from the ${sys?.name ?? f.system} dashboard design system.`, system: f.system, category: f.category, coded: !!figmaQA(slug), free: sys?.tier === "free", image: f.thumb })} />
+        <JsonLd data={componentLd({ slug, name: f.name, description: `${f.name}, ${catArticle(f.category)} ${catWord(f.category)} component from the ${sys?.name ?? f.system} dashboard design system.`, system: f.system, category: f.category, coded: !!figmaQA(slug), free: sys?.tier === "free", image: f.thumb })} />
         <FigmaItemPage item={f} />
         <Guides slug={slug} system={f.system} />
       </>
@@ -176,7 +176,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="text-[13px] font-medium">
-            More {entry.category.toLowerCase()}
+            More {catWord(entry.category)}
           </h2>
           <div className="mt-3 grid grid-cols-1 gap-x-3 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
             {related.map((r) => (

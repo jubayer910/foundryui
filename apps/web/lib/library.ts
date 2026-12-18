@@ -45,8 +45,12 @@ export type Entry = {
 
 export type FigmaItem = { id: string; system: string; category: string; name: string; slug: string; w: number; h: number; keywords: string; source: string; thumb: string };
 
+/** A category inside a sentence: lowercase, except "AI elements" keeps its capitals (and takes "an"). */
+export const catWord = (c: string) => (c.startsWith("AI ") ? c : c.toLowerCase());
+export const catArticle = (c: string) => (c.startsWith("AI ") ? "an" : "a");
+
 /** Shared category list, in browse order. */
-export const CATEGORIES = ["Templates", "Navigation", "Headers", "KPI and stats", "Charts", "Tables and lists", "Cards and panels", "Forms", "Editors", "Modals", "Drawers", "Menus", "Popovers", "Feedback", "Atoms", "Foundations"];
+export const CATEGORIES = ["Templates", "Navigation", "Headers", "KPI and stats", "Charts", "Tables and lists", "Cards and panels", "Forms", "Editors", "AI elements", "Modals", "Drawers", "Menus", "Popovers", "Feedback", "Atoms", "Foundations"];
 
 const CODE_CATEGORY: Record<string, string> = {
   tokens: "Foundations", cx: "Foundations", icons: "Foundations", "chart-kit": "Foundations",

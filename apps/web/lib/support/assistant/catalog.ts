@@ -54,6 +54,7 @@ const CATEGORY_WORDS: [string, string[]][] = [
   ["Cards and panels", ["card", "panel", "tile"]],
   ["Forms", ["form", "field", "input", "select", "checkbox", "switch", "toggle", "slider", "loginform"]],
   ["Editors", ["editor"]],
+  ["AI elements", ["chat", "prompt", "reasoning", "citation", "chain-of-thought", "agent-ui", "ai-elements"]],
   ["Modals", ["modal", "dialog"]],
   ["Drawers", ["drawer", "sheet"]],
   ["Menus", ["menu", "dropdown"]],
