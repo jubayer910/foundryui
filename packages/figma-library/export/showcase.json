@@ -156,5 +156,59 @@
   "slug": "showcase-nuvio-campaigns",
   "source": "4:14287",
   "file": "0XIYclB8nmdj8T4KQ1wBsi"
+ },
+ {
+  "id": "6:6987",
+  "system": "vigil",
+  "category": "Showcase",
+  "name": "Alerts",
+  "slug": "showcase-vigil-alerts",
+  "source": "6:6987",
+  "file": "jm56fPJk9DNaHNAmnH2cYK"
+ },
+ {
+  "id": "6:9973",
+  "system": "vigil",
+  "category": "Showcase",
+  "name": "Live cameras",
+  "slug": "showcase-vigil-live-cameras",
+  "source": "6:9973",
+  "file": "jm56fPJk9DNaHNAmnH2cYK"
+ },
+ {
+  "id": "6:26809",
+  "system": "vigil",
+  "category": "Showcase",
+  "name": "Analytics",
+  "slug": "showcase-vigil-analytics",
+  "source": "6:26809",
+  "file": "jm56fPJk9DNaHNAmnH2cYK"
+ },
+ {
+  "id": "23:45729",
+  "system": "hue",
+  "category": "Showcase",
+  "name": "Agents",
+  "slug": "showcase-hue-agents",
+  "source": "23:45729",
+  "file": "x60Vg4DNtR0hdmA1tqEFrH"
+ },
+ {
+  "id": "23:17513",
+  "system": "hue",
+  "category": "Showcase",
+  "name": "Simulations",
+  "slug": "showcase-hue-simulations",
+  "source": "23:17513",
+  "file": "x60Vg4DNtR0hdmA1tqEFrH"
+ },
+ {
+  "id": "23:42846",
+  "system": "hue",
+  "category": "Showcase",
+  "name": "Model comparison",
+  "slug": "showcase-hue-model-comparison",
+  "source": "23:42846",
+  "file": "x60Vg4DNtR0hdmA1tqEFrH"
  }
 ]

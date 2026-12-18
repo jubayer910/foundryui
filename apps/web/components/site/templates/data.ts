@@ -74,6 +74,12 @@ export const TEMPLATES: Template[] = [
   code("abotix-overview", "AI security overview", "Protected agents, critical findings, blocked actions and posture score, with vulnerability trends and attack surface."),
   code("vigil-overview", "Video security overview", "Open alerts, cameras online, sites armed and response time, with live camera feeds, an alert queue and site status."),
   code("hue-overview", "AI agent evaluation overview", "Eval runs, pass rate, average score and model spend, with an agent fleet, run volume, live simulations, alerts and recent activity."),
+  code("vigil-alerts", "Alert review", "An alert queue with camera stills, the selected clip with AI detection, a clip timeline, AI confidence and one-tap escalate or dispatch."),
+  code("vigil-live-cameras", "Live camera wall", "A 3 x 3 grid of live feeds with AI flags, camera health, offline cameras, bandwidth by hour and NVR storage."),
+  code("vigil-analytics", "Security analytics", "Alerts, AI auto-resolve rate, false positives and response time, with alerts by day, alert types, an hour-by-day heatmap and sites."),
+  code("hue-agents", "AI agent fleet", "Each agent's score, trend and uptime, a version timeline against the gate, deploy gates and every version with its traffic split."),
+  code("hue-simulations", "Agent simulations", "Running simulations, throughput and gate results, live runs scored by LLM judges, a queue and recent simulations."),
+  code("hue-model-comparison", "Model comparison", "Score against cost per run, latency per model, pairwise win rates and per-world scores, with a routing suggestion."),
   code("nuvio-campaigns", "AI marketing campaigns", "Live campaigns, spend against budget, CTR and conversions, with a campaign table of channels, status, owners, budget bars, results and trends."),
 ];
 

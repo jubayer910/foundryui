@@ -33,6 +33,12 @@ const LOADERS: Record<string, () => Promise<{ default: ComponentType }>> = {
   "abotix-overview": () => import("./abotix-overview"),
   "vigil-overview": () => import("./vigil-overview"),
   "hue-overview": () => import("./hue-overview"),
+  "vigil-alerts": () => import("./vigil-alerts"),
+  "vigil-live-cameras": () => import("./vigil-live-cameras"),
+  "vigil-analytics": () => import("./vigil-analytics"),
+  "hue-agents": () => import("./hue-agents"),
+  "hue-simulations": () => import("./hue-simulations"),
+  "hue-model-comparison": () => import("./hue-model-comparison"),
   "nuvio-campaigns": () => import("./nuvio-campaigns"),
 };
 const cache = new Map<string, ComponentType>();

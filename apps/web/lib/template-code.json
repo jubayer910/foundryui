@@ -63,9 +63,33 @@
   "score": 99.6,
   "strict": 98.5
  },
+ "vigil-alerts-page-66987": {
+  "score": 100,
+  "strict": 99.2
+ },
+ "vigil-live-cameras-page-69973": {
+  "score": 100,
+  "strict": 99.5
+ },
+ "vigil-analytics-page-626809": {
+  "score": 100,
+  "strict": 99
+ },
  "hue-overview-page-2327859": {
   "score": 99.6,
   "strict": 93.6
+ },
+ "hue-agents-page-2345729": {
+  "score": 100,
+  "strict": 97.7
+ },
+ "hue-simulations-page-2317513": {
+  "score": 99.6,
+  "strict": 95
+ },
+ "hue-model-comparison-page-2342846": {
+  "score": 99.9,
+  "strict": 97.2
  },
  "nuvio-campaigns-page-414287": {
   "score": 99.9,

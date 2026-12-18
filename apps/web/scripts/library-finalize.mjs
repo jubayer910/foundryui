@@ -428,6 +428,9 @@ async function finalizeDark() {
     }
     report.push({ sys, rendered, held, failed });
   }
+  // drop keys whose dark file is gone (a renamed slug left its old key behind, and the template cards match keys by
+  // node id, so a stale key hid the real dark preview)
+  for (const k of Object.keys(manifest)) if (!existsSync(join(PREVIEW, k.split("-")[0], k + ".dark.html"))) delete manifest[k];
   const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, true]));
   await writeFile(manifestFile, JSON.stringify(sorted, null, 1) + "\n");
   for (const x of report) console.log(`library-finalize --dark: ${x.sys}: ${x.rendered} dark previews, ${x.held} held (below threshold or no light preview), ${x.failed.length} failed` + (x.failed.length ? "\n  " + x.failed.join("; ") : ""));
