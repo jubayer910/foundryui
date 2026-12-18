@@ -4,6 +4,7 @@ import { ed, edl, sec } from "@/lib/content/edit";
 import { StreakIngot } from "./streak-ingot";
 import { HeroDealButton } from "./hero-deal-button";
 import { HeroStartButton } from "./hero-start-button";
+import { HeroReel } from "./hero-reel";
 import { ClientLogo } from "../client-logo";
 import { CLIENTS } from "../connect-agent-config";
 
@@ -41,6 +42,9 @@ export function HomeHeroV2() {
           <HeroStartButton className="hero-btn hero-btn-ink" {...ed("home.hero.cta")} />
           <HeroDealButton fallbackPrice={DEFAULT_SETTINGS.prices.lifetimeDeal} />
         </div>
+
+        {/* showreel: under the buttons on phones and tablets, in the hero's right corner from 1024px */}
+        <HeroReel className="hero-reel-corner mt-8 lg:mt-0" />
 
         {/* real people who posted about Ingot UI on X, picked in admin → Wall of love */}
       </div>
