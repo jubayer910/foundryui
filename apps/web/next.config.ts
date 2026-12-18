@@ -33,6 +33,8 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // 9,600+ static pages on a busy Mac: 60s per page fails builds when other work runs alongside (2026-12-18)
+  staticPageGenerationTimeout: 180,
   cacheComponents: false,
   partialPrefetching: false,
   // Security headers on every page and API response (static files get the same from public/_headers).

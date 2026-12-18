@@ -81,8 +81,10 @@ const COVERS: Record<string, Card[]> = {
   lifetime: ["free", "pro", "lifetime"],
 };
 
-/** The live book: server values first, then /api/site once it answers. */
-function useBook(initial: PlanBook, live: boolean): PlanBook {
+/** The live book: server values first, then /api/site once it answers. `pending` is true on the prerendered home
+ *  until /api/site answers: the build-time book holds default prices, so prices stay hidden instead of flashing a
+ *  wrong number (owner 2026-12-18: "$49 shows for a second, then the real price"). */
+function useBook(initial: PlanBook, live: boolean): PlanBook & { pending: boolean } {
   const [site, setSite] = useState<Site | null>(null);
   useEffect(() => {
     if (!live) return;
@@ -92,7 +94,7 @@ function useBook(initial: PlanBook, live: boolean): PlanBook {
       alive = false;
     };
   }, [live]);
-  if (!site) return initial;
+  if (!site) return { ...initial, pending: live };
   const open = site.lifetimeOpen !== false;
   const deal = site.deal ?? null;
   return {
@@ -108,8 +110,12 @@ function useBook(initial: PlanBook, live: boolean): PlanBook {
         }
       : {}),
     deal,
+    pending: false,
   };
 }
+
+/** Holds a price's space but hides it until the live price is known. */
+const Hold = ({ pending, children }: { pending: boolean; children: ReactNode }) => (pending ? <div className="invisible" aria-hidden="true">{children}</div> : <>{children}</>);
 
 /** Grid columns for n plan cards (pricing-cards.tsx keeps the same rule for the server grid). */
 function gridCols(n: number) {
@@ -230,7 +236,9 @@ export function ProLive({ initial, o }: { initial: PlanBook; o: LiveOpts }) {
   const both = book.proMonthly !== null;
   const yearly = (
     <>
-      <Price value={usd(shown)} unit="a year" strike={strike} />
+      <Hold pending={book.pending}>
+        <Price value={usd(shown)} unit="a year" strike={strike} />
+      </Hold>
       <div className="mt-7">
         <Slot card="pro">
           <form action="/api/checkout" method="post">
@@ -249,7 +257,9 @@ export function ProLive({ initial, o }: { initial: PlanBook; o: LiveOpts }) {
   return (
     <>
       <div className={M}>
-        <Price value={usd(m)} unit="a month" strike={book.proMonthlyStrike > m ? usd(book.proMonthlyStrike) : null} />
+        <Hold pending={book.pending}>
+          <Price value={usd(m)} unit="a month" strike={book.proMonthlyStrike > m ? usd(book.proMonthlyStrike) : null} />
+        </Hold>
         <div className="mt-7">
           <Slot card="pro">
             <form action="/api/checkout" method="post">
@@ -289,7 +299,9 @@ export function LifetimeLive({ initial, o, rule }: { initial: PlanBook; o: LiveO
   const strike = regional ? usd(book.lifetime!) : strikeAt > shown ? usd(strikeAt) : null;
   return (
     <>
-      <Price value={usd(shown)} unit="once" strike={strike} dark />
+      <Hold pending={book.pending}>
+        <Price value={usd(shown)} unit="once" strike={strike} dark />
+      </Hold>
       {/* no countdown on the card (owner, 2026-12-08): the top bar carries it; the real spots count stays when it's on */}
       {running && book.deal!.showSpots && (
         <p className="mt-2 text-[12px] leading-[18px] text-[#fff]/60 tabular-nums">
@@ -302,7 +314,7 @@ export function LifetimeLive({ initial, o, rule }: { initial: PlanBook; o: LiveO
             <input type="hidden" name="option" value="lifetime" />
             <DevPpp />
             <button type="submit" disabled={closed} className={BTN_WHITE}>
-              {closed ? "Lifetime is closed" : running ? "Get Lifetime for " + usd(shown) : "Get Lifetime"}
+              {closed ? "Lifetime is closed" : running && !book.pending ? "Get Lifetime for " + usd(shown) : "Get Lifetime"}
             </button>
           </form>
         </Slot>
@@ -326,7 +338,9 @@ export function TeamLifetimeLive({ initial, o }: { initial: PlanBook; o: LiveOpt
   const strike = off > 0 ? usd(full) : book.teamLifetimeStrike > shown ? usd(book.teamLifetimeStrike) : null;
   return (
     <>
-      <Price value={usd(shown)} unit="once" strike={strike} />
+      <Hold pending={book.pending}>
+        <Price value={usd(shown)} unit="once" strike={strike} />
+      </Hold>
       <div className="mt-7">
         <form action="/api/checkout" method="post">
           <input type="hidden" name="option" value="teamLifetime" />

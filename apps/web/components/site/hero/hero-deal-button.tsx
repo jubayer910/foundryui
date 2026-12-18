@@ -39,7 +39,9 @@ export function HeroDealButton({ fallbackPrice }: { fallbackPrice: number }) {
     <form action="/api/checkout" method="post" className="contents">
       <input type="hidden" name="option" value="lifetime" />
       <button type="submit" className="hero-btn hero-btn-line cursor-pointer">
-        {site?.deal ? "Buy lifetime deal at" : "Buy Lifetime at"} <span className="tabular-nums text-[#4b55e6]">${price}</span>
+        {site?.deal ? "Buy lifetime deal at" : "Buy Lifetime at"}{" "}
+        {/* until /api/site answers the price is the build-time default, so keep its space but hide it (owner 2026-12-18) */}
+        <span className={"tabular-nums text-[#4b55e6]" + (site === undefined ? " invisible" : "")}>${price}</span>
       </button>
     </form>
   );

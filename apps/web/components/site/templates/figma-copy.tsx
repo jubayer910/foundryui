@@ -62,7 +62,7 @@ export function FigmaCopy({ slug, label, variant = "pill", next = "/templates" }
       aria-label={"Copy " + label + " to Figma as editable layers"}
       className={
         variant === "wide"
-          ? "btn-line w-full !justify-start !px-3"
+          ? "btn-line w-full !px-3"
           : "relative z-10 inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-chip px-3 text-[12px] font-medium text-ink hover:bg-chip-2"
       }
     >

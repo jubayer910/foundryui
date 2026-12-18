@@ -48,7 +48,7 @@ export function FigmaCodePanel({ slug, compact = false, hasVue = false, hasTailw
 
   return (
     <div className="flex flex-col gap-1.5">
-      <button onClick={copy} className="btn-ink w-full !justify-start !px-3">
+      <button onClick={copy} className="btn-ink w-full !px-3">
         <Icon name="code" size={15} /> {note ?? (fw === "vue" ? "Copy Vue code" : style === "tailwind" ? "Copy React code (Tailwind)" : "Copy React code")}
       </button>
       {!compact && (
