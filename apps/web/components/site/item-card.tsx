@@ -177,12 +177,24 @@ export const ItemCard = memo(function ItemCard({ item }: { item: Entry }) {
         href={href}
         data-light-stage={darkOn ? undefined : ""}
         data-theme={darkOn ? "dark" : undefined}
-        className="block overflow-hidden rounded-[8px] bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]"
+        className={"block overflow-hidden rounded-[8px] " + (item.category === "Templates" ? "bg-[#f0f0f0] [:root[data-theme=dark]_&]:bg-tile" : "bg-tile shadow-[inset_0_0_0_1px_var(--color-hair)]")}
         style={darkOn ? DARK_STAGE : surfaceStyle(item.system)}
       >
-        <div className={"flex h-56 items-center overflow-hidden " + (item.kind === "figma" && !item.qa && (item.w ?? 1) / (item.h ?? 1) > 3.2 ? "justify-start" : "justify-center")}>
+        <div className={(item.category === "Templates" ? "" : "flex h-56 items-center overflow-hidden ") + (item.kind === "figma" && !item.qa && (item.w ?? 1) / (item.h ?? 1) > 3.2 ? "justify-start" : "justify-center")}>
           {item.kind === "code" ? (
             <Preview slug={item.slug} size="card" />
+          ) : item.category === "Templates" ? (
+            // full-page templates (owner, 2026-12-18): 20px on every side, the whole screen with nothing cut, no stroke
+            <div className="p-5">
+              <div className="overflow-hidden rounded-[2px]">
+                {item.qa ? (
+                  <CardLive src={previewSrc(item.system, item.slug, darkOn ? "dark" : "light")} w={item.w ?? 320} h={item.h ?? 200} thumb={item.thumb ?? ""} alt={item.name + " page template preview"} bare fit="width" />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={darkOn ? darkThumb(item.slug) : item.thumb} alt={item.name + " page template preview"} loading="lazy" decoding="async" className="block h-auto w-full" />
+                )}
+              </div>
+            </div>
           ) : item.qa ? (
             // the real design, rendered from the component's React code (not a screenshot)
             <div className="size-full p-3">

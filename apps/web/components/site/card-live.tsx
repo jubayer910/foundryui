@@ -39,25 +39,26 @@ export function ensureFonts() {
  * page shows), not a screenshot. Loaded when the card nears the viewport, rendered in a shadow root so its
  * styles stay isolated, and scaled to fit the card. Falls back to the thumbnail if the page can't load.
  */
-export function CardLive({ src, w, h, thumb, alt }: { src: string; w: number; h: number; thumb: string; alt: string }) {
+export function CardLive({ src, w, h, thumb, alt, bare = false, fit = "contain" }: { src: string; w: number; h: number; thumb: string; alt: string; /** drop the preview page's own padding (full-page templates) */ bare?: boolean; /** "width": fill the width; the box takes the screen's own height, nothing cut */ fit?: "contain" | "width" }) {
   const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"idle" | "ready" | "failed">("idle");
   const [scale, setScale] = useState(0);
   // the size the preview page really draws (its own #c padding, card surfaces included), measured once loaded
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
-  const W = size?.w ?? Math.ceil(w) + PAD * 2;
-  const H = size?.h ?? Math.ceil(h) + PAD * 2;
+  const pad = bare ? 0 : PAD;
+  const W = size?.w ?? Math.ceil(w) + pad * 2;
+  const H = size?.h ?? Math.ceil(h) + pad * 2;
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const fit = () => setScale(Math.min(1, el.clientWidth / W, el.clientHeight / H));
-    fit();
-    const ro = new ResizeObserver(fit);
+    const measure = () => setScale(fit === "width" ? el.clientWidth / W : Math.min(1, el.clientWidth / W, el.clientHeight / H));
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [W, H]);
+  }, [W, H, fit]);
 
   useEffect(() => {
     const el = box.current;
@@ -74,7 +75,7 @@ export function CardLive({ src, w, h, thumb, alt }: { src: string; w: number; h:
             const h = host.current;
             if (!h) return;
             const root = h.shadowRoot ?? h.attachShadow({ mode: "open" });
-            root.innerHTML = markup;
+            root.innerHTML = bare ? markup + "<style>#c{padding:0!important;background:none!important}</style>" : markup;
             const c = root.getElementById("c");
             if (c && c.offsetWidth && c.offsetHeight) setSize({ w: c.offsetWidth, h: c.offsetHeight });
             setState("ready");
@@ -85,10 +86,10 @@ export function CardLive({ src, w, h, thumb, alt }: { src: string; w: number; h:
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [src]);
+  }, [src, bare]);
 
   return (
-    <div ref={box} className="relative flex size-full items-center justify-center" role="img" aria-label={alt}>
+    <div ref={box} className={fit === "width" ? "relative w-full overflow-hidden" : "relative flex size-full items-center justify-center"} role="img" aria-label={alt}>
       {state === "failed" ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={thumb} alt="" className="max-h-full max-w-full object-contain" />
