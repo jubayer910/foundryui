@@ -12,6 +12,7 @@ export const post: Post = {
   lede: "Most teams looking for a shadcn/ui alternative do not need to leave shadcn; they need a finished look on top of it. If you want different primitives, use Base UI or Radix directly. If you want a full component suite without Tailwind, MUI, Mantine or Chakra. If you want Tailwind classes without React, daisyUI or Flowbite. If you want finished dashboard components that install through the shadcn CLI, use an Ingot UI system.",
   body: [
     { t: "p", x: "Ingot UI is built on the same foundations as shadcn/ui: React, Tailwind CSS v4, Base UI for interactive parts and a shadcn-compatible registry. That colours this comparison, so here is the honest version: shadcn/ui is excellent at what it does, and several “alternatives” below are really layers on top of it." },
+    { t: "p", x: "One common mix-up first: Tailwind CSS is not a shadcn/ui alternative. shadcn/ui is built on Tailwind, so the two work together. If that is the question you came with, read [Tailwind vs shadcn](/blog/tailwind-vs-shadcn), where we set both up from scratch and measured the builds." },
     { t: "h2", x: "Why people look for a shadcn/ui alternative" },
     { t: "p", x: "From the teams we work with, the reasons are almost always one of these:" },
     { t: "ul", items: [

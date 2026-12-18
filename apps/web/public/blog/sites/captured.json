@@ -9,7 +9,7 @@
  },
  "shadcn": {
   "url": "https://ui.shadcn.com",
-  "at": "2026-12-04"
+  "at": "2026-12-18"
  },
  "untitledui": {
   "url": "https://www.untitledui.com",
@@ -210,5 +210,9 @@
  "posthog-web-analytics": {
   "url": "https://posthog.com/web-analytics",
   "at": "2026-12-16"
+ },
+ "tailwindcss": {
+  "url": "https://tailwindcss.com",
+  "at": "2026-12-18"
  }
 }

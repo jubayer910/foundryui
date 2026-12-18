@@ -41,7 +41,8 @@ import { post as aiKits } from "./ui-kits-for-ai-coding-agents";
 import { post as loginPage } from "./login-page-design";
 import { post as claudeAdmin } from "./claude-admin-dashboard-template";
 import { post as darkMode } from "./dark-mode-dashboard-design";
+import { post as twVsShadcn } from "./tailwind-vs-shadcn";
 
 /** Display order for posts that share a date. */
 export const POSTS: Post[] = [
-  dsExamples, darkMode, claudeAdmin, loginPage, aiKits, dashEx, sidebarEx, kpiEx, chartEx, mcpServers, headerEx, navEx, modalEx, dropdownEx, cardEx, uiKits, admin, shadcn, mcp, figma, aiDesign, saas, kpi, charts, tokens, shadcnDash, chartLibs, freeFigma, tailwindComps, untitledAlt, tables, modalDrawer, empty, claudeCode, cursorRules, agentDash, emailDash, bestPractices, analyticsDash, saasMetrics, securityDash, workflowUi];
+  twVsShadcn, dsExamples, darkMode, claudeAdmin, loginPage, aiKits, dashEx, sidebarEx, kpiEx, chartEx, mcpServers, headerEx, navEx, modalEx, dropdownEx, cardEx, uiKits, admin, shadcn, mcp, figma, aiDesign, saas, kpi, charts, tokens, shadcnDash, chartLibs, freeFigma, tailwindComps, untitledAlt, tables, modalDrawer, empty, claudeCode, cursorRules, agentDash, emailDash, bestPractices, analyticsDash, saasMetrics, securityDash, workflowUi];

@@ -80,6 +80,8 @@ export const SITES = {
   mixpanel: "https://mixpanel.com",
   "amplitude-analytics": "https://amplitude.com/amplitude-analytics",
   "posthog-web-analytics": "https://posthog.com/web-analytics",
+  // tailwind vs shadcn
+  tailwindcss: "https://tailwindcss.com",
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SITES);
