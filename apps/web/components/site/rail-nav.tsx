@@ -15,8 +15,10 @@ import { useViewer } from "@/lib/viewer";
  * so the whole library is one click away. What is open is remembered in the browser.
  */
 
-/** Systems that show the "new" mark in the sidebar (owner 2026-12-08: the two newest). */
-const NEW_RAIL = ["vigil", "hue", "nuvio"];
+/** Systems that show the "new" mark in the sidebar (owner 2026-12-18: only Nuvio, which also sits first). */
+const NEW_RAIL = ["nuvio"];
+/** Shown first in the sidebar list (owner 2026-12-18). */
+const RAIL_FIRST = "nuvio";
 
 export type RailSystem = { slug: string; name: string; accent: string; live: boolean };
 /** How many items each Browse page holds, keyed by href (computed on the server in rail.tsx). */
@@ -177,7 +179,7 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
           "Design systems",
           systems.length,
           <ul className="my-0.5">
-            {systems.map((s) =>
+            {[...systems.filter((s) => s.slug === RAIL_FIRST), ...systems.filter((s) => s.slug !== RAIL_FIRST)].map((s) =>
               sub(
                 "/systems/" + s.slug,
                 s.name,
@@ -188,7 +190,12 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
                 undefined,
                 false,
                 // the two newest systems carry the "new" mark until their date in lib/new-systems.ts
-                NEW_RAIL.includes(s.slug) ? <NewMark until={NEW_SYSTEMS[s.slug]} /> : null,
+                NEW_RAIL.includes(s.slug) ? (
+                  <NewMark until={NEW_SYSTEMS[s.slug]} />
+                ) : s.slug === "loopo" ? (
+                  // owner 2026-12-18: a small, plain "Free" so people see Loopo costs nothing (not coloured)
+                  <span className="ml-1 shrink-0 rounded-[4px] border border-hair-2 px-1 text-[10px] font-medium leading-[14px] text-mute">Free</span>
+                ) : null,
               ),
             )}
           </ul>,

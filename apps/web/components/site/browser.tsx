@@ -29,6 +29,11 @@ const SHOWCASE_ROUNDS: { cats: string[]; name: RegExp }[] = [
 /** Vantage is a dark-only product: it is in every round of the mix, but last in each round, so a dark card never leads. */
 const LOW_SYSTEMS = new Set(["vantage"]);
 
+/** Owner 2026-12-18: Vigil and Hue full-page templates always sit at the very end of a mixed list (their components stay mixed). */
+const LAST_TEMPLATES = new Set(["vigil", "hue"]);
+const isLastTemplate = (e: Entry) => e.category === "Templates" && LAST_TEMPLATES.has(e.system);
+const templatesLast = (xs: Entry[]) => [...xs.filter((e) => !isLastTemplate(e)), ...xs.filter(isLastTemplate)];
+
 /** How finished a block looks: its drawn size (bigger = more detail), with checked code ranked up. */
 const area = (e: Entry) => (e.w && e.h ? e.w * e.h : 640 * 360);
 const quality = (e: Entry) => Math.sqrt(area(e)) * (coded(e) ? 1.25 : 1);
@@ -266,11 +271,12 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     // across categories the ones that sell lead (charts before atoms); inside one category it is detail alone
     const weight = (e: Entry) => quality(e) / (1 + 0.15 * (W[e.category] ?? 9));
     // a filter (Templates, Headers, a search…) still mixes all nine systems, best first
-    if (sys !== "all" || cat !== "all" || words.length) return mixSystems(list, part, weight, seed);
+    if (sys !== "all") return mixSystems(list, part, weight, seed);
+    if (cat !== "all" || words.length) return templatesLast(mixSystems(list, part, weight, seed));
     // "All" with no filters: open with the richest chart, KPI, table and overlay of every system, then the same mix
-    const head = showcase(list, part, seed);
+    const head = showcase(list.filter((e) => !isLastTemplate(e)), part, seed);
     const taken = new Set(head.map((e) => e.slug));
-    return [...head, ...mixSystems(list.filter((e) => !taken.has(e.slug)), part, weight, seed)];
+    return [...head, ...templatesLast(mixSystems(list.filter((e) => !taken.has(e.slug)), part, weight, seed))];
   }, [base, dcat, sort, sys, words.length, seed]);
   const counts = useMemo(() => {
     const m = new Map<string, number>();
