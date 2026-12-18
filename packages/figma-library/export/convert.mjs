@@ -364,6 +364,16 @@ function buildNode(n, parentLm = null, root = true) {
     return { ...k, x: Math.round((c * k.x - s * k.y) * 100) / 100, y: Math.round((s * k.x + c * k.y) * 100) / 100 };
   };
   for (const k0 of n.k || []) { const k = local(k0); el.kids.push(build(n.psm === "AUTO" ? { ...k, _hugMain: 1 } : k, n.lm || null, false, n)); }
+  // Figma paints children in layer order, CSS paints positioned boxes above in-flow ones: an absolute layer that sits
+  // below later auto-layout items (a nav item's "bg" pill) would cover them. Lift those later in-flow items to
+  // position: relative so the DOM order decides again (Nuvio's active nav label vanished under its pill).
+  if (n.lm) {
+    let absSeen = false;
+    (n.k || []).forEach((k, i) => {
+      if (k.abs) { absSeen = true; return; }
+      if (absSeen && el.kids[i] && el.kids[i].st && !el.kids[i].st.position) el.kids[i].st.position = "relative";
+    });
+  }
   // negative spacing (overlapping items) is not valid CSS gap: pull every later item back with a negative margin
   if (n.lm && n.gap < 0 && n.pa !== "SPACE_BETWEEN" && !n.wrap) {
     let first = true;

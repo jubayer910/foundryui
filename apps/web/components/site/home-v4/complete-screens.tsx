@@ -20,6 +20,7 @@ const ORDER: [system: string, screen: string][] = [
   ["abotix", "abotix-overview"],
   ["vigil", "vigil-overview"],
   ["hue", "hue-overview"],
+  ["nuvio", "nuvio-campaigns"],
 ];
 
 export function HomeCompleteScreens() {

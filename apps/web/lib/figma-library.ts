@@ -6,7 +6,7 @@ import templateCode from "./template-code.json";
  * Systems whose library lists only components with QA-passed code (owner rule, 2026-12-06: no image cards, every
  * card is the live component on its fill). Their few held-back pieces stay in the Figma file only.
  */
-export const CODE_ONLY = new Set(["vigil", "hue"]);
+export const CODE_ONLY = new Set(["vigil", "hue", "nuvio"]);
 const coded = { ...generatedCode, ...templateCode } as Record<string, unknown>;
 /** true when a Figma library item is listed on the site (and counted): every item, except held pieces of CODE_ONLY systems */
 export const isListed = (f: { system: string; slug: string }) => !CODE_ONLY.has(f.system) || f.slug in coded;

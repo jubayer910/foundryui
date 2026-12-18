@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 const WEB = new URL("../../../apps/web/", import.meta.url).pathname;
 const sharp = createRequire(join(WEB, "package.json"))("sharp");
-const SYS = /^(loopo|auton|mailpulse|axon|veriq|vantage|montra|spendix|abotix|vigil|hue)$/;
+const SYS = /^(loopo|auton|mailpulse|axon|veriq|vantage|montra|spendix|abotix|vigil|hue|nuvio)$/;
 const PORT = Number(process.env.PORT || 9231);
 let saved = 0, copied = 0;
 // Figma desktop must be the front app with the canvas focused (the bridge selection lives there).

@@ -113,6 +113,8 @@ const SURFACE = {
   abotix: { background: "#ffffff", borderRadius: "8px", boxShadow: "inset 0 0 0 1px #ececec", padding: 17 },
   vigil: { background: "#fefefe", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #ededed", padding: 14 },
   hue: { background: "#ffffff", borderRadius: "14px", boxShadow: "inset 0 0 0 1px #e6e6e3", padding: 15 },
+  // Nuvio cards are a soft #f9f9f9 fill with no hairline (its KPI and template cards: radius 12, 16 inset)
+  nuvio: { background: "#f9f9f9", borderRadius: "12px", boxShadow: "none", padding: 16 },
 };
 const SURFACE_CATS = new Set(["Charts", "Tables and lists", "Cards and panels", "KPI and stats", "Forms", "Editors", "Feedback", "Popovers"]);
 const ITEM = new Map(JSON.parse(await readFile(join(WEB, "lib/figma-items.json"), "utf8")).map((i) => [i.slug, i]));

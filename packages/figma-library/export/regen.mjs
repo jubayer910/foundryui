@@ -15,7 +15,7 @@ import { systemPalette } from "./clean/palette.mjs";
 const HERE = new URL("./", import.meta.url).pathname;
 const WEB = new URL("../../../apps/web/", import.meta.url).pathname;
 const SITE = "https://ingotui.com";
-const ALL = ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix", "vigil", "hue"];
+const ALL = ["loopo", "auton", "mailpulse", "axon", "veriq", "vantage", "montra", "spendix", "abotix", "vigil", "hue", "nuvio"];
 const DARK = process.argv.includes("--dark");
 const CLEAN = process.argv.includes("--clean");
 const ARGV = process.argv.filter((a) => !a.startsWith("--"));

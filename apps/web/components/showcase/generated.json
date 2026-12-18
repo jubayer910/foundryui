@@ -201,5 +201,16 @@
   "layout": 99.6,
   "figma": "23:27859",
   "source": "23:27859"
+ },
+ {
+  "slug": "nuvio-campaigns",
+  "system": "nuvio",
+  "w": 1440,
+  "h": 1018,
+  "perceptual": 99.9,
+  "strict": 99.3,
+  "layout": 99.9,
+  "figma": "4:14287",
+  "source": "4:14287"
  }
 ]

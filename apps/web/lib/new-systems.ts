@@ -5,4 +5,5 @@ export const NEW_SYSTEMS: Record<string, string> = {
   abotix: "2026-12-31T00:00:00Z",
   vigil: "2027-01-31T00:00:00Z",
   hue: "2027-01-31T00:00:00Z",
+  nuvio: "2027-02-28T00:00:00Z",
 };

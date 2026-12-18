@@ -16,7 +16,7 @@ import { useViewer } from "@/lib/viewer";
  */
 
 /** Systems that show the "new" mark in the sidebar (owner 2026-12-08: the two newest). */
-const NEW_RAIL = ["vigil", "hue"];
+const NEW_RAIL = ["vigil", "hue", "nuvio"];
 
 export type RailSystem = { slug: string; name: string; accent: string; live: boolean };
 /** How many items each Browse page holds, keyed by href (computed on the server in rail.tsx). */

@@ -141,6 +141,18 @@ const SPECS: Record<string, Spec> = {
       </>
     ),
   },
+  nuvio: {
+    base: "#232326",
+    blobs: [["#7a5af5", 20, 18, 30], ["#4a6cf7", 86, 24, 28], ["#5c5b61", 78, 90, 32], ["#000000", 14, 86, 30]],
+    shade: "#000000",
+    // Nuvio: its own mark, an arrow leaving a rounded tile toward the top right
+    mark: (g) => (
+      <>
+        <rect x="25" y="25" width="50" height="50" rx="13" fill={g} opacity=".55" />
+        <path d="M40 60 L60 40 M45 40 H60 V55" fill="none" stroke={g} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
 };
 
 export const SYSTEM_LOGO_SLUGS = Object.keys(SPECS);

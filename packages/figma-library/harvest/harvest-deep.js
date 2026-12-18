@@ -54,6 +54,8 @@ function candidates() {
     if (f.type === "FRAME" && /^(Components|Source chart kit|Src kit)\b/.test(f.name)) walk(f, 2, kit, f);
     // Hue keeps its kit on a board: "Board / Tokens & components" > "Block / Components"
     if (f.type === "FRAME" && /^Board\b/.test(f.name)) for (const b of f.children) if (b.type === "FRAME" && /^Block \/ Components\b/.test(b.name)) walk(b, 2, kit, b);
+    // Nuvio keeps each kit group on its own board: "Board / Controls", "Board / Overlays", "Board / Status pills", "Board / Data & charts"
+    if (f.type === "FRAME" && /^Board \/ (Controls|Overlays|Status pills|Data & charts)\b/.test(f.name)) walk(f, 2, kit, f);
   }
   return out;
 }

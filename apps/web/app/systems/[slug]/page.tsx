@@ -37,6 +37,7 @@ const DOMAIN: Record<string, string> = {
   abotix: "AI security and threat operations",
   vigil: "video security, cameras and access control",
   hue: "AI agent evaluation and testing",
+  nuvio: "AI marketing, campaigns and content",
 };
 
 export const dynamicParams = false;

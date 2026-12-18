@@ -74,6 +74,7 @@ export const TEMPLATES: Template[] = [
   code("abotix-overview", "AI security overview", "Protected agents, critical findings, blocked actions and posture score, with vulnerability trends and attack surface."),
   code("vigil-overview", "Video security overview", "Open alerts, cameras online, sites armed and response time, with live camera feeds, an alert queue and site status."),
   code("hue-overview", "AI agent evaluation overview", "Eval runs, pass rate, average score and model spend, with an agent fleet, run volume, live simulations, alerts and recent activity."),
+  code("nuvio-campaigns", "AI marketing campaigns", "Live campaigns, spend against budget, CTR and conversions, with a campaign table of channels, status, owners, budget bars, results and trends."),
 ];
 
 export const isCoded = (t: Template) => t.screen.kind === "code";

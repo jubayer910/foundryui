@@ -450,7 +450,7 @@ function buildServer(env: Env, user: User) {
     "search_components",
     {
       description: "Search components by meaning across all six systems, e.g. 'card that shows MRR with a trend', 'transactions table', 'agents list page'. Filter by system to keep a product in one look.",
-      inputSchema: { query: z.string(), system: z.string().optional().describe("system slug: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix, abotix, vigil or hue"), category: z.string().optional(), limit: z.number().int().min(1).max(30).default(8) },
+      inputSchema: { query: z.string(), system: z.string().optional().describe("system slug: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix, abotix, vigil, hue or nuvio"), category: z.string().optional(), limit: z.number().int().min(1).max(30).default(8) },
     },
     guard("search_components", async ({ query, system, category, limit }: { query: string; system?: string; category?: string; limit: number }) => {
       const cat = category?.toLowerCase();
@@ -632,7 +632,7 @@ function buildServer(env: Env, user: User) {
       inputSchema: {
         description: z.string().describe("the user's request, in their words"),
         name: z.string().default("Dashboard").describe("product or app name for the sidebar brand"),
-        system: z.string().optional().describe("system slug when the user chose one: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix, abotix, vigil or hue"),
+        system: z.string().optional().describe("system slug when the user chose one: loopo, mailpulse, auton, axon, veriq, vantage, montra, spendix, abotix, vigil, hue or nuvio"),
       },
     },
     guard("scaffold_screen", async ({ description, name, system }: { description: string; name: string; system?: string }) => {

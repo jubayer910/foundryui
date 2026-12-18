@@ -100,6 +100,13 @@ export const FIT: Record<string, SystemFit> = {
     w: 2880, h: 2168,
     seoType: "AI agent evaluation",
   },
+  nuvio: {
+    goodFor: "AI marketing workspaces, campaigns and content teams",
+    screen: "Campaigns",
+    shows: "live campaigns, monthly spend against budget, average CTR and conversions with charts, then a campaign table with channels, status, owner, budget bars, results and trend lines",
+    w: 2880, h: 2036,
+    seoType: "AI marketing workspace",
+  },
 };
 
 export const fitFor = (slug: string): SystemFit | undefined => FIT[slug];
@@ -124,6 +131,7 @@ export const PRODUCT_TYPES: { type: string; example: string; system: string; why
   { type: "AI security or threat detection product", example: "AI firewall, agent security, pentest platform", system: "abotix", why: "Threat monitors, vulnerability trends, attack paths, AI pentests and policy coverage." },
   { type: "Video security, CCTV or access control product", example: "camera monitoring, guard dispatch, door access", system: "vigil", why: "Live camera walls with AI detections, alert queues with escalation, door access logs and incident reports." },
   { type: "AI evaluation, LLM testing or agent QA product", example: "eval platform, simulation harness, model benchmarking", system: "hue", why: "Eval runs with pass rates, simulated worlds, judge scorecards, regressions and side-by-side model comparison." },
+  { type: "AI marketing, campaign or content tool", example: "campaign planner, ad creative generator, marketing automation", system: "nuvio", why: "An AI prompt home, campaigns with channels and budgets, generated creatives, briefs with comments, workflow builder and integrations." },
 ];
 
 /**
@@ -143,6 +151,7 @@ export const INDUSTRIES: { label: string; system: string }[] = [
   { label: "AI agents", system: "auton" },
   { label: "AI evaluation", system: "hue" },
   { label: "LLM testing", system: "hue" },
+  { label: "AI marketing", system: "nuvio" },
   { label: "Automation", system: "axon" },
   { label: "Data pipelines", system: "axon" },
   { label: "Cybersecurity", system: "veriq" },
