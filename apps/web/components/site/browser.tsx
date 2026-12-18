@@ -2,6 +2,7 @@
 import { startTransition, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewModeContext, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
 import type { Entry } from "@/lib/library";
+import { buildIndex, search } from "@/lib/search-engine";
 const coded = (e: Entry) => e.kind === "code" || !!e.qa;
 import { ItemCard } from "./item-card";
 import { CategoryTabs, FilterPanel, SmartSearch } from "./library-filters";
@@ -254,10 +255,31 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
   const dq = useDeferredValue(q);
   const dcat = useDeferredValue(cat);
   const words = dq.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  // The 10 search tags of every component (scripts/search-tags.mjs) load on the first search, not with the page:
+  // they are ~110 KB and most visits never type. Until they arrive, names, categories and drawn words still match.
+  const [tags, setTags] = useState<Record<string, string> | null>(null);
+  const wantTags = words.length > 0;
+  useEffect(() => {
+    if (!wantTags || tags) return;
+    let live = true;
+    fetch("/search/tags.json?v=" + (seedDay ?? 0))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((t) => live && t && startTransition(() => setTags(t)))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [wantTags, tags, seedDay]);
+  const sysName = useMemo(() => new Map(systems.map((x) => [x.slug, x.name])), [systems]);
+  const index = useMemo(
+    () => (wantTags || tags ? buildIndex(entries.map((e) => ({ ...e, systemName: sysName.get(e.system), tags: tags?.[e.slug]?.split("|") }))) : null),
+     
+    [entries, tags, sysName, wantTags],
+  );
+  const scores = useMemo(() => (index && dq.trim() ? search(index, dq) : null), [index, dq]);
   const base = useMemo(
-    () => entries.filter((e) => (sys === "all" || e.system === sys) && (plan === "all" || e.tier === plan) && (kind === "all" || (kind === "code" ? coded(e) : !coded(e))) && words.every((w) => e.text.includes(w) || e.category.toLowerCase().includes(w))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [entries, sys, kind, plan, dq],
+    () => entries.filter((e) => (sys === "all" || e.system === sys) && (plan === "all" || e.tier === plan) && (kind === "all" || (kind === "code" ? coded(e) : !coded(e))) && (!scores || scores.has(e.slug))),
+    [entries, sys, kind, plan, scores],
   );
   const shown = useMemo(() => {
     const cat = dcat;
@@ -271,13 +293,24 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     // across categories the ones that sell lead (charts before atoms); inside one category it is detail alone
     const weight = (e: Entry) => quality(e) / (1 + 0.15 * (W[e.category] ?? 9));
     // a filter (Templates, Headers, a search…) still mixes all nine systems, best first
+    // a search ranks by how well each component matches; within a band of equally good matches the systems still mix
+    if (scores) {
+      const bands = new Map<number, Entry[]>();
+      for (const e of list) {
+        const b = Math.floor((scores.get(e.slug) ?? 0) / 6);
+        const xs = bands.get(b);
+        if (xs) xs.push(e);
+        else bands.set(b, [e]);
+      }
+      return [...bands.keys()].sort((a, b) => b - a).flatMap((b) => mixSystems(bands.get(b)!, part, weight, seed));
+    }
     if (sys !== "all") return mixSystems(list, part, weight, seed);
-    if (cat !== "all" || words.length) return templatesLast(mixSystems(list, part, weight, seed));
+    if (cat !== "all") return templatesLast(mixSystems(list, part, weight, seed));
     // "All" with no filters: open with the richest chart, KPI, table and overlay of every system, then the same mix
     const head = showcase(list.filter((e) => !isLastTemplate(e)), part, seed);
     const taken = new Set(head.map((e) => e.slug));
     return [...head, ...templatesLast(mixSystems(list.filter((e) => !taken.has(e.slug)), part, weight, seed))];
-  }, [base, dcat, sort, sys, words.length, seed]);
+  }, [base, dcat, sort, sys, scores, seed]);
   const counts = useMemo(() => {
     const m = new Map<string, number>();
     for (const e of base) m.set(e.category, (m.get(e.category) ?? 0) + 1);
