@@ -1,0 +1,271 @@
+[
+  {
+    "id": "01-saas",
+    "prompt": "Build me a SaaS analytics dashboard",
+    "ms": 33600,
+    "note": "loopo | Overview, Reports, Customers, Invoices, Team, Settings (pinned)",
+    "biggestResponseChars": 96277,
+    "totalChars": 96277,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 96277,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 4,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "02-crm",
+    "prompt": "CRM dashboard",
+    "ms": 94259,
+    "note": "axon | Overview, Customers, Deals, Campaigns, Reports, Settings (pinned)",
+    "biggestResponseChars": 96087,
+    "totalChars": 96087,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 96087,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 4,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "03-agent",
+    "prompt": "AI agent platform, small table at the bottom",
+    "ms": 49714,
+    "note": "hue | Overview, Agents, Automations, Integrations, Runs, Settings (pinned)",
+    "biggestResponseChars": 97334,
+    "totalChars": 97334,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 97334,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 1,
+    "entityCountKpis": 4,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "04-finance-dark",
+    "prompt": "Finance dashboard in dark mode",
+    "ms": 40491,
+    "note": "hue | Overview, Invoices, Customers, Reports, Team, Settings (pinned)",
+    "biggestResponseChars": 96413,
+    "totalChars": 96413,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 96413,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 4,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "05-ecom",
+    "prompt": "E-commerce orders admin",
+    "ms": 17498,
+    "note": "hue | Overview, Orders, Customers, Reports, Campaigns, Settings (pinned)",
+    "biggestResponseChars": 96542,
+    "totalChars": 96542,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 96542,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 4,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "06-settings",
+    "prompt": "Settings page for my app",
+    "ms": 37484,
+    "note": "auton | Overview, Reports, Customers, Projects, Settings (pinned)",
+    "biggestResponseChars": 93763,
+    "totalChars": 93763,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 93763,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 3,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "07-customers",
+    "prompt": "A customers list page with filters",
+    "ms": 35422,
+    "note": "hue | Overview, Customers, Reports, Projects, Settings (pinned)",
+    "biggestResponseChars": 93901,
+    "totalChars": 93901,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 93901,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 3,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "08-kpi",
+    "prompt": "A KPI card that shows MRR with a trend",
+    "ms": 21290,
+    "note": "kpi-card",
+    "biggestResponseChars": 28734,
+    "totalChars": 30329,
+    "calls": [
+      {
+        "tool": "search_components",
+        "chars": 1595,
+        "images": 0
+      },
+      {
+        "tool": "get_component_code",
+        "chars": 28734,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": false,
+    "compileErrors": 13,
+    "firstErrors": [
+      "components/ingot/chart-kit.tsx(9,20): error TS2307: Cannot find module '@/lib/utils' or its corresponding type declarations.",
+      "components/ingot/delta-chip.tsx(3,20): error TS2307: Cannot find module '@/lib/utils' or its corresponding type declarations.",
+      "components/ingot/kpi-card.tsx(3,20): error TS2307: Cannot find module '@/lib/utils' or its corresponding type declarations."
+    ],
+    "shell": false,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "component"
+  },
+  {
+    "id": "09-auth",
+    "prompt": "Login and sign-up pages",
+    "ms": 25771,
+    "note": "loopo | Overview, Runs, Reports, Customers, Projects, Settings (pinned)",
+    "biggestResponseChars": 96421,
+    "totalChars": 96421,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 96421,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 4,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "10-pm",
+    "prompt": "Project management app like Linear",
+    "ms": 17845,
+    "note": "spendix | Overview, Projects, Team, Reports, Integrations, Settings (pinned)",
+    "biggestResponseChars": 96509,
+    "totalChars": 96509,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 96509,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": true,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 0,
+    "states": 1,
+    "entityCountKpis": 4,
+    "darkAware": false,
+    "kind": "dashboard"
+  }
+]

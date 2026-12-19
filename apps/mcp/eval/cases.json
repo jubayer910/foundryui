@@ -1,0 +1,83 @@
+[
+ {
+  "id": "01-saas",
+  "prompt": "Build me a SaaS analytics dashboard",
+  "name": "Metricly",
+  "kind": "screen",
+  "type": "analytics",
+  "expect": "dashboard"
+ },
+ {
+  "id": "02-crm",
+  "prompt": "CRM dashboard",
+  "name": "Pipeline",
+  "kind": "screen",
+  "type": "crm",
+  "expect": "dashboard"
+ },
+ {
+  "id": "03-agent",
+  "prompt": "AI agent platform, small table at the bottom",
+  "name": "Agent Hub",
+  "kind": "screen",
+  "type": "ai",
+  "expect": "dashboard"
+ },
+ {
+  "id": "04-finance-dark",
+  "prompt": "Finance dashboard in dark mode",
+  "name": "Ledger",
+  "kind": "screen",
+  "type": "finance",
+  "expect": "dashboard",
+  "dark": true
+ },
+ {
+  "id": "05-ecom",
+  "prompt": "E-commerce orders admin",
+  "name": "Shopdesk",
+  "kind": "screen",
+  "type": "ecommerce",
+  "expect": "dashboard"
+ },
+ {
+  "id": "06-settings",
+  "prompt": "Settings page for my app",
+  "name": "Settings",
+  "kind": "screen",
+  "type": "settings",
+  "expect": "settings"
+ },
+ {
+  "id": "07-customers",
+  "prompt": "A customers list page with filters",
+  "name": "Customers",
+  "kind": "screen",
+  "type": "list",
+  "expect": "list"
+ },
+ {
+  "id": "08-kpi",
+  "prompt": "A KPI card that shows MRR with a trend",
+  "name": "MRR card",
+  "kind": "component",
+  "type": "component",
+  "expect": "component"
+ },
+ {
+  "id": "09-auth",
+  "prompt": "Login and sign-up pages",
+  "name": "Auth",
+  "kind": "screen",
+  "type": "auth",
+  "expect": "auth"
+ },
+ {
+  "id": "10-pm",
+  "prompt": "Project management app like Linear",
+  "name": "Tracker",
+  "kind": "screen",
+  "type": "projects",
+  "expect": "dashboard"
+ }
+]

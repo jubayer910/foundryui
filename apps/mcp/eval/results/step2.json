@@ -1,0 +1,267 @@
+[
+  {
+    "id": "01-saas",
+    "prompt": "Build me a SaaS analytics dashboard",
+    "ms": 1453,
+    "note": "loopo | Overview, Reports, Customers, Invoices, Team, Settings (pinned)",
+    "biggestResponseChars": 22164,
+    "totalChars": 22164,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 22164,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "02-crm",
+    "prompt": "CRM dashboard",
+    "ms": 2282,
+    "note": "axon | Overview, Customers, Deals, Campaigns, Reports, Settings (pinned)",
+    "biggestResponseChars": 21922,
+    "totalChars": 21922,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 21922,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "03-agent",
+    "prompt": "AI agent platform, small table at the bottom",
+    "ms": 1252,
+    "note": "abotix | Overview, Agents, Automations, Integrations, Runs, Settings (pinned)",
+    "biggestResponseChars": 23403,
+    "totalChars": 23403,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 23403,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "04-finance-dark",
+    "prompt": "Finance dashboard in dark mode",
+    "ms": 1194,
+    "note": "montra | Overview, Invoices, Customers, Reports, Team, Settings (pinned)",
+    "biggestResponseChars": 22334,
+    "totalChars": 22334,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 22334,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": true,
+    "kind": "dashboard"
+  },
+  {
+    "id": "05-ecom",
+    "prompt": "E-commerce orders admin",
+    "ms": 1919,
+    "note": "loopo | Overview, Orders, Customers, Campaigns, Reports, Settings (pinned)",
+    "biggestResponseChars": 22602,
+    "totalChars": 22602,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 22602,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "dashboard"
+  },
+  {
+    "id": "06-settings",
+    "prompt": "Settings page for my app",
+    "ms": 2153,
+    "note": "loopo | Overview, Customers, Reports, Invoices, Team, Settings (pinned)",
+    "biggestResponseChars": 21954,
+    "totalChars": 21954,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 21954,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "settings"
+  },
+  {
+    "id": "07-customers",
+    "prompt": "A customers list page with filters",
+    "ms": 2296,
+    "note": "loopo | Overview, Customers, Reports, Invoices, Team, Settings (pinned)",
+    "biggestResponseChars": 21960,
+    "totalChars": 21960,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 21960,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "list"
+  },
+  {
+    "id": "08-kpi",
+    "prompt": "A KPI card that shows MRR with a trend",
+    "ms": 3484,
+    "note": "kpi-card",
+    "biggestResponseChars": 29237,
+    "totalChars": 30831,
+    "calls": [
+      {
+        "tool": "search_components",
+        "chars": 1594,
+        "images": 0
+      },
+      {
+        "tool": "get_component_code",
+        "chars": 29237,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": false,
+    "charts": 0,
+    "states": 0,
+    "entityCountKpis": 0,
+    "darkAware": true,
+    "kind": "component"
+  },
+  {
+    "id": "09-auth",
+    "prompt": "Login and sign-up pages",
+    "ms": 3606,
+    "note": "loopo | ",
+    "biggestResponseChars": 4612,
+    "totalChars": 4612,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 4612,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": false,
+    "charts": 0,
+    "states": 1,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "auth"
+  },
+  {
+    "id": "10-pm",
+    "prompt": "Project management app like Linear",
+    "ms": 6492,
+    "note": "axon | Overview, Projects, Team, Reports, Integrations, Settings (pinned)",
+    "biggestResponseChars": 21914,
+    "totalChars": 21914,
+    "calls": [
+      {
+        "tool": "scaffold_screen",
+        "chars": 21914,
+        "images": 0
+      }
+    ],
+    "overAgentLimit": false,
+    "overWarn": false,
+    "compiles": true,
+    "compileErrors": 0,
+    "firstErrors": null,
+    "shell": true,
+    "charts": 3,
+    "states": 3,
+    "entityCountKpis": 0,
+    "darkAware": false,
+    "kind": "dashboard"
+  }
+]

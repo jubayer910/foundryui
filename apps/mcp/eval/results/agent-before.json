@@ -1,0 +1,56 @@
+[
+  {
+    "id": "01-saas",
+    "prompt": "Build me a SaaS analytics dashboard. Use Ingot UI.",
+    "seconds": 8,
+    "cost": 0,
+    "turns": 1,
+    "tools": [],
+    "firstIngotTool": null,
+    "usedScaffold": false,
+    "ranSetup": false,
+    "ranAudit": false,
+    "files": [],
+    "compiles": false,
+    "errs": [
+      "error TS18003: No inputs were found in config file '/Users/muhammadjubayer/Documents/ingot-mcp-preview/src/agent/01-saas/tsconfig.json'. Specified 'include' paths were '[\"**/*.tsx\",\"**/*.ts\"]' and 'exclude' paths were '[]'."
+    ],
+    "summary": "Failed to authenticate: OAuth session expired and could not be refreshed"
+  },
+  {
+    "id": "02-crm",
+    "prompt": "CRM dashboard. Use Ingot UI.",
+    "seconds": 7,
+    "cost": 0,
+    "turns": 1,
+    "tools": [],
+    "firstIngotTool": null,
+    "usedScaffold": false,
+    "ranSetup": false,
+    "ranAudit": false,
+    "files": [],
+    "compiles": false,
+    "errs": [
+      "error TS18003: No inputs were found in config file '/Users/muhammadjubayer/Documents/ingot-mcp-preview/src/agent/02-crm/tsconfig.json'. Specified 'include' paths were '[\"**/*.tsx\",\"**/*.ts\"]' and 'exclude' paths were '[]'."
+    ],
+    "summary": "Failed to authenticate: OAuth session expired and could not be refreshed"
+  },
+  {
+    "id": "06-settings",
+    "prompt": "Settings page for my app. Use Ingot UI.",
+    "seconds": 5,
+    "cost": 0,
+    "turns": 1,
+    "tools": [],
+    "firstIngotTool": null,
+    "usedScaffold": false,
+    "ranSetup": false,
+    "ranAudit": false,
+    "files": [],
+    "compiles": false,
+    "errs": [
+      "error TS18003: No inputs were found in config file '/Users/muhammadjubayer/Documents/ingot-mcp-preview/src/agent/06-settings/tsconfig.json'. Specified 'include' paths were '[\"**/*.tsx\",\"**/*.ts\"]' and 'exclude' paths were '[]'."
+    ],
+    "summary": "Failed to authenticate: OAuth session expired and could not be refreshed"
+  }
+]
