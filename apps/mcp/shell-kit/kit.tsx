@@ -230,7 +230,8 @@ export function Card({ title, sub, action, children, style }: { title?: ReactNod
   return (
     <section className="ig-card" style={style} aria-label={typeof title === "string" ? title : undefined}>
       {(title || action) && <div className="ig-card-head"><div>{title && <h2 className="ig-card-title">{title}</h2>}{sub && <p className="ig-card-sub">{sub}</p>}</div>{action}</div>}
-      {children}
+      {/* the body takes the rest of the card: cards in a row share one height, and charts and lists grow into it, so no card shows empty space */}
+      <div className="ig-card-body">{children}</div>
     </section>
   );
 }
@@ -450,6 +451,23 @@ export function Fit({ children }: { children: ReactNode }) {
   );
 }
 
+/** Size of the box a chart may fill: charts draw at the card body's real height, so a chart beside a taller card grows instead of leaving a gap. */
+export function useFill<T extends HTMLElement>(minH: number) {
+  const ref = useRef<T>(null);
+  const [box, setBox] = useState({ w: 640, h: minH });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      const w = Math.round(e.contentRect.width) || 640, h = Math.max(minH, Math.round(e.contentRect.height));
+      setBox((b) => (b.w === w && b.h === h ? b : { w, h }));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [minH]);
+  return [ref, box] as const;
+}
+
 /* ---------- data states: loading, empty, error ---------- */
 
 export type Status = "loading" | "ready" | "error";
@@ -528,7 +546,8 @@ export function Sparkline({ data, tone = "pos", w = 96, h = 32 }: { data: number
  */
 export function AreaTrend({ labels, series, height = 240, format = fmt }: { labels: string[]; series: { name: string; data: number[]; dashed?: boolean }[]; height?: number; format?: (v: number) => string }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 640, H = height, L = 44, B = 24, T = 8;
+  const [fill, box] = useFill<HTMLDivElement>(height);
+  const W = box.w, H = box.h, L = 44, B = 24, T = 8;
   const all = series.flatMap((s) => s.data);
   const scale = niceScale(Math.max(...all) * 1.05);
   const max = scale.max, min = Math.min(0, Math.min(...all));
@@ -539,8 +558,9 @@ export function AreaTrend({ labels, series, height = 240, format = fmt }: { labe
   const step = Math.ceil(labels.length / 8);
   const color = (k: number) => (series[k]?.dashed ? "var(--ig-faint)" : SERIES[k % SERIES.length]);
   return (
-    <div style={{ position: "relative" }}>
-      <svg viewBox={"0 0 " + W + " " + H} style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label={series.map((s) => s.name).join(" and ") + " over time"}
+    <div className="ig-chart">
+      <div ref={fill} className="ig-chart-box" style={{ minHeight: height }}>
+      <svg viewBox={"0 0 " + W + " " + H} width={W} height={H} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} role="img" aria-label={series.map((s) => s.name).join(" and ") + " over time"}
         onMouseLeave={() => setHover(null)}
         onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); const px = ((e.clientX - r.left) / r.width) * W; setHover(Math.max(0, Math.min(labels.length - 1, Math.round(((px - L) / (W - L - 8)) * (labels.length - 1))))); }}>
         {ticks.map((t, i) => <g key={i}><line x1={L} x2={W - 8} y1={y(t)} y2={y(t)} style={{ stroke: "var(--ig-line)" }} strokeDasharray={i ? "3 3" : undefined} /><text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="11" style={{ fill: "var(--ig-faint)" }}>{format(t)}</text></g>)}
@@ -555,6 +575,7 @@ export function AreaTrend({ labels, series, height = 240, format = fmt }: { labe
           {series.map((s, k) => <p key={s.name} className="ig-tip-row"><span className="ig-tip-key" style={{ background: color(k) }} />{s.name}<b>{format(s.data[hover])}</b></p>)}
         </div>
       )}
+      </div>
       {series.length > 1 && <div className="ig-legend">{series.map((s, k) => <span key={s.name}><i style={{ background: color(k) }} />{s.name}</span>)}</div>}
     </div>
   );
@@ -563,7 +584,8 @@ export function AreaTrend({ labels, series, height = 240, format = fmt }: { labe
 /** Bars per period (stacked when several series). Hover shows the values. */
 export function BarTrend({ labels, series, height = 220, format = fmt }: { labels: string[]; series: { name: string; data: number[] }[]; height?: number; format?: (v: number) => string }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 640, H = height, L = 40, B = 24, T = 8;
+  const [fill, box] = useFill<HTMLDivElement>(height);
+  const W = box.w, H = box.h, L = 40, B = 24, T = 8;
   const totals = labels.map((_, i) => series.reduce((s, x) => s + (x.data[i] ?? 0), 0));
   const scale = niceScale(Math.max(...totals) * 1.05 || 1);
   const max = scale.max;
@@ -571,8 +593,9 @@ export function BarTrend({ labels, series, height = 220, format = fmt }: { label
   const x = (i: number) => L + ((i + 0.5) / labels.length) * (W - L - 8) - bw / 2;
   const y = (v: number) => T + (1 - v / max) * (H - T - B);
   return (
-    <div style={{ position: "relative" }}>
-      <svg viewBox={"0 0 " + W + " " + H} style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label={series.map((s) => s.name).join(", ") + " by period"} onMouseLeave={() => setHover(null)}>
+    <div className="ig-chart">
+      <div ref={fill} className="ig-chart-box" style={{ minHeight: height }}>
+      <svg viewBox={"0 0 " + W + " " + H} width={W} height={H} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} role="img" aria-label={series.map((s) => s.name).join(", ") + " by period"} onMouseLeave={() => setHover(null)}>
         {Array.from({ length: Math.round(max / scale.step) + 1 }, (_, i) => i * scale.step).map((t) => <g key={t}><line x1={L} x2={W - 8} y1={y(t)} y2={y(t)} style={{ stroke: "var(--ig-line)" }} strokeDasharray={t ? "3 3" : undefined} /><text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="11" style={{ fill: "var(--ig-faint)" }}>{format(t)}</text></g>)}
         {labels.map((l, i) => {
           let acc = 0;
@@ -591,6 +614,7 @@ export function BarTrend({ labels, series, height = 220, format = fmt }: { label
           {series.map((s, k) => <p key={s.name} className="ig-tip-row"><span className="ig-tip-key" style={{ background: SERIES[k % SERIES.length] }} />{s.name}<b>{format(s.data[hover] ?? 0)}</b></p>)}
         </div>
       )}
+      </div>
       {series.length > 1 && <div className="ig-legend">{series.map((s, k) => <span key={s.name}><i style={{ background: SERIES[k % SERIES.length] }} />{s.name}</span>)}</div>}
     </div>
   );
@@ -612,7 +636,7 @@ export function Donut({ parts, center, format = fmt }: { parts: { name: string; 
   });
   const shown = hover === null ? null : parts[hover];
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+    <div className="ig-donut">
       <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label={"Share: " + parts.map((p) => p.name + " " + Math.round((p.value / total) * 100) + "%").join(", ")}>
         {arcs.map((d, i) => <path key={i} d={d} style={{ fill: SERIES[i % SERIES.length], opacity: hover === null || hover === i ? 1 : 0.35 }} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} />)}
         <text x="80" y="76" textAnchor="middle" fontSize="20" fontWeight="600" style={{ fill: "var(--ig-ink)" }}>{shown ? Math.round((shown.value / total) * 100) + "%" : center ?? format(total)}</text>

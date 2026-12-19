@@ -16,6 +16,8 @@ export type Tpl = { slug: string; name: string; exp: string; def?: string; syste
 export type Part = { slug: string; name: string; system: string; kind: Slot["kind"]; w: number; h: number; img: string | null };
 export const TEMPLATES = (idx as unknown as { templates: Tpl[] }).templates;
 export const PARTS = (idx as unknown as { parts: Part[] }).parts;
+/** Each system's shell text (brand, sidebar items, group labels): the same on every page, renamed once through SHELL. */
+export const SHELLS = (idx as unknown as { shells: Record<string, string[]> }).shells;
 
 const AUTH = /sign[ -]?in|sign[ -]?up|log ?in|forgot|reset password|verify|two[- ]factor|onboarding/i;
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
@@ -25,6 +27,7 @@ export const DOMAINS: [RegExp, string[]][] = [
   [/cctv|camera|surveillance|guard|premises|site security|physical security/, ["vigil"]],
   [/identity|iam|access polic|credential|permission|sso|privileged/, ["auton", "axon"]],
   [/vulnerab|pentest|threat|security|soc\b|compliance|attack/, ["veriq", "abotix"]],
+  [/dental|dentist|clinic|patient|health ?care|medical|hospital|doctor|physio|therap|appointment|booking|salon|spa\b|gym|fitness|school|student|tutor/, ["loopo", "montra"]],
   [/\beval|llm|model compar|regression|trace|prompt|dataset|\bai\b|agent/, ["hue", "axon"]],
   [/workflow|automation|integration|ops|operations|pipeline run|connector/, ["axon"]],
   [/crm|client|agency|sales|lead|deal|customer|saas|subscription|business|e-?commerce|store|shop|order|product|bakery|restaurant|cafe|retail/, ["vantage", "loopo"]],
@@ -38,13 +41,13 @@ export const domainSystems = (brief: string) => DOMAINS.find(([re]) => re.test(b
 /** Which system fits a brief best: the one whose own template pages talk about the same things. */
 export function systemScores(brief: string) {
   const w = new Set(words(brief));
-  const by = new Map<string, number>();
+  // each brief word counts once per system: a word in a system's brand ("Vantage Admin · Management") repeats on every page
+  const hit = new Map<string, Set<string>>();
   for (const t of TEMPLATES) {
-    const hay = words(t.name + " " + t.keywords);
-    const hits = hay.filter((x) => w.has(x) || [...w].some((y) => y.length > 4 && (x.startsWith(y.slice(0, 5)) || y.startsWith(x.slice(0, 5))))).length;
-    by.set(t.system, (by.get(t.system) ?? 0) + hits);
+    const set = hit.get(t.system) ?? new Set<string>(); hit.set(t.system, set);
+    for (const x of words(t.name + " " + t.keywords)) for (const y of w) if (x === y || (y.length > 4 && (x.startsWith(y.slice(0, 5)) || y.startsWith(x.slice(0, 5))))) set.add(y);
   }
-  return by;
+  return new Map([...hit].map(([k, v]) => [k, v.size]));
 }
 
 /** The pages of one system an app is made of: its overview first, then every page its sidebar links to. */
@@ -168,7 +171,7 @@ export function slotify(code0: string, t: Tpl) {
   out = out.replace(/(\n  const d = )(\{ \.\.\.\w+, \.\.\.data \});/, "$1__td($2, text);");
   return out.replace(/\(\{ data, className, \.\.\.props \}: \{ data\?: Partial<(\w+)> \}/, "({ data, slots, charts, text, className, ...props }: { data?: Partial<$1>; /** swap a card: { \"chart-5\": <OtherPart /> } (ids in the file header) */ slots?: Partial<Record<string, React.ReactNode>>; /** charts from data (bars, lines, donuts): { \"chart-5\": { series: [[…], […]], max: 8000 } } */ charts?: " + CH + "; /** change any visible text by its current wording: { \"18,000\": \"10,500\" } */ text?: Record<string, string> }")
     .replace(/^(\/\/ .*\n)/, "$1// Swappable cards (pass them in `slots`): " + t.slots.map((s) => s.id + (s.title ? " (" + s.title + ")" : "")).join(", ") + "\n")
-    + "\nconst __t = (text: Record<string, string> | undefined, s: string) => text?.[s] ?? s;\n/** text also renames DATA values by their wording, so one map changes anything the user sees. */\nfunction __td<T extends object>(d: T, text: Record<string, string> | undefined): T {\n  if (!text) return d;\n  return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, typeof v === \"string\" && v in text ? text[v] : v])) as T;\n}\n"
+    + "\nconst __t = (text: Record<string, string> | undefined, s: string) => text?.[s] ?? s;\n/** text also renames DATA values by their wording, so one map changes anything the user sees. */\nfunction __td<T extends object>(d: T, text: Record<string, string> | undefined): T {\n  if (!text) return d;\n  const m = (v: unknown): unknown => typeof v === \"string\" ? (v in text ? text[v] : v) : Array.isArray(v) ? v.map((r) => r && typeof r === \"object\" && !Array.isArray(r) ? Object.fromEntries(Object.entries(r).map(([f, x]) => [f, m(x)])) : m(r)) : v;\n  return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, m(v)])) as T;\n}\n"
     + (cardFns.length ? "\n" + cardFns.join("\n\n") + "\n" : "")
     + (stack.length ? "\n/** The page's cards one by one, for narrow screens (TemplateApp stacks them). */\nexport function " + t.exp + "Cards({ data, slots, charts, text }: { data?: Partial<typeof " + t.def + ">; slots?: Partial<Record<string, React.ReactNode>>; charts?: " + CH + "; text?: Record<string, string> }) {\n  const d = __td({ ..." + t.def + ", ...data }, text);\n  return [\n" + stack.join("\n") + "\n  ];\n}\n" : "")
     + "\n/** Chart data for charts={{ \"<slot>\": … }}: bars and lines take series (bars bottom-up, one value per column);\n *  a donut takes series[0] (one value per segment); a progress ring takes [value] out of max (default 100). max / min = the values at the top / bottom grid lines (optional; min defaults to 0). A line chart with bars under it takes the bars in `bars` (barMax = the value of the tallest designed bar). */\nexport type ChartData = { series: number[][]; max?: number; min?: number; bars?: number[][]; barMax?: number };\n"
@@ -296,7 +299,7 @@ export const fileOf = (t: Tpl) => "components/ingot/" + t.system + "/" + exportN
 export function appPage(o: { name: string; pages: Tpl[]; system: string }) {
   const hasCards = (t: Tpl) => !!t.def && t.slots.length > 0;
   const imports = o.pages.map((t) => "import { " + exportName(t) + (t.def ? ", " + t.def : "") + (hasCards(t) ? ", " + t.exp + "Cards" : "") + " } from \"@/" + fileOf(t).replace(/\.tsx$/, "") + "\";").join("\n");
-  const list = o.pages.map((t) => "  { name: " + JSON.stringify(t.name) + ", width: " + t.w + (t.def ? ", defaults: " + t.def : "") + ", data: DATA[" + JSON.stringify(t.name) + "], render: () => <" + exportName(t) + " data={DATA[" + JSON.stringify(t.name) + "] as never} slots={SLOTS[" + JSON.stringify(t.name) + "]} charts={CHARTS[" + JSON.stringify(t.name) + "]} text={TEXT[" + JSON.stringify(t.name) + "]} />" + (hasCards(t) ? ", cards: () => " + t.exp + "Cards({ data: DATA[" + JSON.stringify(t.name) + "] as never, slots: SLOTS[" + JSON.stringify(t.name) + "], charts: CHARTS[" + JSON.stringify(t.name) + "], text: TEXT[" + JSON.stringify(t.name) + "] })" : "") + " },").join("\n");
+  const list = o.pages.map((t) => { const n = JSON.stringify(t.name); return "  { name: " + n + ", width: " + t.w + (t.def ? ", defaults: " + t.def : "") + ", data: DATA[" + n + "], text: tx(" + n + "), render: () => <" + exportName(t) + " data={DATA[" + n + "] as never} slots={SLOTS[" + n + "]} charts={CHARTS[" + n + "]} text={tx(" + n + ")} />" + (hasCards(t) ? ", cards: () => " + t.exp + "Cards({ data: DATA[" + n + "] as never, slots: SLOTS[" + n + "], charts: CHARTS[" + n + "], text: tx(" + n + ") })" : "") + " },"; }).join("\n");
   return `"use client";
 // ${o.name}: built from Ingot UI's ${o.system} templates (ingotui.com). Every screen is a real template page;
 // change text through DATA (keys and defaults are in each template file) and swap cards through SLOTS.
@@ -305,7 +308,7 @@ import { TemplateApp } from "@/components/ingot/shell/template-app";
 ${imports}
 
 /** Content per page: override any key of that page's *Defaults object — text, numbers and row lists alike
- *  (e.g. { analytics: "Revenue", rows: [...] }). Renamed sidebar labels keep working. */
+ *  (e.g. { analytics: "Revenue", rows: [...] }). The brand and sidebar are the same on every page: rename them once in SHELL. */
 const DATA: Record<string, Record<string, unknown> | undefined> = {};
 /** Card swaps per page: { "Analytics": { "chart-5": <SomePart className="w-full h-full" /> } } */
 const SLOTS: Record<string, Partial<Record<string, ReactNode>> | undefined> = {};
@@ -316,6 +319,10 @@ const CHARTS: Record<string, Partial<Record<string, { series: number[][]; max?: 
 /** Any other visible text, per page, by its current wording: { "Audience": { "Year goal ": "Goal ", "18,000": "10,500" } }.
  *  Use DATA keys first; TEXT is for text the template has no key for (pills, axis labels, legends). */
 const TEXT: Record<string, Record<string, string> | undefined> = {};
+/** The app's brand and sidebar, by current wording, applied to EVERY page: { "Vantage Admin": "Acme", "Customers": "Patients" }.
+ *  Rename the product, the sidebar items and group labels here (not per page); clicks on renamed items still open the right page. */
+const SHELL: Record<string, string> = {};
+const tx = (page: string) => ({ ...SHELL, ...TEXT[page] });
 
 const PAGES = [
 ${list}
@@ -335,7 +342,7 @@ export const TEMPLATE_APP = `"use client";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 export type TemplateCard = { id: string; title: string | null; kind: string; w: number; h: number; node: ReactNode };
-export type TemplatePage = { name: string; width: number; render: () => ReactNode; cards?: () => TemplateCard[]; defaults?: Record<string, unknown>; data?: Record<string, unknown> };
+export type TemplatePage = { name: string; width: number; render: () => ReactNode; cards?: () => TemplateCard[]; defaults?: Record<string, unknown>; data?: Record<string, unknown>; text?: Record<string, string> };
 const norm = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "");
 
 /** Scales one fixed-size card to the width it is given. */
@@ -344,6 +351,21 @@ function FitCard({ w, children }: { w: number; children: ReactNode }) {
   const [z, setZ] = useState(1);
   useLayoutEffect(() => { const el = ref.current; if (!el) return; const fit = () => setZ(el.clientWidth / w); fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect(); }, [w]);
   return <div ref={ref} style={{ minWidth: 0 }}><div style={{ width: w, zoom: z } as React.CSSProperties}>{children}</div></div>;
+}
+
+/** Every page-naming text as [what is shown, what the template had]: DATA keys, sidebar rows (arrays) and the SHELL/TEXT renames. */
+function shown(p: TemplatePage): [string, string][] {
+  const tx = (v: string) => p.text?.[v] ?? v, out: [string, string][] = [];
+  for (const [k, def] of Object.entries(p.defaults ?? {})) {
+    const val = p.data?.[k] ?? def;
+    if (typeof def === "string" && typeof val === "string") out.push([tx(val), def]);
+    else if (Array.isArray(def)) def.forEach((row, i) => {
+      if (!row || typeof row !== "object") return;
+      for (const [f, dv] of Object.entries(row)) { const v = ((val as Record<string, unknown>[] | undefined)?.[i] ?? row)[f] ?? dv; if (typeof dv === "string" && typeof v === "string") out.push([tx(v), dv]); }
+    });
+  }
+  for (const [from, to] of Object.entries(p.text ?? {})) out.push([to, from]);
+  return out;
 }
 
 export function TemplateApp({ pages, initial, stackBelow = 1000 }: { pages: TemplatePage[]; initial?: string; stackBelow?: number }) {
@@ -365,15 +387,15 @@ export function TemplateApp({ pages, initial, stackBelow = 1000 }: { pages: Temp
     for (let i = 0; n && i < 5; i++, n = n.parentElement) {
       const t = norm(n.innerText ?? "");
       if (!t || t.length > 40) continue;
-      const key = Object.keys(cur.defaults ?? {}).find((k) => typeof (cur.data?.[k] ?? cur.defaults![k]) === "string" && norm(String(cur.data?.[k] ?? cur.defaults![k])) === t);
-      const orig = key ? norm(String(cur.defaults![key])) : t;
+      const hit = shown(cur).find(([v]) => norm(v) === t);
+      const orig = hit ? norm(hit[1]) : t;
       const p = pages.find((x) => norm(x.name) === orig || orig.startsWith(norm(x.name)) && orig.length - norm(x.name).length <= 3);
       if (p) { go(p); return; }
     }
   };
   const cards = width < stackBelow ? cur.cards?.() : undefined;
   if (cards?.length) {
-    const label = (p: TemplatePage) => { const k = Object.keys(p.defaults ?? {}).find((x) => p.defaults![x] === p.name); return String((k && p.data?.[k]) || p.name); };
+    const label = (p: TemplatePage) => shown(p).find(([, o]) => norm(o) === norm(p.name))?.[0] ?? p.text?.[p.name] ?? p.name;
     return (
       <div ref={box} className="min-h-screen bg-fu-page text-fu-ink font-fu">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 h-14 bg-fu-surface border-b border-fu-line">

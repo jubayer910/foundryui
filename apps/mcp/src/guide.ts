@@ -9,7 +9,7 @@ export const INSTRUCTIONS = [
   "Ingot UI: 12 dashboard design systems with React + Tailwind v4 code, Figma layers, a working app-shell kit and 4,600+ components. Use it for any product UI the user asks for.",
   "",
   "Pick the path by what the user wants:",
-  "1. A dashboard, admin, app, page or screen, even in one short line (\"make me a CRM\", \"settings page\", \"login screen\"): call scaffold_screen first: `description` = the user's words, `name` = the product name, `system` only if they named one (`preview: true` gives just the plan with page images). It returns the system's real template pages (Figma-checked, not generated). Run `setup.run` once, write `page` and `files`, then put the user's product words and numbers into DATA using `customise.text.keys`, any other visible text into TEXT (by its current wording), and real series into CHARTS for `customise.charts`. Never edit the template files in components/ingot/; if something can't be changed that way, say so and offer a swap. On narrow screens the app stacks the template's own cards by itself. Every card can be swapped for another part of the same system with swap_part: offer it, showing the option images.",
+  "1. A dashboard, admin, app, page or screen, even in one short line (\"make me a CRM\", \"settings page\", \"login screen\"): call scaffold_screen first: `description` = the user's words, `name` = the product name, `system` only if they named one (`preview: true` gives just the plan with page images). It returns the system's real template pages (Figma-checked, not generated). Run `setup.run` once, write `page` and `files`, then rename the brand and sidebar once in SHELL (`customise.shell`), put the user's product words and numbers into DATA using `customise.text.keys` (for every page, not only the first), any other visible text into TEXT (by its current wording), and real series into CHARTS for `customise.charts`. Never edit the template files in components/ingot/; if something can't be changed that way, say so and offer a swap. On narrow screens the app stacks the template's own cards by itself. Every card can be swapped for another part of the same system with swap_part: offer it, showing the option images.",
   "2. One component (\"a KPI card\", \"date range picker\"): search_components, then add_components. Each core component comes with a `usage` example: copy its props.",
   "3. A chart: get_chart. Icons: search_icons. A design in Figma: get_figma_design, then run each returned program with the Figma MCP tool use_figma.",
   "4. Changing a card (\"use a different chart\", \"other KPIs\"): swap_part with the page and slot id (no part = list options with images), then the part. Adding a page: the app already contains every page of the system's sidebar; pick the closest one and rename it through DATA.",
@@ -17,6 +17,7 @@ export const INSTRUCTIONS = [
   "",
   "Before you finish: run audit_ui (`code`, `path`) on each file you wrote and fix what it reports.",
   "Never: build your own cards, charts, tables, KPIs or shell (everything comes from Ingot templates and parts), raw hex or palette colours, your own spacing, empty space, decorative dots, recharts or chart.js.",
+  "No empty space means: cards in one row stretch to the same height and their body grows into it (charts take the height, lists spread, a table's pager sits at the bottom). When one card is much shorter, give it a second useful block (a breakdown, the largest items) or pair it with a card of similar height. Never leave a blank area under a card.",
   "Missing something? Use send_feedback: requested components get built first.",
   "Read ingot://guide/dashboards for the full design checklist and ingot://guide/systems to choose a system.",
 ].join("\n");
@@ -41,6 +42,13 @@ export const DESIGN_GUIDE = `# Ingot UI: what every dashboard needs
 - Marketing: subscribers, open rate, click rate, unsubscribes; growth; sources; top campaigns.
 - Support: open tickets, first response, CSAT, resolved today; opened vs solved; by channel; top topics.
 KPIs show a change against a period and a small trend. Never "Total X" counts as headline numbers.
+
+## Layout: no empty space
+- Rows are grids whose cards stretch (CSS grid default; never items-start). Each card is a flex column: header, then a body that takes the rest.
+- What sits in the body grows into it: charts draw at the body's height (Ingot charts do this), lists spread their rows, a table's rows fill a full page and its pager sits at the bottom edge.
+- Pair cards of similar weight: a 7–10 row table beside a list of 4–5 rich items, a chart beside a breakdown with its legend.
+- A card that is still short gets a second useful block, not padding: the largest items, a split by type, the next steps. Never filler text or blank space.
+- Check it: at 1440 wide no card shows more than one row-gap of blank space at its bottom.
 
 ## Pages
 - List: status tabs with counts, search, sortable columns, pagination, row menu, create modal, details drawer.

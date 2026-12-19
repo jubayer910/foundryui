@@ -24,6 +24,7 @@ for (const l of LIB) {
   const k = partKind(l, b); if (!k) continue;
   parts.push({ slug: l.slug, name: l.name, system: l.system, kind: k, w: Math.round(b.w), h: Math.round(b.h), img: img(l) });
 }
+const shellStrs = {};
 const templates = [];
 for (const l of LIB.filter((x) => x.category === "Templates")) {
   const code = read(l.slug); if (!code) continue;
@@ -54,9 +55,21 @@ for (const l of LIB.filter((x) => x.category === "Templates")) {
     const dn = donutOf(code, sl.at); if (dn) sl.donut = dn;
     else { const rg = ringsOf(code, sl.at); if (rg) sl.rings = rg; }
   }
+  // every short text in the page's defaults (top level and row lists), to find the shell text all pages share
+  if (dm && !/sign[ -]?in|sign[ -]?up|forgot|reset password/i.test(l.name)) {
+    const strs = [...new Set([...dm[1].matchAll(/(\w+):\s*("(?:[^"\\]|\\.)*")/g)].filter((x) => !/^icon/i.test(x[1])).map((x) => { try { return JSON.parse(x[2]); } catch { return ""; } }).filter((v) => v.length >= 2 && v.length <= 40 && /[a-z]/i.test(v)))];
+    (shellStrs[l.system] ??= []).push(strs);
+  }
   templates.push({ slug: l.slug, name: l.name.replace(/ page$/, ""), exp: code.match(/export function (\w+)/)?.[1], def: code.match(/export const (\w+Defaults)\b/)?.[1], system: l.system, img: img(l), keywords: l.keywords, free: !!l.free, w: Math.round(b.w ?? 1440), h: Math.round(b.h ?? 1024), slots: slots.map(({ lines, ...s }) => s) });
 }
-writeFileSync(new URL("../src/templates.generated.json", import.meta.url), JSON.stringify({ templates, parts }));
+// the shell (brand, sidebar items, group labels): text found on at least 70% of a system's pages, in the first page's order
+const shells = Object.fromEntries(Object.entries(shellStrs).filter(([, l]) => l.length >= 3).map(([sys, l]) => {
+  const count = new Map(); for (const strs of l) for (const v of strs) count.set(v, (count.get(v) ?? 0) + 1);
+  const order = [...new Set(l.flat())];
+  return [sys, order.filter((v) => count.get(v) >= l.length * 0.7)];
+}));
+writeFileSync(new URL("../src/templates.generated.json", import.meta.url), JSON.stringify({ templates, parts, shells }));
+console.log("shell text", Object.entries(shells).map(([k, v]) => k + ":" + v.length).join(" "));
 const n = templates.reduce((a, t) => a + t.slots.length, 0);
 console.log("templates", templates.length, "slots", n, "parts", parts.length, "by kind", JSON.stringify(parts.reduce((a, p) => ((a[p.kind] = (a[p.kind] ?? 0) + 1), a), {})));
 console.log("images", parts.filter((p) => p.img).length + "/" + parts.length, templates.filter((t) => t.img).length + "/" + templates.length);

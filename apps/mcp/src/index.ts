@@ -20,7 +20,7 @@ import examples from "./examples.generated.json";
 const EXAMPLES = examples as Record<string, string>;
 import { dashboardPage, entitiesFor, pageKind, recipeFor, requestedPages, type ShellTheme } from "./scaffold";
 import { DESIGN_GUIDE, INSTRUCTIONS, PROMPTS, systemsGuide } from "./guide";
-import { TEMPLATES, PARTS, TEMPLATE_APP, appPage, domainSystems, fileOf, optionsFor, pageCardOptions, pagesFor, slotify, systemScores } from "./templates";
+import { TEMPLATES, PARTS, SHELLS, TEMPLATE_APP, appPage, domainSystems, fileOf, optionsFor, pageCardOptions, pagesFor, slotify, systemScores } from "./templates";
 
 /** One sentence on what each tool does and when to reach for it (agents pick tools by these). */
 const DESCRIPTIONS: Record<string, string> = {
@@ -943,7 +943,7 @@ function buildServer(env: Env, user: User, origin = "https://mcp.ingotui.com") {
 
   server.registerTool(
     "audit_ui",
-    { description: "Check UI code for off-system patterns: hard-coded colours, arbitrary values, decorative dots, plain chart libraries.", inputSchema: { code: z.string(), path: z.string().optional() } },
+    { description: "Check UI code for off-system patterns: hard-coded colours, arbitrary values, decorative dots, plain chart libraries, card rows that leave empty space.", inputSchema: { code: z.string(), path: z.string().optional() } },
     guard("audit_ui", async ({ code, path }: { code: string; path?: string }) => {
       const findings: string[] = [];
       const lines = code.split("\n");
@@ -961,6 +961,9 @@ function buildServer(env: Env, user: User, origin = "https://mcp.ingotui.com") {
         if (/list-disc|•|·\s/.test(l) && !keeps) findings.push(at + " decorative dot / bullet → remove or use a meaningful icon");
         if (/from ["'](recharts|chart\.js|react-chartjs-2)["']/.test(l)) findings.push(at + " generic chart library → use a Ingot chart (get_chart)");
         if (/rounded-(sm|md|lg|xl|2xl)\b/.test(l) && !/rounded-fu-/.test(l)) findings.push(at + " raw radius → use rounded-fu-sm/md/lg/xl");
+        // the owner's "no empty space" rule: cards in one row share the row height and their content grows into it
+        if (/\bgrid\b/.test(l) && /\bitems-(start|center|end|baseline)\b/.test(l)) findings.push(at + " card row not stretched → drop items-*; cards in a row must share the row height (h-full flex-col, body flex-1) so no card leaves empty space");
+        if (/\bself-(start|center|end)\b/.test(l) && /<(Card|PanelCard|section|DataTable)\b/.test(l)) findings.push(at + " card pulled out of its row height → remove self-*; let it stretch and grow its body");
       });
       return json({ ok: findings.length === 0, count: findings.length, findings: findings.slice(0, 100) });
     }),
@@ -1042,7 +1045,8 @@ async function templateScaffold(env: Env, origin: string, user: User, o: { descr
     page: { path: appPath, content: appPage({ name: o.name, pages, system: sys! }) },
     files: tw.files,
     customise: {
-      text: { page: head.name, how: "Rename everything to the user's product in DATA[\"" + head.name + "\"] in " + appPath + ": override any of these keys (current text shown). Any other visible text (axis labels, pills, legends, numbers inside charts) goes in TEXT[page] as { \"current wording\": \"new wording\" }. Never edit the files in components/ingot/: change words, numbers and chart data only, through DATA, TEXT and CHARTS.", keys: headCode ? defaultsOf(headCode) : {} },
+      shell: { how: "First rename the brand, sidebar items and group labels ONCE in SHELL in " + appPath + " as { \"current wording\": \"new wording\" }: it applies to every page, and clicks on renamed items still open the right page. Do not rename these per page in DATA. Keep each label about as long as the current one.", text: SHELLS[sys!] ?? [] },
+      text: { page: head.name, how: "Then rename this page's content to the user's product in DATA[\"" + head.name + "\"]: override any of these keys (current text shown), keeping each text about as long as the current one (longer text can overlap a number or label next to it). Do the same for every other page the user will open (its keys are in its *Defaults object). Any other visible text (axis labels, pills, legends, numbers inside charts) goes in TEXT[page] as { \"current wording\": \"new wording\" }. Never edit the files in components/ingot/: change words, numbers and chart data only, through DATA, TEXT and CHARTS.", keys: headCode ? defaultsOf(headCode) : {} },
       charts: pages.some((t) => t.slots.some((x) => x.bars || x.curves || x.donut || x.rings)) ? {
         how: "These charts draw from data you put in CHARTS[page][slot] = { series, max?, min? }. Bars: series bottom-up in the colours listed, one value per column. Lines: one array per line; the points are spread evenly from the first to the last x-axis label, so give one point per label (or an even multiple) to keep labels and points aligned. Lines marked fitted scale to the card; the others use max/min = the values at the top/bottom grid lines (min defaults to 0, so relabel the bottom line or pass min), and set the axis labels to match through DATA or TEXT. Donut: series[0] = one value per segment, in the colours listed. Bars whose cards have a background track: max = a full track (100%). Charts not listed keep their designed shape: if the user needs real data there, swap the card for one that is listed.",
         list: pages.flatMap((t) => t.slots.flatMap((x): Record<string, unknown>[] => x.bars && x.curves ? [{ page: t.name, slot: x.id, title: x.title, type: "line + bars", lines: x.curves.series.length, scale: x.curves.grid ? "grid (max/min)" : "fitted", bars: { columns: x.bars.cols, series: x.bars.series, note: (x.bars.series === 1 && x.bars.colors.length > 1 ? "one series, highlighted columns keep their colour; " : "") + "put them in `bars` (not series); barMax = the value of the tallest designed bar, default = your largest bar; relabel the bar axis through TEXT" } }] : x.bars ? [{ page: t.name, slot: x.id, title: x.title, type: "bars", columns: x.bars.cols, series: x.bars.series, colours: x.bars.series === 1 && x.bars.colors.length > 1 ? "one series; the highlighted columns keep their designed colour" : x.bars.colors.map((c) => c.replace(/^(bg-fu-|grad-)/, "")) }]

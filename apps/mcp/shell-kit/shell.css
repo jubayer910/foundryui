@@ -76,7 +76,13 @@
 .ig-danger { color: var(--ig-neg-ink) !important; }
 
 /* cards */
-.ig-card { background: var(--ig-card); border-radius: var(--ig-card-radius, 10px); box-shadow: var(--ig-card-shadow); padding: 16px; min-width: 0; }
+.ig-card { background: var(--ig-card); border-radius: var(--ig-card-radius, 10px); box-shadow: var(--ig-card-shadow); padding: 16px; min-width: 0; display: flex; flex-direction: column; }
+/* no empty space: grid rows stretch their cards (CSS grid default), the body takes the rest, charts and lists grow into it */
+.ig-card-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.ig-card-body:has(> .ig-list-row) { justify-content: space-between; }
+.ig-chart { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.ig-chart-box { position: relative; flex: 1 1 auto; }
+.ig-donut { flex: 1 1 auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .ig-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .ig-card-title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--ig-ink); }
 .ig-card-sub { margin: 3px 0 0; font-size: 13px; color: var(--ig-muted); }
@@ -117,7 +123,10 @@
 .ig-mini-search input { border: 0; outline: 0; background: transparent; font-size: 13px; width: 100%; color: var(--ig-ink); }
 
 /* table */
-.ig-table-wrap { background: var(--ig-surface); border-radius: var(--ig-card-radius, 10px); box-shadow: var(--ig-table-shadow, inset 0 0 0 1px var(--ig-line)); overflow: hidden; }
+.ig-table-wrap { background: var(--ig-surface); border-radius: var(--ig-card-radius, 10px); box-shadow: var(--ig-table-shadow, inset 0 0 0 1px var(--ig-line)); overflow: hidden; display: flex; flex-direction: column; }
+/* a table beside a taller card: the rows area grows and the pager sits at the bottom edge */
+.ig-table-wrap > .ig-table-scroll { flex: 1 1 auto; }
+.ig-table-wrap > .ig-table-foot { margin-top: auto; }
 .ig-table-scroll { overflow-x: auto; }
 .ig-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ig-table th { text-align: left; font-size: 12px; font-weight: 500; color: var(--ig-muted); padding: 10px 14px; background: var(--ig-thead); box-shadow: inset 0 -1px 0 var(--ig-line); white-space: nowrap; }
@@ -189,7 +198,7 @@
 .ig-donut-legend li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ig-body); }
 .ig-donut-legend b { margin-left: auto; font-weight: 600; color: var(--ig-ink); font-variant-numeric: tabular-nums; }
 .ig-donut-legend em { font-style: normal; color: var(--ig-muted); width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
-.ig-barlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ig-barlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto; justify-content: space-between; }
 .ig-barlist-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ig-body); }
 .ig-barlist-row b { color: var(--ig-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .ig-barlist-track { display: block; height: 8px; margin-top: 6px; border-radius: 999px; background: var(--ig-chip); overflow: hidden; }
