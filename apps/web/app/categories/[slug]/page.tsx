@@ -62,23 +62,8 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
   const url = "/categories/" + h.slug;
   const k = "hub." + h.slug;
 
-  return (
-    <div className="max-w-[1400px]">
-      <JsonLd
-        data={[
-          breadcrumbLd([["Components", "/"], ["Categories", "/categories"], [h.h1, url]]),
-          {
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            name: h.h1,
-            description: h.intro,
-            url: abs(url),
-            publisher: { "@id": ORG_ID },
-            mainEntity: { "@type": "ItemList", numberOfItems: list.length, itemListElement: featured.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: abs("/components/" + e.slug), name: e.name })) },
-          },
-          faqLd(h.faq),
-        ]}
-      />
+  const top = (
+    <div className="mb-6">
       <nav className="flex items-center gap-1 text-[12px] text-mute" aria-label="Breadcrumb">
         <Link href="/components" className="hover:text-ink">Components</Link>
         <span aria-hidden="true">/</span>
@@ -97,18 +82,41 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
       </p>
       </div>
 
-      {/* The whole category as a gallery: search, industry chips and every library filter, no name lists (owner, 2026-12-09). */}
-      <section className="mt-6" aria-label={h.h1} {...sec(k + ".browser", "Search and filters")}>
+    </div>
+  );
+
+  return (
+    <div className="max-w-[1400px]">
+      <JsonLd
+        data={[
+          breadcrumbLd([["Components", "/"], ["Categories", "/categories"], [h.h1, url]]),
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: h.h1,
+            description: h.intro,
+            url: abs(url),
+            publisher: { "@id": ORG_ID },
+            mainEntity: { "@type": "ItemList", numberOfItems: list.length, itemListElement: featured.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: abs("/components/" + e.slug), name: e.name })) },
+          },
+          faqLd(h.faq),
+        ]}
+      />
+      {/* The whole category as a gallery: search, industry chips and every library filter. Owner 2026-12-20: a name index
+          beside it (every component of the category by name, click to filter), shadcn AI Elements / affectUI style. */}
+      <section aria-label={h.h1} {...sec(k + ".browser", "Search and filters")}>
         <Browser
           entries={clientEntries(list)}
           categories={[h.category]}
           systems={railSystems.filter((r) => list.some((e) => e.system === r.slug))}
           industries={INDUSTRIES.filter((i) => list.some((e) => e.system === i.system))}
           seedDay={BUILD_DAY}
+          nameIndex
+          top={top}
         />
       </section>
 
-      <section className="mt-12 max-w-3xl" aria-labelledby="hub-faq" {...sec(k + ".faq", "Questions (FAQ)")}>
+      <section className="mt-12 max-w-3xl lg:ml-[248px]" aria-labelledby="hub-faq" {...sec(k + ".faq", "Questions (FAQ)")}>
         <h2 id="hub-faq" className="text-[13px] font-medium" {...ed(k + ".faq.title")}>Questions</h2>
         <div className="mt-3 border-t border-hair">
           {h.faq.map((f, i) => (
@@ -121,7 +129,7 @@ export default async function HubPage({ params }: PageProps<"/categories/[slug]"
       </section>
 
       {(guide || more.length > 0) && (
-        <section className="mt-12" aria-labelledby="hub-guides" {...sec(k + ".guides", "Guides")}>
+        <section className="mt-12 lg:ml-[248px]" aria-labelledby="hub-guides" {...sec(k + ".guides", "Guides")}>
           <h2 id="hub-guides" className="text-[13px] font-medium" {...ed(k + ".guides.title")}>Guides</h2>
           <ul className="mt-3 grid gap-3 md:grid-cols-3">
             {[...(guide ? [guide] : []), ...more].slice(0, 3).map((p) => (

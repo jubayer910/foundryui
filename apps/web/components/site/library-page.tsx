@@ -44,7 +44,7 @@ const MORE = [
 
 /** The home page: a compact founder hero, the agent showcase (collapsed), three output cards, then the library.
  *  Other routes (/components) get the plain title row and the grid. */
-export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home = false }: { q?: string; c?: string; s?: string; intro?: boolean; home?: boolean }) {
+export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home = false, sideFilters }: { q?: string; c?: string; s?: string; intro?: boolean; home?: boolean; sideFilters?: "a" | "b" | "c" }) {
   return (
     <div>
       {home ? (
@@ -63,7 +63,7 @@ export function LibraryPage({ q = "", c = "all", s = "all", intro = true, home =
       </SignedOutOnly>
 
       <div id="library" className="mt-5 scroll-mt-4">
-        <Browser entries={clientEntries(entries)} categories={CATEGORIES} systems={railSystems} initialQuery={q} initialCategory={c} initialSystem={s} seedDay={BUILD_DAY} />
+        <Browser entries={clientEntries(entries)} categories={CATEGORIES} systems={railSystems} initialQuery={q} initialCategory={c} initialSystem={s} seedDay={BUILD_DAY} sideFilters={sideFilters} />
       </div>
       {intro && (
         <section className="mt-16 grid gap-3 md:grid-cols-3" aria-label="More">

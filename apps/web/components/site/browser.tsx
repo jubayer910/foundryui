@@ -1,5 +1,5 @@
 "use client";
-import { startTransition, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PreviewModeContext, useSiteTheme, type PreviewMode } from "@/lib/preview-mode";
 import type { Entry } from "@/lib/library";
 import { buildIndex, search } from "@/lib/search-engine";
@@ -7,6 +7,8 @@ const coded = (e: Entry) => e.kind === "code" || !!e.qa;
 import { ItemCard } from "./item-card";
 import { CategoryTabs, FilterPanel, SmartSearch } from "./library-filters";
 import { RequestComponent } from "./request-component";
+import { NameChips, NameIndex, baseName, useNames } from "./name-index";
+import { SideFilters } from "./side-filters";
 
 type Sys = { slug: string; name: string; accent: string; live: boolean };
 type Sort = "featured" | "az" | "code";
@@ -124,7 +126,9 @@ function showcase(list: Entry[], part: RegExp, seed: number): Entry[] {
 /** An industry chip: a label that filters to the one system built for it (several industries can share a system). */
 export type Industry = { label: string; system: string };
 
-export function Browser({ entries, categories, systems, initialCategory = "all", initialQuery = "", initialSystem = "all", seedDay, industries }: { entries: Entry[]; categories: string[]; systems: Sys[]; initialCategory?: string; initialQuery?: string; initialSystem?: string; seedDay?: number; industries?: Industry[] }) {
+export function Browser({ entries, categories, systems, initialCategory = "all", initialQuery = "", initialSystem = "all", seedDay, industries, nameIndex = false, sideFilters, top }: { entries: Entry[]; categories: string[]; systems: Sys[]; initialCategory?: string; initialQuery?: string; initialSystem?: string; seedDay?: number; industries?: Industry[]; nameIndex?: boolean; sideFilters?: "a" | "b" | "c"; top?: ReactNode }) {
+  // the name index of a category page (name-index.tsx): one component name picked, or all
+  const [name, setName] = useState<string | null>(null);
   const [industry, setIndustry] = useState<string | null>(null);
   const [q, setQ] = useState(initialQuery);
   const [cat, setCat] = useState(initialCategory);
@@ -200,6 +204,7 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     if (f) setKind(f);
     const so = one(p.get("sort"), ["code", "az"] as const);
     if (so) setSort(so);
+    if (p.get("n")) setName(p.get("n")!);
     setFromUrl(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
@@ -230,12 +235,13 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
       put("plan", plan, "all");
       put("format", kind, "all");
       put("sort", sort, "featured");
+      put("n", name ?? "", "");
       const s = p.toString();
       const next = window.location.pathname + (s ? "?" + s : "") + window.location.hash;
       if (next !== window.location.pathname + window.location.search + window.location.hash) window.history.replaceState(window.history.state, "", next);
     }, 250);
     return () => clearTimeout(t);
-  }, [fromUrl, q, cat, sys, plan, kind, sort, initialCategory, initialSystem]);
+  }, [fromUrl, q, cat, sys, plan, kind, sort, name, initialCategory, initialSystem]);
 
   // "/" and Cmd/Ctrl+K focus search from anywhere on the page
   useEffect(() => {
@@ -277,9 +283,15 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     [entries, tags, sysName, wantTags],
   );
   const scores = useMemo(() => (index && dq.trim() ? search(index, dq) : null), [index, dq]);
+  // what the name index counts: the system, plan and format filters apply, the search and the picked name do not
+  const named = useMemo(
+    () => entries.filter((e) => (sys === "all" || e.system === sys) && (plan === "all" || e.tier === plan) && (kind === "all" || (kind === "code" ? coded(e) : !coded(e)))),
+    [entries, sys, kind, plan],
+  );
+  const names = useNames(nameIndex ? named : []);
   const base = useMemo(
-    () => entries.filter((e) => (sys === "all" || e.system === sys) && (plan === "all" || e.tier === plan) && (kind === "all" || (kind === "code" ? coded(e) : !coded(e))) && (!scores || scores.has(e.slug))),
-    [entries, sys, kind, plan, scores],
+    () => named.filter((e) => (!scores || scores.has(e.slug)) && (!name || baseName(e.name) === name)),
+    [named, scores, name],
   );
   const shown = useMemo(() => {
     const cat = dcat;
@@ -316,6 +328,17 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     for (const e of base) m.set(e.category, (m.get(e.category) ?? 0) + 1);
     return m;
   }, [base]);
+  // per-system counts for the side filters: every filter applies except the system itself
+  const sysCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    if (!sideFilters) return m;
+    for (const e of entries) {
+      if ((plan !== "all" && e.tier !== plan) || (kind !== "all" && (kind === "code" ? !coded(e) : coded(e))) || (scores && !scores.has(e.slug)) || (dcat !== "all" && e.category !== dcat)) continue;
+      m.set(e.system, (m.get(e.system) ?? 0) + 1);
+      m.set("all", (m.get("all") ?? 0) + 1);
+    }
+    return m;
+  }, [sideFilters, entries, plan, kind, scores, dcat]);
   const count = (c: string) => (c === "all" ? base.length : counts.get(c) ?? 0);
   const cats = ["all", ...categories.filter((c) => base.some((e) => e.category === c))];
 
@@ -344,8 +367,10 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
     toGrid();
   };
 
-  return (
+  const pickName = (n: string | null) => { setName(n); setLimit(PAGE); toGrid(); };
+  const gallery = (
     <div>
+      {top}
       <div ref={anchor} aria-hidden="true" />
       <div data-stuck={stuck} className="sticky top-[calc(49px+var(--bar-h,0px))] z-20 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur border-b border-transparent transition-colors data-[stuck=true]:border-hair-2 sm:-mx-6 sm:px-6 lg:top-[var(--bar-h,0px)]">
       <div className="flex items-start gap-2">
@@ -375,11 +400,11 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           order={sort}
           setOrder={(v) => { setSort(v); toGrid(); }}
           result={shown.length}
-          onReset={() => { setSys(initialSystem); setPlan("all"); setKind("all"); setSort("featured"); setPm(null); setLimit(PAGE); }}
+          onReset={() => { setName(null); setSys(initialSystem); setPlan("all"); setKind("all"); setSort("featured"); setPm(null); setLimit(PAGE); }}
         />
       </div>
 
-      {industries && industries.length > 0 && (
+      {!sideFilters && industries && industries.length > 0 && (
         <div role="group" aria-label="Industry" className="no-scrollbar -mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-0.5 lg:flex-wrap lg:overflow-visible">
           {[{ label: "All industries", system: "all" }, ...industries].map((i) => {
             // the picked chip, or (when the system came from the filter panel or the URL) the first chip for that system
@@ -400,7 +425,9 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
         </div>
       )}
 
-      {cats.length > 2 && <CategoryTabs cats={cats} cat={cat} onPick={(c) => reset(() => setCat(c))()} title={(c) => (c === "all" ? "All" : c) + " (" + count(c).toLocaleString("en-US") + ")"} />}
+      {nameIndex && names.length > 1 && names.length <= 60 && <NameChips names={names} name={name} setName={pickName} />}
+
+      {(!sideFilters ? cats.length > 2 : false) && <CategoryTabs cats={cats} cat={cat} onPick={(c) => reset(() => setCat(c))()} title={(c) => (c === "all" ? "All" : c) + " (" + count(c).toLocaleString("en-US") + ")"} />}
       </div>
 
       {shown.length ? (
@@ -421,8 +448,47 @@ export function Browser({ entries, categories, systems, initialCategory = "all",
           )}
         </>
       ) : (
-        <RequestComponent key={q} query={q} context={{ system: sys, category: cat }} onClear={() => { setQ(""); setCat("all"); setSys("all"); setKind("all"); setPlan("all"); setLimit(PAGE); }} />
+        <RequestComponent key={q} query={q} context={{ system: sys, category: cat }} onClear={() => { setName(null); setQ(""); setCat("all"); setSys("all"); setKind("all"); setPlan("all"); setLimit(PAGE); }} />
       )}
+    </div>
+  );
+  if (sideFilters) {
+    const pick = <T,>(set: (v: T) => void) => (v: T) => { set(v); setLimit(PAGE); toGrid(); };
+    return (
+      <div className="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-8">
+        <aside className="hidden lg:block" aria-label="Filters">
+          <div className="sticky top-[calc(1.25rem+var(--bar-h,0px))] max-h-[calc(100vh-2.5rem-var(--bar-h,0px))] overflow-y-auto pb-6 pr-1 [scrollbar-width:thin]">
+            <SideFilters
+              variant={sideFilters}
+              cats={categories.filter((c) => entries.some((e) => e.category === c))}
+              cat={cat}
+              setCat={pick(setCat)}
+              catCount={count}
+              systems={systems}
+              sys={sys}
+              setSys={pick(setSys)}
+              sysCount={(x) => sysCounts.get(x) ?? 0}
+              plan={plan}
+              setPlan={pick(setPlan)}
+              kind={kind}
+              setKind={pick(setKind)}
+            />
+          </div>
+        </aside>
+        {gallery}
+      </div>
+    );
+  }
+  if (!nameIndex) return gallery;
+  // The index sits in its own column beside the page, sticky under the announcement bar, scrolling on its own
+  return (
+    <div className="lg:grid lg:grid-cols-[216px_minmax(0,1fr)] lg:gap-8">
+      <aside className="hidden lg:block">
+        <div className="sticky top-[calc(1.25rem+var(--bar-h,0px))] flex max-h-[calc(100vh-2.5rem-var(--bar-h,0px))] flex-col">
+          <NameIndex names={names} total={named.length} name={name} setName={pickName} />
+        </div>
+      </aside>
+      {gallery}
     </div>
   );
 }

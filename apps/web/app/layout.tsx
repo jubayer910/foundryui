@@ -4,6 +4,7 @@ import { Rail, railCounts, railHubs, railSystems } from "@/components/site/rail"
 import { MobileBar } from "@/components/site/mobile-bar";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { LifetimePopup } from "@/components/site/lifetime-popup";
+import { gateShots } from "@/lib/gate-shots";
 import { ProGatePopup } from "@/components/site/pro-gate-popup";
 import { CustomCursor } from "@/components/site/cursor/custom-cursor";
 import { THEME_SCRIPT } from "@/components/site/theme-toggle";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           offer={
             <>
               <LifetimePopup systems={railSystems.map((s) => ({ slug: s.slug, name: s.name }))} components={STATS.components} />
-              <ProGatePopup systems={railSystems.length} components={STATS.components} />
+              <ProGatePopup systems={railSystems.length} components={STATS.components} shots={gateShots()} />
             </>
           }
         >

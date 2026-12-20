@@ -25,7 +25,7 @@ export const CAT_ICON: Record<string, keyof typeof ICONS> = {
   Drawers: "sidebar-right", Menus: "menu-square", Popovers: "message-02", Feedback: "notification-03", Atoms: "atom-01", Foundations: "paint-board",
 };
 /** Categories that have a sidebar icon: the tabs use the same icon and the same hover motion (rail-cat-icon.tsx) */
-const MOVING: Record<string, string> = {
+export const MOVING: Record<string, string> = {
   "Auth and payments": "auth-and-payments", "KPI and stats": "kpi-cards", "Tables and lists": "tables", "Cards and panels": "cards",
   Modals: "modals", Drawers: "drawers", Forms: "forms", Navigation: "navigation", Headers: "page-headers", Templates: "page-templates",
   Menus: "menus", Popovers: "popovers", Editors: "editors", Feedback: "feedback", Atoms: "buttons-badges",

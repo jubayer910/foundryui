@@ -1,0 +1,128 @@
+[
+ {
+  "src": "/gate/loopo-contact-status-card-18963710.webp",
+  "name": "Contact & status card",
+  "w": 606,
+  "h": 374,
+  "cat": "KPI and stats"
+ },
+ {
+  "src": "/gate/loopo-transaction-value-trend-18744178.webp",
+  "name": "Transaction value trend",
+  "w": 606,
+  "h": 374,
+  "cat": "Charts"
+ },
+ {
+  "src": "/gate/loopo-command-palette-18744407.webp",
+  "name": "Command palette",
+  "w": 651,
+  "h": 481,
+  "cat": "Popovers"
+ },
+ {
+  "src": "/gate/loopo-weekly-bars-18846123.webp",
+  "name": "Weekly bars",
+  "w": 632,
+  "h": 325,
+  "cat": "Charts"
+ },
+ {
+  "src": "/gate/loopo-getting-started-card-18959734.webp",
+  "name": "Getting started card",
+  "w": 393,
+  "h": 374,
+  "cat": "Cards and panels"
+ },
+ {
+  "src": "/gate/mailpulse-audience-growth-13829449.webp",
+  "name": "Audience growth",
+  "w": 771,
+  "h": 377,
+  "cat": "Charts"
+ },
+ {
+  "src": "/gate/loopo-top-locations-card-18845320.webp",
+  "name": "Top locations card",
+  "w": 606,
+  "h": 374,
+  "cat": "Tables and lists"
+ },
+ {
+  "src": "/gate/mailpulse-revenue-over-time-13938377.webp",
+  "name": "Revenue over time",
+  "w": 771,
+  "h": 399,
+  "cat": "Charts"
+ },
+ {
+  "src": "/gate/loopo-reset-link-sent-card-25552624.webp",
+  "name": "Reset link sent card",
+  "w": 454,
+  "h": 418,
+  "cat": "Feedback"
+ },
+ {
+  "src": "/gate/montra-5k-chart-3820498.webp",
+  "name": "$5K chart",
+  "w": 755,
+  "h": 306,
+  "cat": "Charts"
+ },
+ {
+  "src": "/gate/auton-date-range-picker-16941310.webp",
+  "name": "Date range picker",
+  "w": 554,
+  "h": 396,
+  "cat": "Tables and lists"
+ },
+ {
+  "src": "/gate/montra-balance-across-accounts-card-3825372.webp",
+  "name": "Balance across accounts card",
+  "w": 776,
+  "h": 407,
+  "cat": "Charts"
+ },
+ {
+  "src": "/gate/auton-turn-off-modal-16934732.webp",
+  "name": "Turn off modal",
+  "w": 494,
+  "h": 454,
+  "cat": "Modals"
+ },
+ {
+  "src": "/gate/abotix-agent-bars-815343.webp",
+  "name": "Agent bars",
+  "w": 488,
+  "h": 271,
+  "cat": "Charts"
+ },
+ {
+  "src": "/gate/mailpulse-video-13835568.webp",
+  "name": "Video",
+  "w": 684,
+  "h": 354,
+  "cat": "Cards and panels"
+ },
+ {
+  "src": "/gate/mailpulse-connect-stripe-modal-13833181.webp",
+  "name": "Connect Stripe modal",
+  "w": 454,
+  "h": 481,
+  "cat": "Modals"
+ },
+ {
+  "src": "/gate/axon-model-menu-73241174.webp",
+  "name": "Model menu",
+  "w": 436,
+  "h": 350,
+  "cat": "Tables and lists"
+ },
+ {
+  "src": "/gate/axon-keyboard-shortcuts-modal-73243506.webp",
+  "name": "Keyboard shortcuts modal",
+  "w": 622,
+  "h": 482,
+  "cat": "Modals"
+ }
+]

@@ -6,5 +6,5 @@ import { NOINDEX } from "@/lib/seo";
 export const metadata: Metadata = { title: "Components", description: "Browse every Ingot UI dashboard component: navigation, KPI cards, charts, tables, overlays and page templates.", alternates: { canonical: "/" }, robots: NOINDEX };
 
 export default function ComponentsPage() {
-  return <LibraryPage intro={false} />;
+  return <LibraryPage intro={false} sideFilters="b" />;
 }

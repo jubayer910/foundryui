@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { openProGate } from "@/lib/pro-gate";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { LivePreview } from "./live-preview";
 import { CodeStyleSwitch, FrameworkSwitch, useCodeStyle, useFramework } from "./framework-switch";
 import { VueVote } from "./vue-vote";
@@ -14,7 +14,7 @@ import { staticHtml } from "@/lib/static-html";
  * Preview / Code tabs and a stage that fills the column.
  * The preview is the real code's output and reacts to the pointer (hover, tooltips, tabs).
  */
-export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, interactive, surface, hasVue = false, hasTailwind = false }: { slug: string; system: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties; hasVue?: boolean; hasTailwind?: boolean }) {
+export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, interactive, surface, hasVue = false, hasTailwind = false, segmented = false, toolbarLead, toolbarInfo, toolbarEnd }: { slug: string; system: string; src: string | null; w: number; h: number; thumb: string; alt: string; hasCode: boolean; interactive?: boolean; surface?: CSSProperties; hasVue?: boolean; hasTailwind?: boolean; segmented?: boolean; toolbarLead?: ReactNode; toolbarInfo?: ReactNode; toolbarEnd?: ReactNode }) {
   const [fw, setFw] = useFramework(hasVue);
   const [style, setStyle] = useCodeStyle(hasTailwind);
   const tw = fw === "react" && style === "tailwind";
@@ -48,14 +48,30 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <div className="mb-2 flex flex-wrap items-center gap-1.5">
-        {(hasCode ? (["preview", "code"] as const) : (["preview"] as const)).map((t) => (
-          <button key={t} onClick={() => setTab(t)} data-on={tab === t} className="pill capitalize">
-            {t}
-          </button>
-        ))}
+        {segmented ? (
+          // one control with an icon per view (affectUI style): reads as a switch, not as two separate actions
+          <div role="tablist" aria-label="View" className="inline-flex items-center gap-px rounded-full bg-chip p-0.5">
+            {(hasCode ? (["preview", "code"] as const) : (["preview"] as const)).map((t) => (
+              <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={"flex h-7 items-center gap-1.5 rounded-full px-3 text-[13px] capitalize transition-colors " + (tab === t ? "bg-card text-ink shadow-[0_0_0_1px_var(--color-hair-2)]" : "text-mute hover:text-ink")}>
+                <CIcon name={t === "preview" ? "view" : "source-code"} size={14} />
+                {t}
+              </button>
+            ))}
+          </div>
+        ) : (
+          (hasCode ? (["preview", "code"] as const) : (["preview"] as const)).map((t) => (
+            <button key={t} onClick={() => setTab(t)} data-on={tab === t} className="pill capitalize">
+              {t}
+            </button>
+          ))
+        )}
+        {/* the segmented bar (detail page option): everything else sits on the right, info first, actions last */}
+        {segmented && toolbarLead}
+        {segmented && <span className="flex-1" aria-hidden="true" />}
+        {segmented && toolbarInfo}
         {hasTailwind && fw === "react" && tab === "code" && !locked && <CodeStyleSwitch value={style} onChange={setStyle} className="ml-auto" />}
         {hasVue && tab === "code" && !locked && <FrameworkSwitch value={fw} onChange={setFw} className={hasTailwind && fw === "react" ? "" : "ml-auto"} />}
-        {!hasVue && hasCode && <VueVote slug={slug} className="ml-auto" />}
+        {!hasVue && hasCode && !segmented && <VueVote slug={slug} className="ml-auto" />}
         {tab === "preview" && (src || darkThumb(slug)) && (
           <div role="radiogroup" aria-label="Preview theme" className={"inline-flex items-center gap-px rounded-full bg-chip p-0.5 " + (hasVue || !hasCode ? "ml-auto" : "")}>
             {(["light", "dark"] as const).map((m) => {
@@ -68,16 +84,18 @@ export function GeneratedStage({ slug, system, src, w, h, thumb, alt, hasCode, i
                   aria-checked={(m === "dark") === dark}
                   disabled={off}
                   title={off ? "Dark preview coming soon for this component" : m === "dark" ? "Dark preview" : "Light preview"}
+                  aria-label={m === "dark" ? "Dark preview" : "Light preview"}
                   onClick={() => setPick(m)}
-                  className={"flex h-6 items-center gap-1 rounded-full px-2 text-[12px] capitalize transition-colors disabled:cursor-not-allowed disabled:opacity-40 " + ((m === "dark") === dark ? "bg-card text-ink shadow-[0_0_0_1px_var(--color-hair-2)]" : "text-mute hover:text-ink")}
+                  className={"flex h-6 items-center gap-1 rounded-full text-[12px] capitalize transition-colors " + (segmented ? "w-7 justify-center" : "px-2") + " disabled:cursor-not-allowed disabled:opacity-40 " + ((m === "dark") === dark ? "bg-card text-ink shadow-[0_0_0_1px_var(--color-hair-2)]" : "text-mute hover:text-ink")}
                 >
                   <CIcon name={m === "dark" ? "moon" : "sun"} size={13} />
-                  {m}
+                  {!segmented && m}
                 </button>
               );
             })}
           </div>
         )}
+        {toolbarEnd}
       </div>
       <div data-light-stage={tab === "preview" && !dark ? "" : undefined} className="flex min-h-[320px] flex-1 flex-col overflow-hidden rounded-[8px] bg-tile sm:min-h-[520px] shadow-[inset_0_0_0_1px_var(--color-hair)]" style={tab === "preview" ? (dark ? { backgroundColor: "#101010", boxShadow: "inset 0 0 0 1px #262626", colorScheme: "dark" } : surface) : undefined}>
         {tab === "preview" ? (

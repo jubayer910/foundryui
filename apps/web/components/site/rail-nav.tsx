@@ -49,10 +49,8 @@ const KEY = "ingot-rail-open";
 
 /* Every sidebar icon moves by its meaning on hover (rail-cat-icon.tsx); any icon without a motion stays static */
 const navIcon = (n: ChromeIconName, size = 15) => (RAIL_ANIMATED[n] ? <RailCatIcon k={RAIL_ANIMATED[n]} size={size} /> : <CIcon name={n} size={size} />);
-/* Each category's icon is drawn from parts that act out the category on hover (components/site/rail-cat-icon.tsx) */
-const catIcon = (k: string) => <RailCatIcon k={k} size={15} />;
 
-export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: RailSystem[]; counts?: RailCounts; hubs?: RailHub[]; onNavigate?: () => void }) {
+export function RailNav({ systems, counts, onNavigate }: { systems: RailSystem[]; counts?: RailCounts; hubs?: RailHub[]; onNavigate?: () => void }) {
   const path = usePathname();
   const router = useRouter();
   // Saved and recent is a personal list: only for people with an account (the hint hides it before paint on repeat visits)
@@ -163,16 +161,15 @@ export function RailNav({ systems, counts, hubs = [], onNavigate }: { systems: R
       </form>
 
       <ul className="flex flex-col">
-        {group(
-          "c",
-          "grid",
-          "Components",
-          counts?.["/"] ?? 0,
-          <ul className="relative my-0.5 before:absolute before:inset-y-1 before:left-[15px] before:w-px before:bg-hair">
-            {sub("/", "All components", catIcon("all"), undefined, true)}
-            {hubs.map((h) => sub("/categories/" + h.slug, h.name, catIcon(h.slug), h.count))}
-          </ul>,
-        )}
+        {/* Owner 2026-12-20: no category tree here any more. Components opens the full library, whose filters
+            (category, system, plan, format) sit in a column beside the grid (components/site/side-filters.tsx). */}
+        <li>
+          <Link href="/components" onClick={onNavigate} aria-current={path === "/components" || inCats ? "page" : undefined} className={ROW + tone(path === "/components" || inCats)}>
+            {navIcon("grid")}
+            Components
+            <Count n={counts?.["/"]} />
+          </Link>
+        </li>
         {group(
           "s",
           "layers",
