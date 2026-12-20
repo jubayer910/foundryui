@@ -1,14 +1,14 @@
 {
   "name": "dropdown-menu",
   "title": "Dropdown menu",
-  "description": "Action menu with icons, shortcuts, separators and a danger item.",
+  "description": "shadcn-style dropdown menu on Radix (DropdownMenu, …Trigger, …Content, …Item variant=\"destructive\", …Shortcut, …Separator).",
   "framework": "vue",
   "dependencies": [
     "reka-ui"
   ],
   "registryDependencies": [
-    "https://ingotui.com/r/vue/cx.json",
-    "https://ingotui.com/r/vue/icons.json"
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
   ],
   "files": [
     {

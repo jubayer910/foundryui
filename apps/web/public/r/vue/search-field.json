@@ -5,7 +5,8 @@
   "framework": "vue",
   "dependencies": [],
   "registryDependencies": [
-    "https://ingotui.com/r/vue/cx.json",
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json",
     "https://ingotui.com/r/vue/icons.json"
   ],
   "files": [

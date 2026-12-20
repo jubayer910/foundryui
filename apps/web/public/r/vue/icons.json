@@ -4,7 +4,10 @@
   "description": "Original 24px line icons on a keyline grid: 1.5px stroke, round caps, badge zone with a 1.5px gap.",
   "framework": "vue",
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
+  ],
   "files": [
     {
       "target": "components/ingot/icons.ts",

@@ -1,11 +1,12 @@
 {
   "name": "button",
   "title": "Button",
-  "description": "Pill button in primary (graphite gradient), accent, secondary, ghost and danger variants, three sizes.",
+  "description": "shadcn-style pill button (cva + asChild): default (graphite gradient), brand, destructive, outline, secondary, ghost and link variants; sm, default, lg and icon sizes.",
   "framework": "vue",
   "dependencies": [],
   "registryDependencies": [
-    "https://ingotui.com/r/vue/cx.json"
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
   ],
   "files": [
     {

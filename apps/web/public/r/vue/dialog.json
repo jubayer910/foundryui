@@ -1,13 +1,14 @@
 {
   "name": "dialog",
   "title": "Dialog",
-  "description": "Modal dialog with backdrop, title, description, body and footer actions.",
+  "description": "shadcn-style modal on Radix: Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose.",
   "framework": "vue",
   "dependencies": [
     "reka-ui"
   ],
   "registryDependencies": [
-    "https://ingotui.com/r/vue/icons.json"
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
   ],
   "files": [
     {

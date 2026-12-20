@@ -109,7 +109,7 @@ export function FigmaItemPage({ item, layout = "a", pageHref = (slug: string) =>
             <span className="inline-flex h-6 items-center rounded-[6px] bg-chip px-2 text-[12px] font-medium text-ink">Free</span>
           ) : (
             // a warm glow on a dark tile: Pro reads as the premium tier, not as a warning
-            <span className="inline-flex h-6 items-center gap-1 rounded-[6px] bg-[linear-gradient(135deg,#171717,#3a2812)] px-2 text-[12px] font-medium text-white shadow-[0_0_0_1px_rgb(255_190_100/0.35),0_0_16px_-3px_rgb(255_166_60/0.65)]">
+            <span className="inline-flex h-6 items-center gap-1 rounded-[6px] bg-[linear-gradient(135deg,#171717,#3a2812)] px-2 text-[12px] font-medium text-[#fff] shadow-[0_0_0_1px_rgb(255_190_100/0.35),0_0_16px_-3px_rgb(255_166_60/0.65)] [:root[data-theme=dark]_&]:bg-[linear-gradient(135deg,#4a3214,#7a4f16)] [:root[data-theme=dark]_&]:text-[#ffe2b0] [:root[data-theme=dark]_&]:shadow-[0_0_0_1px_rgb(255_190_100/0.45)]">
               <CIcon name="bolt" size={12} className="text-[#ffc46b]" />Pro
             </span>
           )}

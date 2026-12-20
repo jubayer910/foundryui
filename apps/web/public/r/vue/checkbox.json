@@ -1,12 +1,14 @@
 {
   "name": "checkbox",
   "title": "Checkbox",
-  "description": "Checkbox with an ink fill and crisp check glyph.",
+  "description": "shadcn-style checkbox on Radix (checked, onCheckedChange) with an ink fill and crisp check glyph.",
   "framework": "vue",
   "dependencies": [
     "reka-ui"
   ],
   "registryDependencies": [
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json",
     "https://ingotui.com/r/vue/icons.json"
   ],
   "files": [

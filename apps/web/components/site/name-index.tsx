@@ -39,7 +39,7 @@ export function NameIndex({ names, total, name, setName }: { names: [string, num
         Components <span className="tabular-nums">{names.length.toLocaleString("en-US")}</span>
       </p>
       {long && (
-        <label className="mx-0 mt-2 flex h-8 items-center gap-2 rounded-[8px] bg-chip px-2.5 text-[13px] focus-within:ring-1 focus-within:ring-hair-2">
+        <label className="mx-0 mt-2 flex h-8 items-center gap-2 rounded-[8px] bg-chip px-2.5 text-[13px] field-pill">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="shrink-0 text-mute" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
@@ -115,7 +115,7 @@ export function NameLinks({ title, titleHref, items, current }: { title: string;
         <span className="tabular-nums">{items.length.toLocaleString("en-US")}</span>
       </p>
       {long && (
-        <label className="mt-2 flex h-8 items-center gap-2 rounded-[8px] bg-chip px-2.5 text-[13px] focus-within:ring-1 focus-within:ring-hair-2">
+        <label className="mt-2 flex h-8 items-center gap-2 rounded-[8px] bg-chip px-2.5 text-[13px] field-pill">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="shrink-0 text-mute" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />

@@ -1,0 +1,24 @@
+{
+  "name": "@ingotui/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One Storybook per Ingot UI design system, generated from the registry (scripts/generate.mjs).",
+  "scripts": {
+    "gen": "node scripts/generate.mjs",
+    "dev": "node scripts/generate.mjs loopo && INGOT_SYSTEM=loopo storybook dev -p 6006 --no-open",
+    "build": "node scripts/build-all.mjs"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "storybook": "^10.6.9",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}

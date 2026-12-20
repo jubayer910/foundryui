@@ -1,0 +1,12 @@
+{
+  "$comment": "Codemods run by `ingotui migrate <from> <to>`: every entry whose system matches and whose version is above <from> and at most <to>, oldest first. Each file is a standard jscodeshift transform (parser: tsx).",
+  "codemods": [
+    {
+      "id": "loopo-badge-tone-to-variant",
+      "system": "loopo",
+      "version": "2.0.0",
+      "file": "loopo/2.0.0/badge-tone-to-variant.cjs",
+      "description": "Badge: the `tone` prop is renamed to `variant`, the same name Button uses."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "../../../apps/web/registry/tokens/theme.css";
+@import "../../../apps/web/registry/tokens/loopo.css";
+@source "../../../apps/web/registry";
+
+body {
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,12 +1,12 @@
 {
   "name": "input",
   "title": "Input",
-  "description": "Text field with label, hint, error state, leading icon and accent focus ring.",
+  "description": "shadcn-style bare text input with the accent focus ring and an aria-invalid error state; compose label, hint and icons around it.",
   "framework": "vue",
   "dependencies": [],
   "registryDependencies": [
-    "https://ingotui.com/r/vue/cx.json",
-    "https://ingotui.com/r/vue/icons.json"
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
   ],
   "files": [
     {

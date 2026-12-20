@@ -1,12 +1,15 @@
 {
   "name": "tabs",
   "title": "Tabs",
-  "description": "Underline tabs with an animated indicator, built on Base UI.",
+  "description": "shadcn-style underline tabs on Radix: Tabs, TabsList, TabsTrigger, TabsContent.",
   "framework": "vue",
   "dependencies": [
     "reka-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
+  ],
   "files": [
     {
       "target": "components/ingot/Tabs.vue",

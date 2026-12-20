@@ -1,11 +1,12 @@
 {
   "name": "badge",
   "title": "Badge",
-  "description": "Status pill in neutral, accent, positive, negative and warning tones. No decorative dots.",
+  "description": "shadcn-style status pill (cva + asChild): default, brand, success, destructive, warning and outline. No decorative dots.",
   "framework": "vue",
   "dependencies": [],
   "registryDependencies": [
-    "https://ingotui.com/r/vue/cx.json"
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
   ],
   "files": [
     {

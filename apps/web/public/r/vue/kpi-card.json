@@ -5,9 +5,11 @@
   "framework": "vue",
   "dependencies": [],
   "registryDependencies": [
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json",
+    "https://ingotui.com/r/vue/chart-kit.json",
     "https://ingotui.com/r/vue/delta-chip.json",
-    "https://ingotui.com/r/vue/icons.json",
-    "https://ingotui.com/r/vue/chart-kit.json"
+    "https://ingotui.com/r/vue/icons.json"
   ],
   "files": [
     {

@@ -1,12 +1,15 @@
 {
   "name": "tooltip",
   "title": "Tooltip",
-  "description": "Hover tooltip with delay, scale-in motion and the system overlay shadow.",
+  "description": "shadcn-style tooltip on Radix (Tooltip, TooltipTrigger, TooltipContent) with delay, scale-in motion and the system overlay shadow.",
   "framework": "vue",
   "dependencies": [
     "reka-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
+  ],
   "files": [
     {
       "target": "components/ingot/Tooltip.vue",

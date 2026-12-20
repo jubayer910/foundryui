@@ -1,12 +1,15 @@
 {
   "name": "switch",
   "title": "Switch",
-  "description": "Toggle switch with spring-like thumb travel.",
+  "description": "shadcn-style switch on Radix with spring-like thumb travel; wrap it in your own label.",
   "framework": "vue",
   "dependencies": [
     "reka-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "https://ingotui.com/r/vue/utils.json",
+    "https://ingotui.com/r/vue/tokens.json"
+  ],
   "files": [
     {
       "target": "components/ingot/Switch.vue",
