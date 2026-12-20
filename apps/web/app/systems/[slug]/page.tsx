@@ -1,10 +1,9 @@
 import { WelcomeBanner } from "@/components/site/welcome-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LOOPO_FIGMA_COMMUNITY } from "@/lib/brand";
 import { notFound } from "next/navigation";
 import { getSystem, items, systems } from "@/lib/catalog";
-import { FIGMA_LIBRARY, figmaCount } from "@/lib/figma-library";
+import { figmaCount } from "@/lib/figma-library";
 import { Browser } from "@/components/site/browser";
 import { railSystems } from "@/components/site/rail";
 import { CATEGORIES, codeCount, entries } from "@/lib/library";
@@ -14,9 +13,8 @@ import { postsFor } from "@/lib/blog";
 import { JsonLd, ORG_ID, abs, breadcrumbLd, clip, fmt, pageMeta } from "@/lib/seo";
 import { SystemShowcase } from "@/components/showcase/system-showcase";
 import { fitFor, lc, shotSrc } from "../fit";
-import { NewMark } from "@/components/site/new-mark";
 import { NEW_SYSTEMS } from "@/lib/new-systems";
-import { SystemLogo } from "@/components/site/system-logo";
+import { SystemHeader } from "@/components/site/system-header";
 
 /** Day the page was rendered: seeds the library order so server HTML and first client render match. */
 const BUILD_DAY = Math.floor(Date.now() / 86_400_000);
@@ -62,7 +60,6 @@ export default async function SystemPage({ params }: PageProps<"/systems/[slug]"
   const coded = (s.status === "live" ? items.length : 0) + codeCount(s.slug);
   const live = coded > 0;
   const fit = fitFor(s.slug);
-  const lib = Object.entries(FIGMA_LIBRARY[s.slug] ?? {}).sort((a, b) => b[1] - a[1]);
   // Only this system's entries go to the client browser (was the whole library).
   const own = entries.filter((e) => e.system === s.slug);
   const guides = postsFor({ system: s.slug }, 4);
@@ -82,71 +79,25 @@ export default async function SystemPage({ params }: PageProps<"/systems/[slug]"
     },
   ];
   const rows: [string, string][] = [
-    ["Status", live ? "Code and Figma" : "Figma library ready, code in progress"],
+    ["Status", live ? "Code and Figma" : "Figma ready"],
     ["Plan", s.tier === "free" ? "Free" : "Pro"],
-    ["Components in Figma", String(figmaCount(s.slug))],
-    ["Components with code", String(coded)],
+    ["In Figma", String(figmaCount(s.slug))],
+    ["With code", String(coded)],
     ["Typeface", s.font],
     ["Accent", s.accent],
   ];
   return (
-    <div className="grid max-w-[1400px] gap-6 lg:grid-cols-[300px_1fr]">
+    <div className="max-w-[1400px]">
       <JsonLd data={ld} />
-      <aside className="flex flex-col gap-4 lg:sticky lg:top-5 lg:self-start">
-        <div>
-          <nav className="flex items-center gap-1 text-[12px] text-mute" aria-label="Breadcrumb">
-            <Link href="/systems" className="hover:text-ink">Systems</Link>
-            <span aria-hidden="true">/</span>
-            <span>{s.name}</span>
-          </nav>
-          <div className="mt-3 flex items-center gap-2.5">
-            <SystemLogo slug={s.slug} size={32} className="shrink-0" />
-            <div>
-              <h1 className="flex items-center text-[20px] font-medium tracking-[-0.02em]">{s.name} <span className="sr-only">dashboard design system</span>{NEW_SYSTEMS[s.slug] && <NewMark until={NEW_SYSTEMS[s.slug]} />}</h1>
-              <p className="text-[12px] text-mute">{s.tagline}</p>
-            </div>
-          </div>
-          {fit && (
-            <p className="mt-3 text-[13px] leading-snug">
-              <span className="text-mute">Good for </span>
-              {lc(fit.goodFor)}.
-            </p>
-          )}
-          <p className="mt-2 text-[13px] leading-snug text-mute">{s.description}</p>
-        </div>
-        <dl className="border-t border-hair">
-          {rows.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4 border-b border-hair py-1.5 text-[13px]">
-              <dt className="text-mute">{k}</dt>
-              <dd className="text-right tabular-nums">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="flex flex-col gap-2">
-          {live ? (
-            <Link href={"/components?s=" + s.slug} className="btn-ink w-full">Browse {s.name} components</Link>
-          ) : (
-            <Link href="/systems/loopo" className="btn-line w-full">Start with Loopo, it’s live now</Link>
-          )}
-          {s.slug === "loopo" && (
-            <a href={LOOPO_FIGMA_COMMUNITY} target="_blank" rel="noopener" className="btn-line w-full">Get the free Figma file</a>
-          )}
-          {s.tier === "free" ? (
-            <p className="text-center text-[12px] text-mute">Included in the Free plan.</p>
-          ) : (
-            <p className="text-center text-[12px] text-mute">
-              {s.name} is in the Pro plan. <Link href="/pricing" className="text-ink underline underline-offset-2">See plans</Link>
-            </p>
-          )}
-          <Link href="/systems#which-system" className="text-center text-[12px] text-mute underline underline-offset-2 hover:text-ink">Not sure? See which system fits your product</Link>
-        </div>
-      </aside>
+      {/* owner 2026-12-20: the system's name and details sit on top, the components below with the side filters of
+          the Components page; the "In the Figma library" count grid is gone */}
+      <SystemHeader v="c" slug={s.slug} name={s.name} tagline={s.tagline} description={s.description} rows={rows} tier={s.tier} live={live} newUntil={NEW_SYSTEMS[s.slug]} shot={fit ? { src: shotSrc(s.slug), w: fit.w, h: fit.h } : null} />
 
-      <div className="min-w-0">
+      <div className="mt-10 min-w-0">
         <WelcomeBanner system={s.slug} name={s.name} />
         <SystemShowcase system={s.slug} name={s.name} />
         {s.status === "live" && (
-          <section>
+          <section className="mb-10">
             <h2 className="text-[13px] font-medium">Foundations</h2>
             <div className="mt-3 overflow-hidden rounded-[8px] shadow-[0_0_0_1px_var(--color-hair-2)]">
               <Preview slug="tokens" />
@@ -154,24 +105,9 @@ export default async function SystemPage({ params }: PageProps<"/systems/[slug]"
           </section>
         )}
 
-        <section className={s.status === "live" ? "mt-10" : ""}>
-          <h2 className="text-[13px] font-medium">
-            In the Figma library <span className="text-mute">{figmaCount(s.slug)}</span>
-          </h2>
-          <p className="mt-1 text-[13px] text-mute">Every block from the {s.name} product screens, as named components you can search in Figma’s assets panel.</p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
-            {lib.map(([cat, n]) => (
-              <div key={cat} className="card flex items-baseline justify-between gap-2 px-3 py-2.5">
-                <span className="truncate text-[13px]">{cat}</span>
-                <span className="text-[13px] font-medium tabular-nums">{n}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-10">
-          <h2 className="mb-3 text-[13px] font-medium">Browse {s.name}</h2>
-          <Browser entries={clientEntries(own)} categories={CATEGORIES} systems={railSystems.filter((r) => r.slug === s.slug)} initialSystem={s.slug} seedDay={BUILD_DAY} />
+        <section>
+          <h2 className="sr-only">Browse {s.name}</h2>
+          <Browser entries={clientEntries(own)} categories={CATEGORIES} systems={railSystems.filter((r) => r.slug === s.slug)} initialSystem={s.slug} seedDay={BUILD_DAY} sideFilters="b" />
         </section>
 
         <section className="mt-12" aria-labelledby="all-components">

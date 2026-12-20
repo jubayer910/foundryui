@@ -89,9 +89,8 @@ export default function McpPage() {
       <PageHero width={1100}
         edit="mcp.hero"
         art="mcp"
-        eyebrow={<p className="eyebrow" {...ed("mcp.hero.eyebrow")}>MCP server for UI components</p>}
         title="Your agent builds with real components instead of guessing"
-        sub={`Connect your AI agent once. It gets ${fmt(STATS.coded)} React components checked against Figma, the design tokens and an audit, so the screens it writes look like one product, not a template.`}
+        sub={`Connect once. Your agent builds with ${fmt(STATS.coded)} React components checked against Figma.`}
       >
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <a href="#connect" className="hero-btn hero-btn-ink !h-10" {...ed("mcp.connect-your-agent")}>Connect your agent</a>

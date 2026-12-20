@@ -94,10 +94,9 @@ export default function DashboardUiKit() {
 
       <header className="mt-3 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_520px]">
         <div>
-          <p className="eyebrow" {...ed("kit.hero.eyebrow")}>Dashboard UI kit</p>
-          <h1 className="display mt-1 text-[28px] sm:text-[36px]" {...ed("kit.hero.title")}>Dashboard UI kit for Figma and React</h1>
+          <h1 className="display text-[28px] sm:text-[36px]" {...ed("kit.hero.title")}>Dashboard UI kit for Figma and React</h1>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-2">
-            {`${systems.length} complete dashboard UI kits, each built from a real product: KPI cards, charts, data tables, filters, modals, drawers, settings and full page templates, in Figma and in React + Tailwind code that matches. Start with the free ${free?.name ?? "Loopo"} kit.`}
+            {`${systems.length} complete dashboard kits in Figma and matching React + Tailwind code. Start with the free ${free?.name ?? "Loopo"} kit.`}
           </p>
           <div className="mt-5 flex flex-wrap gap-1.5">
             <Link href={"/systems/" + (free?.slug ?? "loopo")} className="btn-ink">Get the free kit</Link>

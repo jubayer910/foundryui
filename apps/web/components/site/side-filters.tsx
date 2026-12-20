@@ -131,7 +131,7 @@ function Facets(p: SideFilterProps) {
   const [all, setAll] = useState(false);
   const active: [string, () => void][] = [
     ...(p.cat !== "all" ? ([[shortCat(p.cat), () => p.setCat("all")]] as [string, () => void][]) : []),
-    ...(p.sys !== "all" ? ([[p.systems.find((s) => s.slug === p.sys)?.name ?? p.sys, () => p.setSys("all")]] as [string, () => void][]) : []),
+    ...(p.sys !== "all" && p.systems.length > 1 ? ([[p.systems.find((s) => s.slug === p.sys)?.name ?? p.sys, () => p.setSys("all")]] as [string, () => void][]) : []),
     ...(p.plan !== "all" ? ([[p.plan === "free" ? "Free" : "Pro", () => p.setPlan("all")]] as [string, () => void][]) : []),
     ...(p.kind !== "all" ? ([[p.kind === "code" ? "With code" : "Figma only", () => p.setKind("all")]] as [string, () => void][]) : []),
   ];
@@ -178,7 +178,8 @@ function Facets(p: SideFilterProps) {
             </button>
           )}
         </Section>
-        <Section title="Design system">
+        {/* a system page lists one system only: nothing to pick */}
+        {p.systems.length > 1 && <Section title="Design system">
           <ul className="flex flex-col gap-px">
             {[{ slug: "all", name: "All" }, ...p.systems].map((s) => (
               <li key={s.slug}>
@@ -191,7 +192,7 @@ function Facets(p: SideFilterProps) {
               </li>
             ))}
           </ul>
-        </Section>
+        </Section>}
         <Section title="Plan">
           <ul className="flex flex-col gap-px">
             {PLAN.map(([v, l]) => (

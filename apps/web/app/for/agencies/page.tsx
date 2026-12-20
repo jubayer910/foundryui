@@ -50,8 +50,7 @@ export default function ForAgencies() {
 
       <header className="mt-3 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
-          <p className="eyebrow" {...ed("agencies.hero.eyebrow")}>For agencies</p>
-          <h1 className="display mt-1 text-[28px] sm:text-[36px]" {...ed("agencies.hero.title")}>Client dashboards that don’t look like the last one</h1>
+          <h1 className="display text-[28px] sm:text-[36px]" {...ed("agencies.hero.title")}>Client dashboards that don’t look like the last one</h1>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-2" {...ed("agencies.hero.sub")}>
             {`Start each client on one of ${systems.length} complete dashboard systems, rebrand it with tokens, and ship React code that matches the Figma file your client signed off.`}
           </p>

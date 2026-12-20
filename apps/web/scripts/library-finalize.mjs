@@ -158,18 +158,16 @@ function addSurface(code, sys, slug, card = SURFACE[sys]) {
 // hairlines and inner shadows, spread-only rings (outside borders, focus rings), small controls and atoms, and every
 // floating overlay (menus, popovers, modals, drawers, toasts, tooltips, floating bars and widgets), which needs its shadow.
 // Figma still has the shadows (owner will fix Figma later).
-const OVERLAY_CATS = new Set(["Modals", "Menus", "Popovers", "Drawers", "Atoms"]);
-const CARD_CATS = new Set(["Cards and panels", "KPI and stats", "Tables and lists"]);
-const OVERLAY_NAME = /(?:^|-)(?:menu|submenu|popover|modal|drawer|toast|tooltip|dialog|picker|peek|hover-card|dropdown|switcher|notifications|search-results|bulk-action-bar|unsaved|save-bar|copilot|chat|command|palette|filter|select|lightbox|flyout|combobox|autocomplete|pill|zoom-controls?|format-toolbar|confirm|minimap|reset-link|sign-in|signup|login)(?:-|$)/;
 const splitTop = (s) => { const o = []; let d = 0, cur = ""; for (const ch of s) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && !d) { o.push(cur.trim()); cur = ""; } else cur += ch; } if (cur.trim()) o.push(cur.trim()); return o; };
 /** an outer shadow with an offset or a blur (a drop shadow), not a spread-only ring */
 const isDrop = (p) => !/^inset\b/.test(p) && (p.replace(/rgba?\([^)]*\)|#\w+/g, "").match(/-?[\d.]+(?:px)?/g) || []).slice(0, 3).some((v) => parseFloat(v) !== 0);
 /** The code with its card's outer drop shadow removed, or null when there is none to remove. */
 function flattenRoot(code, slug) {
   const it = ITEM.get(slug);
-  const name = slug.replace(/-\d+$/, "");
   // the Ingot card surface (addSurface) is always flat; the component's own root only when it is a card, not an overlay
-  const own = !!it && !OVERLAY_CATS.has(it.category) && !OVERLAY_NAME.test(name) && (it.h ?? 0) >= 44 && (it.w ?? 0) >= 120;
+  // owner 2026-12-20: no component shows a drop shadow, overlays (modals, drawers, popovers, menus) included; only
+  // atoms (a button's own raised look) and tiny pieces keep theirs
+  const own = !!it && it.category !== "Atoms" && (it.h ?? 0) >= 44 && (it.w ?? 0) >= 120;
   const fnAt = code.search(/^export function /m);
   if (fnAt < 0) return null;
   const open = code.indexOf("  return (\n", fnAt);
@@ -191,10 +189,8 @@ function flattenRoot(code, slug) {
     if (!sm) continue;
     const head = sm[0];
     const next = head.replace(/(, )?boxShadow: "([^"]*)"(, )?/, (m, pre, v, post) => {
-      const drops = splitTop(v).filter(isDrop);
       // a dialog-sized shadow (blur 20px or more) on the component's own root marks a floating overlay (dialogs filed
       // under Charts or Editors): keep it. Cards, KPIs and lists are cards whatever their shadow.
-      if (!head.includes(SURFACE_MARK) && !CARD_CATS.has(it?.category) && drops.some((p) => parseFloat(p.replace(/rgba?\([^)]*\)|#\w+/g, "").trim().split(/\s+/)[2]) >= 20)) return m;
       const keep = splitTop(v).filter((p) => !isDrop(p));
       if (keep.length === splitTop(v).length) return m;
       changed = true;

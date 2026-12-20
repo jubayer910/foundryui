@@ -63,10 +63,9 @@ export default function ForFounders() {
 
       <header className="mt-3 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
         <div>
-          <p className="eyebrow" {...ed("founders.hero.eyebrow")}>For founders</p>
-          <h1 className="display mt-1 text-[28px] sm:text-[36px]" {...ed("founders.hero.title")}>A dashboard that looks finished, without a designer</h1>
+          <h1 className="display text-[28px] sm:text-[36px]" {...ed("founders.hero.title")}>A dashboard that looks finished, without a designer</h1>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-2" {...ed("founders.hero.sub")}>
-            {`Pick one of ${systems.length} complete dashboard design systems, connect your AI coding agent, and it builds your screens with real components and tokens instead of improvising. Or copy the components yourself, in React or Figma.`}
+            {`Pick one of ${systems.length} dashboard design systems and your AI agent builds your screens with its real components.`}
           </p>
           <div className="mt-5 flex flex-wrap gap-1.5">
             <Link href="/mcp" className="btn-ink" {...ed("founders.connect-your-agent")}>Connect your agent</Link>

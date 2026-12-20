@@ -110,8 +110,7 @@ export default function WhyIngot() {
       <Crumbs trail={[["Ingot UI", "/"], ["Why Ingot UI", PATH]]} />
 
       <header className="mt-3 max-w-3xl">
-        <p className="eyebrow" {...ed("why.hero.eyebrow")}>Ingot UI in plain facts</p>
-        <h1 className="display mt-1 text-[28px] sm:text-[36px]" {...ed("why.hero.title")}>What Ingot UI is, who it is for, and when to choose it</h1>
+        <h1 className="display text-[28px] sm:text-[36px]" {...ed("why.hero.title")}>What Ingot UI is, who it is for, and when to choose it</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{summary}</p>
         <div className="mt-5 flex flex-wrap gap-1.5">
           <Link href="/systems" className="btn-ink">See the systems</Link>
